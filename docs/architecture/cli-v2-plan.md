@@ -211,7 +211,7 @@ In the extension, an adapter in `ClineProvider` changes these events into the cu
 
 ### Shape
 
-- Package `@roo-code/cli-v2` in `apps/cli-v2`. The binary name is an open question.
+- Package `@roo-code/cli-v2` in `apps/cli-v2`. The binary name is `zoo`.
 - `commander` for arguments, Ink for the TUI.
 - A `RuntimeHost` interface with one implementation, `LocalRuntimeHost`. It creates the agent in process. A hub implementation can come later without a change to the CLI commands.
 
@@ -230,17 +230,17 @@ The "Command line" section gives the flags and commands for each mode.
 
 #### Compatibility rule
 
-CLI v2 accepts each CLI v1 command, argument, flag, and short alias. Each one has the same name, value format, default, validation, and exit code as in CLI v1. A command line that works with CLI v1 gives the same result with CLI v2. "Changes from CLI v1" lists the exceptions.
+CLI v2 accepts each CLI v1 command, argument, flag, and short alias. Each one has the same name, value format, default, validation, and exit code as in CLI v1. A CLI v1 command line gives the same result when you replace `roo` with `zoo`. "Changes from CLI v1" lists the exceptions.
 
 New flags and commands must not use a CLI v1 name or short alias. They must not change the meaning of a CLI v1 command line.
 
-The binary name is open question 1. The examples in this section use `zoo`.
+The CLI v2 binary is `zoo`. CLI v1 keeps its binary name, so the two CLIs can be installed at the same time.
 
 Values come from these sources, in this order. This is the same order as in CLI v1.
 
 1. The command line flag.
 2. The environment variable. This applies to API keys only.
-3. The CLI settings file.
+3. The saved settings in the data directory.
 4. The default.
 
 #### Root command
@@ -290,14 +290,14 @@ Agent flags:
 
 Other flags:
 
-| Flag                     | Default        | Description                                                                           |
-| ------------------------ | -------------- | ------------------------------------------------------------------------------------- |
-| `--ephemeral`            | `false`        | Uses temporary storage. CLI v2 does not write task history or settings.               |
-| `--data-dir <path>`      | `~/.roo`       | New in CLI v2. Sets the data directory. See "Storage".                                |
-| `-e, --extension <path>` | none           | Kept so that CLI v1 command lines work. CLI v2 ignores it. See "Changes from CLI v1". |
-| `-d, --debug`            | `false`        | Writes debug output.                                                                  |
-| `-V, --version`          | not applicable | Writes the version.                                                                   |
-| `-h, --help`             | not applicable | Writes the help text.                                                                 |
+| Flag                     | Default        | Description                                                                                                                           |
+| ------------------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `--ephemeral`            | `false`        | Kept so that CLI v1 command lines work. CLI v2 ignores it, writes a warning to stderr, and saves the task. See "Changes from CLI v1". |
+| `--data-dir <path>`      | `~/.zoo`       | New in CLI v2. Sets the data directory. See "Storage".                                                                                |
+| `-e, --extension <path>` | none           | Kept so that CLI v1 command lines work. CLI v2 ignores it. See "Changes from CLI v1".                                                 |
+| `-d, --debug`            | `false`        | Writes debug output.                                                                                                                  |
+| `-V, --version`          | not applicable | Writes the version.                                                                                                                   |
+| `-h, --help`             | not applicable | Writes the help text.                                                                                                                 |
 
 #### Commands
 
@@ -308,7 +308,7 @@ Other flags:
 | `list models`     | same as `list commands`                                                                     | Lists the models of the provider.                                                                 |
 | `list sessions`   | same as `list commands`                                                                     | Lists the tasks of the workspace. The text format is `<id>\t<started at>\t<title>`, as in CLI v1. |
 | `list profiles`   | same as `list commands`                                                                     | New in CLI v2. Lists the saved provider profiles.                                                 |
-| `upgrade`         | none                                                                                        | Installs the latest CLI v2 release.                                                               |
+| `upgrade`         | none                                                                                        | Installs the latest CLI v2 release in `~/.zoo/cli`.                                               |
 | `auth status`     | `-v, --verbose`                                                                             | Shows if a legacy Roo auth token is still stored.                                                 |
 | `auth logout`     | `-v, --verbose`                                                                             | Removes a stored legacy Roo auth token.                                                           |
 | `import history`  | `--from <source>`, `--dry-run`, `--overwrite`, `--format json\|text`, `--data-dir`          | New in CLI v2. Copies task history into the data directory. See "Import".                         |
@@ -337,14 +337,25 @@ The `--format` default is `json` for all `list` commands and `text` for the `imp
 
 #### Changes from CLI v1
 
-| Item                                    | CLI v1                                                         | CLI v2                                                                                                                                 |
-| --------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `-e, --extension`, `ROO_EXTENSION_PATH` | Loads the extension bundle from this path.                     | No extension bundle. CLI v2 accepts the value, ignores it, and writes a deprecation warning to stderr. It does not exit with an error. |
-| `--provider`                            | 5 providers.                                                   | All providers. A value that CLI v1 accepts has the same meaning.                                                                       |
-| `upgrade`                               | Installs the latest CLI v1 release.                            | Installs the latest CLI v2 release.                                                                                                    |
-| Task history and provider profiles      | In `~/.vscode-mock/global-storage`, the `vscode-shim` default. | In `<data-dir>/storage`. `list sessions`, `--session-id`, and `--continue` find CLI v1 tasks after `import history`.                   |
+| Item                                    | CLI v1                                                                                        | CLI v2                                                                                                                                                                           |
+| --------------------------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `-e, --extension`, `ROO_EXTENSION_PATH` | Loads the extension bundle from this path.                                                    | No extension bundle. CLI v2 accepts the value, ignores it, and writes a deprecation warning to stderr. It does not exit with an error.                                           |
+| `--provider`                            | 5 providers.                                                                                  | All providers. A value that CLI v1 accepts has the same meaning.                                                                                                                 |
+| `--ephemeral`                           | Uses temporary storage. Writes no task history or settings.                                   | CLI v2 accepts the flag, ignores it, and writes a warning to stderr. It saves the task as usual.                                                                                 |
+| `upgrade`                               | Installs the latest CLI v1 release.                                                           | Installs the latest CLI v2 release in `~/.zoo/cli`.                                                                                                                              |
+| Task history and settings               | In `~/.roo/cli-settings.json` and `~/.vscode-mock/global-storage`, the `vscode-shim` default. | In `~/.zoo/storage`, in the format of the extension global storage and global state. `list sessions`, `--session-id`, and `--continue` find CLI v1 tasks after `import history`. |
+| API keys and provider profiles          | In `~/.vscode-mock/global-storage/secrets.json`, a plain JSON file.                           | In the OS secret store. If no OS secret store is available, in `~/.zoo/secrets.json` with `0600` permissions.                                                                    |
 
-CLI v2 reads these settings keys with the same meaning as CLI v1: `mode`, `provider`, `model`, `reasoningEffort`, `consecutiveMistakeLimit`, `requireApproval`, `dangerouslySkipPermissions`, `oneshot`, and `onboardingProviderChoice`.
+CLI v2 does not read `cli-settings.json`. It keeps its settings as extension settings. `import settings --from cli-v1` changes the CLI v1 keys into extension settings:
+
+| CLI v1 key                                      | CLI v2 setting                                                |
+| ----------------------------------------------- | ------------------------------------------------------------- |
+| `mode`                                          | `mode`                                                        |
+| `provider`, `model`                             | `apiProvider` and the model ID of the active provider profile |
+| `reasoningEffort`, `consecutiveMistakeLimit`    | The fields with the same names in the active provider profile |
+| `requireApproval`, `dangerouslySkipPermissions` | `autoApprovalEnabled` and the `alwaysAllow*` keys             |
+| `oneshot`                                       | A CLI v2 setting with the same name                           |
+| `onboardingProviderChoice`                      | Not used. CLI v2 does not import it.                          |
 
 CLI v2 does not add Cline flags that conflict with CLI v1 short aliases. For example, Cline uses `-p` for plan mode, `-c` for the working directory, and `-a` for act mode.
 
@@ -419,27 +430,38 @@ CLI v1 keeps its data in two directories:
 | `~/.vscode-mock/global-storage/`             | The `vscode-shim` global storage: task folders, global state, and provider profiles     |
 | `~/.vscode-mock/global-storage/secrets.json` | API keys, in a plain JSON file                                                          |
 
-The VS Code extension keeps task folders in the VS Code global storage folder. It keeps settings in the VS Code state database and API keys in the OS secret store.
+The VS Code extension keeps task folders in the VS Code global storage folder. It keeps settings in the VS Code state database and API keys in the OS secret store. CLI v2 cannot read the VS Code state database or the secrets that VS Code keeps. An extension settings export file moves the settings to CLI v2. See "Import".
 
 #### Data directory
 
-- The default data directory is `~/.roo`. `--data-dir <path>` sets a different directory.
-- CLI v2 reads and writes `cli-settings.json` and `cli-history.json` in the data directory. The files have the same format as in CLI v1. When CLI v1 and CLI v2 use the same directory, they share these files.
-- CLI v2 keeps the agent storage in `<data-dir>/storage`. The layout is the same as the extension global storage (`tasks/<taskId>/`, settings, and provider profiles), so the agent code does not need a CLI-specific path.
-- The location of API keys is open question 3.
-- CLI v1 and CLI v2 can run at the same time. Each write to a shared file is atomic and uses a lock, as `safeWriteJson` does.
-- `--ephemeral` uses a temporary directory and does not read or write the data directory.
+The default data directory is `~/.zoo`. `--data-dir <path>` sets a different directory.
+
+| Path                                    | Content                                                                                                                                  |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `~/.zoo/cli/`                           | The installed CLI v2. Only the installer and `upgrade` write to this folder. `--data-dir` does not move it.                              |
+| `~/.zoo/storage/`                       | The agent storage, in the layout of the extension global storage: `tasks/<taskId>/` with `history_item.json`, `settings/`, and `cache/`. |
+| `~/.zoo/storage/global-state.json`      | The global state, with the keys and values of the extension global state (`globalSettingsSchema`), as JSON.                              |
+| OS secret store, service `zoo-code-cli` | API keys and provider profiles, with the secret keys of the extension (`SECRET_STATE_KEYS` and the provider profiles key).               |
+| `~/.zoo/secrets.json`                   | Only when no OS secret store is available. The file has `0600` permissions. CLI v2 writes a warning when it uses this file.              |
+| `~/.zoo/prompt-history.json`            | The prompt input history of the TUI, in the format of the CLI v1 `cli-history.json`.                                                     |
+
+Rules:
+
+- The agent code reads the same keys and folders as in the extension. It does not need a CLI-specific path or key.
+- CLI v1 and CLI v2 do not share files. CLI v1 data comes into CLI v2 only through `import`.
+- The `SecretStore` implementation in `packages/host-node` uses `@napi-rs/keyring`. It uses the macOS Keychain, the Windows Credential Manager, or the Linux Secret Service.
+- Environment variables and flags give API keys without the secret store, for example in CI.
 
 #### Import
 
 `zoo import history` and `zoo import settings` copy data from CLI v1 or from the VS Code extension into the data directory.
 
-| `--from` value     | `import history` reads                                                                     | `import settings` reads                                                                                     |
-| ------------------ | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| `cli-v1` (default) | `~/.vscode-mock/global-storage/tasks`                                                      | Provider profiles, global state, and `secrets.json` from `~/.vscode-mock/global-storage`                    |
-| `vscode`           | The Zoo Code extension folder `zoocodeorganization.zoo-code` in the VS Code global storage | Not available. CLI v2 cannot read the VS Code state database or the OS secret store. Use an export file.    |
-| `roo-code`         | The Roo Code extension folder `rooveterinaryinc.roo-cline` in the VS Code global storage   | Not available. Use an export file.                                                                          |
-| A path             | A storage folder that contains `tasks/`                                                    | A settings export file from the extension ("Export settings"), with `providerProfiles` and `globalSettings` |
+| `--from` value     | `import history` reads                                                                     | `import settings` reads                                                                                                                                                    |
+| ------------------ | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `cli-v1` (default) | `~/.vscode-mock/global-storage/tasks`                                                      | `~/.roo/cli-settings.json`, and the provider profiles, global state, and `secrets.json` in `~/.vscode-mock/global-storage`. See "Changes from CLI v1" for the key changes. |
+| `vscode`           | The Zoo Code extension folder `zoocodeorganization.zoo-code` in the VS Code global storage | Not available. CLI v2 cannot read the VS Code state database or the OS secret store. Use an export file.                                                                   |
+| `roo-code`         | The Roo Code extension folder `rooveterinaryinc.roo-cline` in the VS Code global storage   | Not available. Use an export file.                                                                                                                                         |
+| A path             | A storage folder that contains `tasks/`                                                    | A settings export file from the extension ("Export settings"), with `providerProfiles` and `globalSettings`                                                                |
 
 For `vscode` and `roo-code`, CLI v2 looks in the default VS Code user data folder for each OS. For VS Code Insiders, VSCodium, or other editors, give the path.
 
@@ -447,7 +469,7 @@ Rules:
 
 - The import copies files. It does not change or remove the source.
 - `import history` uses the same checks as `importRooTaskHistory.ts`: it validates `history_item.json` with `historyItemSchema` and rejects unsafe task IDs. Move the shared part of this code to the agent package, so that the extension and CLI v2 use one implementation.
-- `import settings` uses the validation and sanitization in `src/core/config/importExport.ts`.
+- `import settings` uses the validation and sanitization in `src/core/config/importExport.ts`. It writes API keys and provider profiles to the secret store, not to a file.
 - The import does not replace a task or a profile that has the same ID or name. `--overwrite` replaces it.
 - `--dry-run` shows what the import will copy, and does not write.
 - The import writes a summary: the number of items found, imported, and skipped. It exits with `1` if an error occurs.
@@ -564,7 +586,7 @@ Work:
 
 1. Add `EditorBridge`. The VS Code implementation uses `DiffViewProvider`. The headless implementation uses direct save.
 2. Add `DiagnosticsProvider`. The headless implementation returns no diagnostics.
-3. Add `TerminalFactory`. Move `TerminalRegistry` behind it.
+3. Add `TerminalFactory`. Move `TerminalRegistry` behind it. The factory accepts a shell path, for `--terminal-shell`.
 4. Add the `ProviderRegistry` hook. Register `vscode-lm` and `github-copilot` from the extension.
 5. Add `UrlOpener` for OAuth in `zoo-gateway.ts` and `McpOAuthClientProvider.ts`.
 6. Remove the `ROO_CLI_RUNTIME` branches when a host setting can replace them. Keep CLI v1 behavior.
@@ -579,6 +601,10 @@ Work:
 2. Move the agent folders to `packages/agent` in batches, one folder group in each pull request. Use `git mv` to keep history.
 3. Update the extension build, the lifecycle model-check scripts, the documents that name moved paths, `AGENTS.md`, and the path keys in `src/eslint-suppressions.json`.
 4. Build the VSIX and run a smoke test after each batch.
+5. Split the validation and sanitization in `src/core/config/importExport.ts` from its `vscode`, `ContextProxy`, and i18n parts. Move the split part to the agent package.
+6. Change `src/core/task-persistence/importRooTaskHistory.ts` to get its source folders as a parameter, not from `getHost()` and `getStorageBasePath`. Move it to the agent package.
+
+Items 5 and 6 let CLI v2 use the same import code as the extension.
 
 Exit: The extension builds from the packages. All tests pass. A maintainer reviews the bundle size change.
 
@@ -586,18 +612,52 @@ Risk: Large moves cause conflicts in open pull requests. Plan the batches with t
 
 ### Phase 5: CLI v2
 
+Phase 5 has four parts. Each part is one commit.
+
+#### Phase 5.0: Shared CLI contracts
+
 Work:
 
-1. Create `apps/cli-v2` and `packages/host-node`.
-2. Add `LocalRuntimeHost`.
-3. Add the TUI, `--print`, and `--stdin-prompt-stream` modes.
-4. Add session resume, continue, and list, and the interactive commands.
-5. Add the data directory and the `import history` and `import settings` commands.
-6. Add provider settings for all providers, with environment variables and flags.
+1. Move the JSON event types in `apps/cli/src/types/json-events.ts` to `@roo-code/types`.
+2. Move the CLI default model constant in `apps/cli/src/types/constants.ts` to `@roo-code/types`.
+3. Move the CLI v1 settings schema (`CliSettings` in `apps/cli/src/types/types.ts`) to `@roo-code/types`, so that `import settings` can read `cli-settings.json`.
 
-The TUI work can start after Phase 2. It can use a fake agent event stream until Phase 4 is complete.
+CLI v1 uses the moved definitions. Its behavior does not change. This part can start now.
 
-Exit: The CLI v1 integration cases pass against CLI v2 in stdin stream mode.
+Exit: The CLI v1 tests and integration cases pass.
+
+#### Phase 5a: Headless CLI
+
+Work:
+
+1. Create `apps/cli-v2` and `packages/host-node`. `packages/host-node` has the Node host services: `StateStore` on `~/.zoo/storage/global-state.json`, and `SecretStore` on the OS secret store with the `0600` file fallback.
+2. Add `LocalRuntimeHost`. It has:
+    - a task state snapshot. `task.updated`, `messageQueue.changed`, and `mcpTools.changed` have no data. The TUI and ACP read the todo list, the mode, the approval, the queue, and the token usage from the snapshot;
+    - a session settings layer over `getState()`. `/model`, `/mode`, `/approval`, `Shift+Tab`, and ACP `session/set_mode` change this layer only.
+3. Add the flags, `--print`, `--output-format`, `--stdin-prompt-stream`, and the `list` commands.
+4. Add the data directory, session resume, and continue.
+5. Add provider settings for all providers, with environment variables and flags.
+
+Exit: The CLI v1 integration cases pass against `zoo` in stdin stream mode. A parser test gives the same result for a set of CLI v1 command lines with the CLI v1 and CLI v2 parsers.
+
+#### Phase 5b: TUI
+
+Work:
+
+1. Add the TUI with the slash commands, input triggers, and keys in "Interactive mode".
+
+This part can start now with a fake agent event stream. It uses `LocalRuntimeHost` when Phase 5a is complete.
+
+Exit: TUI component tests cover each slash command, trigger, and key.
+
+#### Phase 5c: Import
+
+Work:
+
+1. Add `import history` and `import settings`, with the sources in "Import".
+2. Add the import offer when the TUI starts and the data directory has no tasks.
+
+Exit: Tests import fixtures of CLI v1 storage, extension storage, and an extension export file.
 
 ### Phase 6: ACP
 
@@ -614,8 +674,10 @@ Exit: An ACP client can create a session, send prompts, approve tools, cancel, a
 Work:
 
 1. Check each row of the included features table. Record the result.
-2. Write user documentation.
-3. Publish a preview release with its own tag.
+2. Check the command line against "Command line" and `cli-v2-comparison.md`. Record the result.
+3. Write user documentation.
+4. Add the install script for `~/.zoo/cli` and the release channel that `upgrade` uses.
+5. Publish a preview release with its own tag.
 
 Exit: Maintainers approve the parity checklist.
 
@@ -646,20 +708,22 @@ Follow the test placement rules in `AGENTS.md`:
 
 ## Risks
 
-| Risk                                                                   | Mitigation                                                                                                    |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Extension behavior changes during the extraction                       | Small pull requests, the closure check, E2E smoke tests, and an event adapter that keeps the webview protocol |
-| Conflicts with the task lifecycle and run-state work                   | Agree on `TaskHost` with the owners of the lifecycle documents before Phase 2                                 |
-| Large file moves break open pull requests                              | Move in batches at agreed times                                                                               |
-| Configuration has two sources of truth                                 | `ConfigReader` reads from one source in each host. Document the key names.                                    |
-| Headless file edits skip the diff review that the user sees in VS Code | Show text diffs in the TUI and send diffs in ACP tool call updates                                            |
-| CLI v1 breaks because of extension changes                             | Run the CLI v1 integration cases in CI in each phase                                                          |
+| Risk                                                                        | Mitigation                                                                                                    |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Extension behavior changes during the extraction                            | Small pull requests, the closure check, E2E smoke tests, and an event adapter that keeps the webview protocol |
+| Conflicts with the task lifecycle and run-state work                        | Agree on `TaskHost` with the owners of the lifecycle documents before Phase 2                                 |
+| Large file moves break open pull requests                                   | Move in batches at agreed times                                                                               |
+| Configuration has two sources of truth                                      | `ConfigReader` reads from one source in each host. Document the key names.                                    |
+| Headless file edits skip the diff review that the user sees in VS Code      | Show text diffs in the TUI and send diffs in ACP tool call updates                                            |
+| CLI v1 breaks because of extension changes                                  | Run the CLI v1 integration cases in CI in each phase                                                          |
+| No OS secret store, for example on a Linux server, in a container, or in CI | Use the `0600` file fallback with a warning. Environment variables and flags still give API keys              |
+| The native keyring module does not install on a platform                    | Use a module with prebuilt binaries. Test the install on each supported platform before the preview release   |
 
 ## Open questions
 
-1. What is the CLI v2 binary name (for example, `zoo`)? Does the package name stay in the `@roo-code/` scope?
-2. Closed: the data directory is `~/.roo` by default. `--data-dir` sets a different directory. CLI v2 imports history and settings with `import history` and `import settings`. See "Storage".
-3. Where does CLI v2 keep secrets: in a file with restricted permissions, or in the OS secret store?
+1. The binary name is closed: `zoo`. Open: does the package name stay in the `@roo-code/` scope?
+2. Closed: the data directory is `~/.zoo` by default. `--data-dir` sets a different directory. CLI v2 imports history and settings with `import history` and `import settings`. See "Storage".
+3. Closed: CLI v2 keeps secrets in the OS secret store. If no OS secret store is available, it uses a file with `0600` permissions. See "Storage".
 4. Closed: CLI v2 approves all actions by default, as CLI v1 does. `-a, --require-approval` asks for approval. See "Command line".
 5. Do maintainers want ADRs for the package layout and the `TaskHost` contract?
 6. Which ACP protocol version is the minimum?

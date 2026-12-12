@@ -24,6 +24,7 @@ A dash (—) means that the CLI does not have the function.
 
 | Command or flag           | Cline                                                  | CLI v1                                    | CLI v2                                    | Notes                                                               |
 | ------------------------- | ------------------------------------------------------ | ----------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------- |
+| Binary name               | `cline`                                                | `roo`                                     | `zoo`                                     | New in CLI v2. CLI v1 and CLI v2 can be installed at the same time. |
 | Prompt argument           | `[prompt]`                                             | `[prompt]`                                | `[prompt]`                                | Same in all three                                                   |
 | Prompt from a file        | — (pipe to stdin)                                      | `--prompt-file <path>`                    | `--prompt-file <path>`                    | Like CLI v1                                                         |
 | Interactive TUI           | `-i, --tui`. Without a prompt, the TUI is the default. | Default                                   | Default                                   | Like CLI v1. CLI v2 has no flag. Without a TTY, it uses print mode. |
@@ -40,17 +41,17 @@ A dash (—) means that the CLI does not have the function.
 
 ## Root command: session and workspace
 
-| Command or flag             | Cline                | CLI v1                                  | CLI v2                                  | Notes                                                   |
-| --------------------------- | -------------------- | --------------------------------------- | --------------------------------------- | ------------------------------------------------------- |
-| Resume a session by ID      | `--id <session-id>`  | `--session-id <session-id>`             | `--session-id <session-id>`             | Like CLI v1                                             |
-| Resume the most recent task | —                    | `-c, --continue`                        | `-c, --continue`                        | Like CLI v1. Cline uses `-c` for the working directory. |
-| Create a task with an ID    | —                    | `--create-with-session-id <session-id>` | `--create-with-session-id <session-id>` | Like CLI v1                                             |
-| Working directory           | `-c, --cwd <path>`   | `-w, --workspace <path>`                | `-w, --workspace <path>`                | Like CLI v1                                             |
-| Run in a git worktree       | `--worktree`         | —                                       | —                                       | Missing                                                 |
-| Data directory              | `--data-dir <path>`  | — (fixed `~/.roo`)                      | `--data-dir <path>` (default `~/.roo`)  | Like Cline                                              |
-| Configuration directory     | `--config <path>`    | —                                       | — (part of the data directory)          | Missing                                                 |
-| Temporary storage           | — (use `--data-dir`) | `--ephemeral`                           | `--ephemeral`                           | Like CLI v1                                             |
-| Hooks directory             | `--hooks-dir <path>` | —                                       | —                                       | Missing                                                 |
+| Command or flag             | Cline                | CLI v1                                  | CLI v2                                                   | Notes                                                                |
+| --------------------------- | -------------------- | --------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------- |
+| Resume a session by ID      | `--id <session-id>`  | `--session-id <session-id>`             | `--session-id <session-id>`                              | Like CLI v1                                                          |
+| Resume the most recent task | —                    | `-c, --continue`                        | `-c, --continue`                                         | Like CLI v1. Cline uses `-c` for the working directory.              |
+| Create a task with an ID    | —                    | `--create-with-session-id <session-id>` | `--create-with-session-id <session-id>`                  | Like CLI v1                                                          |
+| Working directory           | `-c, --cwd <path>`   | `-w, --workspace <path>`                | `-w, --workspace <path>`                                 | Like CLI v1                                                          |
+| Run in a git worktree       | `--worktree`         | —                                       | —                                                        | Missing                                                              |
+| Data directory              | `--data-dir <path>`  | — (fixed `~/.roo` and `~/.vscode-mock`) | `--data-dir <path>` (default `~/.zoo`)                   | Like Cline                                                           |
+| Configuration directory     | `--config <path>`    | —                                       | — (part of the data directory)                           | Missing                                                              |
+| Temporary storage           | — (use `--data-dir`) | `--ephemeral`                           | — (`--ephemeral` is accepted and ignored with a warning) | Like Cline. CLI v2 keeps the flag so that CLI v1 command lines work. |
+| Hooks directory             | `--hooks-dir <path>` | —                                       | —                                                        | Missing                                                              |
 
 ## Root command: agent
 
@@ -71,13 +72,13 @@ A dash (—) means that the CLI does not have the function.
 
 ## Root command: other flags
 
-| Command or flag  | Cline                      | CLI v1                   | CLI v2                      | Notes                                        |
-| ---------------- | -------------------------- | ------------------------ | --------------------------- | -------------------------------------------- |
-| Debug output     | `-v, --verbose`            | `-d, --debug`            | `-d, --debug`               | Like CLI v1                                  |
-| Extension bundle | —                          | `-e, --extension <path>` | `-e, --extension` (ignored) | Like CLI v1. CLI v2 ignores the value.       |
-| Version          | `-V, --version`, `version` | `-V, --version`          | `-V, --version`             | Same in all three. Cline also has a command. |
-| Help             | `-h, --help`               | `-h, --help`             | `-h, --help`                | Same in all three                            |
-| Update           | `update`, `--update`       | `upgrade`                | `upgrade`                   | Like CLI v1                                  |
+| Command or flag  | Cline                      | CLI v1                   | CLI v2                               | Notes                                        |
+| ---------------- | -------------------------- | ------------------------ | ------------------------------------ | -------------------------------------------- |
+| Debug output     | `-v, --verbose`            | `-d, --debug`            | `-d, --debug`                        | Like CLI v1                                  |
+| Extension bundle | —                          | `-e, --extension <path>` | `-e, --extension` (ignored)          | Like CLI v1. CLI v2 ignores the value.       |
+| Version          | `-V, --version`, `version` | `-V, --version`          | `-V, --version`                      | Same in all three. Cline also has a command. |
+| Help             | `-h, --help`               | `-h, --help`             | `-h, --help`                         | Same in all three                            |
+| Update           | `update`, `--update`       | `upgrade`                | `upgrade` (installs in `~/.zoo/cli`) | Like CLI v1                                  |
 
 ## Commands
 
