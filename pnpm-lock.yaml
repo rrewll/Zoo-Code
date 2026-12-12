@@ -162,6 +162,9 @@ importers:
         specifier: ^5.0.14
         version: 5.0.16(@types/react@18.3.31)(react@19.3.1)
     devDependencies:
+      '@copilotkit/aimock':
+        specifier: 1.47.0
+        version: 1.47.0(vitest@4.1.12)
       '@roo-code/config-eslint':
         specifier: workspace:^
         version: link:../../packages/config-eslint

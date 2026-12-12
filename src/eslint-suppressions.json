@@ -264,6 +264,11 @@
 			"count": 3
 		}
 	},
+	"api/providers/github-copilot.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
 	"api/providers/lite-llm.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 6
@@ -339,9 +344,29 @@
 			"count": 7
 		}
 	},
+	"api/providers/utils/timeout-config.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"api/providers/vscode-lm-capabilities.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"api/providers/vscode-lm.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
 	"api/providers/xai.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 4
+		}
+	},
+	"api/providers/zoo-gateway.ts": {
+		"no-restricted-imports": {
+			"count": 1
 		}
 	},
 	"api/transform/__tests__/ai-sdk.spec.ts": {
@@ -444,6 +469,16 @@
 			"count": 4
 		}
 	},
+	"api/transform/vscode-lm-format.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"api/transform/vscode-lm-image-part.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
 	"api/transform/zai-format.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 5
@@ -479,6 +514,11 @@
 			"count": 2
 		}
 	},
+	"core/auto-approval/commandScope.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
 	"core/checkpoints/__tests__/checkpoint.test.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 3
@@ -486,6 +526,9 @@
 	},
 	"core/checkpoints/index.ts": {
 		"@typescript-eslint/no-explicit-any": {
+			"count": 1
+		},
+		"no-restricted-imports": {
 			"count": 1
 		}
 	},
@@ -507,16 +550,25 @@
 	"core/config/ContextProxy.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 1
+		},
+		"no-restricted-imports": {
+			"count": 1
 		}
 	},
 	"core/config/CustomModesManager.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 5
+		},
+		"no-restricted-imports": {
+			"count": 1
 		}
 	},
 	"core/config/ProviderSettingsManager.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 3
+		},
+		"no-restricted-imports": {
+			"count": 1
 		}
 	},
 	"core/config/__tests__/ContextProxy.spec.ts": {
@@ -539,8 +591,18 @@
 			"count": 1
 		}
 	},
+	"core/config/importExport.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
 	"core/context-management/__tests__/context-management.spec.ts": {
 		"@typescript-eslint/no-explicit-any": {
+			"count": 1
+		}
+	},
+	"core/context-tracking/FileContextTracker.ts": {
+		"no-restricted-imports": {
 			"count": 1
 		}
 	},
@@ -569,6 +631,16 @@
 			"count": 2
 		}
 	},
+	"core/environment/getEnvironmentDetails.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"core/ignore/RooIgnoreController.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
 	"core/ignore/__tests__/RooIgnoreController.spec.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 1
@@ -576,6 +648,9 @@
 	},
 	"core/mentions/index.ts": {
 		"@typescript-eslint/no-explicit-any": {
+			"count": 1
+		},
+		"no-restricted-imports": {
 			"count": 1
 		}
 	},
@@ -624,6 +699,16 @@
 			"count": 55
 		}
 	},
+	"core/prompts/sections/modes.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"core/prompts/system.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
 	"core/prompts/tools/__tests__/filter-tools-for-mode.spec.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 14
@@ -659,9 +744,17 @@
 			"count": 2
 		}
 	},
+	"core/task-persistence/importRooTaskHistory.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
 	"core/task/Task.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 17
+		},
+		"no-restricted-imports": {
+			"count": 1
 		}
 	},
 	"core/task/__tests__/Task.dispose.test.ts": {
@@ -739,6 +832,11 @@
 			"count": 8
 		}
 	},
+	"core/tools/AttemptCompletionTool.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
 	"core/tools/BaseTool.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 1
@@ -747,15 +845,29 @@
 	"core/tools/CodebaseSearchTool.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 1
+		},
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"core/tools/ExecuteCommandTool.ts": {
+		"no-restricted-imports": {
+			"count": 1
 		}
 	},
 	"core/tools/GenerateImageTool.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 1
+		},
+		"no-restricted-imports": {
+			"count": 1
 		}
 	},
 	"core/tools/NewTaskTool.ts": {
 		"@typescript-eslint/no-explicit-any": {
+			"count": 1
+		},
+		"no-restricted-imports": {
 			"count": 1
 		}
 	},
@@ -984,9 +1096,94 @@
 			"count": 5
 		}
 	},
+	"integrations/diagnostics/index.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"integrations/editor/DecorationController.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"integrations/editor/DiffViewProvider.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"integrations/editor/EditorUtils.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"integrations/kimi-code/oauth.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"integrations/misc/export-markdown.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"integrations/misc/image-handler.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"integrations/misc/open-file.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"integrations/misc/process-images.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"integrations/openai-codex/oauth.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"integrations/terminal/ShellIntegrationManager.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"integrations/terminal/Terminal.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"integrations/terminal/TerminalProcess.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"integrations/terminal/TerminalRegistry.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"integrations/theme/getTheme.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"integrations/workspace/WorkspaceTracker.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
 	"services/__tests__/zoo-code-auth.test.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 3
+		}
+	},
+	"services/checkpoints/ShadowCheckpointService.ts": {
+		"no-restricted-imports": {
+			"count": 1
 		}
 	},
 	"services/checkpoints/__tests__/ShadowCheckpointService.spec.ts": {
@@ -1012,6 +1209,31 @@
 	"services/code-index/__tests__/service-factory.spec.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 43
+		}
+	},
+	"services/code-index/cache-manager.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"services/code-index/code-index-manager-registry.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"services/code-index/code-index-scope.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"services/code-index/code-index-status-manager.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"services/code-index/code-index-workspace-scope.ts": {
+		"no-restricted-imports": {
+			"count": 1
 		}
 	},
 	"services/code-index/embedders/__tests__/bedrock.spec.ts": {
@@ -1084,14 +1306,32 @@
 			"count": 3
 		}
 	},
+	"services/code-index/interfaces/file-processor.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"services/code-index/interfaces/file-watcher-factory.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
 	"services/code-index/interfaces/vector-store.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 2
 		}
 	},
+	"services/code-index/manager.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
 	"services/code-index/orchestrator.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 2
+		},
+		"no-restricted-imports": {
+			"count": 1
 		}
 	},
 	"services/code-index/processors/__tests__/file-watcher.spec.ts": {
@@ -1109,14 +1349,35 @@
 			"count": 26
 		}
 	},
+	"services/code-index/processors/file-preparation-dependencies.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"services/code-index/processors/file-preparation.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
 	"services/code-index/processors/file-watcher.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 2
+		},
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"services/code-index/processors/get-embedding-batch-size.ts": {
+		"no-restricted-imports": {
+			"count": 1
 		}
 	},
 	"services/code-index/processors/scanner.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 2
+		},
+		"no-restricted-imports": {
+			"count": 1
 		}
 	},
 	"services/code-index/semble/__tests__/provider.spec.ts": {
@@ -1137,11 +1398,19 @@
 	"services/code-index/semble/provider.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 2
+		},
+		"no-restricted-imports": {
+			"count": 1
 		}
 	},
 	"services/code-index/semble/semble-cli.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 3
+		}
+	},
+	"services/code-index/service-factory.ts": {
+		"no-restricted-imports": {
+			"count": 1
 		}
 	},
 	"services/code-index/shared/__tests__/validation-helpers.spec.ts": {
@@ -1154,6 +1423,11 @@
 			"count": 5
 		}
 	},
+	"services/code-index/state-manager.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
 	"services/code-index/vector-store/__tests__/qdrant-client.spec.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 87
@@ -1162,6 +1436,11 @@
 	"services/code-index/vector-store/qdrant-client.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 5
+		}
+	},
+	"services/diagnostics/command.ts": {
+		"no-restricted-imports": {
+			"count": 1
 		}
 	},
 	"services/glob/__tests__/gitignore-integration.spec.ts": {
@@ -1184,14 +1463,30 @@
 			"count": 22
 		}
 	},
+	"services/glob/list-files.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"services/language-models/copilotModelBroadcast.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
 	"services/marketplace/MarketplaceManager.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 2
+		},
+		"no-restricted-imports": {
+			"count": 1
 		}
 	},
 	"services/marketplace/SimpleInstaller.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 7
+		},
+		"no-restricted-imports": {
+			"count": 1
 		}
 	},
 	"services/marketplace/__tests__/MarketplaceManager.spec.ts": {
@@ -1212,15 +1507,29 @@
 	"services/mcp/McpHub.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 7
+		},
+		"no-restricted-imports": {
+			"count": 1
 		}
 	},
 	"services/mcp/McpOAuthClientProvider.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 2
+		},
+		"no-restricted-imports": {
+			"count": 1
 		}
 	},
 	"services/mcp/McpServerManager.ts": {
 		"@typescript-eslint/no-explicit-any": {
+			"count": 1
+		},
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"services/mcp/SecretStorageService.ts": {
+		"no-restricted-imports": {
 			"count": 1
 		}
 	},
@@ -1264,6 +1573,16 @@
 			"count": 1
 		}
 	},
+	"services/ripgrep/diagnostic.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"services/ripgrep/index.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
 	"services/roo-config/__tests__/index.spec.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 20
@@ -1284,6 +1603,16 @@
 			"count": 3
 		}
 	},
+	"services/search/file-search.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"services/skills/SkillsManager.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
 	"services/skills/__tests__/SkillsManager.spec.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 2
@@ -1297,6 +1626,81 @@
 	"services/tree-sitter/__tests__/markdownParser.spec.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 2
+		}
+	},
+	"services/zoo-code-auth.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"shared/modes.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"shared/vsCodeSelectorUtils.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"utils/autoImportSettings.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"utils/export.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"utils/focusPanel.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"utils/git.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"utils/globalContext.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"utils/migrateSettings.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"utils/networkProxy.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"utils/outputChannelLogger.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"utils/path.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"utils/pathUtils.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"utils/seedAllowedCommands.ts": {
+		"no-restricted-imports": {
+			"count": 1
+		}
+	},
+	"utils/storage.ts": {
+		"no-restricted-imports": {
+			"count": 1
 		}
 	}
 }

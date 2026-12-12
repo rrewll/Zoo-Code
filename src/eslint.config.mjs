@@ -137,6 +137,39 @@ export default [
 		},
 	},
 	{
+		// CLI v2 Phase 0 ratchet (docs/architecture/cli-v2-plan.md): the agent code moves into packages
+		// that do not depend on VS Code. Do not add vscode imports to it. Type-only imports also count,
+		// because a package without @types/vscode cannot compile them. core/webview stays in the extension.
+		// This uses the core rule, not the typescript-eslint rule that src/shared already configures, so the
+		// two rules keep separate options and separate counts in eslint-suppressions.json.
+		// The rule does not check require() or import(). scripts/check-vscode-closure.ts covers those.
+		files: [
+			"api/**/*.ts",
+			"core/**/*.ts",
+			"i18n/**/*.ts",
+			"integrations/**/*.ts",
+			"services/**/*.ts",
+			"shared/**/*.ts",
+			"utils/**/*.ts",
+			"workers/**/*.ts",
+		],
+		ignores: ["core/webview/**", "**/__tests__/**", "**/*.spec.ts", "**/*.test.ts"],
+		rules: {
+			"no-restricted-imports": [
+				"error",
+				{
+					paths: [
+						{
+							name: "vscode",
+							message:
+								"The agent code must not depend on VS Code. Put VS Code code behind a host interface. See docs/architecture/cli-v2-plan.md.",
+						},
+					],
+				},
+			],
+		},
+	},
+	{
 		files: ["__mocks__/**/*.js"],
 		rules: {
 			"no-undef": "off",

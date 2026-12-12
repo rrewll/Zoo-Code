@@ -35,6 +35,7 @@
 		"zustand": "^5.0.14"
 	},
 	"devDependencies": {
+		"@copilotkit/aimock": "1.47.0",
 		"@roo-code/config-eslint": "workspace:^",
 		"@roo-code/config-typescript": "workspace:^",
 		"@types/node": "catalog:",

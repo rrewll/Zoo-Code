@@ -136,6 +136,33 @@ jobs:
               run: pnpm webview-recovery:check-types && pnpm webview-recovery:model-check
             - name: Validate MCP OAuth integration
               run: pnpm mcp:integration-check
+            - name: Check vscode imports in the agent closure
+              run: pnpm test:vscode-closure && pnpm vscode-closure:check
+
+    cli-v1-integration:
+        # CLI v1 loads the extension bundle through @roo-code/vscode-shim. A vscode API that the shim
+        # does not implement fails only at run time, so run the stream protocol cases on each change.
+        # The cases use a mock model (apps/cli/scripts/integration/lib/mock-llm.ts). No API key is needed.
+        name: CLI v1 integration (mock model)
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - name: Setup Node.js and pnpm
+              uses: ./.github/actions/setup-node-pnpm
+              with:
+                  install-args: "--frozen-lockfile"
+            - name: Bundle extension
+              run: |
+                  pnpm --filter @roo-code/build build
+                  pnpm --filter ./src bundle
+            - name: Run CLI v1 integration cases
+              run: pnpm --filter @roo-code/cli test:integration
+              env:
+                  USE_MOCK: "true"
 
     build-vsix:
         name: Build test VSIX

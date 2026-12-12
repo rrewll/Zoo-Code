@@ -110,6 +110,9 @@ export function createVSCodeAPIMock(
 		shell: process.env.SHELL || "/bin/bash",
 		uriScheme: "vscode",
 		uiKind: 1, // Desktop
+		// The CLI has no VS Code telemetry setting. It stays off and never changes.
+		isTelemetryEnabled: false,
+		onDidChangeTelemetryEnabled: new EventEmitter<boolean>().event,
 		openExternal: async (uri: Uri): Promise<boolean> => {
 			logs.info(`Would open external URL: ${uri.toString()}`, "VSCode.Env")
 			return true

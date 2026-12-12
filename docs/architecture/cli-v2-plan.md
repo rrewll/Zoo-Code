@@ -38,7 +38,7 @@ Zoo Code does not merge code from Cline. The two code bases split before the Cli
 
 ### Measured coupling
 
-The numbers below come from a static analysis of the import closure of `src/core/task/Task.ts`. The analysis counts the files that import `vscode`. The runtime closure comes from an esbuild bundle. A bundle drops type-only imports. The full closure comes from the TypeScript module resolver. It follows type-only imports and workspace packages. A type-only `vscode` import also blocks a move into a package without VS Code.
+The numbers below come from a static analysis of the import closure of `src/core/task/Task.ts`. The analysis counts the files that import `vscode`. The runtime closure comes from an esbuild bundle. A bundle drops type-only imports. The full closure comes from `pnpm vscode-closure:check`. It follows type-only imports and workspace packages. A type-only `vscode` import also blocks a move into a package without VS Code.
 
 | Scope                                   | Files | Files that import `vscode` |
 | --------------------------------------- | ----- | -------------------------- |
@@ -276,12 +276,16 @@ Each phase is a set of small pull requests. Each pull request keeps the extensio
 
 Work:
 
-1. Add a script that computes the `Task.ts` import closure and lists the files that import `vscode`. Record the list in a baseline file. CI fails when a new file imports `vscode`. CI also fails when a baseline file no longer imports `vscode`, so the baseline only gets smaller.
-2. Add an ESLint `no-restricted-imports` rule for `vscode` in the agent folders. Record the current violations in `src/eslint-suppressions.json`. The counts must not increase.
-3. Record a baseline of the extension E2E smoke tests and the CLI v1 integration cases.
+1. Add a script that computes the `Task.ts` import closure and lists the files that import `vscode`. Record the list in a baseline file. CI fails when a new file imports `vscode`. CI also fails when a baseline file no longer imports `vscode`, so the baseline only gets smaller. Done: `scripts/check-vscode-closure.ts` and `scripts/vscode-closure-baseline.json`.
+2. Add an ESLint `no-restricted-imports` rule for `vscode` in the agent folders. Record the current violations in `src/eslint-suppressions.json`. The counts must not increase. Done: the rule covers `api`, `core` (without `core/webview`), `i18n`, `integrations`, `services`, `shared`, `utils`, and `workers`, without tests. It also blocks type-only imports. The baseline has 88 files.
+3. Record a baseline of the extension E2E smoke tests and the CLI v1 integration cases. Done:
+    - Extension E2E: the "E2E Tests (Mocked)" workflow runs on each pull request and in the merge queue. Merge queue run 48893131129 on `6708aeff6` passed the mocked E2E tests and the mocked restart-persistence test.
+    - CLI v1: the integration cases used the real OpenRouter API and no CI job ran them. The runner now uses a mock model (`apps/cli/scripts/integration/lib/mock-llm.ts`) when no `OPENROUTER_API_KEY` is set or `USE_MOCK=true`. A preload sends OpenRouter API requests to the mock, so CLI v1 code does not change. The Code QA job "CLI v1 integration (mock model)" runs 9 of the 15 cases.
+    - The first mock run found that CLI v1 did not start since `1ad8f528d` (2026-08-21). The extension called `vscode.env.onDidChangeTelemetryEnabled`, and `@roo-code/vscode-shim` did not have it. The shim now has it.
+    - Known CLI v1 defect: a follow-up message sometimes gets a result but no user event in the stream output. The defect is intermittent. A delay in the mock answers does not change it, so the cause is in CLI v1. The runner skips the 6 cases that check this event: `cancel-message-recovery-race`, `create-with-session-id-resume-loads-correct-session`, `followup-after-completion`, `followup-completion-ask-response`, `followup-completion-ask-response-images`, and `followup-during-streaming`. Remove a case from `KNOWN_CLI_V1_DEFECTS` in `apps/cli/scripts/integration/run.ts` when the defect is fixed.
 4. Get maintainer approval for this plan.
 
-Exit: CI runs the closure check and the lint rule.
+Exit: CI runs the closure check, the lint rule, and the CLI v1 integration cases.
 
 ### Phase 1: Simple host services
 
