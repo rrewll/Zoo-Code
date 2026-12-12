@@ -2,19 +2,12 @@
 	"entries": ["src/core/task/Task.ts"],
 	"vscodeImporters": [
 		"packages/telemetry/src/PostHogTelemetryClient.ts",
-		"src/api/providers/github-copilot.ts",
-		"src/api/providers/vscode-lm-capabilities.ts",
-		"src/api/providers/vscode-lm.ts",
-		"src/api/providers/zoo-gateway.ts",
-		"src/api/transform/vscode-lm-format.ts",
-		"src/api/transform/vscode-lm-image-part.ts",
 		"src/core/auto-approval/commandScope.ts",
 		"src/core/checkpoints/index.ts",
 		"src/core/config/ContextProxy.ts",
 		"src/core/environment/getEnvironmentDetails.ts",
 		"src/core/mentions/index.ts",
 		"src/core/tools/GenerateImageTool.ts",
-		"src/integrations/diagnostics/index.ts",
 		"src/integrations/editor/DecorationController.ts",
 		"src/integrations/editor/DiffViewProvider.ts",
 		"src/integrations/misc/open-file.ts",
@@ -31,8 +24,6 @@
 		"src/services/code-index/processors/file-watcher.ts",
 		"src/services/code-index/processors/scanner.ts",
 		"src/services/code-index/state-manager.ts",
-		"src/services/mcp/McpOAuthClientProvider.ts",
-		"src/shared/vsCodeSelectorUtils.ts",
 		"src/utils/networkProxy.ts",
 		"src/utils/outputChannelLogger.ts"
 	]

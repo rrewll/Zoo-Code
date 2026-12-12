@@ -10,7 +10,7 @@ import { getCommitInfo, getWorkingState } from "../../utils/git"
 
 import { openFile } from "../../integrations/misc/open-file"
 import { extractTextFromFileWithMetadata, type ExtractTextResult } from "../../integrations/misc/extract-text"
-import { diagnosticsToProblemsString } from "../../integrations/diagnostics"
+import { getHost } from "../../host"
 import { DEFAULT_LINE_LIMIT } from "../prompts/tools/native-tools/read_file"
 
 import { FileContextTracker } from "../context-tracking/FileContextTracker"
@@ -395,14 +395,7 @@ async function getWorkspaceProblems(
 	includeDiagnosticMessages: boolean = true,
 	maxDiagnosticMessages: number = 50,
 ): Promise<string> {
-	const diagnostics = vscode.languages.getDiagnostics()
-	const result = await diagnosticsToProblemsString(
-		diagnostics,
-		[vscode.DiagnosticSeverity.Error, vscode.DiagnosticSeverity.Warning],
-		cwd,
-		includeDiagnosticMessages,
-		maxDiagnosticMessages,
-	)
+	const result = await getHost().diagnostics.problems(cwd, includeDiagnosticMessages, maxDiagnosticMessages)
 	if (!result) {
 		return "No errors or warnings detected."
 	}

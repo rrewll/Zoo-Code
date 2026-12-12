@@ -359,11 +359,6 @@
 			"count": 4
 		}
 	},
-	"api/providers/zoo-gateway.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
 	"api/transform/__tests__/ai-sdk.spec.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 5
@@ -1408,9 +1403,6 @@
 	"services/mcp/McpOAuthClientProvider.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 2
-		},
-		"no-restricted-imports": {
-			"count": 1
 		}
 	},
 	"services/mcp/McpServerManager.ts": {

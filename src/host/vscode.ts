@@ -4,7 +4,7 @@ import type { FileWatcher, Host, WatchPattern, WorkspaceFolder } from "@roo-code
 
 export type VscodeApi = Pick<
 	typeof vscode,
-	"env" | "workspace" | "window" | "ProgressLocation" | "Uri" | "RelativePattern"
+	"languages" | "DiagnosticSeverity" | "env" | "workspace" | "window" | "ProgressLocation" | "Uri" | "RelativePattern"
 >
 
 function toWorkspaceFolder(folder: vscode.WorkspaceFolder): WorkspaceFolder {
@@ -56,7 +56,44 @@ export function createVscodeHost(api: VscodeApi): Host {
 
 	return {
 		config: { get },
+		diagnostics: {
+			async problems(cwd, enabled, limit) {
+				const { diagnosticsToProblemsString } = await import("../integrations/diagnostics")
+				return diagnosticsToProblemsString(
+					api.languages.getDiagnostics(),
+					[api.DiagnosticSeverity.Error, api.DiagnosticSeverity.Warning],
+					cwd,
+					enabled,
+					limit,
+				)
+			},
+			trackNewErrors() {
+				const before = api.languages.getDiagnostics()
+				return async (cwd, enabled, limit) => {
+					const after = api.languages.getDiagnostics()
+					const { diagnosticsToProblemsString, getNewDiagnostics } =
+						await import("../integrations/diagnostics")
+					return diagnosticsToProblemsString(
+						getNewDiagnostics(before, after),
+						[api.DiagnosticSeverity.Error],
+						cwd,
+						enabled,
+						limit,
+					)
+				}
+			},
+		},
+		urls: {
+			authCallbackUrl: (authority) => `${api.env.uriScheme}://${authority}/auth-callback`,
+			openExternal: (url) => api.env.openExternal(api.Uri.parse(url)),
+		},
 		environment: {
+			get appName() {
+				return api.env.appName
+			},
+			get isCliRuntime() {
+				return process.env.ROO_CLI_RUNTIME === "1"
+			},
 			get appRoot() {
 				return api.env.appRoot
 			},

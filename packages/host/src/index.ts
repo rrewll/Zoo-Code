@@ -24,6 +24,8 @@ export interface ConfigReader {
  * Values that come from the host application.
  */
 export interface HostEnvironment {
+	readonly appName: string
+	readonly isCliRuntime: boolean
 	/**
 	 * The root folder of the host application. The ripgrep lookup searches the
 	 * node_modules folders below it. In VS Code, this is `vscode.env.appRoot`.
@@ -177,10 +179,25 @@ export interface HostStorage {
 	readonly globalStorageUri: { readonly fsPath: string }
 }
 
+export type ReadProblems = (cwd: string, enabled?: boolean, limit?: number) => Promise<string>
+
+export interface DiagnosticsProvider {
+	readonly problems: ReadProblems
+	/** Capture the current diagnostics and return a reader for errors added since this call. */
+	trackNewErrors(): ReadProblems
+}
+
 /**
  * All the host services that the agent uses.
  */
+export interface UrlOpener {
+	authCallbackUrl(authority: string): string
+	openExternal(url: string): PromiseLike<boolean>
+}
+
 export interface Host {
+	readonly diagnostics: DiagnosticsProvider
+	readonly urls: UrlOpener
 	readonly config: ConfigReader
 	readonly environment: HostEnvironment
 	readonly notifier: Notifier

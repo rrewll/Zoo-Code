@@ -16,7 +16,7 @@ import {
 import { createDirectoriesForFile } from "../../utils/fs"
 import { arePathsEqual, getReadablePath } from "../../utils/path"
 import { formatResponse } from "../../core/prompts/responses"
-import { diagnosticsToProblemsString, getNewDiagnostics } from "../diagnostics"
+import { getHost, type ReadProblems } from "../../host"
 import { Task } from "../../core/task/Task"
 
 import { DecorationController } from "./DecorationController"
@@ -44,7 +44,7 @@ export class DiffViewProvider {
 	private fadedOverlayController?: DecorationController
 	private activeLineController?: DecorationController
 	private streamedLines: string[] = []
-	private preDiagnostics: [vscode.Uri, vscode.Diagnostic[]][] = []
+	private readNewErrors?: ReadProblems
 	private preEditScrollLine: number | undefined
 	// Tracks whether the user activated the target file's editor tab during the
 	// diff session. When the file was not already open before the edit, we only
@@ -117,7 +117,7 @@ export class DiffViewProvider {
 
 		// Get diagnostics before editing the file, we'll compare to diagnostics
 		// after editing to see if cline needs to fix anything.
-		this.preDiagnostics = vscode.languages.getDiagnostics()
+		this.readNewErrors = getHost().diagnostics.trackNewErrors()
 
 		if (fileExists) {
 			this.originalContent = await fs.readFile(absolutePath, "utf-8")
@@ -398,7 +398,7 @@ export class DiffViewProvider {
 				console.warn(`Failed to apply write delay: ${error}`)
 			}
 
-			const postDiagnostics = vscode.languages.getDiagnostics()
+			const readNewErrors = this.readNewErrors
 
 			// Get diagnostic settings from state
 			const task = this.taskRef.deref()
@@ -406,15 +406,8 @@ export class DiffViewProvider {
 			const includeDiagnosticMessages = state?.includeDiagnosticMessages ?? true
 			const maxDiagnosticMessages = state?.maxDiagnosticMessages ?? 50
 
-			const newProblems = await diagnosticsToProblemsString(
-				getNewDiagnostics(this.preDiagnostics, postDiagnostics),
-				[
-					vscode.DiagnosticSeverity.Error, // only including errors since warnings can be distracting (if user wants to fix warnings they can use the @problems mention)
-				],
-				this.cwd,
-				includeDiagnosticMessages,
-				maxDiagnosticMessages,
-			) // Will be empty string if no errors.
+			const newProblems =
+				(await readNewErrors?.(this.cwd, includeDiagnosticMessages, maxDiagnosticMessages)) ?? "" // Will be empty string if no errors.
 
 			newProblemsMessage =
 				newProblems.length > 0 ? `\n\nNew problems detected after saving the file:\n${newProblems}` : ""
@@ -1120,7 +1113,7 @@ export class DiffViewProvider {
 		this.fadedOverlayController = undefined
 		this.activeLineController = undefined
 		this.streamedLines = []
-		this.preDiagnostics = []
+		this.readNewErrors = undefined
 		this.preEditScrollLine = undefined
 		this.diffScrollLine = undefined
 		this.targetFileScrollLine = undefined
@@ -1153,7 +1146,7 @@ export class DiffViewProvider {
 		const absolutePath = path.resolve(this.cwd, relPath)
 
 		// Get diagnostics before editing the file
-		this.preDiagnostics = vscode.languages.getDiagnostics()
+		this.readNewErrors = getHost().diagnostics.trackNewErrors()
 
 		// Write the content directly to the file
 		await createDirectoriesForFile(absolutePath)
@@ -1192,7 +1185,7 @@ export class DiffViewProvider {
 				console.warn(`Failed to apply write delay: ${error}`)
 			}
 
-			const postDiagnostics = vscode.languages.getDiagnostics()
+			const readNewErrors = this.readNewErrors
 
 			// Get diagnostic settings from state
 			const task = this.taskRef.deref()
@@ -1200,13 +1193,8 @@ export class DiffViewProvider {
 			const includeDiagnosticMessages = state?.includeDiagnosticMessages ?? true
 			const maxDiagnosticMessages = state?.maxDiagnosticMessages ?? 50
 
-			const newProblems = await diagnosticsToProblemsString(
-				getNewDiagnostics(this.preDiagnostics, postDiagnostics),
-				[vscode.DiagnosticSeverity.Error],
-				this.cwd,
-				includeDiagnosticMessages,
-				maxDiagnosticMessages,
-			)
+			const newProblems =
+				(await readNewErrors?.(this.cwd, includeDiagnosticMessages, maxDiagnosticMessages)) ?? ""
 
 			newProblemsMessage =
 				newProblems.length > 0 ? `\n\nNew problems detected after saving the file:\n${newProblems}` : ""

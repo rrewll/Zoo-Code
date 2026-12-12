@@ -3,6 +3,9 @@ import type { Disposable, Host } from "@roo-code/host"
 export type {
 	CancellationSignal,
 	ConfigReader,
+	DiagnosticsProvider,
+	ReadProblems,
+	UrlOpener,
 	Disposable,
 	FileWatcher,
 	FileWatcherFactory,
@@ -19,6 +22,11 @@ export type {
 	WorkspaceAccess,
 	WorkspaceFolder,
 } from "@roo-code/host"
+
+export const noDiagnostics: import("@roo-code/host").DiagnosticsProvider = {
+	problems: async () => "",
+	trackNewErrors: () => async () => "",
+}
 
 /**
  * The host registry. Extension activation sets the host before it creates a

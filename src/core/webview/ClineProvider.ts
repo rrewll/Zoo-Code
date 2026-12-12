@@ -110,6 +110,7 @@ import WorkspaceTracker from "../../integrations/workspace/WorkspaceTracker"
 
 import { McpHub } from "../../services/mcp/McpHub"
 import { McpServerManager } from "../../services/mcp/McpServerManager"
+import { getHost } from "../../host"
 import type { AgentEvent } from "@roo-code/host"
 import type { TaskHost, TaskHostState } from "../task/TaskHost"
 import { deliverAgentEvent } from "./agentEventAdapter"
@@ -1557,7 +1558,7 @@ export class ClineProvider
 		historyItem: HistoryItem & { rootTask?: Task; parentTask?: Task },
 		options?: { startTask?: boolean },
 	): Promise<Task> {
-		const isCliRuntime = process.env.ROO_CLI_RUNTIME === "1"
+		const isCliRuntime = getHost().environment.isCliRuntime
 		// CLI injects runtime provider settings from command flags/env at startup.
 		// Restoring provider profiles from task history can overwrite those
 		// runtime settings with stale/incomplete persisted profiles.

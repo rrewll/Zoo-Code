@@ -1,3 +1,4 @@
+import { getHost } from "../../../host"
 import { DiffViewProvider, DIFF_VIEW_URI_SCHEME, DIFF_VIEW_LABEL_CHANGES } from "../DiffViewProvider"
 import { DecorationController } from "../DecorationController"
 import type { Task } from "../../../core/task/Task"
@@ -859,11 +860,12 @@ describe("DiffViewProvider", () => {
 			diffViewProvider["activeDiffEditor"] = makeTextEditor({
 				document: makeTextDocument({ getText: vi.fn().mockReturnValue("new content") }),
 			})
-			diffViewProvider["preDiagnostics"] = []
 
 			// Mock vscode functions
 			vi.mocked(vscode.window.showTextDocument).mockResolvedValue(makeTextEditor())
 			vi.mocked(vscode.languages.getDiagnostics).mockReturnValue([])
+			diffViewProvider["readNewErrors"] = getHost().diagnostics.trackNewErrors()
+			vi.mocked(vscode.languages.getDiagnostics).mockClear()
 		})
 
 		it("should apply diagnostic delay when diagnosticsEnabled is true", async () => {

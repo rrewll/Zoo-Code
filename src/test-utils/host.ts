@@ -1,4 +1,5 @@
 import * as path from "path"
+import { noDiagnostics } from "../host"
 
 import type {
 	CancellationSignal,
@@ -163,7 +164,9 @@ export function createTestHost({
 	const reader: ConfigReader = { get }
 	return {
 		config: reader,
-		environment: { appRoot, language },
+		environment: { appRoot, language, appName: "Test", isCliRuntime: false },
+		diagnostics: noDiagnostics,
+		urls: { authCallbackUrl: () => "http://127.0.0.1/callback", openExternal: async () => false },
 		notifier,
 		workspace,
 		fileWatchers: { createFileWatcher },

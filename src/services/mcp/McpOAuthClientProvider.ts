@@ -1,6 +1,5 @@
 import * as http from "http"
 
-import * as vscode from "vscode"
 import { getHost } from "../../host"
 import type { OAuthClientProvider } from "@modelcontextprotocol/sdk/client/auth.js"
 import type {
@@ -528,7 +527,7 @@ export class McpOAuthClientProvider implements OAuthClientProvider {
 			throw new Error("No pending authorization URL — redirectToAuthorization() was not called")
 		}
 		try {
-			await vscode.env.openExternal(vscode.Uri.parse(url.toString()))
+			await getHost().urls.openExternal(url.toString())
 		} catch {
 			void getHost().notifier.showInformationMessage(
 				`Please open this URL in your browser to authenticate: ${url}`,

@@ -28,6 +28,16 @@ vitest.mock("../providers", async () => {
 	return Object.fromEntries(Object.entries(providers).map(([name, actual]) => [name, inertClass(actual)]))
 })
 
+vitest.mock("../providers/vscode-lm", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("../providers/vscode-lm")>()
+	return { ...actual, VsCodeLmHandler: inertClass(actual.VsCodeLmHandler) }
+})
+
+vitest.mock("../providers/github-copilot", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("../providers/github-copilot")>()
+	return { GitHubCopilotHandler: inertClass(actual.GitHubCopilotHandler) }
+})
+
 vitest.mock("../providers/native-ollama", async () => {
 	const actual = await vitest.importActual<typeof import("../providers/native-ollama")>("../providers/native-ollama")
 
@@ -77,12 +87,15 @@ import {
 	UnboundHandler,
 	VercelAiGatewayHandler,
 	VertexHandler,
-	VsCodeLmHandler,
-	GitHubCopilotHandler,
 	XAIHandler,
 	ZAiHandler,
 	ZooGatewayHandler,
 } from "../providers"
+import { VsCodeLmHandler } from "../providers/vscode-lm"
+import { GitHubCopilotHandler } from "../providers/github-copilot"
+import { registerVscodeProviders } from "../../host/vscodeProviders"
+
+registerVscodeProviders()
 import { NativeOllamaHandler } from "../providers/native-ollama"
 
 type HandlerConstructor = new (...args: never[]) => object

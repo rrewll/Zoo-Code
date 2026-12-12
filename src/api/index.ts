@@ -12,6 +12,7 @@ import {
 
 import { getRouterRemovalMessage } from "../core/config/routerRemoval"
 import type { GetModelsOptions } from "../shared/api"
+import { providerRegistry } from "./providerRegistry"
 import { ApiStream } from "./transform/stream"
 
 import {
@@ -30,8 +31,6 @@ import {
 	MoonshotHandler,
 	KimiCodeHandler,
 	MistralHandler,
-	VsCodeLmHandler,
-	GitHubCopilotHandler,
 	RequestyHandler,
 	UnboundHandler,
 	FakeAIHandler,
@@ -259,9 +258,8 @@ export function buildApiHandler(configuration: ProviderSettings): ApiHandler {
 		case providerIdentifiers.kimiCode:
 			return new KimiCodeHandler(options)
 		case providerIdentifiers.vscodeLm:
-			return new VsCodeLmHandler(options)
 		case providerIdentifiers.githubCopilot:
-			return new GitHubCopilotHandler(options)
+			return providerRegistry.create(apiProvider, options)
 		case providerIdentifiers.mistral:
 			return new MistralHandler(options)
 		case providerIdentifiers.requesty:
