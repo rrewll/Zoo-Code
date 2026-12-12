@@ -13,7 +13,7 @@ import { TerminalRegistry } from "../../../integrations/terminal/TerminalRegistr
 import { Terminal } from "../../../integrations/terminal/Terminal"
 import { arePathsEqual } from "../../../utils/path"
 import { FileContextTracker } from "../../context-tracking/FileContextTracker"
-import { ApiHandler } from "../../../api/index"
+import { ApiHandler } from "@roo-code/providers"
 import { ClineProvider } from "../../webview/ClineProvider"
 import { RooIgnoreController } from "../../ignore/RooIgnoreController"
 import { formatResponse } from "../../prompts/responses"

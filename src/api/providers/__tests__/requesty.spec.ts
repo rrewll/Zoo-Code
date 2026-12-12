@@ -1,6 +1,6 @@
 // npx vitest run api/providers/__tests__/requesty.spec.ts
 
-vitest.mock("../utils/timeout-config", () => ({
+vitest.mock("@roo-code/providers/api/providers/utils/timeout-config", () => ({
 	getApiRequestTimeout: vitest.fn().mockReturnValue(300_000),
 }))
 
@@ -12,10 +12,10 @@ import OpenAI from "openai"
 import { providerIdentifiers, requestyDefaultModelInfo } from "@roo-code/types"
 import type { ModelRecord } from "@roo-code/types"
 
-import { getModels } from "../fetchers/modelCache"
-import { RequestyHandler } from "../requesty"
-import { Package } from "../../../shared/package"
-import { ApiHandlerCreateMessageMetadata } from "../../index"
+import { getModels } from "@roo-code/providers/api/providers/fetchers/modelCache"
+import { RequestyHandler } from "@roo-code/providers/api/providers/requesty"
+import { Package } from "@roo-code/providers/shared/package"
+import { ApiHandlerCreateMessageMetadata } from "@roo-code/providers"
 import { makeApiHandlerOptions } from "../../../test-utils/api"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 import { clearAllMocks } from "../../../test-utils/reset"
@@ -44,7 +44,7 @@ vitest.mock("delay", () => ({
 	}),
 }))
 
-vitest.mock("../fetchers/modelCache", () => ({
+vitest.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModels: vitest.fn().mockImplementation(function () {
 		return Promise.resolve({
 			"coding/claude-4-sonnet": {
@@ -131,7 +131,7 @@ vitest.mock("../fetchers/modelCache", () => ({
 		})
 	}),
 	refreshModels: vitest.fn(async (options, handler) => {
-		const { getModels } = await import("../fetchers/modelCache")
+		const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 		return getModels(options, handler)
 	}),
 }))
@@ -905,7 +905,7 @@ describe("RequestyHandler", () => {
 			expect(mockCreate).not.toHaveBeenCalled()
 			// Pre-flight cancellation must skip model lookup entirely: the
 			// getModels mock must remain uncalled, not just the SDK create call.
-			const { getModels } = await import("../fetchers/modelCache")
+			const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			expect(vitest.mocked(getModels)).not.toHaveBeenCalled()
 		})
 
@@ -920,7 +920,7 @@ describe("RequestyHandler", () => {
 				notifyLookupStarted = resolve
 			})
 			const deferredModelLookup = new Promise<ModelRecord>(() => {})
-			const { getModels } = await import("../fetchers/modelCache")
+			const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			vitest.mocked(getModels).mockImplementationOnce(() => {
 				notifyLookupStarted()
 				return deferredModelLookup
@@ -943,7 +943,7 @@ describe("RequestyHandler", () => {
 		it("forwards the request signal to the model lookup", async () => {
 			const handler = new RequestyHandler(mockOptions)
 			const controller = new AbortController()
-			const { getModels } = await import("../fetchers/modelCache")
+			const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			let lookupSignal: AbortSignal | undefined
 			let notifyLookupStarted!: () => void
 			const lookupStarted = new Promise<void>((resolve) => {
@@ -969,7 +969,7 @@ describe("RequestyHandler", () => {
 		it("does not leak an unhandled rejection when the lookup rejects after abort", async () => {
 			const handler = new RequestyHandler(mockOptions)
 			const controller = new AbortController()
-			const { getModels } = await import("../fetchers/modelCache")
+			const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			let notifyLookupStarted!: () => void
 			const lookupStarted = new Promise<void>((resolve) => {
 				notifyLookupStarted = resolve
@@ -1015,7 +1015,7 @@ describe("RequestyHandler", () => {
 			// driven by the bridged caller signal instead (undefined here), which leaves the
 			// lookup awaited forever and the settle guard fires first.
 			const handler = new RequestyHandler(mockOptions)
-			const { getModels } = await import("../fetchers/modelCache")
+			const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			vitest.mocked(getModels).mockImplementationOnce(() => new Promise<ModelRecord>(() => {}))
 			const promise = handler.completePrompt("test prompt", { timeoutMs: 20 })
 			void promise.catch(() => {})
@@ -1034,7 +1034,7 @@ describe("RequestyHandler", () => {
 			// then hangs and the settle guard fires), which no other case here distinguishes.
 			const handler = new RequestyHandler(mockOptions)
 			const controller = new AbortController()
-			const { getModels } = await import("../fetchers/modelCache")
+			const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			vitest.mocked(getModels).mockImplementationOnce(() => new Promise<ModelRecord>(() => {}))
 			const promise = handler.completePrompt("test prompt", {
 				abortSignal: controller.signal,
@@ -1054,7 +1054,7 @@ describe("RequestyHandler", () => {
 
 		it("rethrows non-abort model lookup failures from completePrompt", async () => {
 			const handler = new RequestyHandler(mockOptions)
-			const { getModels } = await import("../fetchers/modelCache")
+			const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			const lookupError = new Error("lookup failed")
 			vitest.mocked(getModels).mockImplementationOnce(() => {
 				return Promise.reject(lookupError)
@@ -1067,7 +1067,7 @@ describe("RequestyHandler", () => {
 
 		it("normalizes raw AbortError lookup failures to the provider AbortError", async () => {
 			const handler = new RequestyHandler(mockOptions)
-			const { getModels } = await import("../fetchers/modelCache")
+			const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			const rawAbort = new Error("The user aborted a request")
 			rawAbort.name = "AbortError"
 			vitest.mocked(getModels).mockImplementationOnce(() => {

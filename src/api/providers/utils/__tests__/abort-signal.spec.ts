@@ -14,7 +14,7 @@ import {
 	toSdkTimeoutMs,
 	createTimeoutError,
 	isTimeoutAbort,
-} from "../abort-signal"
+} from "@roo-code/providers/api/providers/utils/abort-signal"
 import { withSettleGuard } from "../../../../test-utils/settle-guard"
 import { flushMacrotasks } from "../../../../test-utils/timers"
 

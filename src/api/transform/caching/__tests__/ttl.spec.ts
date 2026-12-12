@@ -2,10 +2,10 @@
 
 import OpenAI from "openai"
 
-import { addCacheBreakpoints as addAnthropicBreakpoints } from "../anthropic"
-import { addCacheBreakpoints as addVertexBreakpoints } from "../vertex"
-import { addCacheBreakpoints as addGatewayBreakpoints } from "../vercel-ai-gateway"
-import { cacheControl, resolveCacheTtl } from "../ttl"
+import { addCacheBreakpoints as addAnthropicBreakpoints } from "@roo-code/providers/api/transform/caching/anthropic"
+import { addCacheBreakpoints as addVertexBreakpoints } from "@roo-code/providers/api/transform/caching/vertex"
+import { addCacheBreakpoints as addGatewayBreakpoints } from "@roo-code/providers/api/transform/caching/vercel-ai-gateway"
+import { cacheControl, resolveCacheTtl } from "@roo-code/providers/api/transform/caching/ttl"
 
 /**
  * Collect every `cache_control` object reachable in a serialized request.

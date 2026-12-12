@@ -3,8 +3,8 @@ vi.mock("axios")
 
 import type { Mock } from "vitest"
 import axios from "axios"
-import { getLiteLLMModels } from "../litellm"
-import { DEFAULT_HEADERS } from "../../constants"
+import { getLiteLLMModels } from "@roo-code/providers/api/providers/fetchers/litellm"
+import { DEFAULT_HEADERS } from "@roo-code/providers/api/providers/constants"
 
 const mockedAxios = axios as typeof axios & {
 	get: Mock

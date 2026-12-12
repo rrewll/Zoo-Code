@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto"
-import { buildMcpToolName } from "../../utils/mcp-name"
+import { buildMcpToolName } from "@roo-code/providers/utils/mcp-name"
 import type { McpHub } from "../mcp/McpHub"
 import { createRanker } from "./index"
 import type { Ranker, ToolDoc } from "./types"

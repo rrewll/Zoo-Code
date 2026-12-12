@@ -1,4 +1,9 @@
-import { getNumericHttpStatus, handleOpenAIError, handleProviderError, hasNumericHttpStatus } from "../error-handler"
+import {
+	getNumericHttpStatus,
+	handleOpenAIError,
+	handleProviderError,
+	hasNumericHttpStatus,
+} from "@roo-code/providers/api/providers/utils/error-handler"
 
 describe("handleProviderError", () => {
 	const providerName = "TestProvider"

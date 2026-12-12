@@ -1,5 +1,5 @@
 import * as vscode from "vscode"
-import { Package } from "../shared/package"
+import { Package } from "@roo-code/providers/shared/package"
 import { ClineProvider } from "../core/webview/ClineProvider"
 
 /**

@@ -1,7 +1,7 @@
 import { CodeIndexScanExecutor } from "../code-index-scan-executor"
 import type { IDirectoryScanner } from "../interfaces"
 
-vi.mock("../../../i18n", () => ({ t: (key: string) => key }))
+vi.mock("@roo-code/providers/i18n", () => ({ t: (key: string) => key }))
 
 function setup() {
 	const scanner = { scanDirectory: vi.fn<IDirectoryScanner["scanDirectory"]>() }

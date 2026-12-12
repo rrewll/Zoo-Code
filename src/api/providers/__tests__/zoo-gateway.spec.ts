@@ -1,6 +1,6 @@
 // npx vitest run src/api/providers/__tests__/zoo-gateway.spec.ts
 
-vitest.mock("../utils/timeout-config", () => ({
+vitest.mock("@roo-code/providers/api/providers/utils/timeout-config", () => ({
 	getApiRequestTimeout: vitest.fn().mockReturnValue(300_000),
 }))
 
@@ -22,7 +22,7 @@ vitest.mock("vscode", () => ({
 	},
 }))
 
-vitest.mock("../../../i18n", () => ({
+vitest.mock("@roo-code/providers/i18n", () => ({
 	t: (key: string) => key,
 }))
 
@@ -31,10 +31,14 @@ import OpenAI from "openai"
 
 import { zooGatewayDefaultModelId, ZOO_GATEWAY_DEFAULT_TEMPERATURE } from "@roo-code/types"
 
-import { ZooGatewayHandler, classifyGatewayApiError, toGatewayStreamError } from "../zoo-gateway"
-import { ApiHandlerOptions } from "../../../shared/api"
-import { Package } from "../../../shared/package"
-import { clearZooCodeToken } from "../../../services/zoo-code-auth"
+import {
+	ZooGatewayHandler,
+	classifyGatewayApiError,
+	toGatewayStreamError,
+} from "@roo-code/providers/api/providers/zoo-gateway"
+import { ApiHandlerOptions } from "@roo-code/providers/shared/api"
+import { Package } from "@roo-code/providers/shared/package"
+import { clearZooCodeToken } from "@roo-code/providers/services/zoo-code-auth"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 import { clearAllMocks } from "../../../test-utils/reset"
 
@@ -69,7 +73,7 @@ const DEFAULT_MODEL_CATALOG = vitest.hoisted(() => ({
 	},
 }))
 
-vitest.mock("../fetchers/modelCache", () => ({
+vitest.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModels: vitest.fn().mockImplementation(function () {
 		return Promise.resolve(DEFAULT_MODEL_CATALOG)
 	}),
@@ -82,7 +86,7 @@ vitest.mock("../fetchers/modelCache", () => ({
 const mockGetCachedZooCodeToken = vitest.hoisted(() => vitest.fn<() => string | undefined>(() => undefined))
 const mockSessionCleared = vitest.hoisted(() => ({ value: false }))
 
-vitest.mock("../../../services/zoo-code-auth", () => ({
+vitest.mock("@roo-code/providers/services/zoo-code-auth", () => ({
 	getZooCodeBaseUrl: vitest.fn(function () {
 		return "https://www.zoocode.dev"
 	}),
@@ -99,7 +103,7 @@ vitest.mock("../../../services/zoo-code-auth", () => ({
 	}),
 }))
 
-vitest.mock("../../transform/caching/vercel-ai-gateway", () => ({
+vitest.mock("@roo-code/providers/api/transform/caching/vercel-ai-gateway", () => ({
 	addCacheBreakpoints: vitest.fn(),
 }))
 
@@ -127,7 +131,8 @@ describe("ZooGatewayHandler", () => {
 
 	beforeEach(async () => {
 		clearAllMocks()
-		const { getModels, refreshModels, getModelsFromCache } = await import("../fetchers/modelCache")
+		const { getModels, refreshModels, getModelsFromCache } =
+			await import("@roo-code/providers/api/providers/fetchers/modelCache")
 		vitest
 			.mocked(getModels)
 			.mockReset()
@@ -410,7 +415,7 @@ describe("ZooGatewayHandler", () => {
 		})
 
 		it("adds cache breakpoints for supported models", async () => {
-			const { addCacheBreakpoints } = await import("../../transform/caching/vercel-ai-gateway")
+			const { addCacheBreakpoints } = await import("@roo-code/providers/api/transform/caching/vercel-ai-gateway")
 			const handler = new ZooGatewayHandler({
 				...mockOptions,
 				zooGatewayModelId: "anthropic/claude-3.5-haiku",
@@ -569,7 +574,7 @@ describe("ZooGatewayHandler", () => {
 		])(
 			"rejects a pre-aborted signal with an AbortError, %s, before model lookup",
 			async (_label, options: ApiHandlerOptions) => {
-				const { getModels } = await import("../fetchers/modelCache")
+				const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 				const handler = new ZooGatewayHandler(options)
 				const caller = new AbortController()
 				caller.abort()
@@ -583,7 +588,7 @@ describe("ZooGatewayHandler", () => {
 		)
 
 		it("keeps an ordinary model lookup failure while the caller signal is live", async () => {
-			const { getModels, refreshModels } = await import("../fetchers/modelCache")
+			const { getModels, refreshModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			const lookupFailure = new Error("model catalog unavailable")
 			vitest.mocked(getModels).mockRejectedValue(lookupFailure)
 			vitest.mocked(refreshModels).mockRejectedValue(lookupFailure)
@@ -600,7 +605,8 @@ describe("ZooGatewayHandler", () => {
 		])(
 			"normalizes %s from the model lookup to the provider AbortError while the caller signal is live",
 			async (_label, lookupFailure: Error) => {
-				const { getModels, refreshModels } = await import("../fetchers/modelCache")
+				const { getModels, refreshModels } =
+					await import("@roo-code/providers/api/providers/fetchers/modelCache")
 				vitest.mocked(getModels).mockRejectedValue(lookupFailure)
 				vitest.mocked(refreshModels).mockRejectedValue(lookupFailure)
 				const handler = new ZooGatewayHandler(mockOptions)
@@ -678,7 +684,7 @@ describe("ZooGatewayHandler", () => {
 		})
 
 		it("rejects with an AbortError when the timeout alone expires during model lookup", async () => {
-			const { getModels } = await import("../fetchers/modelCache")
+			const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			vitest.mocked(getModels).mockImplementation(() => new Promise(() => {}))
 			const handler = new ZooGatewayHandler(mockOptions)
 
@@ -690,7 +696,7 @@ describe("ZooGatewayHandler", () => {
 		})
 
 		it("rejects with an AbortError when the signal aborts during model lookup", async () => {
-			const { getModels } = await import("../fetchers/modelCache")
+			const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			vitest.mocked(getModels).mockImplementation(() => new Promise(() => {}))
 			const handler = new ZooGatewayHandler(mockOptions)
 			const caller = new AbortController()
@@ -815,7 +821,7 @@ describe("ZooGatewayHandler", () => {
 			["with a live caller signal", { abortSignal: new AbortController().signal }],
 			["without a caller signal", undefined],
 		])("requires a session before the model lookup, %s", async (_label, options) => {
-			const { getModels } = await import("../fetchers/modelCache")
+			const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			const handler = new ZooGatewayHandler({ zooGatewayModelId: "anthropic/claude-sonnet-4" })
 
 			await expect(handler.completePrompt("Test", options)).rejects.toThrow(
@@ -996,7 +1002,7 @@ describe("ZooGatewayHandler", () => {
 	describe("ensureModelFetched", () => {
 		it("fetches models when instance models are empty", async () => {
 			const handler = new ZooGatewayHandler(mockOptions)
-			const { getModels, refreshModels } = await import("../fetchers/modelCache")
+			const { getModels, refreshModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 
 			expect(handler.getModel().info.contextWindow).toBe(200000)
 
@@ -1011,7 +1017,7 @@ describe("ZooGatewayHandler", () => {
 			// on the (shared) catalog fetch: with an observing signal, the
 			// ensureModelFetched promise rejects at abort time, while the
 			// underlying fetch continues untouched for any other waiter.
-			const { getModels } = await import("../fetchers/modelCache")
+			const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			vitest.mocked(getModels).mockImplementationOnce(() => new Promise(() => {}))
 
 			const handler = new ZooGatewayHandler(mockOptions)
@@ -1050,7 +1056,7 @@ describe("ZooGatewayHandler", () => {
 			// this test) and the listener must be detached under the right event
 			// name. The no-signal reject path cannot attach a listener, so this is the only
 			// coverage of the reject-side detach.
-			const { getModels } = await import("../fetchers/modelCache")
+			const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			vitest.mocked(getModels).mockRejectedValueOnce(new Error("network down"))
 
 			const handler = new ZooGatewayHandler(mockOptions)
@@ -1065,7 +1071,7 @@ describe("ZooGatewayHandler", () => {
 		})
 
 		it("never starts a wait when the signal is already aborted", async () => {
-			const { getModels } = await import("../fetchers/modelCache")
+			const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			const handler = new ZooGatewayHandler(mockOptions)
 			const controller = new AbortController()
 			controller.abort()
@@ -1079,7 +1085,7 @@ describe("ZooGatewayHandler", () => {
 
 		it("skips the fetch when models are already populated", async () => {
 			const handler = new ZooGatewayHandler(mockOptions)
-			const { getModels, refreshModels } = await import("../fetchers/modelCache")
+			const { getModels, refreshModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 
 			await handler.ensureModelFetched()
 			vitest.mocked(getModels).mockClear()
@@ -1092,7 +1098,7 @@ describe("ZooGatewayHandler", () => {
 
 		it("short-circuits a subsequent fetchModel call after models are populated", async () => {
 			const handler = new ZooGatewayHandler(mockOptions)
-			const { getModels, refreshModels } = await import("../fetchers/modelCache")
+			const { getModels, refreshModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 
 			await handler.ensureModelFetched()
 			vitest.mocked(getModels).mockClear()
@@ -1106,7 +1112,8 @@ describe("ZooGatewayHandler", () => {
 		it("refetches when the configured model is missing from a populated map", async () => {
 			vitest.useFakeTimers()
 			try {
-				const { getModels, refreshModels } = await import("../fetchers/modelCache")
+				const { getModels, refreshModels } =
+					await import("@roo-code/providers/api/providers/fetchers/modelCache")
 				const staleCatalog = {
 					"anthropic/claude-sonnet-4": {
 						maxTokens: 64000,
@@ -1155,7 +1162,7 @@ describe("ZooGatewayHandler", () => {
 		})
 
 		it("does not reuse default model prices for an unknown configured model", async () => {
-			const { getModels, refreshModels } = await import("../fetchers/modelCache")
+			const { getModels, refreshModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			vitest.mocked(getModels).mockResolvedValueOnce({})
 			vitest.mocked(refreshModels).mockResolvedValueOnce({})
 
@@ -1175,7 +1182,7 @@ describe("ZooGatewayHandler", () => {
 		})
 
 		it("does not refetch an unresolved model on every ensureModelFetched call", async () => {
-			const { getModels, refreshModels } = await import("../fetchers/modelCache")
+			const { getModels, refreshModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			const catalog = {
 				"anthropic/claude-sonnet-4": {
 					maxTokens: 64000,
@@ -1207,7 +1214,7 @@ describe("ZooGatewayHandler", () => {
 		})
 
 		it("negative-caches an empty catalog response for a missing model", async () => {
-			const { getModels, refreshModels } = await import("../fetchers/modelCache")
+			const { getModels, refreshModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			vitest.mocked(getModels).mockResolvedValue({})
 			vitest.mocked(refreshModels).mockResolvedValue({})
 
@@ -1228,7 +1235,7 @@ describe("ZooGatewayHandler", () => {
 		})
 
 		it("force-refreshes before negative-caching when shared catalog is stale", async () => {
-			const { getModels, refreshModels } = await import("../fetchers/modelCache")
+			const { getModels, refreshModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			vitest.mocked(getModels).mockResolvedValueOnce({
 				"anthropic/claude-sonnet-4": {
 					maxTokens: 64000,
@@ -1271,7 +1278,7 @@ describe("ZooGatewayHandler", () => {
 
 		it("deduplicates concurrent calls into a single fetch", async () => {
 			const handler = new ZooGatewayHandler(mockOptions)
-			const { getModels, refreshModels } = await import("../fetchers/modelCache")
+			const { getModels, refreshModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			vitest.mocked(getModels).mockClear()
 			vitest.mocked(refreshModels).mockClear()
 
@@ -1283,7 +1290,7 @@ describe("ZooGatewayHandler", () => {
 
 		it("recovers after a rejected fetch so later calls are not poisoned", async () => {
 			const handler = new ZooGatewayHandler(mockOptions)
-			const { getModels } = await import("../fetchers/modelCache")
+			const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 
 			vitest.mocked(getModels).mockRejectedValueOnce(new Error("network down"))
 			await expect(handler.ensureModelFetched()).rejects.toThrow("network down")
@@ -1302,7 +1309,7 @@ describe("ZooGatewayHandler", () => {
 		})
 
 		it("makes getModel return the fetched context window instead of the default", async () => {
-			const { getModels, refreshModels } = await import("../fetchers/modelCache")
+			const { getModels, refreshModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			vitest.mocked(getModels).mockResolvedValueOnce({
 				"google/gemini-2.5-pro": {
 					maxTokens: 65536,

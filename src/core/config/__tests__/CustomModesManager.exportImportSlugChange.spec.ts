@@ -8,7 +8,7 @@ import * as fs from "fs/promises"
 import * as yaml from "yaml"
 import * as vscode from "vscode"
 
-import { fileExistsAtPath } from "../../../utils/fs"
+import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 import { getWorkspacePath } from "../../../utils/path"
 import { GlobalFileNames } from "../../../shared/globalFileNames"
 import { clearAllMocks } from "../../../test-utils/reset"
@@ -36,7 +36,7 @@ vi.mock("fs/promises", () => ({
 	rm: vi.fn(),
 }))
 
-vi.mock("../../../utils/fs")
+vi.mock("@roo-code/providers/utils/fs")
 vi.mock("../../../utils/path")
 
 describe("CustomModesManager - Export/Import with Slug Changes", () => {

@@ -1,6 +1,6 @@
 import type OpenAI from "openai"
 
-import { stripUnsupportedStrictKeywords } from "../../../../../api/transform/strict-tool-schema"
+import { stripUnsupportedStrictKeywords } from "@roo-code/providers/api/transform/strict-tool-schema"
 import { getNativeTools } from ".."
 
 type FunctionTool = OpenAI.Chat.ChatCompletionFunctionTool

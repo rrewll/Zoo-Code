@@ -83,7 +83,7 @@ vi.mock("../../environment/getEnvironmentDetails", () => ({
 	getEnvironmentDetails: vi.fn().mockResolvedValue(""),
 }))
 vi.mock("../../ignore/RooIgnoreController")
-vi.mock("../../../utils/storage", () => ({
+vi.mock("@roo-code/providers/utils/storage", () => ({
 	getTaskDirectoryPath: vi
 		.fn()
 		.mockImplementation((globalStoragePath, taskId) => Promise.resolve(`${globalStoragePath}/tasks/${taskId}`)),
@@ -91,7 +91,7 @@ vi.mock("../../../utils/storage", () => ({
 		.fn()
 		.mockImplementation((globalStoragePath) => Promise.resolve(`${globalStoragePath}/settings`)),
 }))
-vi.mock("../../../utils/fs", () => ({ fileExistsAtPath: vi.fn().mockReturnValue(false) }))
+vi.mock("@roo-code/providers/utils/fs", () => ({ fileExistsAtPath: vi.fn().mockReturnValue(false) }))
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 

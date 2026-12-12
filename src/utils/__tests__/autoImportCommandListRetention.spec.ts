@@ -29,16 +29,16 @@ vi.mock("@roo-code/telemetry", () => ({
 	},
 }))
 
-vi.mock("../../api", () => ({
+vi.mock("@roo-code/providers", () => ({
 	buildApiHandler: vi.fn().mockReturnValue({ getModel: vi.fn() }),
 }))
 
-vi.mock("../../api/providers/fetchers/modelCache")
-vi.mock("../../api/providers/fetchers/lmstudio", () => ({ getLMStudioModels: vi.fn() }))
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache")
+vi.mock("@roo-code/providers/api/providers/fetchers/lmstudio", () => ({ getLMStudioModels: vi.fn() }))
 vi.mock("../../services/command/commands", () => ({ getCommands: vi.fn() }))
 vi.mock("../../services/destructive-command-guard", () => ({ ensureDcgInstalled: vi.fn() }))
 vi.mock("../../integrations/theme/getTheme", () => ({ getTheme: vi.fn().mockResolvedValue({}) }))
-vi.mock("../../integrations/openai-codex/oauth", () => ({
+vi.mock("@roo-code/providers/integrations/openai-codex/oauth", () => ({
 	openAiCodexOAuthManager: { getAccessToken: vi.fn(), getAccountId: vi.fn() },
 }))
 vi.mock("../../integrations/openai-codex/rate-limits", () => ({
@@ -61,7 +61,7 @@ vi.mock("@anthropic-ai/vertex-sdk", () => ({ AnthropicVertex: vi.fn() }))
 vi.mock("google-auth-library", () => ({ GoogleAuth: vi.fn() }))
 vi.mock("ollama", () => ({ Ollama: vi.fn() }))
 
-vi.mock("../../i18n", () => ({
+vi.mock("@roo-code/providers/i18n", () => ({
 	t: vi.fn((key: string) => key),
 	changeLanguage: vi.fn(),
 }))
@@ -77,7 +77,7 @@ vi.mock("os", async (importOriginal) => {
 	return { ...actual, default: { ...actual, homedir: vi.fn(() => "/mock/home") }, homedir: vi.fn(() => "/mock/home") }
 })
 
-vi.mock("../fs", () => ({ fileExistsAtPath: vi.fn() }))
+vi.mock("@roo-code/providers/utils/fs", () => ({ fileExistsAtPath: vi.fn() }))
 
 vi.mock("../../core/config/ProviderSettingsManager", async (importOriginal) => {
 	const originalModule = await importOriginal<typeof import("../../core/config/ProviderSettingsManager")>()
@@ -112,10 +112,10 @@ import type { CustomModesManager } from "../../core/config/CustomModesManager"
 import type { ProviderSettingsManager } from "../../core/config/ProviderSettingsManager"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
 
-import { Package } from "../../shared/package"
+import { Package } from "@roo-code/providers/shared/package"
 import { makeWorkspaceConfiguration } from "../../test-utils/vscode"
 import { autoImportSettings } from "../autoImportSettings"
-import { fileExistsAtPath } from "../fs"
+import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 import { webviewMessageHandler } from "../../core/webview/webviewMessageHandler"
 
 type CommandLists = { allowedCommands?: string[]; deniedCommands?: string[] }

@@ -3,7 +3,10 @@
 import { Anthropic } from "@anthropic-ai/sdk"
 
 import { signedAssistantMessage } from "../../../test-utils/thought-signature"
-import { GEMINI_THOUGHT_SIGNATURE_BYPASS, convertAnthropicMessageToGemini } from "../gemini-format"
+import {
+	GEMINI_THOUGHT_SIGNATURE_BYPASS,
+	convertAnthropicMessageToGemini,
+} from "@roo-code/providers/api/transform/gemini-format"
 
 describe("convertAnthropicMessageToGemini", () => {
 	it("should convert a simple text message", () => {

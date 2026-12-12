@@ -4,7 +4,7 @@ import type { SkillMetadata, WebviewMessage } from "@roo-code/types"
 
 import type { ClineProvider } from "./ClineProvider"
 import { openFile } from "../../integrations/misc/open-file"
-import { t } from "../../i18n"
+import { t } from "@roo-code/providers/i18n"
 
 type SkillSource = SkillMetadata["source"]
 

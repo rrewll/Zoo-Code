@@ -1,6 +1,6 @@
 import * as path from "path"
 
-import { getHost, type Disposable } from "../../host"
+import { getHost, type Disposable } from "@roo-code/providers/host"
 import { CodeIndexConfigManager } from "./config-manager"
 import { CodeIndexStateManager, IndexingState } from "./state-manager"
 import { IFileWatcher, IVectorStore, BatchProcessingSummary } from "./interfaces"
@@ -9,7 +9,7 @@ import { CacheManager } from "./cache-manager"
 import { CodeIndexScanExecutor } from "./code-index-scan-executor"
 import { TelemetryService } from "@roo-code/telemetry"
 import { TelemetryEventName } from "@roo-code/types"
-import { t } from "../../i18n"
+import { t } from "@roo-code/providers/i18n"
 
 /**
  * Manages the code indexing workflow, coordinating between different services and managers.

@@ -1,4 +1,4 @@
-import { toRequestyServiceUrl } from "../requesty"
+import { toRequestyServiceUrl } from "@roo-code/providers/shared/utils/requesty"
 
 describe("toRequestyServiceUrl", () => {
 	beforeEach(() => {

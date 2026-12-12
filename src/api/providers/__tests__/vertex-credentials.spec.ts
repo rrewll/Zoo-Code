@@ -51,10 +51,10 @@ vitest.mock("@anthropic-ai/vertex-sdk", () => ({
 	}),
 }))
 
-import { GeminiHandler } from "../gemini"
-import { VertexHandler } from "../vertex"
-import { AnthropicVertexHandler } from "../anthropic-vertex"
-import { parseVertexJsonCredentials } from "../utils/vertex-credentials"
+import { GeminiHandler } from "@roo-code/providers/api/providers/gemini"
+import { VertexHandler } from "@roo-code/providers/api/providers/vertex"
+import { AnthropicVertexHandler } from "@roo-code/providers/api/providers/anthropic-vertex"
+import { parseVertexJsonCredentials } from "@roo-code/providers/api/providers/utils/vertex-credentials"
 
 const VALID_CREDS_JSON = JSON.stringify({
 	type: "service_account",

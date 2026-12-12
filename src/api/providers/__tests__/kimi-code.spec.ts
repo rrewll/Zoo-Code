@@ -1,5 +1,5 @@
-import { buildApiHandler } from "../../index"
-import { KimiCodeHandler } from "../kimi-code"
+import { buildApiHandler } from "@roo-code/providers"
+import { KimiCodeHandler } from "@roo-code/providers/api/providers/kimi-code"
 
 import { clearAllMocks } from "../../../test-utils/reset"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
@@ -10,14 +10,14 @@ const { mockGetAccessToken, mockForceRefreshAccessToken, mockGetModels } = vi.ho
 	mockGetModels: vi.fn(),
 }))
 
-vi.mock("../../../integrations/kimi-code/oauth", () => ({
+vi.mock("@roo-code/providers/integrations/kimi-code/oauth", () => ({
 	kimiCodeOAuthManager: {
 		getAccessToken: mockGetAccessToken,
 		forceRefreshAccessToken: mockForceRefreshAccessToken,
 	},
 }))
 
-vi.mock("../fetchers/modelCache", () => ({
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModels: mockGetModels,
 	refreshModels: mockGetModels,
 }))

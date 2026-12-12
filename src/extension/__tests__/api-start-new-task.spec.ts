@@ -5,7 +5,7 @@ import { API } from "../api"
 import { ClineProvider } from "../../core/webview/ClineProvider"
 import type { ClineProviderFactory } from "../../core/webview/ClineProviderFactory"
 import type { Task } from "../../core/task/Task"
-import { Package } from "../../shared/package"
+import { Package } from "@roo-code/providers/shared/package"
 import { makeClineProviderFactory } from "../../test-utils/provider"
 
 vi.mock("vscode", () => ({ commands: { executeCommand: vi.fn().mockResolvedValue(undefined) } }))

@@ -29,7 +29,7 @@ vi.mock("fs/promises", () => ({
 	},
 }))
 
-vi.mock("../../../utils/fs", () => ({
+vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: vi.fn().mockResolvedValue(true),
 }))
 

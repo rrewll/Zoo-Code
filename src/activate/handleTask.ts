@@ -1,8 +1,8 @@
 import * as vscode from "vscode"
 
-import { Package } from "../shared/package"
+import { Package } from "@roo-code/providers/shared/package"
 import type { WebviewFocusTracker } from "../core/webview/WebviewFocusTracker"
-import { t } from "../i18n"
+import { t } from "@roo-code/providers/i18n"
 import { resolveChatProvider } from "./resolveChatProvider"
 
 export const handleNewTask = async (

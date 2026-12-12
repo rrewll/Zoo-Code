@@ -3,10 +3,10 @@ import { Anthropic } from "@anthropic-ai/sdk"
 
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
 
-import { LiteLLMHandler } from "../lite-llm"
-import { getModels } from "../fetchers/modelCache"
+import { LiteLLMHandler } from "@roo-code/providers/api/providers/lite-llm"
+import { getModels } from "@roo-code/providers/api/providers/fetchers/modelCache"
 import { prepareApiConversationMessage } from "../../../core/task/apiConversationHistory"
-import { sanitizeToolUseId } from "../../../utils/tool-id"
+import { sanitizeToolUseId } from "@roo-code/providers/utils/tool-id"
 import {
 	SANITIZED_LITELLM_TOOL_CALL_ID,
 	TEST_THOUGHT_SIGNATURE,
@@ -14,8 +14,8 @@ import {
 	sentToolCalls,
 	toolResultsMessage,
 } from "../../../test-utils/thought-signature"
-import { thoughtSignatureOrigin } from "../utils/thought-signature"
-import { ApiHandlerOptions } from "../../../shared/api"
+import { thoughtSignatureOrigin } from "@roo-code/providers/api/providers/utils/thought-signature"
+import { ApiHandlerOptions } from "@roo-code/providers/shared/api"
 import { type ModelInfo, type ModelRecord, litellmDefaultModelId, litellmDefaultModelInfo } from "@roo-code/types"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 import { clearAllMocks } from "../../../test-utils/reset"
@@ -50,7 +50,7 @@ vi.mock("openai", () => {
 })
 
 // Mock model fetching
-vi.mock("../fetchers/modelCache", () => ({
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModels: vi.fn().mockImplementation(function () {
 		return Promise.resolve({
 			[litellmDefaultModelId]: litellmDefaultModelInfo,
@@ -85,7 +85,7 @@ vi.mock("../fetchers/modelCache", () => ({
 		})
 	}),
 	refreshModels: vi.fn(async (options, handler) => {
-		const { getModels } = await import("../fetchers/modelCache")
+		const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 		return getModels(options, handler)
 	}),
 	getModelsFromCache: vi.fn().mockReturnValue(undefined),

@@ -6,7 +6,7 @@ import * as path from "path"
 import { DEFAULT_WORKSPACE_COMMAND_LISTS_ENABLED, globalSettingsSchema } from "@roo-code/types"
 import * as vscode from "vscode"
 
-import { Package } from "../../../shared/package"
+import { Package } from "@roo-code/providers/shared/package"
 import { makeUri, makeWorkspaceConfiguration } from "../../../test-utils/vscode"
 import {
 	type CommandListInspection,

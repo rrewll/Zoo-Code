@@ -1,6 +1,6 @@
 import { TelemetryService } from "@roo-code/telemetry"
 import { TelemetryEventName } from "@roo-code/types"
-import { t } from "../../../i18n"
+import { t } from "@roo-code/providers/i18n"
 import type { IEmbedder } from "../interfaces"
 
 export class EmbedderValidationManager {

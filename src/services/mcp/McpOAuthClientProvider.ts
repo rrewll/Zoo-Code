@@ -1,6 +1,6 @@
 import * as http from "http"
 
-import { getHost } from "../../host"
+import { getHost } from "@roo-code/providers/host"
 import type { OAuthClientProvider } from "@modelcontextprotocol/sdk/client/auth.js"
 import type {
 	OAuthClientInformation,

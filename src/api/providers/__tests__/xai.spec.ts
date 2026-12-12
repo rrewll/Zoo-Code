@@ -27,8 +27,8 @@ import OpenAI, { APIUserAbortError } from "openai"
 
 import { xaiDefaultModelId, xaiModels } from "@roo-code/types"
 
-import { XAIHandler } from "../xai"
-import { MAX_TIMEOUT_MS } from "../utils/abort-signal"
+import { XAIHandler } from "@roo-code/providers/api/providers/xai"
+import { MAX_TIMEOUT_MS } from "@roo-code/providers/api/providers/utils/abort-signal"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 import { makeCreateMessageMetadata } from "../../../test-utils/api"
 import { clearAllMocks } from "../../../test-utils/reset"

@@ -25,7 +25,7 @@ describe("getStorageBasePath - customStoragePath", () => {
 		)
 
 		const fsPromises = await import("fs/promises")
-		const { getStorageBasePath } = await import("../storage")
+		const { getStorageBasePath } = await import("@roo-code/providers/utils/storage")
 
 		const result = await getStorageBasePath(defaultPath)
 
@@ -44,7 +44,7 @@ describe("getStorageBasePath - customStoragePath", () => {
 		const showErrorSpy = vi.spyOn(vscode.window, "showErrorMessage").mockResolvedValue(undefined)
 
 		const fsPromises = await import("fs/promises")
-		const { getStorageBasePath } = await import("../storage")
+		const { getStorageBasePath } = await import("@roo-code/providers/utils/storage")
 
 		await fsPromises.mkdir(customPath, { recursive: true })
 
@@ -71,7 +71,7 @@ describe("getStorageBasePath - customStoragePath", () => {
 		)
 
 		const fsPromises = await import("fs/promises")
-		const { getStorageBasePath } = await import("../storage")
+		const { getStorageBasePath } = await import("@roo-code/providers/utils/storage")
 
 		const result = await getStorageBasePath(defaultPath)
 
@@ -90,7 +90,7 @@ describe("getStorageBasePath - customStoragePath", () => {
 		const showErrorSpy = vi.spyOn(vscode.window, "showErrorMessage").mockResolvedValue(undefined)
 
 		const fsPromises = await import("fs/promises")
-		const { getStorageBasePath } = await import("../storage")
+		const { getStorageBasePath } = await import("@roo-code/providers/utils/storage")
 
 		const mkdirMock = vi.mocked(fsPromises.mkdir)
 		mkdirMock.mockImplementationOnce(async (p) => {
@@ -116,7 +116,7 @@ describe("getStorageBasePath - customStoragePath", () => {
 		)
 
 		const fsPromises = await import("fs/promises")
-		const { getStorageBasePath } = await import("../storage")
+		const { getStorageBasePath } = await import("@roo-code/providers/utils/storage")
 
 		await getStorageBasePath(defaultPath)
 
@@ -135,7 +135,7 @@ describe("getStorageBasePath - customStoragePath", () => {
 		const showErrorSpy = vi.spyOn(vscode.window, "showErrorMessage").mockResolvedValue(undefined)
 
 		const fsPromises = await import("fs/promises")
-		const { getStorageBasePath } = await import("../storage")
+		const { getStorageBasePath } = await import("@roo-code/providers/utils/storage")
 
 		const accessMock = vi.mocked(fsPromises.access)
 		const constants = fsPromises.constants

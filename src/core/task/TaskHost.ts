@@ -13,7 +13,7 @@ import type {
 
 import type { AgentEventSink } from "@roo-code/host"
 
-import type { HostStorage } from "../../host"
+import type { HostStorage } from "@roo-code/providers/host"
 import type { Mode } from "../../shared/modes"
 import type { McpHub } from "../../services/mcp/McpHub"
 import type { SkillsManager } from "../../services/skills/SkillsManager"

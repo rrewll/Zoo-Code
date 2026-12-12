@@ -1,9 +1,12 @@
 // npx vitest run src/api/transform/__tests__/bedrock-converse-format.spec.ts
 
-import { convertToBedrockConverseMessages, REASONING_ONLY_PLACEHOLDER } from "../bedrock-converse-format"
+import {
+	convertToBedrockConverseMessages,
+	REASONING_ONLY_PLACEHOLDER,
+} from "@roo-code/providers/api/transform/bedrock-converse-format"
 import { Anthropic } from "@anthropic-ai/sdk"
 import { ContentBlock, ToolResultContentBlock } from "@aws-sdk/client-bedrock-runtime"
-import { OPENAI_CALL_ID_MAX_LENGTH } from "../../../utils/tool-id"
+import { OPENAI_CALL_ID_MAX_LENGTH } from "@roo-code/providers/utils/tool-id"
 
 describe("convertToBedrockConverseMessages", () => {
 	it("converts simple text messages correctly", () => {

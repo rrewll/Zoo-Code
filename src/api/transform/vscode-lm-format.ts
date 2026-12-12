@@ -8,7 +8,7 @@ import {
 	sanitizeIdentifierSurrogates,
 	sanitizeSurrogates,
 	sanitizeSurrogatesDeep,
-} from "./sanitize-surrogates"
+} from "@roo-code/providers/api/transform/sanitize-surrogates"
 
 // Re-exported so existing consumers keep a single import site; the shared definitions
 // live in ./sanitize-surrogates so non-VS-Code transforms can use them too.

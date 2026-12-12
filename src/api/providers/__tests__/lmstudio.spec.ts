@@ -64,8 +64,8 @@ import type { Anthropic } from "@anthropic-ai/sdk"
 
 import { providerIdentifiers } from "@roo-code/types"
 
-import { LmStudioHandler } from "../lm-studio"
-import type { ApiHandlerOptions } from "../../../shared/api"
+import { LmStudioHandler } from "@roo-code/providers/api/providers/lm-studio"
+import type { ApiHandlerOptions } from "@roo-code/providers/shared/api"
 import { withSettleGuard } from "../../../test-utils/settle-guard"
 
 const { mockGetModels, mockGetModelsFromCache } = vi.hoisted(() => ({
@@ -73,7 +73,7 @@ const { mockGetModels, mockGetModelsFromCache } = vi.hoisted(() => ({
 	mockGetModelsFromCache: vi.fn(),
 }))
 
-vi.mock("../fetchers/modelCache", () => ({
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModels: mockGetModels,
 	getModelsFromCache: mockGetModelsFromCache,
 }))

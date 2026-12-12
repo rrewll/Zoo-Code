@@ -7,12 +7,12 @@ import * as vscode from "vscode"
 import * as path from "path"
 import * as fs from "fs/promises"
 import * as fsSync from "fs"
-import { fileExistsAtPath } from "../../../utils/fs"
+import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 
 // Mock dependencies
 vi.mock("fs/promises")
 vi.mock("fs")
-vi.mock("../../../utils/fs")
+vi.mock("@roo-code/providers/utils/fs")
 
 // Mock vscode
 vi.mock("vscode", () => {

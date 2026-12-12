@@ -21,13 +21,16 @@ import { TelemetryService, PostHogTelemetryClient } from "@roo-code/telemetry"
 import { customToolRegistry } from "@roo-code/core"
 
 import "./utils/path" // Necessary to have access to String.prototype.toPosix.
-import { createOutputChannelLogger, createDualLogger } from "./utils/outputChannelLogger"
-import { initializeNetworkProxy } from "./utils/networkProxy"
+import { createOutputChannelLogger, createDualLogger } from "@roo-code/providers/utils/outputChannelLogger"
+import { initializeNetworkProxy } from "@roo-code/providers/utils/networkProxy"
 
-import { Package } from "./shared/package"
+import { Package } from "@roo-code/providers/shared/package"
 import { formatLanguage } from "./shared/language"
 import { ContextProxy } from "./core/config/ContextProxy"
-import { setPersistenceTraceSink, tracePersistenceEvent } from "./core/task-persistence/persistenceTrace"
+import {
+	setPersistenceTraceSink,
+	tracePersistenceEvent,
+} from "@roo-code/providers/core/task-persistence/persistenceTrace"
 import { ClineProvider } from "./core/webview/ClineProvider"
 import { registerCopilotModelBroadcast } from "./services/language-models/copilotModelBroadcast"
 import { ClineProviderFactory } from "./core/webview/ClineProviderFactory"
@@ -36,8 +39,8 @@ import { setEditorFactory } from "./host/editor"
 import { DIFF_VIEW_URI_SCHEME, DiffViewProvider } from "./integrations/editor/DiffViewProvider"
 import { Terminal } from "./integrations/terminal/Terminal"
 import { TerminalRegistry } from "./integrations/terminal/TerminalRegistry"
-import { openAiCodexOAuthManager } from "./integrations/openai-codex/oauth"
-import { kimiCodeOAuthManager } from "./integrations/kimi-code/oauth"
+import { openAiCodexOAuthManager } from "@roo-code/providers/integrations/openai-codex/oauth"
+import { kimiCodeOAuthManager } from "@roo-code/providers/integrations/kimi-code/oauth"
 import { McpServerManager } from "./services/mcp/McpServerManager"
 import { setCodeIndexProvider } from "./host/codeIndex"
 import { CodeIndexManagerRegistry } from "./services/code-index/code-index-manager-registry"
@@ -47,7 +50,7 @@ import { migrateSettings } from "./utils/migrateSettings"
 import { seedCommandList } from "./utils/seedAllowedCommands"
 import { autoImportSettings } from "./utils/autoImportSettings"
 import { API } from "./extension/api"
-import { setHost } from "./host"
+import { setHost } from "@roo-code/providers/host"
 import { setTerminalFactory } from "./host/terminals"
 import { vscodeTerminals } from "./host/vscodeTerminals"
 import { registerVscodeProviders } from "./host/vscodeProviders"
@@ -60,10 +63,10 @@ import {
 	registerTerminalActions,
 	CodeActionProvider,
 } from "./activate"
-import { initializeI18n } from "./i18n"
-import { buildApiHandler } from "./api"
-import { initializeModelCacheRefresh } from "./api/providers/fetchers/modelCache"
-import { initZooCodeAuth } from "./services/zoo-code-auth"
+import { initializeI18n } from "@roo-code/providers/i18n"
+import { buildApiHandler } from "@roo-code/providers"
+import { initializeModelCacheRefresh } from "@roo-code/providers/api/providers/fetchers/modelCache"
+import { initZooCodeAuth } from "@roo-code/providers/services/zoo-code-auth"
 
 /**
  * Built using https://github.com/microsoft/vscode-webview-ui-toolkit

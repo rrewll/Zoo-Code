@@ -11,7 +11,7 @@
  * - Layer 2: Pre-flight deduplication when building API request content
  */
 
-import { sanitizeToolUseId } from "../../../utils/tool-id"
+import { sanitizeToolUseId } from "@roo-code/providers/utils/tool-id"
 
 describe("Duplicate tool_use ID Prevention", () => {
 	describe("Pre-flight deduplication logic", () => {

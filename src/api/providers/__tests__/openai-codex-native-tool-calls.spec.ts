@@ -2,12 +2,12 @@
 
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
-import { OpenAiCodexHandler } from "../openai-codex"
-import type { ApiHandlerOptions } from "../../../shared/api"
+import { OpenAiCodexHandler } from "@roo-code/providers/api/providers/openai-codex"
+import type { ApiHandlerOptions } from "@roo-code/providers/shared/api"
 import { NativeToolCallParser } from "../../../core/assistant-message/NativeToolCallParser"
-import { openAiCodexOAuthManager } from "../../../integrations/openai-codex/oauth"
-import { Package } from "../../../shared/package"
-import type { ApiStreamChunk } from "../../../api/transform/stream"
+import { openAiCodexOAuthManager } from "@roo-code/providers/integrations/openai-codex/oauth"
+import { Package } from "@roo-code/providers/shared/package"
+import type { ApiStreamChunk } from "@roo-code/providers/api/transform/stream"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 
 describe("OpenAiCodexHandler native tool calls", () => {

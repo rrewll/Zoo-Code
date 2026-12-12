@@ -1,4 +1,9 @@
-import { sanitizeToolUseId, truncateOpenAiCallId, sanitizeOpenAiCallId, OPENAI_CALL_ID_MAX_LENGTH } from "../tool-id"
+import {
+	sanitizeToolUseId,
+	truncateOpenAiCallId,
+	sanitizeOpenAiCallId,
+	OPENAI_CALL_ID_MAX_LENGTH,
+} from "@roo-code/providers/utils/tool-id"
 
 describe("sanitizeToolUseId", () => {
 	describe("valid IDs pass through unchanged", () => {

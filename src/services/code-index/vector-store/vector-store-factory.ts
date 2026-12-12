@@ -1,4 +1,4 @@
-import { t } from "../../../i18n"
+import { t } from "@roo-code/providers/i18n"
 import { getDefaultModelId, getModelDimension } from "../../../shared/embeddingModels"
 import type { CodeIndexConfig } from "../interfaces/config"
 import type { IVectorStore } from "../interfaces"

@@ -15,15 +15,15 @@ vi.mock("vscode", () => ({
 	RelativePattern: vi.fn(),
 }))
 
-vi.mock("../../../utils/storage", () => ({
+vi.mock("@roo-code/providers/utils/storage", () => ({
 	getTaskDirectoryPath: vi.fn().mockResolvedValue("/storage/task-1"),
 }))
 
-vi.mock("../../../utils/fs", () => ({
+vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: vi.fn().mockResolvedValue(false),
 }))
 
-vi.mock("../../../utils/safeWriteJson", () => ({
+vi.mock("@roo-code/providers/utils/safeWriteJson", () => ({
 	safeWriteJson: vi.fn().mockResolvedValue(undefined),
 }))
 
@@ -50,7 +50,7 @@ describe("FileContextTracker.addFileToFileContextTracker", () => {
 	})
 
 	it("creates a new active entry with record_source set to the given source", async () => {
-		const { safeWriteJson } = await import("../../../utils/safeWriteJson")
+		const { safeWriteJson } = await import("@roo-code/providers/utils/safeWriteJson")
 		const mockWrite = vi.mocked(safeWriteJson)
 
 		await tracker.addFileToFileContextTracker("task-1", "/workspace/foo.ts", "read_tool")
@@ -65,7 +65,7 @@ describe("FileContextTracker.addFileToFileContextTracker", () => {
 	})
 
 	it("marks existing active entries as stale before adding the new entry", async () => {
-		const { fileExistsAtPath } = await import("../../../utils/fs")
+		const { fileExistsAtPath } = await import("@roo-code/providers/utils/fs")
 		const fs = await import("fs/promises")
 		vi.mocked(fileExistsAtPath).mockResolvedValue(true)
 		vi.mocked(fs.default.readFile).mockResolvedValue(
@@ -74,7 +74,7 @@ describe("FileContextTracker.addFileToFileContextTracker", () => {
 			}) as any,
 		)
 
-		const { safeWriteJson } = await import("../../../utils/safeWriteJson")
+		const { safeWriteJson } = await import("@roo-code/providers/utils/safeWriteJson")
 		const mockWrite = vi.mocked(safeWriteJson)
 
 		await tracker.addFileToFileContextTracker("task-1", "/workspace/foo.ts", "roo_edited")

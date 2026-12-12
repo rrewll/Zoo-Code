@@ -1,13 +1,13 @@
 import { TelemetryService } from "@roo-code/telemetry"
 import { TelemetryEventName } from "@roo-code/types"
-import { t } from "../../../../i18n"
+import { t } from "@roo-code/providers/i18n"
 import { clearAllMocks } from "../../../../test-utils/reset"
 import embeddings from "../../../../i18n/locales/en/embeddings.json"
 import { OpenAiEmbedder } from "../openai"
 import { EmbedderValidationManager } from "../embedder-validation-manager"
 
 vi.mock("../openai")
-vi.mock("../../../../i18n", () => ({ t: vi.fn() }))
+vi.mock("@roo-code/providers/i18n", () => ({ t: vi.fn() }))
 vi.mock("@roo-code/telemetry", () => ({
 	TelemetryService: { instance: { captureEvent: vi.fn() } },
 }))

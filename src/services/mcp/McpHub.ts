@@ -9,7 +9,7 @@ import {
 	type Disposable,
 	type FileWatcher,
 	type Progress,
-} from "../../host"
+} from "@roo-code/providers/host"
 import { Client } from "@modelcontextprotocol/sdk/client/index.js"
 import { StdioClientTransport, getDefaultEnvironment } from "@modelcontextprotocol/sdk/client/stdio.js"
 import { SSEClientTransport } from "@modelcontextprotocol/sdk/client/sse.js"
@@ -36,21 +36,21 @@ import type {
 	McpToolCallResponse,
 } from "@roo-code/types"
 
-import { t } from "../../i18n"
+import { t } from "@roo-code/providers/i18n"
 
 import type { McpHubHost } from "./McpHubHost"
 
 import { GlobalFileNames } from "../../shared/globalFileNames"
 import { UnauthorizedError } from "@modelcontextprotocol/sdk/client/auth.js"
 
-import { fileExistsAtPath } from "../../utils/fs"
+import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 import { TOKEN_EXPIRY_BUFFER_MS, OAUTH_FLOW_TIMEOUT_MS } from "./constants"
 import { SecretStorageService } from "./SecretStorageService"
 import { McpOAuthClientProvider } from "./McpOAuthClientProvider"
 import { arePathsEqual, getWorkspacePath } from "../../utils/path"
 import { injectVariables } from "../../utils/config"
-import { safeWriteJson } from "../../utils/safeWriteJson"
-import { sanitizeMcpName, toolNamesMatch } from "../../utils/mcp-name"
+import { safeWriteJson } from "@roo-code/providers/utils/safeWriteJson"
+import { sanitizeMcpName, toolNamesMatch } from "@roo-code/providers/utils/mcp-name"
 import { ToolRouter } from "../tools/ToolRouter"
 
 // Discriminated union for connection states

@@ -142,12 +142,12 @@ function singletonTelemetryModule() {
 
 vi.mock("@roo-code/telemetry", () => permissiveTelemetryModule())
 
-vi.mock("../utils/outputChannelLogger", () => ({
+vi.mock("@roo-code/providers/utils/outputChannelLogger", () => ({
 	createOutputChannelLogger: vi.fn().mockReturnValue(vi.fn()),
 	createDualLogger: vi.fn().mockReturnValue(vi.fn()),
 }))
 
-vi.mock("../shared/package", () => ({
+vi.mock("@roo-code/providers/shared/package", () => ({
 	Package: {
 		name: "test-extension",
 		outputChannel: "Test Output",
@@ -231,7 +231,7 @@ vi.mock("../activate", () => ({
 	}),
 }))
 
-vi.mock("../i18n", () => ({
+vi.mock("@roo-code/providers/i18n", () => ({
 	initializeI18n: vi.fn(),
 	t: vi.fn((key) => key),
 }))
@@ -266,7 +266,7 @@ vi.mock("../core/webview/ClineProvider", async () => {
 })
 
 // Mock modelCache to prevent network requests during module loading
-vi.mock("../api/providers/fetchers/modelCache", () => ({
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	flushModels: vi.fn(),
 	getModels: vi.fn().mockResolvedValue([]),
 	initializeModelCacheRefresh: vi.fn().mockResolvedValue(undefined),
@@ -886,7 +886,7 @@ describe("extension.ts", () => {
 			const vscode = await import("vscode")
 			setConfigScope(vscode, { globalValue: ["git"], deniedGlobalValue: ["docker"] })
 			rejectingCommandListKeys.add("deniedCommands")
-			const persistenceTrace = await import("../core/task-persistence/persistenceTrace")
+			const persistenceTrace = await import("@roo-code/providers/core/task-persistence/persistenceTrace")
 			// Pass-through spy: the real setter still performs the transition.
 			const setPersistenceTraceSink = vi.spyOn(persistenceTrace, "setPersistenceTraceSink")
 			const consoleLog = vi.spyOn(console, "log").mockImplementation(() => {})
@@ -1097,7 +1097,8 @@ describe("extension.ts", () => {
 		})
 
 		test("activation continues when model cache refresh initialization fails", async () => {
-			const { initializeModelCacheRefresh } = await import("../api/providers/fetchers/modelCache")
+			const { initializeModelCacheRefresh } =
+				await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			vi.mocked(initializeModelCacheRefresh).mockRejectedValueOnce(new Error("cache startup failed"))
 
 			const { activate } = await import("../extension")

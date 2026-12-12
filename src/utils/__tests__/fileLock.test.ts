@@ -1,5 +1,5 @@
 import * as lockfile from "proper-lockfile"
-import { acquireFileLock, LOCK_STALE_MS, withFileLock } from "../fileLock"
+import { acquireFileLock, LOCK_STALE_MS, withFileLock } from "@roo-code/providers/utils/fileLock"
 
 vi.mock("proper-lockfile", () => ({ lock: vi.fn() }))
 

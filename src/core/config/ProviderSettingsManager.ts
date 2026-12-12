@@ -1,4 +1,4 @@
-import { type HostStorage } from "../../host"
+import { type HostStorage } from "@roo-code/providers/host"
 import { z, ZodError } from "zod"
 import deepEqual from "fast-deep-equal"
 
@@ -18,9 +18,9 @@ import {
 import { TelemetryService } from "@roo-code/telemetry"
 
 import { Mode, modes } from "../../shared/modes"
-import { buildApiHandler } from "../../api"
-import { disposeApiHandler } from "../../api/dispose-api-handler"
-import { downgradeLegacyRooConfig } from "./routerRemoval"
+import { buildApiHandler } from "@roo-code/providers"
+import { disposeApiHandler } from "@roo-code/providers/api/dispose-api-handler"
+import { downgradeLegacyRooConfig } from "@roo-code/providers/core/config/routerRemoval"
 
 // Type-safe model migrations mapping
 type ModelMigrations = {
@@ -35,25 +35,8 @@ export interface SyncCloudProfilesResult {
 	activeProfileId: string
 }
 
-export const providerProfilesSchema = z.object({
-	currentApiConfigName: z.string(),
-	apiConfigs: z.record(z.string(), providerSettingsWithIdSchema),
-	modeApiConfigs: z.record(z.string(), z.string()).optional(),
-	cloudProfileIds: z.array(z.string()).optional(),
-	migrations: z
-		.object({
-			rateLimitSecondsMigrated: z.boolean().optional(),
-			openAiHeadersMigrated: z.boolean().optional(),
-			consecutiveMistakeLimitMigrated: z.boolean().optional(),
-			toolRepetitionLimitsMigrated: z.boolean().optional(),
-			todoListEnabledMigrated: z.boolean().optional(),
-			claudeCodeLegacySettingsMigrated: z.boolean().optional(),
-			routerProviderMigrated: z.boolean().optional(),
-		})
-		.optional(),
-})
-
-export type ProviderProfiles = z.infer<typeof providerProfilesSchema>
+import { providerProfilesSchema, type ProviderProfiles } from "./providerProfiles"
+export { providerProfilesSchema, type ProviderProfiles }
 
 export class ProviderSettingsManager {
 	private static readonly SCOPE_PREFIX = "roo_cline_config_"

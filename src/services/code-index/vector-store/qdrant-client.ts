@@ -5,7 +5,7 @@ import { v5 as uuidv5 } from "uuid"
 import { IVectorStore } from "../interfaces/vector-store"
 import { Payload, VectorStoreSearchResult } from "../interfaces"
 import { DEFAULT_MAX_SEARCH_RESULTS, DEFAULT_SEARCH_MIN_SCORE, QDRANT_CODE_BLOCK_NAMESPACE } from "../constants"
-import { t } from "../../../i18n"
+import { t } from "@roo-code/providers/i18n"
 
 /**
  * Qdrant implementation of the vector store interface

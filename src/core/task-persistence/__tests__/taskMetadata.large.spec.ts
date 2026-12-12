@@ -5,7 +5,9 @@ import { getApiMetrics } from "../../../shared/getApiMetrics"
 import { taskMetadata } from "../taskMetadata"
 
 vi.mock("get-folder-size", () => ({ default: { loose: vi.fn().mockResolvedValue(0) } }))
-vi.mock("../../../utils/storage", () => ({ getTaskDirectoryPath: vi.fn().mockResolvedValue("/metadata-test") }))
+vi.mock("@roo-code/providers/utils/storage", () => ({
+	getTaskDirectoryPath: vi.fn().mockResolvedValue("/metadata-test"),
+}))
 
 it("computes metrics without reading or joining command output bodies", async () => {
 	let bodyReads = 0

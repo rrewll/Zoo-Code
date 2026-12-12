@@ -2,9 +2,9 @@ import type { Anthropic } from "@anthropic-ai/sdk"
 
 import { moonshotDefaultModelId } from "@roo-code/types"
 
-import type { ApiHandlerOptions } from "../../../shared/api"
+import type { ApiHandlerOptions } from "@roo-code/providers/shared/api"
 
-import { MoonshotHandler } from "../moonshot"
+import { MoonshotHandler } from "@roo-code/providers/api/providers/moonshot"
 
 import { clearAllMocks } from "../../../test-utils/reset"
 

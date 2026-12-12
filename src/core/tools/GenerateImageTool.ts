@@ -10,14 +10,14 @@ import {
 } from "@roo-code/types"
 import { Task } from "../task/Task"
 import { formatResponse } from "../prompts/responses"
-import { fileExistsAtPath } from "../../utils/fs"
+import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 import { getReadablePath } from "../../utils/path"
 import { isPathOutsideWorkspace } from "../../utils/pathUtils"
 import { EXPERIMENT_IDS, experiments } from "../../shared/experiments"
-import { OpenRouterHandler } from "../../api/providers/openrouter"
+import { OpenRouterHandler } from "@roo-code/providers/api/providers/openrouter"
 import { BaseTool, ToolCallbacks } from "./BaseTool"
 import type { ToolUse } from "../../shared/tools"
-import { t } from "../../i18n"
+import { t } from "@roo-code/providers/i18n"
 
 export class GenerateImageTool extends BaseTool<"generate_image"> {
 	readonly name = "generate_image" as const

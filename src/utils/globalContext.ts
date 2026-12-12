@@ -1,5 +1,5 @@
-import { type HostStorage } from "../host"
-import { getSettingsDirectoryPath } from "./storage"
+import { type HostStorage } from "@roo-code/providers/host"
+import { getSettingsDirectoryPath } from "@roo-code/providers/utils/storage"
 
 export async function ensureSettingsDirectoryExists(context: HostStorage): Promise<string> {
 	// getSettingsDirectoryPath already handles the custom storage path setting

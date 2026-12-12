@@ -20,9 +20,9 @@ vi.mock("openai", () => {
 	}
 })
 
-import { LmStudioHandler } from "../lm-studio"
+import { LmStudioHandler } from "@roo-code/providers/api/providers/lm-studio"
 import { NativeToolCallParser } from "../../../core/assistant-message/NativeToolCallParser"
-import type { ApiHandlerOptions } from "../../../shared/api"
+import type { ApiHandlerOptions } from "@roo-code/providers/shared/api"
 
 describe("LmStudioHandler Native Tools", () => {
 	let handler: LmStudioHandler

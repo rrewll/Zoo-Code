@@ -1,4 +1,4 @@
-import { t } from "../../../i18n"
+import { t } from "@roo-code/providers/i18n"
 import { serializeError } from "serialize-error"
 
 /**

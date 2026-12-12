@@ -9,11 +9,11 @@ import {
 	getVscodeLlmModelInfo,
 } from "@roo-code/types"
 
-import type { ApiHandlerOptions } from "../../shared/api"
+import type { ApiHandlerOptions } from "@roo-code/providers/shared/api"
 import { SELECTOR_SEPARATOR, stringifyVsCodeLmModelSelector } from "../../shared/vsCodeSelectorUtils"
-import { normalizeToolSchema } from "../../utils/json-schema"
+import { normalizeToolSchema } from "@roo-code/providers/utils/json-schema"
 
-import { ApiStream, ApiStreamChunk } from "../transform/stream"
+import { ApiStream, ApiStreamChunk } from "@roo-code/providers/api/transform/stream"
 import {
 	convertToVsCodeLmMessages,
 	decodeToolNameSurrogates,
@@ -25,10 +25,18 @@ import {
 
 import { CONTEXT_WINDOW_EXCEEDED_STATUS } from "../../core/context/context-management/context-error-handling"
 
-import { BaseProvider } from "./base-provider"
+import { BaseProvider } from "@roo-code/providers/api/providers/base-provider"
 import { getVsCodeLmModelInfo } from "./vscode-lm-capabilities"
-import { createAbortError, hasUsableTimeout, toSdkTimeoutMs } from "./utils/abort-signal"
-import type { SingleCompletionHandler, ApiHandlerCreateMessageMetadata, CompletePromptOptions } from "../index"
+import {
+	createAbortError,
+	hasUsableTimeout,
+	toSdkTimeoutMs,
+} from "@roo-code/providers/api/providers/utils/abort-signal"
+import type {
+	SingleCompletionHandler,
+	ApiHandlerCreateMessageMetadata,
+	CompletePromptOptions,
+} from "@roo-code/providers"
 
 /**
  * Converts OpenAI-format tools to VSCode Language Model tools.

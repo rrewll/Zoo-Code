@@ -4,13 +4,13 @@ import { vi, describe, it, expect, beforeEach } from "vitest"
 
 import { providerIdentifiers } from "@roo-code/types"
 
-import { getModelEndpoints } from "../modelEndpointCache"
-import * as modelCache from "../modelCache"
-import * as openrouter from "../openrouter"
-import type { ApiHandler } from "../../../index"
+import { getModelEndpoints } from "@roo-code/providers/api/providers/fetchers/modelEndpointCache"
+import * as modelCache from "@roo-code/providers/api/providers/fetchers/modelCache"
+import * as openrouter from "@roo-code/providers/api/providers/fetchers/openrouter"
+import type { ApiHandler } from "@roo-code/providers"
 
-vi.mock("../modelCache")
-vi.mock("../openrouter")
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache")
+vi.mock("@roo-code/providers/api/providers/fetchers/openrouter")
 
 const handler = {
 	fetchModels: vi.fn(),

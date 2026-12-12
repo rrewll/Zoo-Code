@@ -2,7 +2,7 @@
 
 import axios from "axios"
 
-import { getRequestyModels } from "../requesty"
+import { getRequestyModels } from "@roo-code/providers/api/providers/fetchers/requesty"
 
 vi.mock("axios")
 const mockAxiosGet = vi.mocked(axios.get)

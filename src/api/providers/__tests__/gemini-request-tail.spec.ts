@@ -2,9 +2,9 @@ import type { Anthropic } from "@anthropic-ai/sdk"
 import type { Content } from "@google/genai"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
 
-import { GeminiHandler } from "../gemini"
-import { VertexHandler } from "../vertex"
-import { convertAnthropicMessageToGemini } from "../../transform/gemini-format"
+import { GeminiHandler } from "@roo-code/providers/api/providers/gemini"
+import { VertexHandler } from "@roo-code/providers/api/providers/vertex"
+import { convertAnthropicMessageToGemini } from "@roo-code/providers/api/transform/gemini-format"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 import { makeCreateMessageMetadata } from "../../../test-utils/api"
 

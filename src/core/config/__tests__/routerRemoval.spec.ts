@@ -1,6 +1,10 @@
 import { retiredProviderIdentifiers } from "@roo-code/types"
 
-import { downgradeLegacyRooConfig, isLegacyRooConfig, LEGACY_ROO_PROVIDER } from "../routerRemoval"
+import {
+	downgradeLegacyRooConfig,
+	isLegacyRooConfig,
+	LEGACY_ROO_PROVIDER,
+} from "@roo-code/providers/core/config/routerRemoval"
 
 describe("routerRemoval", () => {
 	it("uses the canonical retired Roo provider identifier without changing its persisted value", () => {

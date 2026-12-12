@@ -4,7 +4,7 @@ import type { ClineProvider } from "../ClineProvider"
 import type { MentionSegment } from "@roo-code/types"
 import type { WebviewMessage } from "../../../shared/WebviewMessage"
 
-vi.mock("../../../i18n", () => ({
+vi.mock("@roo-code/providers/i18n", () => ({
 	t: vi.fn((key: string) => key),
 	changeLanguage: vi.fn(),
 }))

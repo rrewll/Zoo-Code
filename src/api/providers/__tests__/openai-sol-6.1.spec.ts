@@ -2,11 +2,11 @@ vitest.mock("@roo-code/telemetry", () => ({
 	TelemetryService: { instance: { captureException: vitest.fn() } },
 }))
 
-import type { ApiHandlerOptions } from "../../../shared/api"
-import { openAiCodexOAuthManager } from "../../../integrations/openai-codex/oauth"
+import type { ApiHandlerOptions } from "@roo-code/providers/shared/api"
+import { openAiCodexOAuthManager } from "@roo-code/providers/integrations/openai-codex/oauth"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
-import { OpenAiNativeHandler } from "../openai-native"
-import { OpenAiCodexHandler } from "../openai-codex"
+import { OpenAiNativeHandler } from "@roo-code/providers/api/providers/openai-native"
+import { OpenAiCodexHandler } from "@roo-code/providers/api/providers/openai-codex"
 
 const reasoningCases: { options: ApiHandlerOptions; native: string; codex: string }[] = [
 	{ options: {}, native: "medium", codex: "low" },

@@ -1,8 +1,8 @@
 // npx vitest run src/api/providers/__tests__/bedrock-inference-profiles.spec.ts
 
 import { AWS_INFERENCE_PROFILE_MAPPING, getBedrockInferenceRegionPrefix } from "@roo-code/types"
-import { AwsBedrockHandler } from "../bedrock"
-import { ApiHandlerOptions } from "../../../shared/api"
+import { AwsBedrockHandler } from "@roo-code/providers/api/providers/bedrock"
+import { ApiHandlerOptions } from "@roo-code/providers/shared/api"
 
 // Mock AWS SDK
 vitest.mock("@aws-sdk/client-bedrock-runtime", () => {

@@ -10,7 +10,7 @@ import * as vscode from "vscode"
 
 import type { ModeConfig } from "@roo-code/types"
 
-import { fileExistsAtPath } from "../../../utils/fs"
+import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 import { getWorkspacePath, arePathsEqual } from "../../../utils/path"
 import { GlobalFileNames } from "../../../shared/globalFileNames"
 import { clearAllMocks } from "../../../test-utils/reset"
@@ -38,7 +38,7 @@ vi.mock("fs/promises", () => ({
 	rm: vi.fn(),
 }))
 
-vi.mock("../../../utils/fs")
+vi.mock("@roo-code/providers/utils/fs")
 vi.mock("../../../utils/path")
 
 describe("CustomModesManager", () => {

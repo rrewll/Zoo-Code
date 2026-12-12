@@ -19,7 +19,7 @@ vi.mock("../languageParser", () => ({
 }))
 
 // Mock fileExistsAtPath to return true for our test paths
-vi.mock("../../../utils/fs", () => ({
+vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: vi.fn().mockImplementation(function () {
 		return Promise.resolve(true)
 	}),

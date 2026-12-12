@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest"
 
-import type { CompletePromptOptions } from "../../index"
+import type { CompletePromptOptions } from "@roo-code/providers"
 
 describe("CompletePromptOptions", () => {
 	it("should allow abortSignal property", () => {

@@ -1,5 +1,5 @@
 import { commandListConfiguration, resolveWorkspaceWriteTarget } from "../../host/vscodeCommandLists"
-import { safeWriteJson } from "../../utils/safeWriteJson"
+import { safeWriteJson } from "@roo-code/providers/utils/safeWriteJson"
 import * as path from "path"
 import * as os from "os"
 import * as fs from "fs/promises"
@@ -47,7 +47,7 @@ import { isInvalidDisplayValue } from "../config/displaySettings"
 import { importRooTaskHistory } from "../task-persistence/importRooTaskHistory"
 
 import { ClineProvider } from "./ClineProvider"
-import { getBedrockCatalog } from "../../api/providers/fetchers/bedrock"
+import { getBedrockCatalog } from "@roo-code/providers/api/providers/fetchers/bedrock"
 import { findOriginalContent } from "./stripOriginalContent"
 import { handleCheckpointRestoreOperation } from "./checkpointRestoreHandler"
 import { assertRecordedCheckpoint } from "../checkpoints/recordedCheckpoint"
@@ -67,8 +67,8 @@ import {
 	handleOpenRuleFile,
 	handleOpenRulesDirectory,
 } from "./rulesMessageHandler"
-import { changeLanguage, t } from "../../i18n"
-import { Package } from "../../shared/package"
+import { changeLanguage, t } from "@roo-code/providers/i18n"
+import { Package } from "@roo-code/providers/shared/package"
 import {
 	type CommandListInspection,
 	type WorkspaceCommandListLayer,
@@ -82,12 +82,15 @@ import {
 	workspaceLayerValue,
 	globalShadowEntries,
 } from "../auto-approval/commandScope"
-import { type RouterName, toRouterName } from "../../shared/api"
+import { type RouterName, toRouterName } from "@roo-code/providers/shared/api"
 import { MessageEnhancer } from "./messageEnhancer"
 
 import { CodeIndexManagerRegistry } from "../../services/code-index/code-index-manager-registry"
 import { checkExistKey } from "../../shared/checkExistApiConfig"
-import { getRouterRemovalMessage, getRouterUnavailableSignInMessage } from "../config/routerRemoval"
+import {
+	getRouterRemovalMessage,
+	getRouterUnavailableSignInMessage,
+} from "@roo-code/providers/core/config/routerRemoval"
 import { experimentDefault } from "../../shared/experiments"
 import { Terminal } from "../../integrations/terminal/Terminal"
 import { TerminalRegistry } from "../../integrations/terminal/TerminalRegistry"
@@ -96,11 +99,11 @@ import { openImage, saveImage } from "../../integrations/misc/image-handler"
 import { selectImages } from "../../integrations/misc/process-images"
 import { getTheme } from "../../integrations/theme/getTheme"
 import { searchWorkspaceFiles } from "../../services/search/file-search"
-import { fileExistsAtPath } from "../../utils/fs"
+import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 import { playTts, setTtsEnabled, setTtsSpeed, stopTts } from "../../utils/tts"
 import { searchCommits } from "../../utils/git"
 import { withCommandListLock, exportSettings, importSettingsWithFeedback } from "../config/importExport"
-import { getOpenAiModels } from "../../api/providers/openai"
+import { getOpenAiModels } from "@roo-code/providers/api/providers/openai"
 import { getVsCodeLmModels } from "../../api/providers/vscode-lm"
 import { getGitHubCopilotViewState } from "../../services/language-models/copilotViewState"
 import {
@@ -116,13 +119,13 @@ import { RooIgnoreController } from "../ignore/RooIgnoreController"
 import { getWorkspacePath } from "../../utils/path"
 import { isPathOutsideWorkspace, decodeUntrustedPathToStable, isRealPathOutsideWorkspace } from "../../utils/pathUtils"
 import { Mode, defaultModeSlug } from "../../shared/modes"
-import { buildApiHandler, type ApiHandler } from "../../api"
-import { getModels, flushModels } from "../../api/providers/fetchers/modelCache"
-import { GetModelsOptions } from "../../shared/api"
+import { buildApiHandler, type ApiHandler } from "@roo-code/providers"
+import { getModels, flushModels } from "@roo-code/providers/api/providers/fetchers/modelCache"
+import { GetModelsOptions } from "@roo-code/providers/shared/api"
 import { generateSystemPrompt } from "./generateSystemPrompt"
 import { resolveDefaultSaveUri, saveLastExportPath } from "../../utils/export"
 import { getCommand } from "../../utils/commands"
-import { getLMStudioModels } from "../../api/providers/fetchers/lmstudio"
+import { getLMStudioModels } from "@roo-code/providers/api/providers/fetchers/lmstudio"
 
 const ALLOWED_VSCODE_SETTINGS = new Set(["terminal.integrated.inheritEnv"])
 
@@ -1779,7 +1782,7 @@ export const webviewMessageHandler = async (
 			candidates.push({ key: providerIdentifiers.friendli, options: { provider: providerIdentifiers.friendli } })
 
 			if (!providerFilter || providerFilter === providerIdentifiers.kimiCode) {
-				const { kimiCodeOAuthManager } = await import("../../integrations/kimi-code/oauth")
+				const { kimiCodeOAuthManager } = await import("@roo-code/providers/integrations/kimi-code/oauth")
 				const kimiCodeAuthMethod =
 					message?.values?.kimiCodeAuthMethod ?? apiConfiguration.kimiCodeAuthMethod ?? "oauth"
 				const kimiCodeApiKey =
@@ -3383,7 +3386,7 @@ export const webviewMessageHandler = async (
 		}
 		case "openAiCodexSignIn": {
 			try {
-				const { openAiCodexOAuthManager } = await import("../../integrations/openai-codex/oauth")
+				const { openAiCodexOAuthManager } = await import("@roo-code/providers/integrations/openai-codex/oauth")
 				const authUrl = openAiCodexOAuthManager.startAuthorizationFlow()
 
 				// Open the authorization URL in the browser
@@ -3410,7 +3413,7 @@ export const webviewMessageHandler = async (
 		}
 		case "openAiCodexSignOut": {
 			try {
-				const { openAiCodexOAuthManager } = await import("../../integrations/openai-codex/oauth")
+				const { openAiCodexOAuthManager } = await import("@roo-code/providers/integrations/openai-codex/oauth")
 				await openAiCodexOAuthManager.clearCredentials()
 				vscode.window.showInformationMessage("Signed out from OpenAI Codex")
 				await provider.postStateToWebview()
@@ -3422,7 +3425,7 @@ export const webviewMessageHandler = async (
 		}
 		case "kimiCodeSignIn": {
 			try {
-				const { kimiCodeOAuthManager } = await import("../../integrations/kimi-code/oauth")
+				const { kimiCodeOAuthManager } = await import("@roo-code/providers/integrations/kimi-code/oauth")
 				const device = await kimiCodeOAuthManager.startAuthorization()
 				await provider.postStateToWebview()
 				await vscode.env.openExternal(
@@ -3449,7 +3452,7 @@ export const webviewMessageHandler = async (
 		}
 		case "kimiCodeSignOut": {
 			try {
-				const { kimiCodeOAuthManager } = await import("../../integrations/kimi-code/oauth")
+				const { kimiCodeOAuthManager } = await import("@roo-code/providers/integrations/kimi-code/oauth")
 				await kimiCodeOAuthManager.clearCredentials()
 				vscode.window.showInformationMessage("Signed out from Kimi Code")
 				await provider.postStateToWebview()
@@ -3515,7 +3518,7 @@ export const webviewMessageHandler = async (
 		}
 		case "zooCodeSignOut": {
 			try {
-				const { disconnectZooCode } = await import("../../services/zoo-code-auth")
+				const { disconnectZooCode } = await import("@roo-code/providers/services/zoo-code-auth")
 				await disconnectZooCode()
 
 				// Clear zooSessionToken from ALL provider profiles with apiProvider === "zoo-gateway".
@@ -4450,7 +4453,7 @@ export const webviewMessageHandler = async (
 
 		case "requestOpenAiCodexRateLimits": {
 			try {
-				const { openAiCodexOAuthManager } = await import("../../integrations/openai-codex/oauth")
+				const { openAiCodexOAuthManager } = await import("@roo-code/providers/integrations/openai-codex/oauth")
 				const accessToken = await openAiCodexOAuthManager.getAccessToken()
 
 				if (!accessToken) {
@@ -4489,7 +4492,7 @@ export const webviewMessageHandler = async (
 			}
 
 			try {
-				const { getTaskDirectoryPath } = await import("../../utils/storage")
+				const { getTaskDirectoryPath } = await import("@roo-code/providers/utils/storage")
 				const globalStoragePath = provider.contextProxy.globalStorageUri.fsPath
 				const taskDirPath = await getTaskDirectoryPath(globalStoragePath, currentTask.taskId)
 

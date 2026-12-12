@@ -4,7 +4,7 @@ vi.mock("fs/promises", () => ({
 	readFile: vi.fn(),
 }))
 
-vi.mock("../../../utils/fs", () => ({
+vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: vi.fn().mockResolvedValue(true),
 }))
 

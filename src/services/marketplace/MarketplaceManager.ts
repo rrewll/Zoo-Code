@@ -9,7 +9,7 @@ import { TelemetryService } from "@roo-code/telemetry"
 
 import { GlobalFileNames } from "../../shared/globalFileNames"
 import { ensureSettingsDirectoryExists } from "../../utils/globalContext"
-import { t } from "../../i18n"
+import { t } from "@roo-code/providers/i18n"
 import type { CustomModesManager } from "../../core/config/CustomModesManager"
 
 import { ConfigLoader } from "./ConfigLoader"

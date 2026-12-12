@@ -5,7 +5,7 @@ import { API } from "../api"
 import { ClineProvider } from "../../core/webview/ClineProvider"
 import { readTaskMessages, TaskMessagesReadError } from "../../core/task-persistence/taskMessages"
 import { makeClineProviderFactory } from "../../test-utils/provider"
-import { setPersistenceTraceSink } from "../../core/task-persistence/persistenceTrace"
+import { setPersistenceTraceSink } from "@roo-code/providers/core/task-persistence/persistenceTrace"
 
 vi.mock("vscode")
 vi.mock("../../core/webview/ClineProvider")

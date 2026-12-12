@@ -9,7 +9,7 @@ import { TelemetryEventName } from "@roo-code/types"
 import { TelemetryService } from "@roo-code/telemetry"
 import { customToolRegistry } from "@roo-code/core"
 
-import { t } from "../../i18n"
+import { t } from "@roo-code/providers/i18n"
 
 import { defaultModeSlug, getModeBySlug } from "../../shared/modes"
 import type { AutoApprovalContext, ToolResponse, ToolUse, McpToolUse } from "../../shared/tools"
@@ -46,7 +46,7 @@ import { buildToolRequirements, type RequestPolicySnapshot } from "../prompts/to
 import { codebaseSearchTool } from "../tools/CodebaseSearchTool"
 
 import { formatResponse } from "../prompts/responses"
-import { sanitizeToolUseId } from "../../utils/tool-id"
+import { sanitizeToolUseId } from "@roo-code/providers/utils/tool-id"
 
 /**
  * Maps a raw, potentially model-controlled tool name to a safe analytics key.

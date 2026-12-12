@@ -7,15 +7,15 @@ import OpenAI from "openai"
 
 import { nanoGptDefaultModelId, providerIdentifiers } from "@roo-code/types"
 
-import { buildApiHandler } from "../../index"
+import { buildApiHandler } from "@roo-code/providers"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 import { clearAllMocks } from "../../../test-utils/reset"
 import { createReadFileTool } from "../../../core/prompts/tools/native-tools/read_file"
-import { NanoGptHandler } from "../nanogpt"
-import { getModels } from "../fetchers/modelCache"
+import { NanoGptHandler } from "@roo-code/providers/api/providers/nanogpt"
+import { getModels } from "@roo-code/providers/api/providers/fetchers/modelCache"
 
 vi.mock("openai")
-vi.mock("../fetchers/modelCache", () => ({
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModels: vi.fn().mockResolvedValue({
 		"model:thinking": {
 			maxTokens: 128000,

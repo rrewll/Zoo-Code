@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { normalizeToolSchema } from "../json-schema"
+import { normalizeToolSchema } from "@roo-code/providers/utils/json-schema"
 
 describe("normalizeToolSchema", () => {
 	it("should convert type array to anyOf for nullable string", () => {

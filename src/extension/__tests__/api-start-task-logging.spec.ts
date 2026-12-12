@@ -12,7 +12,7 @@ import {
 } from "@roo-code/types"
 
 import { API } from "../api"
-import { Package } from "../../shared/package"
+import { Package } from "@roo-code/providers/shared/package"
 import type { ClineProvider } from "../../core/webview/ClineProvider"
 import { makeClineProviderFactory } from "../../test-utils/provider"
 

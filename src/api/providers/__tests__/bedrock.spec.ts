@@ -18,7 +18,7 @@ vi.mock("@aws-sdk/credential-providers", () => {
 	return { fromIni: mockFromIni }
 })
 
-vi.mock("../../../utils/networkProxy", () => ({
+vi.mock("@roo-code/providers/utils/networkProxy", () => ({
 	getSystemProxyUrl: vi.fn().mockReturnValue(undefined),
 }))
 
@@ -52,7 +52,7 @@ vi.mock("@aws-sdk/client-bedrock-runtime", () => {
 	}
 })
 
-import { AwsBedrockHandler } from "../bedrock"
+import { AwsBedrockHandler } from "@roo-code/providers/api/providers/bedrock"
 import { ConverseStreamCommand, BedrockRuntimeClient, ConverseCommand } from "@aws-sdk/client-bedrock-runtime"
 import {
 	BEDROCK_1M_CONTEXT_MODEL_IDS,
@@ -69,7 +69,7 @@ import {
 } from "@roo-code/types"
 
 import type { Anthropic } from "@anthropic-ai/sdk"
-import { getSystemProxyUrl } from "../../../utils/networkProxy"
+import { getSystemProxyUrl } from "@roo-code/providers/utils/networkProxy"
 import { NodeHttpHandler } from "@smithy/node-http-handler"
 import { HttpProxyAgent } from "http-proxy-agent"
 import { HttpsProxyAgent } from "https-proxy-agent"
@@ -77,9 +77,9 @@ import { HttpsProxyAgent } from "https-proxy-agent"
 import { makeCreateMessageMetadata } from "../../../test-utils/api"
 import { clearAllMocks } from "../../../test-utils/reset"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
-import type { ApiStreamChunk } from "../../transform/stream"
-import { REASONING_ONLY_PLACEHOLDER } from "../../transform/bedrock-converse-format"
-import { OutputTokenLimitError } from "../utils/output-token-limit-error"
+import type { ApiStreamChunk } from "@roo-code/providers/api/transform/stream"
+import { REASONING_ONLY_PLACEHOLDER } from "@roo-code/providers/api/transform/bedrock-converse-format"
+import { OutputTokenLimitError } from "@roo-code/providers/api/providers/utils/output-token-limit-error"
 
 // Get access to the mocked functions
 const mockConverseStreamCommand = vi.mocked(ConverseStreamCommand)

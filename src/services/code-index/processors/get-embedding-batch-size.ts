@@ -1,5 +1,5 @@
-import { getHost } from "../../../host"
-import { Package } from "../../../shared/package"
+import { getHost } from "@roo-code/providers/host"
+import { Package } from "@roo-code/providers/shared/package"
 import { BATCH_SEGMENT_THRESHOLD } from "../constants"
 
 export function getEmbeddingBatchSize(): number {

@@ -1,6 +1,6 @@
 import type { ToolName } from "@roo-code/types"
 import { NativeToolCallParser } from "../../core/assistant-message/NativeToolCallParser"
-import { normalizeMcpToolName, parseMcpToolName } from "../mcp-name"
+import { normalizeMcpToolName, parseMcpToolName } from "@roo-code/providers/utils/mcp-name"
 
 describe("truncated MCP alias acceptance invariant", () => {
 	it.each(["s", "_s", "my-server", "my_server"])(

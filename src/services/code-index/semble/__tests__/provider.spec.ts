@@ -40,7 +40,7 @@ vi.mock("vscode", () => ({
 
 // Mock i18n — semble provider state messages are internationalized via t().
 // Return the English strings so existing message-content assertions stay stable.
-vi.mock("../../../../i18n", () => ({
+vi.mock("@roo-code/providers/i18n", () => ({
 	t: (key: string, params?: any) => {
 		switch (key) {
 			case "embeddings:semble.downloadingBinary":

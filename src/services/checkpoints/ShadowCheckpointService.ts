@@ -6,12 +6,12 @@ import EventEmitter from "events"
 
 import { simpleGit, SimpleGit, SimpleGitOptions } from "simple-git"
 import pWaitFor from "p-wait-for"
-import { getHost } from "../../host"
+import { getHost } from "@roo-code/providers/host"
 
-import { fileExistsAtPath } from "../../utils/fs"
+import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 import { arePathsEqual } from "../../utils/path"
 import { executeRipgrep } from "../../services/search/file-search"
-import { t } from "../../i18n"
+import { t } from "@roo-code/providers/i18n"
 
 import { CheckpointDiff, CheckpointResult, CheckpointEventMap } from "./types"
 import { getExcludePatterns } from "./excludes"

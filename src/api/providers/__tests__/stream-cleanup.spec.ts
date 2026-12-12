@@ -1,6 +1,6 @@
 // npx vitest run src/api/providers/__tests__/stream-cleanup.spec.ts
 
-import { withFinallyCleanup } from "../stream-cleanup"
+import { withFinallyCleanup } from "@roo-code/providers/api/providers/stream-cleanup"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 
 describe("withFinallyCleanup", () => {

@@ -1,5 +1,5 @@
 import pWaitFor from "p-wait-for"
-import { getHost } from "../../host"
+import { getHost } from "@roo-code/providers/host"
 
 import type { ClineApiReqInfo } from "@roo-code/types"
 import { TelemetryService } from "@roo-code/telemetry"
@@ -8,7 +8,7 @@ import { Task } from "../task/Task"
 
 import { getWorkspacePath } from "../../utils/path"
 import { checkGitInstalled } from "../../utils/git"
-import { t } from "../../i18n"
+import { t } from "@roo-code/providers/i18n"
 
 import { getApiMetrics } from "../../shared/getApiMetrics"
 

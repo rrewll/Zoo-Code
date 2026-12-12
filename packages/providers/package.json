@@ -1,0 +1,59 @@
+{
+	"name": "@roo-code/providers",
+	"private": true,
+	"version": "0.0.1",
+	"type": "module",
+	"exports": {
+		".": "./api/index.ts",
+		"./api": "./api/index.ts",
+		"./api/providers": "./api/providers/index.ts",
+		"./host": "./host/index.ts",
+		"./i18n": "./i18n/index.ts",
+		"./utils/logging": "./utils/logging/index.ts",
+		"./*": "./*.ts"
+	},
+	"scripts": {
+		"check-types": "tsc --noEmit",
+		"lint": "eslint . --ext=ts --max-warnings=0"
+	},
+	"dependencies": {
+		"@anthropic-ai/sdk": "^0.137.0",
+		"@anthropic-ai/vertex-sdk": "0.22.0",
+		"@aws-sdk/client-bedrock": "^3.1162.0",
+		"@aws-sdk/client-bedrock-runtime": "^3.922.0",
+		"@aws-sdk/credential-providers": "^3.922.0",
+		"@google/genai": "^1.29.1",
+		"@lmstudio/sdk": "^1.1.1",
+		"@mistralai/mistralai": "^1.9.18",
+		"@roo-code/core": "workspace:^",
+		"@roo-code/host": "workspace:^",
+		"@roo-code/telemetry": "workspace:^",
+		"@roo-code/types": "workspace:^",
+		"@smithy/node-http-handler": "^4.0.0",
+		"ai": "7.0.179",
+		"ai-sdk-provider-poe": "2.0.18",
+		"axios": "^1.18.1",
+		"global-agent": "^3.0.0",
+		"google-auth-library": "^10.2.0",
+		"http-proxy-agent": "^7.0.0",
+		"https-proxy-agent": "^7.0.0",
+		"i18next": "^25.0.0",
+		"json-stream-stringify": "^3.1.7",
+		"node-cache": "^5.1.2",
+		"ollama": "^0.6.0",
+		"openai": "^5.12.2",
+		"proper-lockfile": "catalog:",
+		"sanitize-filename": "^1.6.4",
+		"tiktoken": "^1.0.21",
+		"undici": "^6.21.3",
+		"uuid": "^11.1.0",
+		"workerpool": "^9.2.0",
+		"zod": "4.6.7"
+	},
+	"devDependencies": {
+		"@roo-code/config-eslint": "workspace:^",
+		"@types/node": "catalog:",
+		"@types/node-cache": "4.2.5",
+		"@types/proper-lockfile": "catalog:"
+	}
+}

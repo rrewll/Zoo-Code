@@ -1,7 +1,7 @@
 import * as vscode from "vscode"
 
-import { Package } from "../../shared/package"
-import { getStorageBasePath } from "../../utils/storage"
+import { Package } from "@roo-code/providers/shared/package"
+import { getStorageBasePath } from "@roo-code/providers/utils/storage"
 import { buildDiagnosticsReport } from "./report"
 import type { DiagnosticsProviderSource } from "./types"
 

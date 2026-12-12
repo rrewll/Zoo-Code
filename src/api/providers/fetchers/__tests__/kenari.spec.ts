@@ -4,7 +4,7 @@ import axios from "axios"
 
 import { kenariDefaultModelInfo } from "@roo-code/types"
 
-import { getKenariModels, parseKenariModel } from "../kenari"
+import { getKenariModels, parseKenariModel } from "@roo-code/providers/api/providers/fetchers/kenari"
 
 vitest.mock("axios")
 const mockedAxios = axios as any

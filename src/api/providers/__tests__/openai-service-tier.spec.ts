@@ -1,4 +1,4 @@
-import { OpenAiNativeHandler } from "../openai-native"
+import { OpenAiNativeHandler } from "@roo-code/providers/api/providers/openai-native"
 import { clearAllMocks } from "../../../test-utils/reset"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 

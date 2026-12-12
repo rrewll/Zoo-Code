@@ -14,8 +14,8 @@ import debounce from "lodash.debounce"
 import delay from "delay"
 import pWaitFor from "p-wait-for"
 import { serializeError } from "serialize-error"
-import { Package } from "../../shared/package"
-import { getHost } from "../../host"
+import { Package } from "@roo-code/providers/shared/package"
+import { getHost } from "@roo-code/providers/host"
 
 import {
 	type TaskLike,
@@ -62,22 +62,22 @@ import {
 import { TelemetryService } from "@roo-code/telemetry"
 
 // api
-import { ApiHandler, ApiHandlerCreateMessageMetadata, buildApiHandler } from "../../api"
-import { disposeApiHandler } from "../../api/dispose-api-handler"
-import { ApiStream, GroundingSource } from "../../api/transform/stream"
-import { maybeRemoveImageBlocks } from "../../api/transform/image-cleaning"
-import { OutputTokenLimitError } from "../../api/providers/utils/output-token-limit-error"
+import { ApiHandler, ApiHandlerCreateMessageMetadata, buildApiHandler } from "@roo-code/providers"
+import { disposeApiHandler } from "@roo-code/providers/api/dispose-api-handler"
+import { ApiStream, GroundingSource } from "@roo-code/providers/api/transform/stream"
+import { maybeRemoveImageBlocks } from "@roo-code/providers/api/transform/image-cleaning"
+import { OutputTokenLimitError } from "@roo-code/providers/api/providers/utils/output-token-limit-error"
 
 // shared
 import { findLast, findLastIndex } from "../../shared/array"
 import { combineApiRequests } from "../../shared/combineApiRequests"
 import { combineCommandSequences } from "../../shared/combineCommandSequences"
-import { t } from "../../i18n"
+import { t } from "@roo-code/providers/i18n"
 import { getApiMetrics, hasTokenUsageChanged, hasToolUsageChanged } from "../../shared/getApiMetrics"
 import { ClineAskResponse } from "../../shared/WebviewMessage"
 import { defaultModeSlug, getModeBySlug } from "../../shared/modes"
 import { DiffStrategy, type AutoApprovalContext, type ToolUse } from "../../shared/tools"
-import { getModelMaxOutputTokens } from "../../shared/api"
+import { getModelMaxOutputTokens } from "@roo-code/providers/shared/api"
 
 // services
 import { McpHub } from "../../services/mcp/McpHub"
@@ -90,10 +90,10 @@ import { getTerminalFactory } from "../../host/terminals"
 import { OutputInterceptor } from "../../integrations/terminal/OutputInterceptor"
 
 // utils
-import { calculateApiCostAnthropic, calculateApiCostOpenAI } from "../../shared/cost"
+import { calculateApiCostAnthropic, calculateApiCostOpenAI } from "@roo-code/providers/shared/cost"
 import { getWorkspacePath } from "../../utils/path"
-import { sanitizeToolUseId } from "../../utils/tool-id"
-import { getTaskDirectoryPath } from "../../utils/storage"
+import { sanitizeToolUseId } from "@roo-code/providers/utils/tool-id"
+import { getTaskDirectoryPath } from "@roo-code/providers/utils/storage"
 
 // prompts
 import { formatResponse } from "../prompts/responses"
@@ -148,8 +148,8 @@ import { validateAndFixToolResultIds } from "./validateToolResultIds"
 import { mergeConsecutiveApiMessages } from "./mergeConsecutiveApiMessages"
 import { prepareApiConversationMessage } from "./apiConversationHistory"
 import { waitForThoughtSignatureDrain } from "./thoughtSignatureDrain"
-import { detachOnAbort } from "../../api/providers/utils/abort-signal"
-import { getApiRequestTimeout } from "../../api/providers/utils/timeout-config"
+import { detachOnAbort } from "@roo-code/providers/api/providers/utils/abort-signal"
+import { getApiRequestTimeout } from "@roo-code/providers/api/providers/utils/timeout-config"
 import { shouldAddUserMessageToHistory } from "./messageCounting"
 import { type TaskExecutionContext } from "./providerHandoff"
 import { abort, abortReason, initialRunState, type Ask, type RunEvent, type RunState } from "./run-state/runState"

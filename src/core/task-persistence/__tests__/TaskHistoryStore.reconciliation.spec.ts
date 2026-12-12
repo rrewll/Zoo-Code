@@ -3,14 +3,14 @@
 import * as fs from "fs/promises"
 import * as path from "path"
 import * as os from "os"
-import * as recovery from "../../../utils/jsonFileRecovery"
+import * as recovery from "@roo-code/providers/utils/jsonFileRecovery"
 
 import type { HistoryItem } from "@roo-code/types"
 
 import { GlobalFileNames } from "../../../shared/globalFileNames"
 import { TaskHistoryStore, assertValidTransition } from "../TaskHistoryStore"
 
-vi.mock("../../../utils/storage", () => ({
+vi.mock("@roo-code/providers/utils/storage", () => ({
 	getStorageBasePath: vi.fn().mockImplementation((defaultPath: string) => defaultPath),
 }))
 
@@ -21,7 +21,7 @@ const writeJson = async (filePath: string, data: unknown): Promise<void> => {
 
 const safeWriteJsonMock = vi.hoisted(() => vi.fn())
 
-vi.mock("../../../utils/safeWriteJson", () => ({ safeWriteJson: safeWriteJsonMock }))
+vi.mock("@roo-code/providers/utils/safeWriteJson", () => ({ safeWriteJson: safeWriteJsonMock }))
 
 safeWriteJsonMock.mockImplementation(writeJson)
 

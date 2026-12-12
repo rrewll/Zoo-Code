@@ -3,7 +3,7 @@ import fs from "fs/promises"
 
 import type { MockedFunction } from "vitest"
 
-import { fileExistsAtPath } from "../../../utils/fs"
+import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 import { isPathOutsideWorkspace } from "../../../utils/pathUtils"
 import { getReadablePath } from "../../../utils/path"
 import { ToolUse, ToolResponse, AskApproval, HandleError, PushToolResult } from "../../../shared/tools"
@@ -34,7 +34,7 @@ vi.mock("delay", () => ({
 	default: vi.fn(),
 }))
 
-vi.mock("../../../utils/fs", () => ({
+vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: vi.fn().mockResolvedValue(true),
 }))
 

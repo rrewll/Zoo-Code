@@ -25,7 +25,7 @@ vi.mock("@aws-sdk/client-bedrock-runtime", () => {
 	}
 })
 
-import { AwsBedrockHandler } from "../bedrock"
+import { AwsBedrockHandler } from "@roo-code/providers/api/providers/bedrock"
 import { BedrockRuntimeClient } from "@aws-sdk/client-bedrock-runtime"
 
 import { clearAllMocks } from "../../../test-utils/reset"

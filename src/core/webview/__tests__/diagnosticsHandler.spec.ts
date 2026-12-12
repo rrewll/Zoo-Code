@@ -20,12 +20,12 @@ vi.mock("vscode", () => {
 })
 
 // Mock storage utilities
-vi.mock("../../../utils/storage", () => ({
+vi.mock("@roo-code/providers/utils/storage", () => ({
 	getTaskDirectoryPath: vi.fn(async () => "/mock/task-dir"),
 }))
 
 // Mock fs utilities
-vi.mock("../../../utils/fs", () => ({
+vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: vi.fn(),
 }))
 
@@ -46,7 +46,7 @@ vi.mock("fs/promises", () => {
 
 import * as vscode from "vscode"
 import * as fs from "fs/promises"
-import * as fsUtils from "../../../utils/fs"
+import * as fsUtils from "@roo-code/providers/utils/fs"
 import { generateErrorDiagnostics } from "../diagnosticsHandler"
 
 describe("generateErrorDiagnostics", () => {

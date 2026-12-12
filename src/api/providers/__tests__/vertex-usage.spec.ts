@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import { GoogleGenAI } from "@google/genai"
 
-import { VertexHandler } from "../vertex"
+import { VertexHandler } from "@roo-code/providers/api/providers/vertex"
 import { collectStream, sseResponse } from "../../../test-utils/stream"
 
 vi.mock("@roo-code/telemetry", () => ({

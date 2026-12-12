@@ -3,7 +3,7 @@
 import type { ClineProvider } from "../ClineProvider"
 import { webviewMessageHandler } from "../webviewMessageHandler"
 
-vi.mock("../../../api/providers/fetchers/modelCache")
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache")
 
 const KEY_INFO = { name: "key", monthly_limit: "100", monthly_spend: "5", org_balance: "95", config: {} }
 

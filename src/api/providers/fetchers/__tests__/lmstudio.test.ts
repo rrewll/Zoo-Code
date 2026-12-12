@@ -3,12 +3,17 @@ import { LMStudioClient, LLMInstanceInfo, LLMInfo } from "@lmstudio/sdk"
 
 import { ModelInfo, lMStudioDefaultModelInfo, providerIdentifiers } from "@roo-code/types"
 
-import { forceFullModelDetailsLoad, getLMStudioModels, hasLoadedFullDetails, parseLMStudioModel } from "../lmstudio"
-import type { ApiHandler } from "../../../index"
+import {
+	forceFullModelDetailsLoad,
+	getLMStudioModels,
+	hasLoadedFullDetails,
+	parseLMStudioModel,
+} from "@roo-code/providers/api/providers/fetchers/lmstudio"
+import type { ApiHandler } from "@roo-code/providers"
 
 const mockFlushModels = vi.hoisted(() => vi.fn())
 
-vi.mock("../modelCache", () => ({
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	flushModels: mockFlushModels,
 	getModels: vi.fn(),
 }))

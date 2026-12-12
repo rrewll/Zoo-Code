@@ -1,8 +1,8 @@
 import { describe, it, expect, beforeEach } from "vitest"
 import { createHash } from "crypto"
-import { OpenAiNativeHandler } from "../openai-native"
+import { OpenAiNativeHandler } from "@roo-code/providers/api/providers/openai-native"
 import { OpenAiServiceTier, openAiNativeModels, type ModelInfo } from "@roo-code/types"
-import type { ApiStreamUsageChunk } from "../../transform/stream"
+import type { ApiStreamUsageChunk } from "@roo-code/providers/api/transform/stream"
 
 describe("OpenAiNativeHandler - normalizeUsage", () => {
 	let handler: OpenAiNativeHandler

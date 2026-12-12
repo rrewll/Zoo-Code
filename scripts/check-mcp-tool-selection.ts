@@ -3,7 +3,7 @@ import { setImmediate } from "node:timers/promises"
 import { DEFAULT_MCP_DYNAMIC_LOAD_SEARCH_TURNS } from "@roo-code/types"
 import { McpToolSelection } from "../src/core/task/mcpToolSelection"
 import type { ToolDoc } from "../src/services/tools/types"
-import { buildMcpToolName } from "../src/utils/mcp-name"
+import { buildMcpToolName } from "../packages/providers/utils/mcp-name"
 
 // Replays every bounded schedule against the production async selection class.
 // Ranking is a controlled oracle with one match per nonempty scope. Persistence

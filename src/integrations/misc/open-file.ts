@@ -2,7 +2,7 @@ import * as path from "path"
 import * as os from "os"
 import * as vscode from "vscode"
 import { arePathsEqual, getWorkspacePath } from "../../utils/path"
-import { t } from "../../i18n"
+import { t } from "@roo-code/providers/i18n"
 
 interface OpenFileOptions {
 	create?: boolean

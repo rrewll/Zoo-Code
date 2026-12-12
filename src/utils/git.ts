@@ -5,7 +5,7 @@ import { promisify } from "util"
 
 import type { GitRepositoryInfo, GitCommit } from "@roo-code/types"
 
-import { getHost } from "../host"
+import { getHost } from "@roo-code/providers/host"
 import { truncateOutput } from "../integrations/misc/extract-text"
 
 const execAsync = promisify(exec)

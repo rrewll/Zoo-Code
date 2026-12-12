@@ -1,6 +1,11 @@
 import type { ProviderSettings } from "@roo-code/types"
 
-import { buildApiHandler, disposeApiHandler, SingleCompletionHandler, type CompletePromptOptions } from "../api"
+import {
+	buildApiHandler,
+	disposeApiHandler,
+	SingleCompletionHandler,
+	type CompletePromptOptions,
+} from "@roo-code/providers"
 
 /**
  * Enhances a prompt using the configured API without creating a full Cline instance or task history.

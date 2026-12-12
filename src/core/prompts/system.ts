@@ -1,4 +1,4 @@
-import { type HostStorage, getHost } from "../../host"
+import { type HostStorage, getHost } from "@roo-code/providers/host"
 
 import {
 	type ModeConfig,

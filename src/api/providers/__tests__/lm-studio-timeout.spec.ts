@@ -1,14 +1,14 @@
 // npx vitest run api/providers/__tests__/lm-studio-timeout.spec.ts
 
-import { LmStudioHandler } from "../lm-studio"
-import { ApiHandlerOptions } from "../../../shared/api"
+import { LmStudioHandler } from "@roo-code/providers/api/providers/lm-studio"
+import { ApiHandlerOptions } from "@roo-code/providers/shared/api"
 
 // Mock the timeout config utility
-vitest.mock("../utils/timeout-config", () => ({
+vitest.mock("@roo-code/providers/api/providers/utils/timeout-config", () => ({
 	getApiRequestTimeout: vitest.fn(),
 }))
 
-import { getApiRequestTimeout } from "../utils/timeout-config"
+import { getApiRequestTimeout } from "@roo-code/providers/api/providers/utils/timeout-config"
 
 import { clearAllMocks } from "../../../test-utils/reset"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"

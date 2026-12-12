@@ -90,7 +90,7 @@ import { aggregateTaskCostsRecursive, type AggregatedCosts } from "./aggregateTa
 import { TelemetryService, hashDistinctId } from "@roo-code/telemetry"
 import { CloudService, getRooCodeApiUrl } from "@roo-code/cloud"
 
-import { Package } from "../../shared/package"
+import { Package } from "@roo-code/providers/shared/package"
 import { findLast } from "../../shared/array"
 import { supportPrompt } from "../../shared/support-prompt"
 import { generatedSegments, joinSegments } from "../../shared/mentionSegments"
@@ -110,7 +110,7 @@ import WorkspaceTracker from "../../integrations/workspace/WorkspaceTracker"
 
 import { McpHub } from "../../services/mcp/McpHub"
 import { McpServerManager } from "../../services/mcp/McpServerManager"
-import { getHost } from "../../host"
+import { getHost } from "@roo-code/providers/host"
 import type { AgentEvent } from "@roo-code/host"
 import type { TaskHost, TaskHostState } from "../task/TaskHost"
 import { deliverAgentEvent } from "./agentEventAdapter"
@@ -135,10 +135,10 @@ import { OrganizationAllowListViolationError } from "../../utils/errors"
 
 import { getPanel, setPanel } from "../../activate/registerCommands"
 
-import { t } from "../../i18n"
+import { t } from "@roo-code/providers/i18n"
 
-import { buildApiHandler } from "../../api"
-import { forceFullModelDetailsLoad, hasLoadedFullDetails } from "../../api/providers/fetchers/lmstudio"
+import { buildApiHandler } from "@roo-code/providers"
+import { forceFullModelDetailsLoad, hasLoadedFullDetails } from "@roo-code/providers/api/providers/fetchers/lmstudio"
 
 import { ContextProxy } from "../config/ContextProxy"
 import { withoutInvalidDisplaySettings } from "../config/displaySettings"
@@ -175,7 +175,7 @@ import { TaskTitleService } from "../task-title/TaskTitleService"
 import { getNonce } from "./getNonce"
 import { getUri } from "./getUri"
 import { omitOriginalContentFromExtensionMessage } from "./stripOriginalContent"
-import { REQUESTY_BASE_URL } from "../../shared/utils/requesty"
+import { REQUESTY_BASE_URL } from "@roo-code/providers/shared/utils/requesty"
 import { validateAndFixToolResultIds } from "../task/validateToolResultIds"
 import { PendingEditOperationStore, type PendingEditOperationInput } from "./PendingEditOperationStore"
 
@@ -1461,7 +1461,7 @@ export class ClineProvider
 	 * Called once per webview init; handleZooCodeCallback is idempotent so repeated calls are safe.
 	 */
 	private async ensureZooGatewayProfileSeeded(): Promise<void> {
-		const { getCachedZooCodeToken, getZooCodeBaseUrl } = await import("../../services/zoo-code-auth")
+		const { getCachedZooCodeToken, getZooCodeBaseUrl } = await import("@roo-code/providers/services/zoo-code-auth")
 		const token = getCachedZooCodeToken()
 		if (!token) return
 		const expectedGatewayBaseUrl = `${getZooCodeBaseUrl()}/api/gateway/v1`
@@ -2654,7 +2654,7 @@ export class ClineProvider
 	}
 
 	async ensureSettingsDirectoryExists(): Promise<string> {
-		const { getSettingsDirectoryPath } = await import("../../utils/storage")
+		const { getSettingsDirectoryPath } = await import("@roo-code/providers/utils/storage")
 		const globalStoragePath = this.contextProxy.globalStorageUri.fsPath
 		return getSettingsDirectoryPath(globalStoragePath)
 	}
@@ -2716,7 +2716,7 @@ export class ClineProvider
 			// (staging, local dev) route completions to the correct backend instead of always
 			// hard-coding production. An already-set value in the profile is NOT preserved here —
 			// it must always align with the auth server the user just authenticated against.
-			const { getZooCodeBaseUrl } = await import("../../services/zoo-code-auth")
+			const { getZooCodeBaseUrl } = await import("@roo-code/providers/services/zoo-code-auth")
 			const derivedGatewayBaseUrl = `${getZooCodeBaseUrl()}/api/gateway/v1`
 
 			// Check if Zoo Gateway is the currently active profile by apiProvider identity,
@@ -2825,7 +2825,7 @@ export class ClineProvider
 			throw new Error("Task not found")
 		}
 
-		const { getTaskDirectoryPath } = await import("../../utils/storage")
+		const { getTaskDirectoryPath } = await import("@roo-code/providers/utils/storage")
 		const globalStoragePath = this.contextProxy.globalStorageUri.fsPath
 		const taskDirPath = await getTaskDirectoryPath(globalStoragePath, id)
 		const apiConversationHistoryFilePath = path.join(taskDirPath, GlobalFileNames.apiConversationHistory)
@@ -3037,7 +3037,7 @@ export class ClineProvider
 			// Delete associated shadow repositories or branches and task directories
 			const globalStorageDir = this.contextProxy.globalStorageUri.fsPath
 			const workspaceDir = this.cwd
-			const { getTaskDirectoryPath } = await import("../../utils/storage")
+			const { getTaskDirectoryPath } = await import("@roo-code/providers/utils/storage")
 			const globalStoragePath = this.contextProxy.globalStorageUri.fsPath
 
 			for (const taskId of allIdsToDelete) {
@@ -3357,7 +3357,7 @@ export class ClineProvider
 
 		try {
 			const { isZooCodeAuthenticated, getCachedZooCodeUserInfo, getZooCodeBaseUrl } =
-				await import("../../services/zoo-code-auth")
+				await import("@roo-code/providers/services/zoo-code-auth")
 			const userInfo = getCachedZooCodeUserInfo()
 			zooCodeState = {
 				zooCodeIsAuthenticated: await isZooCodeAuthenticated(),
@@ -3521,7 +3521,8 @@ export class ClineProvider
 			autoCloseZooOpenedNewFiles: autoCloseZooOpenedNewFiles ?? DEFAULT_AUTO_CLOSE_ZOO_OPENED_NEW_FILES,
 			openAiCodexIsAuthenticated: await (async () => {
 				try {
-					const { openAiCodexOAuthManager } = await import("../../integrations/openai-codex/oauth")
+					const { openAiCodexOAuthManager } =
+						await import("@roo-code/providers/integrations/openai-codex/oauth")
 					return await openAiCodexOAuthManager.isAuthenticated()
 				} catch {
 					return false
@@ -3529,7 +3530,7 @@ export class ClineProvider
 			})(),
 			kimiCodeIsAuthenticated: await (async () => {
 				try {
-					const { kimiCodeOAuthManager } = await import("../../integrations/kimi-code/oauth")
+					const { kimiCodeOAuthManager } = await import("@roo-code/providers/integrations/kimi-code/oauth")
 					return await kimiCodeOAuthManager.isAuthenticated()
 				} catch {
 					return false
@@ -3537,7 +3538,7 @@ export class ClineProvider
 			})(),
 			kimiCodeOAuthState: await (async () => {
 				try {
-					const { kimiCodeOAuthManager } = await import("../../integrations/kimi-code/oauth")
+					const { kimiCodeOAuthManager } = await import("@roo-code/providers/integrations/kimi-code/oauth")
 					return kimiCodeOAuthManager.getState()
 				} catch {
 					return undefined

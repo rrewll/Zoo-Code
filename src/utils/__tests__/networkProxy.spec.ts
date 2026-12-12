@@ -9,7 +9,7 @@ import {
 	isDebugMode,
 	getSystemProxyUrl,
 	createProxyRoutingRequestHandler,
-} from "../networkProxy"
+} from "@roo-code/providers/utils/networkProxy"
 
 // Mock global-agent
 vi.mock("global-agent", () => ({

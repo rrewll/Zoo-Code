@@ -26,7 +26,7 @@ vi.mock("../../task-persistence", async (importOriginal) => ({
 	saveTaskMessages: vi.fn(),
 }))
 
-vi.mock("../../../api/providers/fetchers/modelCache", () => ({
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModels: vi.fn(),
 	flushModels: vi.fn(),
 	getModelsFromCache: vi.fn().mockReturnValue(undefined),

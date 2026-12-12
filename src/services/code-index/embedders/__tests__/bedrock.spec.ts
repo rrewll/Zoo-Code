@@ -3,7 +3,7 @@ import { BedrockRuntimeClient, InvokeModelCommand } from "@aws-sdk/client-bedroc
 
 import { BedrockEmbedder } from "../bedrock"
 import { MAX_ITEM_TOKENS, INITIAL_RETRY_DELAY_MS } from "../../constants"
-import { createProxyRoutingRequestHandler } from "../../../../utils/networkProxy"
+import { createProxyRoutingRequestHandler } from "@roo-code/providers/utils/networkProxy"
 
 import { clearAllMocks } from "../../../../test-utils/reset"
 
@@ -27,7 +27,7 @@ vitest.mock("@aws-sdk/credential-providers", () => ({
 	fromIni: vitest.fn().mockReturnValue(Promise.resolve({})),
 }))
 
-vitest.mock("../../../../utils/networkProxy", () => ({
+vitest.mock("@roo-code/providers/utils/networkProxy", () => ({
 	createProxyRoutingRequestHandler: vitest.fn().mockReturnValue(undefined),
 }))
 
@@ -41,7 +41,7 @@ vitest.mock("@roo-code/telemetry", () => ({
 }))
 
 // Mock i18n
-vitest.mock("../../../../i18n", () => ({
+vitest.mock("@roo-code/providers/i18n", () => ({
 	t: (key: string, params?: Record<string, any>) => {
 		const translations: Record<string, string> = {
 			"embeddings:authenticationFailed":

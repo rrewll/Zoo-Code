@@ -2,7 +2,7 @@ import type { Anthropic } from "@anthropic-ai/sdk"
 import type OpenAI from "openai"
 import type { Mock } from "vitest"
 
-import type { ExtendedContentBlockParam } from "../api/transform/gemini-format"
+import type { ExtendedContentBlockParam } from "@roo-code/providers/api/transform/gemini-format"
 
 export const TEST_THOUGHT_SIGNATURE = "AY89a18ErUKBAfkTYnDbzq6mGnRG5QS8VFogncpDzYVXzC0i+aDwY5o/0123456789abcdef=="
 

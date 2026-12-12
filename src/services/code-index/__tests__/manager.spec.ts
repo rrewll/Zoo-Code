@@ -83,7 +83,7 @@ vi.mock("fs/promises", () => ({
 }))
 
 // Mock file utils for RooIgnoreController
-vi.mock("../../../utils/fs", () => ({
+vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: vi.fn().mockResolvedValue(false), // Simulate no .rooignore file
 }))
 

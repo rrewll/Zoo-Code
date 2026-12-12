@@ -98,7 +98,7 @@ import {
 	openGitHubAccountManagement,
 } from "../github-copilot"
 import { getVsCodeLmModelInfo } from "../vscode-lm-capabilities"
-import type { ApiHandlerOptions } from "../../../shared/api"
+import type { ApiHandlerOptions } from "@roo-code/providers/shared/api"
 import { clearAllMocks } from "../../../test-utils/reset"
 import { checkContextWindowExceededError } from "../../../core/context/context-management/context-error-handling"
 import { collectStream } from "../../../test-utils/stream"

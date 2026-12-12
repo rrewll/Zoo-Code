@@ -6,7 +6,7 @@ import type { ToolUse } from "../../../shared/tools"
 
 import { ToolRepetitionDetector } from "../ToolRepetitionDetector"
 
-vitest.mock("../../../i18n", () => ({
+vitest.mock("@roo-code/providers/i18n", () => ({
 	t: vitest.fn(function (key, options) {
 		// For toolRepetitionLimitReached key, return a message with the tool name.
 		if (key === "tools:toolRepetitionLimitReached" && options?.toolName) {

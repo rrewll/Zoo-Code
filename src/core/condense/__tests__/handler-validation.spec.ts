@@ -1,4 +1,4 @@
-import type { ApiHandler } from "../../../api"
+import type { ApiHandler } from "@roo-code/providers"
 import type { ApiMessage } from "../../task-persistence/apiMessages"
 import { summarizeConversation } from "../index"
 

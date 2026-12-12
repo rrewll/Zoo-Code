@@ -2,10 +2,10 @@ import * as childProcess from "child_process"
 import * as path from "path"
 import * as readline from "readline"
 
-import { getHost } from "../../host"
+import { getHost } from "@roo-code/providers/host"
 
 import { RooIgnoreController } from "../../core/ignore/RooIgnoreController"
-import { fileExistsAtPath } from "../../utils/fs"
+import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 /*
 This file provides functionality to perform regex searches on files using ripgrep.
 Inspired by: https://github.com/DiscreteTom/vscode-ripgrep-utils

@@ -5,20 +5,20 @@ import * as fs from "fs/promises"
 import * as os from "os"
 import * as path from "path"
 
-import { safeWriteJson } from "../safeWriteJson"
+import { safeWriteJson } from "@roo-code/providers/utils/safeWriteJson"
 import { readFileWithMissingRetry } from "../../core/task-persistence/readFileWithMissingRetry"
 import { TaskHistoryStore } from "../../core/task-persistence/TaskHistoryStore"
 import { readTaskMessages } from "../../core/task-persistence/taskMessages"
 import { readApiMessages } from "../../core/task-persistence/apiMessages"
 
-vi.mock("../storage", () => ({
+vi.mock("@roo-code/providers/utils/storage", () => ({
 	getStorageBasePath: (defaultPath: string) => defaultPath,
 	getTaskDirectoryPath: async (base: string, taskId: string) => path.join(base, "tasks", taskId),
 }))
 
 const requireFromTest = createRequire(import.meta.url)
 const esbuildPath = requireFromTest.resolve("esbuild")
-const safeWriteJsonEntryPath = fileURLToPath(new URL("../safeWriteJson.ts", import.meta.url))
+const safeWriteJsonEntryPath = fileURLToPath(new URL("@roo-code/providers/utils/safeWriteJson", import.meta.url))
 
 // The child performs a real safeWriteJson from this repository. The source is
 // bundled to CommonJS at child startup, so the bundle's require("fs/promises")

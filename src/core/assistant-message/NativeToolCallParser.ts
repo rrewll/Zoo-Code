@@ -15,8 +15,13 @@ import type {
 	ApiStreamToolCallStartChunk,
 	ApiStreamToolCallDeltaChunk,
 	ApiStreamToolCallEndChunk,
-} from "../../api/transform/stream"
-import { MCP_TOOL_PREFIX, MCP_TOOL_SEPARATOR, parseMcpToolName, normalizeMcpToolName } from "../../utils/mcp-name"
+} from "@roo-code/providers/api/transform/stream"
+import {
+	MCP_TOOL_PREFIX,
+	MCP_TOOL_SEPARATOR,
+	parseMcpToolName,
+	normalizeMcpToolName,
+} from "@roo-code/providers/utils/mcp-name"
 
 /**
  * Helper type to extract properly typed native arguments for a given tool.

@@ -2,7 +2,7 @@
 
 import { Anthropic } from "@anthropic-ai/sdk"
 
-import { convertToZAiFormat } from "../zai-format"
+import { convertToZAiFormat } from "@roo-code/providers/api/transform/zai-format"
 
 describe("convertToZAiFormat", () => {
 	it("should convert simple user text messages", () => {

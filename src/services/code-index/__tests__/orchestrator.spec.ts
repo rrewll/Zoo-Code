@@ -44,7 +44,7 @@ vi.mock("@roo-code/telemetry", () => ({
 }))
 
 // Mock i18n translator used in orchestrator messages
-vi.mock("../../../i18n", () => ({
+vi.mock("@roo-code/providers/i18n", () => ({
 	t: (key: string, params?: { errorMessage?: string }) => {
 		if (key === "embeddings:orchestrator.failedDuringInitialScan" && params?.errorMessage) {
 			return `Failed during initial scan: ${params.errorMessage}`

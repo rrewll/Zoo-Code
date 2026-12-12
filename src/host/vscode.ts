@@ -1,6 +1,6 @@
 import type * as vscode from "vscode"
 import { DIFF_VIEW_URI_SCHEME } from "./diffScheme"
-import { Package } from "../shared/package"
+import { Package } from "@roo-code/providers/shared/package"
 
 import type { FileWatcher, Host, WatchPattern, WorkspaceFolder } from "@roo-code/host"
 

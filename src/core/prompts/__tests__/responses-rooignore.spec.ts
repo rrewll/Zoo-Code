@@ -4,12 +4,12 @@ import type { Mock } from "vitest"
 
 import { formatResponse } from "../responses"
 import { RooIgnoreController, LOCK_TEXT_SYMBOL } from "../../ignore/RooIgnoreController"
-import { fileExistsAtPath } from "../../../utils/fs"
+import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 import * as fs from "fs/promises"
 import { toPosix } from "./utils"
 
 // Mock dependencies
-vi.mock("../../../utils/fs")
+vi.mock("@roo-code/providers/utils/fs")
 vi.mock("fs/promises")
 vi.mock("vscode", () => {
 	const mockDisposable = { dispose: vi.fn() }

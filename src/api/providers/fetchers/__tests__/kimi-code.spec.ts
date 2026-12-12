@@ -1,4 +1,8 @@
-import { getKimiCodeModels, kimiCodeModelSchema, mapKimiCodeModel } from "../kimi-code"
+import {
+	getKimiCodeModels,
+	kimiCodeModelSchema,
+	mapKimiCodeModel,
+} from "@roo-code/providers/api/providers/fetchers/kimi-code"
 
 describe("Kimi Code model discovery", () => {
 	beforeEach(() => vi.restoreAllMocks())

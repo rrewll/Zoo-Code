@@ -2,7 +2,7 @@
 
 import { describe, it, expect, vi, beforeEach } from "vitest"
 
-vi.mock("../../../api/providers/fetchers/modelCache")
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache")
 
 vi.mock("vscode", () => ({
 	window: {
@@ -16,7 +16,7 @@ vi.mock("vscode", () => ({
 	},
 }))
 
-vi.mock("../../../i18n", () => ({
+vi.mock("@roo-code/providers/i18n", () => ({
 	t: vi.fn((key: string) => key),
 }))
 
@@ -36,7 +36,7 @@ vi.mock("fs/promises", () => {
 	}
 })
 
-vi.mock("../../../utils/fs")
+vi.mock("@roo-code/providers/utils/fs")
 vi.mock("../../../utils/path")
 vi.mock("../../../utils/globalContext")
 

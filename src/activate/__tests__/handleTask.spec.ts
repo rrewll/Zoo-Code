@@ -3,7 +3,7 @@ import * as vscode from "vscode"
 import { handleNewTask } from "../handleTask"
 import { ClineProvider } from "../../core/webview/ClineProvider"
 import { WebviewFocusTracker } from "../../core/webview/WebviewFocusTracker"
-import { Package } from "../../shared/package"
+import { Package } from "@roo-code/providers/shared/package"
 
 vi.mock("vscode", () => ({
 	window: { showInputBox: vi.fn() },
@@ -17,7 +17,7 @@ vi.mock("../../core/webview/ClineProvider", () => ({
 		}
 	},
 }))
-vi.mock("../../i18n", () => ({ t: (key: string) => key }))
+vi.mock("@roo-code/providers/i18n", () => ({ t: (key: string) => key }))
 
 describe("handleNewTask", () => {
 	let provider: ClineProvider

@@ -1,9 +1,9 @@
-import { ApiMessage } from "../../core/task-persistence/apiMessages"
+import type { Anthropic } from "@anthropic-ai/sdk"
 
 import { ApiHandler } from "../index"
 
 /* Removes image blocks from messages if they are not supported by the Api Handler */
-export function maybeRemoveImageBlocks(messages: ApiMessage[], apiHandler: ApiHandler): ApiMessage[] {
+export function maybeRemoveImageBlocks<T extends Anthropic.MessageParam>(messages: T[], apiHandler: ApiHandler): T[] {
 	// Check model capability ONCE instead of for every message
 	const supportsImages = apiHandler.getModel().info.supportsImages
 

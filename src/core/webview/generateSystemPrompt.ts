@@ -2,12 +2,12 @@ import * as vscode from "vscode"
 import type { ModelInfo } from "@roo-code/types"
 import { WebviewMessage } from "../../shared/WebviewMessage"
 import { defaultModeSlug } from "../../shared/modes"
-import { buildApiHandler } from "../../api"
-import { disposeApiHandler } from "../../api/dispose-api-handler"
+import { buildApiHandler } from "@roo-code/providers"
+import { disposeApiHandler } from "@roo-code/providers/api/dispose-api-handler"
 
 import { SYSTEM_PROMPT } from "../prompts/system"
 import { MultiSearchReplaceDiffStrategy } from "../diff/strategies/multi-search-replace"
-import { Package } from "../../shared/package"
+import { Package } from "@roo-code/providers/shared/package"
 
 import { ClineProvider } from "./ClineProvider"
 

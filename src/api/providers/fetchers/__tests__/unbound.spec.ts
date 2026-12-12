@@ -2,7 +2,7 @@
 
 import axios from "axios"
 
-import { getUnboundModels } from "../unbound"
+import { getUnboundModels } from "@roo-code/providers/api/providers/fetchers/unbound"
 
 vi.mock("axios")
 const mockAxiosGet = vi.mocked(axios.get)

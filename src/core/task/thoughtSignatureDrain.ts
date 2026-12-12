@@ -1,4 +1,4 @@
-import { createTimeoutError, detachOnAbort } from "../../api/providers/utils/abort-signal"
+import { createTimeoutError, detachOnAbort } from "@roo-code/providers/api/providers/utils/abort-signal"
 
 /** A signature drain must complete or fail before the turn can enter history. */
 export async function waitForThoughtSignatureDrain(

@@ -45,7 +45,7 @@ vi.mock("os", async (importOriginal) => {
 	}
 })
 
-vi.mock("../fs", () => ({
+vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: vi.fn(),
 }))
 
@@ -77,7 +77,7 @@ import { autoImportSettings } from "../autoImportSettings"
 import * as vscode from "vscode"
 import fsPromises from "fs/promises"
 import type { Mock } from "vitest"
-import { fileExistsAtPath } from "../fs"
+import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 import { providerIdentifiers, retiredProviderIdentifiers } from "@roo-code/types/provider-identifiers"
 import { ProviderSettingsManager } from "../../core/config/ProviderSettingsManager"
 import { ContextProxy } from "../../core/config/ContextProxy"

@@ -4,7 +4,7 @@ import { Anthropic } from "@anthropic-ai/sdk"
 
 import { type ModelInfo, openAiModelInfoSaneDefaults } from "@roo-code/types"
 
-import { BaseOpenAiCompatibleProvider } from "../base-openai-compatible-provider"
+import { BaseOpenAiCompatibleProvider } from "@roo-code/providers/api/providers/base-openai-compatible-provider"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 import { clearAllMocks } from "../../../test-utils/reset"
 

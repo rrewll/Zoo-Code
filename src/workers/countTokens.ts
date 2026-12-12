@@ -2,9 +2,9 @@ import workerpool from "workerpool"
 
 import { Anthropic } from "@anthropic-ai/sdk"
 
-import { tiktoken } from "../utils/tiktoken"
+import { tiktoken } from "@roo-code/providers/utils/tiktoken"
 
-import { type CountTokensResult } from "./types"
+import { type CountTokensResult } from "@roo-code/providers/workers/types"
 
 async function countTokens(content: Anthropic.Messages.ContentBlockParam[]): Promise<CountTokensResult> {
 	try {

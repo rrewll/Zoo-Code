@@ -2,9 +2,9 @@ import type { ClineAskUseMcpServer, McpExecutionStatus, McpResourceLink } from "
 
 import { Task } from "../task/Task"
 import { formatResponse } from "../prompts/responses"
-import { t } from "../../i18n"
+import { t } from "@roo-code/providers/i18n"
 import type { ToolUse } from "../../shared/tools"
-import { toolNamesMatch } from "../../utils/mcp-name"
+import { toolNamesMatch } from "@roo-code/providers/utils/mcp-name"
 
 import { BaseTool, ToolCallbacks } from "./BaseTool"
 import { ensureMcpServerAllowed } from "./mcpServerRestriction"

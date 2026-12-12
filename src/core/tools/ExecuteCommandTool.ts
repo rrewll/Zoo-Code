@@ -2,7 +2,7 @@ import { markToolRejected } from "../task/toolExecutionContext"
 import fs from "fs/promises"
 import { constants as fsConstants } from "fs"
 import * as path from "path"
-import { getHost } from "../../host"
+import { getHost } from "@roo-code/providers/host"
 
 import delay from "delay"
 
@@ -27,9 +27,9 @@ import {
 } from "../../integrations/terminal/types"
 import { getTerminalFactory } from "../../host/terminals"
 import { OutputInterceptor } from "../../integrations/terminal/OutputInterceptor"
-import { Package } from "../../shared/package"
-import { t } from "../../i18n"
-import { getTaskDirectoryPath } from "../../utils/storage"
+import { Package } from "@roo-code/providers/shared/package"
+import { t } from "@roo-code/providers/i18n"
+import { getTaskDirectoryPath } from "@roo-code/providers/utils/storage"
 import { BaseTool, ToolCallbacks } from "./BaseTool"
 
 export { ShellIntegrationError } from "../../integrations/terminal/types"

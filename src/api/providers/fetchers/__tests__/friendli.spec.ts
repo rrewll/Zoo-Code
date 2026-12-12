@@ -4,7 +4,7 @@ import axios from "axios"
 
 import { openAiModelInfoSaneDefaults } from "@roo-code/types"
 
-import { getFriendliModels } from "../friendli"
+import { getFriendliModels } from "@roo-code/providers/api/providers/fetchers/friendli"
 
 vi.mock("axios")
 

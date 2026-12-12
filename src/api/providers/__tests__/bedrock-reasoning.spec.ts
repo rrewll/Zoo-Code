@@ -1,15 +1,15 @@
 // npx vitest api/providers/__tests__/bedrock-reasoning.test.ts
 
-import { AwsBedrockHandler } from "../bedrock"
+import { AwsBedrockHandler } from "@roo-code/providers/api/providers/bedrock"
 import { BedrockRuntimeClient, ConverseStreamCommand } from "@aws-sdk/client-bedrock-runtime"
-import { logger } from "../../../utils/logging"
+import { logger } from "@roo-code/providers/utils/logging"
 
 import { clearAllMocks } from "../../../test-utils/reset"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
 
 // Mock the AWS SDK
 vi.mock("@aws-sdk/client-bedrock-runtime")
-vi.mock("../../../utils/logging")
+vi.mock("@roo-code/providers/utils/logging")
 
 // Store the command payload for verification
 let capturedPayload: any = null

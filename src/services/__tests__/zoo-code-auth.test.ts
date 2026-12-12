@@ -13,7 +13,7 @@ import {
 	setZooCodeToken,
 	setZooCodeUserInfo,
 	verifyZooCodeToken,
-} from "../zoo-code-auth"
+} from "@roo-code/providers/services/zoo-code-auth"
 
 vi.mock("vscode", () => ({
 	workspace: {

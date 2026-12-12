@@ -1,6 +1,6 @@
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
 
-import { t } from "../../../i18n"
+import { t } from "@roo-code/providers/i18n"
 import type { CodeIndexConfig } from "../interfaces/config"
 import type { IEmbedder } from "../interfaces"
 import type { IEmbedderFactory } from "../interfaces/embedder-factory"

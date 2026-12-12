@@ -20,7 +20,7 @@ vitest.mock("@roo-code/telemetry", () => ({
 }))
 
 // Mock i18n
-vitest.mock("../../../../i18n", () => ({
+vitest.mock("@roo-code/providers/i18n", () => ({
 	t: (key: string, params?: Record<string, any>) => {
 		const translations: Record<string, string> = {
 			"embeddings:authenticationFailed":
@@ -39,7 +39,7 @@ vitest.mock("../../../../i18n", () => ({
 }))
 
 // Mock i18n/setup module used by the error handler
-vitest.mock("../../../../i18n/setup", () => ({
+vitest.mock("@roo-code/providers/i18n/setup", () => ({
 	default: {
 		t: (key: string) => {
 			const translations: Record<string, string> = {

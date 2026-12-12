@@ -1,7 +1,7 @@
 import type { Anthropic } from "@anthropic-ai/sdk"
 
-import type { ApiHandlerCreateMessageMetadata, CompletePromptOptions } from "../../index"
-import { FakeAIHandler } from "../fake-ai"
+import type { ApiHandlerCreateMessageMetadata, CompletePromptOptions } from "@roo-code/providers"
+import { FakeAIHandler } from "@roo-code/providers/api/providers/fake-ai"
 
 const modelInfo = {
 	contextWindow: 8192,

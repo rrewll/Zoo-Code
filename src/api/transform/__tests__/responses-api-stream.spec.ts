@@ -1,4 +1,7 @@
-import { processResponsesApiStream, createUsageNormalizer } from "../responses-api-stream"
+import {
+	processResponsesApiStream,
+	createUsageNormalizer,
+} from "@roo-code/providers/api/transform/responses-api-stream"
 
 import { asyncStreamFrom as mockStream, collectStream as collectChunks } from "../../../test-utils/stream"
 

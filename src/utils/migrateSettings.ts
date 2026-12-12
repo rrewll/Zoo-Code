@@ -1,9 +1,9 @@
 import * as vscode from "vscode"
 import * as path from "path"
 import * as fs from "fs/promises"
-import { fileExistsAtPath } from "./fs"
+import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 import { GlobalFileNames } from "../shared/globalFileNames"
-import { getSettingsDirectoryPath } from "./storage"
+import { getSettingsDirectoryPath } from "@roo-code/providers/utils/storage"
 import * as yaml from "yaml"
 
 const deprecatedCustomModesJSONFilename = "custom_modes.json"

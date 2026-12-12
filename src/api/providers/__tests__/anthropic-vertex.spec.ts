@@ -6,13 +6,13 @@ import { GoogleAuth } from "google-auth-library"
 
 import { VERTEX_1M_CONTEXT_MODEL_IDS } from "@roo-code/types"
 
-import { AnthropicVertexHandler } from "../anthropic-vertex"
-import { MAX_TIMEOUT_MS } from "../utils/abort-signal"
+import { AnthropicVertexHandler } from "@roo-code/providers/api/providers/anthropic-vertex"
+import { MAX_TIMEOUT_MS } from "@roo-code/providers/api/providers/utils/abort-signal"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 import { makeCreateMessageMetadata } from "../../../test-utils/api"
-import type { ApiStreamChunk } from "../../../api/transform/stream"
+import type { ApiStreamChunk } from "@roo-code/providers/api/transform/stream"
 
-vitest.mock("../utils/timeout-config", () => ({
+vitest.mock("@roo-code/providers/api/providers/utils/timeout-config", () => ({
 	getApiRequestTimeout: vitest.fn().mockReturnValue(300_000),
 }))
 

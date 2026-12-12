@@ -3,7 +3,7 @@ import path from "path"
 
 import type { DiffResult, ToolResponse } from "../../../shared/tools"
 import type { Task } from "../../task/Task"
-import { fileExistsAtPath } from "../../../utils/fs"
+import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 import { MultiSearchReplaceDiffStrategy } from "../../diff/strategies/multi-search-replace"
 import type { ToolCallbacks } from "../BaseTool"
 import { applyDiffTool } from "../ApplyDiffTool"
@@ -18,7 +18,7 @@ vi.mock("fs/promises", () => ({
 	},
 }))
 
-vi.mock("../../../utils/fs", () => ({
+vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: vi.fn().mockResolvedValue(true),
 }))
 

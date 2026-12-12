@@ -3,8 +3,8 @@ import * as os from "os"
 import * as fs from "fs/promises"
 import * as vscode from "vscode"
 
-import { getTaskDirectoryPath } from "../../utils/storage"
-import { fileExistsAtPath } from "../../utils/fs"
+import { getTaskDirectoryPath } from "@roo-code/providers/utils/storage"
+import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 
 export interface ErrorDiagnosticsValues {
 	timestamp?: string

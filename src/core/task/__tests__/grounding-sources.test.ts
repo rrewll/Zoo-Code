@@ -139,7 +139,7 @@ vi.mock("../../condense", () => ({
 }))
 
 // Mock storage utilities
-vi.mock("../../../utils/storage", () => ({
+vi.mock("@roo-code/providers/utils/storage", () => ({
 	getTaskDirectoryPath: vi
 		.fn()
 		.mockImplementation((globalStoragePath, taskId) => Promise.resolve(`${globalStoragePath}/tasks/${taskId}`)),
@@ -149,7 +149,7 @@ vi.mock("../../../utils/storage", () => ({
 }))
 
 // Mock fs utilities
-vi.mock("../../../utils/fs", () => ({
+vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: vi.fn().mockReturnValue(false),
 }))
 

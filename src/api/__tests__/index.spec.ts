@@ -22,8 +22,8 @@ const { inertClass } = vitest.hoisted(() => ({
 	},
 }))
 
-vitest.mock("../providers", async () => {
-	const providers = await vitest.importActual<Record<string, unknown>>("../providers")
+vitest.mock("@roo-code/providers/api/providers", async () => {
+	const providers = await vitest.importActual<Record<string, unknown>>("@roo-code/providers/api/providers")
 
 	return Object.fromEntries(Object.entries(providers).map(([name, actual]) => [name, inertClass(actual)]))
 })
@@ -38,8 +38,10 @@ vitest.mock("../providers/github-copilot", async (importOriginal) => {
 	return { GitHubCopilotHandler: inertClass(actual.GitHubCopilotHandler) }
 })
 
-vitest.mock("../providers/native-ollama", async () => {
-	const actual = await vitest.importActual<typeof import("../providers/native-ollama")>("../providers/native-ollama")
+vitest.mock("@roo-code/providers/api/providers/native-ollama", async () => {
+	const actual = await vitest.importActual<typeof import("@roo-code/providers/api/providers/native-ollama")>(
+		"@roo-code/providers/api/providers/native-ollama",
+	)
 
 	return { NativeOllamaHandler: inertClass(actual.NativeOllamaHandler) }
 })
@@ -53,9 +55,9 @@ import {
 	type ProviderNameWithRetired,
 } from "@roo-code/types"
 
-import type { RouterName } from "../../shared/api"
+import type { RouterName } from "@roo-code/providers/shared/api"
 
-import { buildApiHandler, disposeApiHandler, type ApiHandler } from "../index"
+import { buildApiHandler, disposeApiHandler, type ApiHandler } from "@roo-code/providers"
 import {
 	AnthropicHandler,
 	AnthropicVertexHandler,
@@ -90,13 +92,13 @@ import {
 	XAIHandler,
 	ZAiHandler,
 	ZooGatewayHandler,
-} from "../providers"
+} from "@roo-code/providers/api/providers"
 import { VsCodeLmHandler } from "../providers/vscode-lm"
 import { GitHubCopilotHandler } from "../providers/github-copilot"
 import { registerVscodeProviders } from "../../host/vscodeProviders"
 
 registerVscodeProviders()
-import { NativeOllamaHandler } from "../providers/native-ollama"
+import { NativeOllamaHandler } from "@roo-code/providers/api/providers/native-ollama"
 
 type HandlerConstructor = new (...args: never[]) => object
 

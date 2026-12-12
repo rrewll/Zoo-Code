@@ -1,5 +1,5 @@
 import * as path from "path"
-import { type HostStorage } from "../../../host"
+import { type HostStorage } from "@roo-code/providers/host"
 
 import { IndexingState } from "../interfaces/manager"
 import { VectorStoreSearchResult } from "../interfaces/vector-store"
@@ -9,7 +9,7 @@ import { downloadSemble, isSembleSupportedPlatform, SEMBLE_VERSION } from "./sem
 import { ISembleProvider, SembleConfig, SembleContentType, SembleSearchResult, SEMBLE_DEFAULTS } from "./types"
 import { TelemetryService } from "@roo-code/telemetry"
 import { TelemetryEventName } from "@roo-code/types"
-import { t } from "../../../i18n"
+import { t } from "@roo-code/providers/i18n"
 
 /**
  * Orchestrates code search via the semble CLI.

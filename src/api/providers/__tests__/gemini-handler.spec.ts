@@ -11,7 +11,7 @@ vi.mock("@roo-code/telemetry", () => ({
 	},
 }))
 
-import { GeminiHandler } from "../gemini"
+import { GeminiHandler } from "@roo-code/providers/api/providers/gemini"
 import { makeApiHandlerOptions } from "../../../test-utils/api"
 
 describe("GeminiHandler backend support", () => {

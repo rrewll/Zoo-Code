@@ -31,7 +31,7 @@ vi.mock("@aws-sdk/client-bedrock-runtime", () => ({
 	ConverseCommand: vi.fn(),
 }))
 
-import { AwsBedrockHandler } from "../bedrock"
+import { AwsBedrockHandler } from "@roo-code/providers/api/providers/bedrock"
 import { Anthropic } from "@anthropic-ai/sdk"
 import { collectStream } from "../../../test-utils/stream"
 import { clearAllMocks } from "../../../test-utils/reset"

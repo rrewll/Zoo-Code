@@ -1,4 +1,4 @@
-import { createTimeoutError, getRequestTimeoutMs } from "../request-timeout"
+import { createTimeoutError, getRequestTimeoutMs } from "@roo-code/providers/api/providers/utils/request-timeout"
 
 describe("getRequestTimeoutMs", () => {
 	it("forwards positive timeout values unchanged", () => {

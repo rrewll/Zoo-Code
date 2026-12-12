@@ -2,12 +2,15 @@ import * as path from "path"
 
 import type { ClineMessage } from "@roo-code/types"
 
-import { safeWriteJson, type SafeWriteJsonTraceStage } from "../../utils/safeWriteJson"
+import { safeWriteJson, type SafeWriteJsonTraceStage } from "@roo-code/providers/utils/safeWriteJson"
 import { GlobalFileNames } from "../../shared/globalFileNames"
-import { getTaskDirectoryPath } from "../../utils/storage"
+import { getTaskDirectoryPath } from "@roo-code/providers/utils/storage"
 import { ensureMessageIdentifiers, mergeClineMessageSnapshots } from "./mergeMessageSnapshots"
 import { formatErrorDetail, getErrorCode, readFileWithMissingRetry } from "./readFileWithMissingRetry"
-import { tracePersistenceEvent, type PersistenceTraceStage } from "./persistenceTrace"
+import {
+	tracePersistenceEvent,
+	type PersistenceTraceStage,
+} from "@roo-code/providers/core/task-persistence/persistenceTrace"
 
 const uiMessagesTraceStages: Record<SafeWriteJsonTraceStage, PersistenceTraceStage> = {
 	recover: "ui-messages-recovery",

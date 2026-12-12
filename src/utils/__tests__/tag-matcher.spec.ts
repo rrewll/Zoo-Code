@@ -1,6 +1,6 @@
 // npx vitest utils/__tests__/tag-matcher.spec.ts
 
-import { TagMatcher } from "../tag-matcher"
+import { TagMatcher } from "@roo-code/providers/utils/tag-matcher"
 
 describe("TagMatcher", () => {
 	describe("collect() chunk merging (line 52)", () => {

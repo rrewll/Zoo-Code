@@ -1,9 +1,13 @@
 import { ContentBlock, SystemContentBlock, BedrockRuntimeClient } from "@aws-sdk/client-bedrock-runtime"
 import { Anthropic } from "@anthropic-ai/sdk"
 
-import { MultiPointStrategy } from "../multi-point-strategy"
-import { CacheStrategyConfig, ModelInfo, CachePointPlacement } from "../types"
-import { AwsBedrockHandler } from "../../../providers/bedrock"
+import { MultiPointStrategy } from "@roo-code/providers/api/transform/cache-strategy/multi-point-strategy"
+import {
+	CacheStrategyConfig,
+	ModelInfo,
+	CachePointPlacement,
+} from "@roo-code/providers/api/transform/cache-strategy/types"
+import { AwsBedrockHandler } from "@roo-code/providers/api/providers/bedrock"
 
 // Common test utilities
 const defaultModelInfo: ModelInfo = {

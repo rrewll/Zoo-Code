@@ -2,7 +2,7 @@
 
 import { Anthropic } from "@anthropic-ai/sdk"
 
-import { mergeEnvironmentDetailsForMiniMax } from "../minimax-format"
+import { mergeEnvironmentDetailsForMiniMax } from "@roo-code/providers/api/transform/minimax-format"
 
 describe("mergeEnvironmentDetailsForMiniMax", () => {
 	it("should pass through simple text messages unchanged", () => {

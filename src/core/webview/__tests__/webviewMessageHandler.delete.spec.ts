@@ -10,7 +10,7 @@ vi.mock("../../task-persistence", async (importOriginal) => ({
 }))
 
 // Mock the i18n module
-vi.mock("../../../i18n", () => ({
+vi.mock("@roo-code/providers/i18n", () => ({
 	t: vi.fn((key: string) => key),
 	changeLanguage: vi.fn(),
 }))

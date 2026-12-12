@@ -3,7 +3,7 @@
 import * as vscode from "vscode"
 
 import { readCommandListScopes } from "../../core/auto-approval/commandScope"
-import { Package } from "../../shared/package"
+import { Package } from "@roo-code/providers/shared/package"
 import { makeUri, makeWorkspaceConfiguration } from "../../test-utils/vscode"
 import { seedCommandList } from "../seedAllowedCommands"
 

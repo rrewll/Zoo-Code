@@ -21,10 +21,10 @@ import {
 import { ProviderSettingsManager } from "../ProviderSettingsManager"
 import { ContextProxy } from "../ContextProxy"
 import { CustomModesManager } from "../CustomModesManager"
-import { Package } from "../../../shared/package"
+import { Package } from "@roo-code/providers/shared/package"
 import { flushMacrotasks } from "../../../test-utils/timers"
 import { makeWorkspaceConfiguration } from "../../../test-utils/vscode"
-import { safeWriteJson } from "../../../utils/safeWriteJson"
+import { safeWriteJson } from "@roo-code/providers/utils/safeWriteJson"
 
 import type { Mock } from "vitest"
 import { providerIdentifiers, retiredProviderIdentifiers } from "@roo-code/types/provider-identifiers"
@@ -88,10 +88,10 @@ vi.mock("os", () => ({
 	homedir: vi.fn(() => "/mock/home"),
 }))
 
-vi.mock("../../../utils/safeWriteJson")
+vi.mock("@roo-code/providers/utils/safeWriteJson")
 
 // Mock buildApiHandler to avoid issues with provider instantiation in tests
-vi.mock("../../../api", () => ({
+vi.mock("@roo-code/providers", () => ({
 	buildApiHandler: vi.fn().mockImplementation((config) => {
 		// Return different model info based on the provider and model
 		const getModelInfo = () => {

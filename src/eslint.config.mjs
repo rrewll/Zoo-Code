@@ -50,6 +50,7 @@ const sharedAllowedModules = [
 	"\\.\\./package\\.json$",
 	"@roo-code/types(/|$)",
 	"@roo-code/core/browser$",
+	"@roo-code/(providers|agent)/shared/",
 	"shell-quote$",
 ]
 const sharedDisallowedModuleRegex = `^(?!(${sharedAllowedModules.join("|")}))`

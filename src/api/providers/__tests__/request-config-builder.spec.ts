@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from "vitest"
 
 import { makeCreateMessageMetadata } from "../../../test-utils/api"
-import { RequestConfigBuilder } from "../config-builder/request-config-builder"
+import { RequestConfigBuilder } from "@roo-code/providers/api/providers/config-builder/request-config-builder"
 
 describe("RequestConfigBuilder", () => {
 	describe("constructor", () => {

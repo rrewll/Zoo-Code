@@ -1,6 +1,10 @@
 // npx vitest run api/transform/__tests__/sanitize-surrogates.spec.ts
 
-import { sanitizeIdentifierSurrogates, sanitizeSurrogates, sanitizeSurrogatesDeep } from "../sanitize-surrogates"
+import {
+	sanitizeIdentifierSurrogates,
+	sanitizeSurrogates,
+	sanitizeSurrogatesDeep,
+} from "@roo-code/providers/api/transform/sanitize-surrogates"
 
 describe("sanitizeSurrogates", () => {
 	it("leaves plain ASCII unchanged", () => {

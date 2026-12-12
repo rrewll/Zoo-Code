@@ -1,6 +1,6 @@
 // npx vitest run api/transform/__tests__/chat-usage-normalization.spec.ts
 
-import { normalizeChatUsage } from "../chat-usage-normalization"
+import { normalizeChatUsage } from "@roo-code/providers/api/transform/chat-usage-normalization"
 
 // Documented DeepSeek usage block, copied from the vendor's OpenAPI example.
 // https://api-docs.deepseek.com/api/create-chat-completion

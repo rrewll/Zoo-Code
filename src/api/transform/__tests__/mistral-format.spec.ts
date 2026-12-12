@@ -2,7 +2,7 @@
 
 import { Anthropic } from "@anthropic-ai/sdk"
 
-import { convertToMistralMessages, normalizeMistralToolCallId } from "../mistral-format"
+import { convertToMistralMessages, normalizeMistralToolCallId } from "@roo-code/providers/api/transform/mistral-format"
 
 describe("normalizeMistralToolCallId", () => {
 	it("should strip non-alphanumeric characters and truncate to 9 characters", () => {

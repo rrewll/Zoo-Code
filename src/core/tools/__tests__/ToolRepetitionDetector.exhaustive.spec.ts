@@ -23,7 +23,7 @@ import { normalizeToolRepetitionSoftLimit } from "@roo-code/types"
 import type { ToolUse } from "../../../shared/tools"
 import { ToolRepetitionDetector } from "../ToolRepetitionDetector"
 
-vitest.mock("../../../i18n", () => ({ t: (key: string) => key }))
+vitest.mock("@roo-code/providers/i18n", () => ({ t: (key: string) => key }))
 
 type Action = "allow" | "soft_block" | "hard_block"
 type Limits = [soft: number, hard: number]

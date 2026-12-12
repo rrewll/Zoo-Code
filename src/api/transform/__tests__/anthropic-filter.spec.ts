@@ -1,6 +1,9 @@
 import { Anthropic } from "@anthropic-ai/sdk"
 
-import { filterNonAnthropicBlocks, VALID_ANTHROPIC_BLOCK_TYPES } from "../anthropic-filter"
+import {
+	filterNonAnthropicBlocks,
+	VALID_ANTHROPIC_BLOCK_TYPES,
+} from "@roo-code/providers/api/transform/anthropic-filter"
 
 describe("anthropic-filter", () => {
 	describe("VALID_ANTHROPIC_BLOCK_TYPES", () => {

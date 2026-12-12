@@ -50,18 +50,18 @@ vi.mock("@mistralai/mistralai", () => {
 
 import type { Anthropic } from "@anthropic-ai/sdk"
 import type OpenAI from "openai"
-import { MistralHandler } from "../mistral"
-import type { ApiHandlerOptions } from "../../../shared/api"
-import type { ApiHandlerCreateMessageMetadata } from "../../index"
+import { MistralHandler } from "@roo-code/providers/api/providers/mistral"
+import type { ApiHandlerOptions } from "@roo-code/providers/shared/api"
+import type { ApiHandlerCreateMessageMetadata } from "@roo-code/providers"
 import type {
 	ApiStreamTextChunk,
 	ApiStreamReasoningChunk,
 	ApiStreamToolCallPartialChunk,
 	ApiStreamUsageChunk,
-} from "../../transform/stream"
+} from "@roo-code/providers/api/transform/stream"
 import { makeCreateMessageMetadata } from "../../../test-utils/api"
 import { mistralModels } from "@roo-code/types"
-import { calculateApiCostOpenAI } from "../../../shared/cost"
+import { calculateApiCostOpenAI } from "@roo-code/providers/shared/cost"
 import { flushMacrotasks } from "../../../test-utils/timers"
 import { withSettleGuard } from "../../../test-utils/settle-guard"
 

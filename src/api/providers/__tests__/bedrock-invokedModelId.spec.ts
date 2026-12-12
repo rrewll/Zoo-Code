@@ -1,10 +1,10 @@
 // npx vitest run src/api/providers/__tests__/bedrock-invokedModelId.spec.ts
 
-import { ApiHandlerOptions } from "../../../shared/api"
+import { ApiHandlerOptions } from "@roo-code/providers/shared/api"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 import { clearAllMocks } from "../../../test-utils/reset"
 
-import { AwsBedrockHandler, StreamEvent } from "../bedrock"
+import { AwsBedrockHandler, StreamEvent } from "@roo-code/providers/api/providers/bedrock"
 
 // Mock AWS SDK credential providers and Bedrock client
 vitest.mock("@aws-sdk/credential-providers", () => ({

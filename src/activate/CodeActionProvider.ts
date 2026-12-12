@@ -1,11 +1,11 @@
 import * as vscode from "vscode"
 
 import { CodeActionId } from "@roo-code/types"
-import { Package } from "../shared/package"
+import { Package } from "@roo-code/providers/shared/package"
 
 import { getCodeActionCommand } from "../utils/commands"
 import { EditorUtils } from "../integrations/editor/EditorUtils"
-import { t } from "../i18n"
+import { t } from "@roo-code/providers/i18n"
 
 export class CodeActionProvider implements vscode.CodeActionProvider {
 	public static readonly providedCodeActionKinds = [

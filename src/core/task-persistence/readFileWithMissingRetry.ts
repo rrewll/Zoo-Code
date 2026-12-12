@@ -1,8 +1,8 @@
-import { getErrorCode } from "../../utils/errorCode"
-export { getErrorCode } from "../../utils/errorCode"
+import { getErrorCode } from "@roo-code/providers/utils/errorCode"
+export { getErrorCode } from "@roo-code/providers/utils/errorCode"
 
 import * as fs from "fs/promises"
-import { recoverMissingJsonFile } from "../../utils/jsonFileRecovery"
+import { recoverMissingJsonFile } from "@roo-code/providers/utils/jsonFileRecovery"
 
 // safeWriteJson commits a replacement with a single atomic rename. Only the
 // Windows EPERM fallback replaces a file in two renames (target to backup,

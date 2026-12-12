@@ -139,7 +139,7 @@ vi.mock("../../condense", () => ({
 }))
 
 // Mock storage utilities
-vi.mock("../../../utils/storage", () => ({
+vi.mock("@roo-code/providers/utils/storage", () => ({
 	getTaskDirectoryPath: vi
 		.fn()
 		.mockImplementation((globalStoragePath, taskId) => Promise.resolve(`${globalStoragePath}/tasks/${taskId}`)),
@@ -149,13 +149,13 @@ vi.mock("../../../utils/storage", () => ({
 }))
 
 // Mock fs utilities
-vi.mock("../../../utils/fs", () => ({
+vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: vi.fn().mockReturnValue(false),
 }))
 
 // Import Task AFTER all vi.mock() calls - Vitest hoists mocks so this works
 import { Task } from "../Task"
-import { LiteLLMHandler } from "../../../api/providers/lite-llm"
+import { LiteLLMHandler } from "@roo-code/providers/api/providers/lite-llm"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
 import { withAgentEvents } from "../../../test-utils/agentEvents"
 

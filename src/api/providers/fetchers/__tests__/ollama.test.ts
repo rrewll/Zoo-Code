@@ -1,6 +1,11 @@
 import axios from "axios"
 
-import { getOllamaModels, isIpv4LoopbackHost, isSecureOllamaEndpoint, parseOllamaModel } from "../ollama"
+import {
+	getOllamaModels,
+	isIpv4LoopbackHost,
+	isSecureOllamaEndpoint,
+	parseOllamaModel,
+} from "@roo-code/providers/api/providers/fetchers/ollama"
 import ollamaModelsData from "./fixtures/ollama-model-details.json"
 
 // Mock axios

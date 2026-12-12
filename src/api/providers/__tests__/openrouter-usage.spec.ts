@@ -1,10 +1,12 @@
 import { readFileSync } from "node:fs"
 
-import { OpenRouterHandler } from "../openrouter"
+import { OpenRouterHandler } from "@roo-code/providers/api/providers/openrouter"
 import { collectStream, sseResponse } from "../../../test-utils/stream"
 
-vi.mock("../fetchers/modelCache", () => ({ getModels: vi.fn(async () => ({})) }))
-vi.mock("../fetchers/modelEndpointCache", () => ({ getModelEndpoints: vi.fn(async () => ({})) }))
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({ getModels: vi.fn(async () => ({})) }))
+vi.mock("@roo-code/providers/api/providers/fetchers/modelEndpointCache", () => ({
+	getModelEndpoints: vi.fn(async () => ({})),
+}))
 vi.mock("@roo-code/telemetry", () => ({
 	TelemetryService: { instance: { captureException: vi.fn() } },
 }))

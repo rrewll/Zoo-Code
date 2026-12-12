@@ -1,8 +1,8 @@
 import OpenAI from "openai"
 
-import { OpenAiHandler } from "../openai"
-import { OpenAiNativeHandler } from "../openai-native"
-import type { ApiHandlerOptions } from "../../../shared/api"
+import { OpenAiHandler } from "@roo-code/providers/api/providers/openai"
+import { OpenAiNativeHandler } from "@roo-code/providers/api/providers/openai-native"
+import type { ApiHandlerOptions } from "@roo-code/providers/shared/api"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 
 describe("OpenAiHandler native tools", () => {
@@ -21,7 +21,7 @@ describe("OpenAiHandler native tools", () => {
 				maxTokens: 4096,
 				contextWindow: 128000,
 			},
-		} as unknown as import("../../../shared/api").ApiHandlerOptions)
+		} as unknown as import("@roo-code/providers/shared/api").ApiHandlerOptions)
 
 		// Patch the OpenAI client call
 		const mockClient = {

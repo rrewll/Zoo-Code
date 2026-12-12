@@ -1,13 +1,13 @@
 // npx vitest run src/api/providers/__tests__/anthropic.spec.ts
 
-import { AnthropicHandler } from "../anthropic"
-import { MAX_TIMEOUT_MS } from "../utils/abort-signal"
-import { ApiHandlerOptions } from "../../../shared/api"
+import { AnthropicHandler } from "@roo-code/providers/api/providers/anthropic"
+import { MAX_TIMEOUT_MS } from "@roo-code/providers/api/providers/utils/abort-signal"
+import { ApiHandlerOptions } from "@roo-code/providers/shared/api"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 import { makeCreateMessageMetadata } from "../../../test-utils/api"
-import type { ApiStreamChunk, ApiStreamUsageChunk } from "../../../api/transform/stream"
+import type { ApiStreamChunk, ApiStreamUsageChunk } from "@roo-code/providers/api/transform/stream"
 import { clearAllMocks } from "../../../test-utils/reset"
-import { calculateApiCostAnthropic } from "../../../shared/cost"
+import { calculateApiCostAnthropic } from "@roo-code/providers/shared/cost"
 
 // Mock TelemetryService
 vitest.mock("@roo-code/telemetry", () => ({

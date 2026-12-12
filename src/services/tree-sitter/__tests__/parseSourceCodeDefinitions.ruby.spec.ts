@@ -6,7 +6,7 @@ vi.mock("../languageParser", () => ({
 	loadRequiredLanguageParsers: vi.fn(),
 }))
 
-vi.mock("../../../utils/fs", () => ({
+vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: vi.fn().mockImplementation(function () {
 		return Promise.resolve(true)
 	}),

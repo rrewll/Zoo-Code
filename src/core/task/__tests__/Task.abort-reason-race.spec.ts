@@ -64,18 +64,18 @@ vi.mock("../../environment/getEnvironmentDetails", () => ({
 
 vi.mock("../../ignore/RooIgnoreController")
 
-vi.mock("../../../utils/storage", () => ({
+vi.mock("@roo-code/providers/utils/storage", () => ({
 	getTaskDirectoryPath: vi
 		.fn()
 		.mockImplementation((base: string, id: string) => Promise.resolve(`${base}/tasks/${id}`)),
 	getSettingsDirectoryPath: vi.fn().mockImplementation((base: string) => Promise.resolve(`${base}/settings`)),
 }))
 
-vi.mock("../../../utils/fs", () => ({
+vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: vi.fn().mockReturnValue(false),
 }))
 
-vi.mock("../../../i18n", () => ({
+vi.mock("@roo-code/providers/i18n", () => ({
 	t: (key: string) => key,
 }))
 

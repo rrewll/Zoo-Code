@@ -20,9 +20,9 @@ import {
 } from "@roo-code/types"
 import { TelemetryService } from "@roo-code/telemetry"
 
-import { logger } from "../../utils/logging"
+import { logger } from "@roo-code/providers/utils/logging"
 import { supportPrompt } from "../../shared/support-prompt"
-import { downgradeLegacyRooConfig } from "./routerRemoval"
+import { downgradeLegacyRooConfig } from "@roo-code/providers/core/config/routerRemoval"
 
 type GlobalStateKey = keyof GlobalState
 type SecretStateKey = keyof SecretState

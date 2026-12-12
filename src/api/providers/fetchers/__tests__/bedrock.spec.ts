@@ -3,7 +3,7 @@ import { fromIni } from "@aws-sdk/credential-providers"
 import { NodeHttpHandler } from "@smithy/node-http-handler"
 import { HttpsProxyAgent } from "https-proxy-agent"
 import { HttpProxyAgent } from "http-proxy-agent"
-import { getBedrockCatalog } from "../bedrock"
+import { getBedrockCatalog } from "@roo-code/providers/api/providers/fetchers/bedrock"
 
 const { send, destroy, pages, proxyUrl } = vi.hoisted(() => ({
 	send: vi.fn(),
@@ -19,7 +19,7 @@ vi.mock("@aws-sdk/client-bedrock", () => ({
 	paginateListInferenceProfiles: (...args: unknown[]) => pages(...args),
 }))
 vi.mock("@aws-sdk/credential-providers", () => ({ fromIni: vi.fn(() => "profile-provider") }))
-vi.mock("../../../../utils/networkProxy", () => ({ getSystemProxyUrl: () => proxyUrl() }))
+vi.mock("@roo-code/providers/utils/networkProxy", () => ({ getSystemProxyUrl: () => proxyUrl() }))
 vi.mock("@smithy/node-http-handler", () => ({ NodeHttpHandler: vi.fn() }))
 
 const foundationArn = (modelId: string) => `arn:aws:bedrock:eu-west-1::foundation-model/${modelId}`

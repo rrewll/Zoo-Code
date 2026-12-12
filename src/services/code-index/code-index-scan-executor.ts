@@ -1,6 +1,6 @@
 import type { IDirectoryScanner, IVectorStore } from "./interfaces"
 import type { CodeIndexStateManager } from "./state-manager"
-import { t } from "../../i18n"
+import { t } from "@roo-code/providers/i18n"
 
 /** Executes scans; cancellation cleanup, watcher startup and completion remain with the orchestrator. */
 export class CodeIndexScanExecutor {

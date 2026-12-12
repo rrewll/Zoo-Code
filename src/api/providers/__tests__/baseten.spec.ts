@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs"
 
 import { basetenDefaultModelId, basetenModels } from "@roo-code/types"
 
-import { BasetenHandler } from "../baseten"
+import { BasetenHandler } from "@roo-code/providers/api/providers/baseten"
 import { collectStream, sseResponse } from "../../../test-utils/stream"
 
 // Keep the SDK and handler real. Only the HTTP transport is replaced.

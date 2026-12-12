@@ -22,7 +22,7 @@
 		"useDefineForClassFields": true,
 		"useUnknownInCatchVariables": false
 	},
-	"include": ["."],
+	"include": [".", "../packages/providers/types/*.d.ts"],
 	"exclude": ["**/.stryker-tmp", "node_modules"],
 	"watchOptions": {
 		"watchFile": "useFsEvents",

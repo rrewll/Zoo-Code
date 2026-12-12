@@ -1,6 +1,6 @@
 import * as fs from "fs/promises"
 import * as path from "path"
-import { getHost, type Disposable } from "../../host"
+import { getHost, type Disposable } from "@roo-code/providers/host"
 import matter from "gray-matter"
 import { parseFrontmatter } from "../../utils/safeFrontmatter"
 
@@ -14,7 +14,7 @@ import {
 	SkillNameValidationError,
 	SKILL_NAME_MAX_LENGTH,
 } from "@roo-code/types"
-import { t } from "../../i18n"
+import { t } from "@roo-code/providers/i18n"
 
 // Re-export for convenience
 export type { SkillMetadata, SkillContent }

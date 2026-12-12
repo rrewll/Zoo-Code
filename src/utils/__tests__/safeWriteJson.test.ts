@@ -3,7 +3,7 @@ import { Writable } from "stream"
 import * as path from "path"
 import * as os from "os"
 
-import { safeWriteJson } from "../safeWriteJson"
+import { safeWriteJson } from "@roo-code/providers/utils/safeWriteJson"
 
 // Capture actual implementations before the vi.mock factory runs,
 // so they are never wrapped by vi.fn() — avoids infinite recursion when
@@ -394,7 +394,7 @@ describe("safeWriteJson", () => {
 		}))
 
 		// Re-import safeWriteJson to use the mocked proper-lockfile
-		const { safeWriteJson: mockedSafeWriteJson } = await import("../safeWriteJson")
+		const { safeWriteJson: mockedSafeWriteJson } = await import("@roo-code/providers/utils/safeWriteJson")
 
 		await expect(mockedSafeWriteJson(lockTestFilePath, data)).rejects.toThrow("Failed to get lock.")
 

@@ -19,7 +19,7 @@ vi.mock("fs/promises", () => ({
 }))
 
 // Mock getTaskDirectoryPath
-vi.mock("../../../utils/storage", () => ({
+vi.mock("@roo-code/providers/utils/storage", () => ({
 	getTaskDirectoryPath: vi.fn((globalStoragePath: string, taskId: string) =>
 		path.join(globalStoragePath, "tasks", taskId),
 	),

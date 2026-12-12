@@ -2,8 +2,8 @@
 
 import { Anthropic } from "@anthropic-ai/sdk"
 
-import { ApiHandlerOptions } from "../../../shared/api"
-import { OpenAiHandler } from "../openai"
+import { ApiHandlerOptions } from "@roo-code/providers/shared/api"
+import { OpenAiHandler } from "@roo-code/providers/api/providers/openai"
 import { makeApiHandlerOptions } from "../../../test-utils/api"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 

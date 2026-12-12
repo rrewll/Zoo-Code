@@ -6,8 +6,8 @@ import type { ClineMessage, HistoryItem } from "@roo-code/types"
 import { combineApiRequests } from "../../shared/combineApiRequests"
 import { getApiMetrics } from "../../shared/getApiMetrics"
 import { findLastIndex } from "../../shared/array"
-import { getTaskDirectoryPath } from "../../utils/storage"
-import { t } from "../../i18n"
+import { getTaskDirectoryPath } from "@roo-code/providers/utils/storage"
+import { t } from "@roo-code/providers/i18n"
 
 const taskSizeCache = new NodeCache({ stdTTL: 30, checkperiod: 5 * 60 })
 

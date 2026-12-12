@@ -5,10 +5,10 @@ import OpenAI from "openai"
 
 import { friendliDefaultModelId, friendliModels, openAiModelInfoSaneDefaults } from "@roo-code/types"
 
-import { buildApiHandler } from "../../index"
-import { getModelMaxOutputTokens } from "../../../shared/api"
-import { FriendliHandler } from "../friendli"
-import { NOT_PROVIDED } from "../constants"
+import { buildApiHandler } from "@roo-code/providers"
+import { getModelMaxOutputTokens } from "@roo-code/providers/shared/api"
+import { FriendliHandler } from "@roo-code/providers/api/providers/friendli"
+import { NOT_PROVIDED } from "@roo-code/providers/api/providers/constants"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 import { clearAllMocks } from "../../../test-utils/reset"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
@@ -20,8 +20,8 @@ const { mockGetModels, mockGetFriendliModels } = vi.hoisted(() => ({
 	mockGetFriendliModels: vi.fn(),
 }))
 
-vi.mock("../fetchers/modelCache", () => ({ getModels: mockGetModels }))
-vi.mock("../fetchers/friendli", () => ({ getFriendliModels: mockGetFriendliModels }))
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({ getModels: mockGetModels }))
+vi.mock("@roo-code/providers/api/providers/fetchers/friendli", () => ({ getFriendliModels: mockGetFriendliModels }))
 
 // Mock OpenAI module
 vi.mock("openai", () => ({

@@ -21,10 +21,10 @@ import {
 	serviceTiers,
 } from "@roo-code/types"
 
-import { OpenAiNativeHandler } from "../openai-native"
-import type { ApiStreamChunk, ApiStreamTextChunk } from "../../../api/transform/stream"
-import { ApiHandlerOptions } from "../../../shared/api"
-import { Package } from "../../../shared/package"
+import { OpenAiNativeHandler } from "@roo-code/providers/api/providers/openai-native"
+import type { ApiStreamChunk, ApiStreamTextChunk } from "@roo-code/providers/api/transform/stream"
+import { ApiHandlerOptions } from "@roo-code/providers/shared/api"
+import { Package } from "@roo-code/providers/shared/package"
 import {
 	expectRequestObjectContaining,
 	makeApiHandlerOptions,

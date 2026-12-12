@@ -14,15 +14,15 @@ import OpenAI from "openai"
 
 import { kenariDefaultModelId } from "@roo-code/types"
 
-import { KenariHandler } from "../kenari"
-import { getModels } from "../fetchers/modelCache"
-import { ApiHandlerOptions } from "../../../shared/api"
+import { KenariHandler } from "@roo-code/providers/api/providers/kenari"
+import { getModels } from "@roo-code/providers/api/providers/fetchers/modelCache"
+import { ApiHandlerOptions } from "@roo-code/providers/shared/api"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 import { clearAllMocks } from "../../../test-utils/reset"
 
 vitest.mock("openai")
 vitest.mock("delay", () => ({ default: vitest.fn(() => Promise.resolve()) }))
-vitest.mock("../fetchers/modelCache", () => ({
+vitest.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModels: vitest.fn().mockImplementation(() =>
 		Promise.resolve({
 			"glm-5-2": {
@@ -35,7 +35,7 @@ vitest.mock("../fetchers/modelCache", () => ({
 		}),
 	),
 	refreshModels: vitest.fn(async (options, handler) => {
-		const { getModels } = await import("../fetchers/modelCache")
+		const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 		return getModels(options, handler)
 	}),
 	getModelsFromCache: vitest.fn().mockReturnValue(undefined),

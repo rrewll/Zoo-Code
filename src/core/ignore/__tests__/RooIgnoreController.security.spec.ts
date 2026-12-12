@@ -5,11 +5,11 @@ import type { Mock } from "vitest"
 import { RooIgnoreController } from "../RooIgnoreController"
 import * as path from "path"
 import * as fs from "fs/promises"
-import { fileExistsAtPath } from "../../../utils/fs"
+import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 
 // Mock dependencies
 vi.mock("fs/promises")
-vi.mock("../../../utils/fs")
+vi.mock("@roo-code/providers/utils/fs")
 vi.mock("vscode", () => {
 	const mockDisposable = { dispose: vi.fn() }
 

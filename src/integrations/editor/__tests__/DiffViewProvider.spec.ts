@@ -1,4 +1,4 @@
-import { getHost } from "../../../host"
+import { getHost } from "@roo-code/providers/host"
 import { DiffViewProvider, DIFF_VIEW_URI_SCHEME, DIFF_VIEW_LABEL_CHANGES } from "../DiffViewProvider"
 import { DecorationController } from "../DecorationController"
 import type { Task } from "../../../core/task/Task"
@@ -22,7 +22,7 @@ vi.mock("fs/promises", () => ({
 }))
 
 // Mock utils
-vi.mock("../../../utils/fs", () => ({
+vi.mock("@roo-code/providers/utils/fs", () => ({
 	createDirectoriesForFile: vi.fn().mockResolvedValue([]),
 }))
 

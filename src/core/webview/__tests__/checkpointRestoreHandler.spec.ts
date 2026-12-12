@@ -6,7 +6,7 @@ import { ClineProvider } from "../ClineProvider"
 import { handleCheckpointRestoreOperation, type CheckpointRestoreConfig } from "../checkpointRestoreHandler"
 import { PendingEditOperationStore } from "../PendingEditOperationStore"
 import { saveTaskMessages } from "../../task-persistence"
-import { t } from "../../../i18n"
+import { t } from "@roo-code/providers/i18n"
 
 const { constructTask, showWarningMessage } = vi.hoisted(() => ({
 	constructTask: vi.fn<(...arguments_: unknown[]) => object>(),
@@ -34,7 +34,7 @@ vi.mock("vscode", async (importOriginal) => {
 		window: { ...actual.window, showErrorMessage: vi.fn(), showWarningMessage },
 	}
 })
-vi.mock("../../../i18n", () => ({
+vi.mock("@roo-code/providers/i18n", () => ({
 	t: vi.fn((key: string, options?: { error?: string }) =>
 		options?.error === undefined ? key : `${key}: ${options.error}`,
 	),

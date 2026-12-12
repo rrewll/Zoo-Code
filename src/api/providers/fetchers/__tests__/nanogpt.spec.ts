@@ -2,7 +2,7 @@ import axios from "axios"
 
 import { NANOGPT_BASE_URL, nanoGptDefaultModelInfo } from "@roo-code/types"
 
-import { getNanoGptModels, parseNanoGptModel } from "../nanogpt"
+import { getNanoGptModels, parseNanoGptModel } from "@roo-code/providers/api/providers/fetchers/nanogpt"
 
 vi.mock("axios")
 

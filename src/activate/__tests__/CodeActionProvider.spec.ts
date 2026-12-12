@@ -5,7 +5,7 @@ import { EditorUtils } from "../../integrations/editor/EditorUtils"
 
 import { CodeActionProvider } from "../CodeActionProvider"
 
-vi.mock("../../i18n", () => ({
+vi.mock("@roo-code/providers/i18n", () => ({
 	t: vi.fn((key: string) => {
 		const translations: Record<string, string> = {
 			"common:codeActions.explain": "Explain with Zoo Code",

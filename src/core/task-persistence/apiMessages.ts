@@ -3,9 +3,9 @@ import * as fs from "fs/promises"
 
 import { Anthropic } from "@anthropic-ai/sdk"
 
-import { safeWriteJson } from "../../utils/safeWriteJson"
+import { safeWriteJson } from "@roo-code/providers/utils/safeWriteJson"
 import { GlobalFileNames } from "../../shared/globalFileNames"
-import { getTaskDirectoryPath } from "../../utils/storage"
+import { getTaskDirectoryPath } from "@roo-code/providers/utils/storage"
 import { ensureMessageIdentifiers, mergeApiMessageSnapshots } from "./mergeMessageSnapshots"
 import { getErrorCode, readFileWithMissingRetry } from "./readFileWithMissingRetry"
 

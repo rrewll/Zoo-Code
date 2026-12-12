@@ -24,7 +24,7 @@ import { Anthropic } from "@anthropic-ai/sdk"
 import type { GenerateContentResponse } from "@google/genai"
 
 import { t } from "i18next"
-import { VertexHandler } from "../vertex"
+import { VertexHandler } from "@roo-code/providers/api/providers/vertex"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 import { makeCreateMessageMetadata } from "../../../test-utils/api"
 

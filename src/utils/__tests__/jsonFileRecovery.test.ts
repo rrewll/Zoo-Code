@@ -2,9 +2,13 @@ import * as fs from "fs/promises"
 import * as os from "os"
 import * as path from "path"
 
-import { acquireFileLock } from "../fileLock"
-import { setPersistenceTraceSink } from "../../core/task-persistence/persistenceTrace"
-import { recoverInterruptedReplacement, deleteJsonFile, recoverMissingJsonFile } from "../jsonFileRecovery"
+import { acquireFileLock } from "@roo-code/providers/utils/fileLock"
+import { setPersistenceTraceSink } from "@roo-code/providers/core/task-persistence/persistenceTrace"
+import {
+	recoverInterruptedReplacement,
+	deleteJsonFile,
+	recoverMissingJsonFile,
+} from "@roo-code/providers/utils/jsonFileRecovery"
 import { readFileWithMissingRetry } from "../../core/task-persistence/readFileWithMissingRetry"
 
 vi.mock("fs/promises", async () => {

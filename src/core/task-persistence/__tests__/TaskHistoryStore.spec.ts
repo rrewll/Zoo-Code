@@ -10,14 +10,14 @@ import { TaskHistoryStore, assertValidTransition } from "../TaskHistoryStore"
 import { GlobalFileNames } from "../../../shared/globalFileNames"
 import { ClineProvider } from "../../webview/ClineProvider"
 
-vi.mock("../../../utils/storage", () => ({
+vi.mock("@roo-code/providers/utils/storage", () => ({
 	getStorageBasePath: vi.fn().mockImplementation((defaultPath: string) => {
 		return defaultPath
 	}),
 }))
 
 // Mock safeWriteJson to use plain fs writes in tests (avoids proper-lockfile issues)
-vi.mock("../../../utils/safeWriteJson", () => ({
+vi.mock("@roo-code/providers/utils/safeWriteJson", () => ({
 	safeWriteJson: vi.fn().mockImplementation(async (filePath: string, data: any) => {
 		await fs.mkdir(path.dirname(filePath), { recursive: true })
 		await fs.writeFile(filePath, JSON.stringify(data, null, "\t"), "utf8")
@@ -418,7 +418,7 @@ describe("TaskHistoryStore", () => {
 				signalMigrationWriteStarted = resolve
 			})
 
-			const { safeWriteJson: mockSafeWriteJson } = await import("../../../utils/safeWriteJson")
+			const { safeWriteJson: mockSafeWriteJson } = await import("@roo-code/providers/utils/safeWriteJson")
 			const originalImpl = vi.mocked(mockSafeWriteJson).getMockImplementation()!
 			let firstCall = true
 			vi.mocked(mockSafeWriteJson).mockImplementation(async (...args) => {

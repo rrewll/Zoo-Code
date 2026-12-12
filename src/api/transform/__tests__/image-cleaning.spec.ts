@@ -2,9 +2,9 @@
 
 import type { ModelInfo } from "@roo-code/types"
 
-import { ApiHandler } from "../../index"
+import { ApiHandler } from "@roo-code/providers"
 import { ApiMessage } from "../../../core/task-persistence/apiMessages"
-import { maybeRemoveImageBlocks } from "../image-cleaning"
+import { maybeRemoveImageBlocks } from "@roo-code/providers/api/transform/image-cleaning"
 
 describe("maybeRemoveImageBlocks", () => {
 	// Mock ApiHandler factory function

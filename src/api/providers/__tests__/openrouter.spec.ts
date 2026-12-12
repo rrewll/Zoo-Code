@@ -8,7 +8,7 @@ vitest.mock("vscode", () => ({
 	},
 }))
 
-vitest.mock("../utils/timeout-config", () => ({
+vitest.mock("@roo-code/providers/api/providers/utils/timeout-config", () => ({
 	getApiRequestTimeout: vitest.fn().mockReturnValue(300_000),
 }))
 
@@ -21,11 +21,11 @@ import { OPENROUTER_DEFAULT_PROVIDER_NAME, openRouterDefaultModelInfo, providerI
 import type { ModelInfo } from "@roo-code/types"
 import { ApiProviderError, extractApiProviderErrorProperties, getErrorMessage } from "@roo-code/types"
 
-import { applyOpenRouterMoonshotK3Profile } from "../fetchers/openrouter"
+import { applyOpenRouterMoonshotK3Profile } from "@roo-code/providers/api/providers/fetchers/openrouter"
 
-import { OpenRouterHandler } from "../openrouter"
+import { OpenRouterHandler } from "@roo-code/providers/api/providers/openrouter"
 import { checkContextWindowExceededError } from "../../../core/context/context-management/context-error-handling"
-import { Package } from "../../../shared/package"
+import { Package } from "@roo-code/providers/shared/package"
 import { makeApiHandlerOptions } from "../../../test-utils/api"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 import { collectStreamAndParseToolCalls } from "../../../test-utils/native-tool-call-stream"
@@ -52,11 +52,11 @@ const { mockGetModelEndpoints } = vitest.hoisted(() => ({
 	mockGetModelEndpoints: vitest.fn(),
 }))
 
-vitest.mock("../fetchers/modelEndpointCache", () => ({
+vitest.mock("@roo-code/providers/api/providers/fetchers/modelEndpointCache", () => ({
 	getModelEndpoints: mockGetModelEndpoints,
 }))
 
-vitest.mock("../fetchers/modelCache", () => ({
+vitest.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModels: vitest.fn().mockImplementation(function () {
 		return Promise.resolve({
 			"anthropic/claude-sonnet-4": {
@@ -130,7 +130,7 @@ vitest.mock("../fetchers/modelCache", () => ({
 		})
 	}),
 	refreshModels: vitest.fn(async (options, handler) => {
-		const { getModels } = await import("../fetchers/modelCache")
+		const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 		return getModels(options, handler)
 	}),
 }))
@@ -1373,7 +1373,7 @@ describe("OpenRouterHandler", () => {
 		})
 
 		it("does not fetch the catalog in the constructor", async () => {
-			const { getModels } = await import("../fetchers/modelCache")
+			const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 
 			new OpenRouterHandler(mockOptions)
 

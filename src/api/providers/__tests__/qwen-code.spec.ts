@@ -29,8 +29,8 @@ vi.mock("openai", () => {
 })
 
 import { promises as fs } from "node:fs"
-import { QwenCodeHandler } from "../qwen-code"
-import type { ApiHandlerOptions } from "../../../shared/api"
+import { QwenCodeHandler } from "@roo-code/providers/api/providers/qwen-code"
+import type { ApiHandlerOptions } from "@roo-code/providers/shared/api"
 
 describe("QwenCodeHandler abort wiring", () => {
 	let handler: QwenCodeHandler

@@ -1,7 +1,7 @@
 import type { McpServer } from "@roo-code/types"
 import { getMcpServerTools, getMcpToolCatalog, resolveMcpToolFromCatalog } from "../mcp_server"
 import { McpHub } from "../../../../../services/mcp/McpHub"
-import { buildMcpToolName } from "../../../../../utils/mcp-name"
+import { buildMcpToolName } from "@roo-code/providers/utils/mcp-name"
 
 function server(name: string, toolNames: string[], options: Partial<McpServer> = {}): McpServer {
 	return { name, config: "{}", status: "connected", tools: toolNames.map((name) => ({ name })), ...options }

@@ -2,10 +2,10 @@
 
 import axios from "axios"
 
-import { getZooGatewayModels, parseZooGatewayModel } from "../zoo-gateway"
+import { getZooGatewayModels, parseZooGatewayModel } from "@roo-code/providers/api/providers/fetchers/zoo-gateway"
 
 vitest.mock("axios")
-vitest.mock("../../../../services/zoo-code-auth", () => ({
+vitest.mock("@roo-code/providers/services/zoo-code-auth", () => ({
 	getCachedZooCodeToken: vitest.fn(function () {
 		return ""
 	}),

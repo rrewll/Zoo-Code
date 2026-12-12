@@ -1,6 +1,9 @@
 import { describe, it, expect, vi, afterEach } from "vitest"
 
-import { setPersistenceTraceSink, tracePersistenceEvent } from "../persistenceTrace"
+import {
+	setPersistenceTraceSink,
+	tracePersistenceEvent,
+} from "@roo-code/providers/core/task-persistence/persistenceTrace"
 
 function parseTraceLine(line: string): Record<string, unknown> {
 	return JSON.parse(line.replace("[persistence-trace] ", "")) as Record<string, unknown>

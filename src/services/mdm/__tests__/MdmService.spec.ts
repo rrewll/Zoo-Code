@@ -32,7 +32,7 @@ vi.mock("vscode", () => ({
 	},
 }))
 
-vi.mock("../../../shared/package", () => ({
+vi.mock("@roo-code/providers/shared/package", () => ({
 	Package: {
 		publisher: "ZooCodeOrganization",
 		name: "zoo-code",
@@ -42,7 +42,7 @@ vi.mock("../../../shared/package", () => ({
 	},
 }))
 
-vi.mock("../../../i18n", () => ({
+vi.mock("@roo-code/providers/i18n", () => ({
 	t: vi.fn((key: string) => {
 		const translations: Record<string, string> = {
 			"mdm.errors.cloud_auth_required":

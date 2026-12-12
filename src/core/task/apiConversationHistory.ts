@@ -3,7 +3,7 @@ import crypto from "crypto"
 
 import { type ProviderSettings, getApiProtocol, getModelId, isRetiredProvider } from "@roo-code/types"
 
-import type { ApiHandler } from "../../api"
+import type { ApiHandler } from "@roo-code/providers"
 import { getEffectiveApiHistory } from "../condense"
 import type { ApiMessage } from "../task-persistence"
 import { validateAndFixToolResultIds } from "./validateToolResultIds"

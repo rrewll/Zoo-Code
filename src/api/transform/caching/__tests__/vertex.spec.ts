@@ -2,7 +2,7 @@
 
 import { Anthropic } from "@anthropic-ai/sdk"
 
-import { addCacheBreakpoints } from "../vertex"
+import { addCacheBreakpoints } from "@roo-code/providers/api/transform/caching/vertex"
 
 describe("addCacheBreakpoints (Vertex)", () => {
 	it("should return an empty array if input is empty", () => {

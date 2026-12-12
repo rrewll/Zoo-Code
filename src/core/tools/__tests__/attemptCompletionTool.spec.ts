@@ -21,7 +21,7 @@ vi.mock("vscode", () => ({
 }))
 
 // Mock Package module
-vi.mock("../../../shared/package", () => ({
+vi.mock("@roo-code/providers/shared/package", () => ({
 	Package: {
 		name: "zoo-code",
 	},

@@ -30,9 +30,9 @@ vi.mock("openai", () => {
 })
 
 import { promises as fs } from "node:fs"
-import { QwenCodeHandler } from "../qwen-code"
+import { QwenCodeHandler } from "@roo-code/providers/api/providers/qwen-code"
 import { NativeToolCallParser } from "../../../core/assistant-message/NativeToolCallParser"
-import type { ApiHandlerOptions } from "../../../shared/api"
+import type { ApiHandlerOptions } from "@roo-code/providers/shared/api"
 
 describe("QwenCodeHandler Native Tools", () => {
 	let handler: QwenCodeHandler

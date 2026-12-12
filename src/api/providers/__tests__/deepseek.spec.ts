@@ -133,9 +133,9 @@ import type { Anthropic } from "@anthropic-ai/sdk"
 
 import { deepSeekDefaultModelId, DEEP_SEEK_DEFAULT_TEMPERATURE, type ModelInfo, DeepSeekModelId } from "@roo-code/types"
 
-import type { ApiHandlerOptions } from "../../../shared/api"
+import type { ApiHandlerOptions } from "@roo-code/providers/shared/api"
 
-import { DeepSeekHandler, normalizeDeepSeekReasoningEffort } from "../deepseek"
+import { DeepSeekHandler, normalizeDeepSeekReasoningEffort } from "@roo-code/providers/api/providers/deepseek"
 
 describe("DeepSeekHandler", () => {
 	let handler: DeepSeekHandler

@@ -8,8 +8,8 @@ import {
 	consolidateReasoningDetails,
 	sanitizeGeminiMessages,
 	ReasoningDetail,
-} from "../openai-format"
-import { normalizeMistralToolCallId } from "../mistral-format"
+} from "@roo-code/providers/api/transform/openai-format"
+import { normalizeMistralToolCallId } from "@roo-code/providers/api/transform/mistral-format"
 import { expectNoLoneSurrogates } from "../../../test-utils/surrogates"
 
 describe("convertToOpenAiMessages", () => {

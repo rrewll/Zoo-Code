@@ -2,7 +2,7 @@
 
 import OpenAI from "openai"
 
-import { addCacheBreakpoints } from "../gemini"
+import { addCacheBreakpoints } from "@roo-code/providers/api/transform/caching/gemini"
 
 describe("addCacheBreakpoints", () => {
 	const systemPrompt = "You are a helpful assistant."

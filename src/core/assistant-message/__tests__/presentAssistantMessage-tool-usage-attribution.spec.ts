@@ -1,6 +1,6 @@
 // npx vitest src/core/assistant-message/__tests__/presentAssistantMessage-tool-usage-attribution.spec.ts
 
-import { buildMcpToolName } from "../../../utils/mcp-name"
+import { buildMcpToolName } from "@roo-code/providers/utils/mcp-name"
 import { NativeToolCallParser } from "../NativeToolCallParser"
 import { DispatchState, type PendingWork } from "../../task/dispatchState"
 import type { Anthropic } from "@anthropic-ai/sdk"

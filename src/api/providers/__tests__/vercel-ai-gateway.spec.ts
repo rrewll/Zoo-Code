@@ -12,7 +12,7 @@ vitest.mock("vscode", () => ({
 import { Anthropic } from "@anthropic-ai/sdk"
 import OpenAI from "openai"
 
-import { VercelAiGatewayHandler } from "../vercel-ai-gateway"
+import { VercelAiGatewayHandler } from "@roo-code/providers/api/providers/vercel-ai-gateway"
 import { makeApiHandlerOptions } from "../../../test-utils/api"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 import { clearAllMocks } from "../../../test-utils/reset"
@@ -25,7 +25,7 @@ vitest.mock("delay", () => ({
 		return Promise.resolve()
 	}),
 }))
-vitest.mock("../fetchers/modelCache", () => ({
+vitest.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModels: vitest.fn().mockImplementation(function () {
 		return Promise.resolve({
 			"anthropic/claude-sonnet-4": {
@@ -138,13 +138,13 @@ vitest.mock("../fetchers/modelCache", () => ({
 		})
 	}),
 	refreshModels: vitest.fn(async (options, handler) => {
-		const { getModels } = await import("../fetchers/modelCache")
+		const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 		return getModels(options, handler)
 	}),
 	getModelsFromCache: vitest.fn().mockReturnValue(undefined),
 }))
 
-vitest.mock("../../transform/caching/vercel-ai-gateway", () => ({
+vitest.mock("@roo-code/providers/api/transform/caching/vercel-ai-gateway", () => ({
 	addCacheBreakpoints: vitest.fn(),
 }))
 
@@ -449,7 +449,7 @@ describe("VercelAiGatewayHandler", () => {
 		})
 
 		it("adds cache breakpoints for supported models", async () => {
-			const { addCacheBreakpoints } = await import("../../transform/caching/vercel-ai-gateway")
+			const { addCacheBreakpoints } = await import("@roo-code/providers/api/transform/caching/vercel-ai-gateway")
 			const handler = new VercelAiGatewayHandler(
 				makeApiHandlerOptions({
 					...mockOptions,
@@ -468,7 +468,7 @@ describe("VercelAiGatewayHandler", () => {
 		it("does not emit a ttl for a gateway model with no TTL capability", async () => {
 			// The gateway catalog is fetched at runtime and carries no TTL capability,
 			// so a 1h knob must fail closed (ADR-0006 I2).
-			const { addCacheBreakpoints } = await import("../../transform/caching/vercel-ai-gateway")
+			const { addCacheBreakpoints } = await import("@roo-code/providers/api/transform/caching/vercel-ai-gateway")
 			const handler = new VercelAiGatewayHandler(
 				makeApiHandlerOptions({
 					...mockOptions,
@@ -492,7 +492,7 @@ describe("VercelAiGatewayHandler", () => {
 			// The runtime catalog never sets `promptCacheTtlSupport`, so the accept path is
 			// only reachable with an injected capability. The dedicated catalog row keeps
 			// the reject-path model capability-free.
-			const { addCacheBreakpoints } = await import("../../transform/caching/vercel-ai-gateway")
+			const { addCacheBreakpoints } = await import("@roo-code/providers/api/transform/caching/vercel-ai-gateway")
 			const handler = new VercelAiGatewayHandler(
 				makeApiHandlerOptions({
 					...mockOptions,

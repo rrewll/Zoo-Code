@@ -40,7 +40,7 @@ vi.mock("fs", () => ({
 	readFileSync: vi.fn().mockReturnValue("{}"),
 }))
 
-import { getHost, setHost } from "../../../../host"
+import { getHost, setHost } from "@roo-code/providers/host"
 
 beforeEach(() => {
 	setHost({ ...getHost(), globalStoragePath: "/mock/storage/path" })
@@ -54,9 +54,9 @@ import { providerIdentifiers } from "@roo-code/types"
 import * as fsSync from "fs"
 import NodeCache from "node-cache"
 import { TelemetryService } from "@roo-code/telemetry"
-import { getModels, getModelsFromCache } from "../modelCache"
-import type { ApiHandler, ModelCacheScope } from "../../../index"
-import type { GetModelsOptions } from "../../../../shared/api"
+import { getModels, getModelsFromCache } from "@roo-code/providers/api/providers/fetchers/modelCache"
+import type { ApiHandler, ModelCacheScope } from "@roo-code/providers"
+import type { GetModelsOptions } from "@roo-code/providers/shared/api"
 
 function makeHandler(
 	scope: ModelCacheScope,
@@ -516,7 +516,7 @@ describe("empty cache protection", () => {
 			const handler = makeHandler(OPENROUTER_SCOPE, fetchModels)
 			mockGet.mockReturnValue(undefined)
 
-			const { refreshModels } = await import("../modelCache")
+			const { refreshModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 
 			const getPromise = getModels({ provider: providerIdentifiers.openrouter }, handler)
 			const refreshPromise = refreshModels({ provider: providerIdentifiers.openrouter }, handler)
@@ -546,7 +546,7 @@ describe("empty cache protection", () => {
 			const handler = makeHandler(OPENROUTER_SCOPE, fetchModels)
 			mockGet.mockReturnValue(undefined)
 
-			const { refreshModels } = await import("../modelCache")
+			const { refreshModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 
 			// refreshModels() starts (and registers) the shared fetch; getModels() joins it.
 			const refreshPromise = refreshModels({ provider: providerIdentifiers.openrouter }, handler)
@@ -651,7 +651,7 @@ describe("empty cache protection", () => {
 			const fetchModels = vi.fn().mockResolvedValue({})
 			const handler = makeHandler(OPENROUTER_SCOPE, fetchModels)
 
-			const { refreshModels } = await import("../modelCache")
+			const { refreshModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			const result = await refreshModels({ provider: providerIdentifiers.openrouter }, handler)
 
 			// Should return existing cache, not empty
@@ -682,7 +682,7 @@ describe("empty cache protection", () => {
 			const fetchModels = vi.fn().mockResolvedValue(newModels)
 			const handler = makeHandler(OPENROUTER_SCOPE, fetchModels)
 
-			const { refreshModels } = await import("../modelCache")
+			const { refreshModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			const result = await refreshModels({ provider: providerIdentifiers.openrouter }, handler)
 
 			// Should return new models
@@ -705,7 +705,7 @@ describe("empty cache protection", () => {
 			const fetchModels = vi.fn().mockRejectedValue(new Error("API error"))
 			const handler = makeHandler(OPENROUTER_SCOPE, fetchModels)
 
-			const { refreshModels } = await import("../modelCache")
+			const { refreshModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			const result = await refreshModels({ provider: providerIdentifiers.openrouter }, handler)
 
 			// Should return existing cache on error
@@ -717,7 +717,7 @@ describe("empty cache protection", () => {
 			const fetchModels = vi.fn().mockRejectedValue(new Error("API error"))
 			const handler = makeHandler(OPENROUTER_SCOPE, fetchModels)
 
-			const { refreshModels } = await import("../modelCache")
+			const { refreshModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			const result = await refreshModels({ provider: providerIdentifiers.openrouter }, handler)
 
 			// Should return empty when no cache and API fails
@@ -731,7 +731,7 @@ describe("empty cache protection", () => {
 			const fetchModels = vi.fn().mockResolvedValue({})
 			const handler = makeHandler(OPENROUTER_SCOPE, fetchModels)
 
-			const { refreshModels } = await import("../modelCache")
+			const { refreshModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 			const result = await refreshModels({ provider: providerIdentifiers.openrouter }, handler)
 
 			// Should return empty but NOT cache it
@@ -758,7 +758,7 @@ describe("empty cache protection", () => {
 			const handler = makeHandler(OPENROUTER_SCOPE, fetchModels)
 			mockGet.mockReturnValue(undefined)
 
-			const { refreshModels } = await import("../modelCache")
+			const { refreshModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 
 			// Start two concurrent refresh calls
 			const promise1 = refreshModels({ provider: providerIdentifiers.openrouter }, handler)
@@ -791,7 +791,7 @@ describe("empty cache protection", () => {
 			const fetchModels = vi.fn().mockResolvedValue(mockModels)
 			const handler = makeHandler(REQUESTY_SCOPE, fetchModels)
 
-			const { refreshModels } = await import("../modelCache")
+			const { refreshModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 
 			// Different keys -> separate compound keys -> two distinct fetches.
 			const [a, b] = await Promise.all([
@@ -826,7 +826,7 @@ describe("empty cache protection", () => {
 })
 
 describe("MODEL_CACHE_EMPTY_RESPONSE throttling", () => {
-	type ModelCacheModule = typeof import("../modelCache")
+	type ModelCacheModule = typeof import("@roo-code/providers/api/providers/fetchers/modelCache")
 
 	let freshGetModels: ModelCacheModule["getModels"]
 	let freshRefreshModels: ModelCacheModule["refreshModels"]
@@ -843,7 +843,7 @@ describe("MODEL_CACHE_EMPTY_RESPONSE throttling", () => {
 		vi.resetModules()
 		vi.clearAllMocks()
 
-		const modelCacheModule: ModelCacheModule = await import("../modelCache")
+		const modelCacheModule: ModelCacheModule = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 
 		freshGetModels = modelCacheModule.getModels
 		freshRefreshModels = modelCacheModule.refreshModels
@@ -1374,7 +1374,7 @@ it("threads a cancellation signal into the dispatched fetcher from both entry po
 	const getCall = fetchModels.mock.calls[fetchModels.mock.calls.length - 1]
 	expect(getCall[1]).toBeInstanceOf(AbortSignal)
 
-	const { refreshModels } = await import("../modelCache")
+	const { refreshModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 	await refreshModels({ provider: providerIdentifiers.openrouter, signal: controller.signal }, handler)
 
 	const refreshCall = fetchModels.mock.calls[fetchModels.mock.calls.length - 1]
@@ -1395,7 +1395,7 @@ it("rejects a pre-aborted caller without creating or starting any flight", async
 	expect(fetchModels).not.toHaveBeenCalled()
 
 	// refreshModels() keeps its graceful-degradation contract even for a pre-aborted caller.
-	const { refreshModels } = await import("../modelCache")
+	const { refreshModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 	await expect(
 		refreshModels({ provider: providerIdentifiers.openrouter, signal: preAborted }, handler),
 	).resolves.toEqual({})
@@ -1750,7 +1750,7 @@ it("rejects getModels but degrades refreshModels promptly when their fetch is ab
 	// abort time rather than waiting on the hung fetch.
 	const mockCache = vi.mocked(new (vi.mocked(NodeCache))())
 	mockCache.get.mockReturnValue(cancelledModels)
-	const { refreshModels } = await import("../modelCache")
+	const { refreshModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 	const refreshController = new AbortController()
 	const refreshPromise = refreshModels(
 		{ provider: providerIdentifiers.openrouter, signal: refreshController.signal },

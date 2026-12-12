@@ -1,11 +1,14 @@
 import * as vscode from "vscode"
 
-import { toRequestyServiceUrl } from "../shared/utils/requesty"
+import { toRequestyServiceUrl } from "@roo-code/providers/shared/utils/requesty"
 
-import { getRouterUnavailableSignInMessage } from "../core/config/routerRemoval"
+import { getRouterUnavailableSignInMessage } from "@roo-code/providers/core/config/routerRemoval"
 import { ClineProvider } from "../core/webview/ClineProvider"
-import { handleAuthCallback as handleZooCodeAuthCallback, setZooCodeUserInfo } from "../services/zoo-code-auth"
-import { t } from "../i18n"
+import {
+	handleAuthCallback as handleZooCodeAuthCallback,
+	setZooCodeUserInfo,
+} from "@roo-code/providers/services/zoo-code-auth"
+import { t } from "@roo-code/providers/i18n"
 
 /**
  * Persist the Zoo Code session token to every active provider instance.

@@ -1,4 +1,4 @@
-import { buildMcpToolName, normalizeForComparison } from "../../utils/mcp-name"
+import { buildMcpToolName, normalizeForComparison } from "@roo-code/providers/utils/mcp-name"
 import { Ranker, ToolDoc } from "./types"
 
 type IndexedDocument = {

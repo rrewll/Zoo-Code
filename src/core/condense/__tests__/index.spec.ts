@@ -5,9 +5,9 @@ import type { Mock } from "vitest"
 import { Anthropic } from "@anthropic-ai/sdk"
 import { TelemetryService } from "@roo-code/telemetry"
 
-import { ApiHandler } from "../../../api"
+import { ApiHandler } from "@roo-code/providers"
 import { ApiMessage } from "../../task-persistence/apiMessages"
-import { maybeRemoveImageBlocks } from "../../../api/transform/image-cleaning"
+import { maybeRemoveImageBlocks } from "@roo-code/providers/api/transform/image-cleaning"
 import {
 	summarizeConversation,
 	getMessagesSinceLastSummary,
@@ -24,7 +24,7 @@ import {
 	STARTUP_READING_NOTE,
 } from "../index"
 
-vi.mock("../../../api/transform/image-cleaning", () => ({
+vi.mock("@roo-code/providers/api/transform/image-cleaning", () => ({
 	maybeRemoveImageBlocks: vi.fn((messages: ApiMessage[], _apiHandler: ApiHandler) => [...messages]),
 }))
 

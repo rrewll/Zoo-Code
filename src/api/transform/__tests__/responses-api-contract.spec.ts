@@ -1,8 +1,11 @@
 import { providerIdentifiers } from "@roo-code/types"
-import { convertToOpenAiMessages } from "../openai-format"
-import { readResponsesReasoningItem, responsesReasoningScope } from "../responses-api-reasoning"
-import { assertResponsesApiSuccess } from "../responses-api-error"
-import { convertToResponsesApiInput } from "../responses-api-input"
+import { convertToOpenAiMessages } from "@roo-code/providers/api/transform/openai-format"
+import {
+	readResponsesReasoningItem,
+	responsesReasoningScope,
+} from "@roo-code/providers/api/transform/responses-api-reasoning"
+import { assertResponsesApiSuccess } from "@roo-code/providers/api/transform/responses-api-error"
+import { convertToResponsesApiInput } from "@roo-code/providers/api/transform/responses-api-input"
 
 const reasoning = {
 	type: "reasoning",

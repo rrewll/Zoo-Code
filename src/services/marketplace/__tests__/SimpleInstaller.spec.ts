@@ -8,7 +8,7 @@ import * as os from "os"
 import type { MarketplaceItem } from "@roo-code/types"
 import type { CustomModesManager } from "../../../core/config/CustomModesManager"
 import * as path from "path"
-import { fileExistsAtPath } from "../../../utils/fs"
+import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 
 vi.mock("fs/promises", () => ({
 	readFile: vi.fn(),
@@ -29,7 +29,7 @@ vi.mock("vscode", () => ({
 	},
 }))
 vi.mock("../../../utils/globalContext")
-vi.mock("../../../utils/fs")
+vi.mock("@roo-code/providers/utils/fs")
 
 const mockFs = vi.mocked(fs)
 

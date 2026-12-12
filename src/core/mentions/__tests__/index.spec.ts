@@ -10,7 +10,7 @@ vi.mock("vscode", () => ({
 }))
 
 // Mock i18n
-vi.mock("../../../i18n", () => ({
+vi.mock("@roo-code/providers/i18n", () => ({
 	t: vi.fn((key: string) => key),
 }))
 

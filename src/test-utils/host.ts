@@ -1,5 +1,5 @@
 import * as path from "path"
-import { noDiagnostics } from "../host"
+import { noDiagnostics } from "@roo-code/providers/host"
 
 import type {
 	CancellationSignal,
@@ -10,7 +10,7 @@ import type {
 	WatchPattern,
 	WorkspaceAccess,
 	WorkspaceFolder,
-} from "../host"
+} from "@roo-code/providers/host"
 
 export interface TestHostOptions {
 	/** Setting values by section, then by key. A missing key returns the default value. */

@@ -1,6 +1,6 @@
 // __tests__/MockTransport.ts
-import { CompactTransport } from "../CompactTransport"
-import type { CompactLogEntry, CompactTransportConfig } from "../types"
+import { CompactTransport } from "@roo-code/providers/utils/logging/CompactTransport"
+import type { CompactLogEntry, CompactTransportConfig } from "@roo-code/providers/utils/logging/types"
 
 const TEST_CONFIG: CompactTransportConfig = {
 	level: "fatal",

@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => ({
 	showErrorMessage: vi.fn(),
 }))
 
-vi.mock("../../../utils/storage", () => ({ getStorageBasePath: mocks.getStorageBasePath }))
+vi.mock("@roo-code/providers/utils/storage", () => ({ getStorageBasePath: mocks.getStorageBasePath }))
 vi.mock("../report", () => ({ buildDiagnosticsReport: mocks.buildDiagnosticsReport }))
 vi.mock("vscode", () => ({
 	version: "1.100.0",

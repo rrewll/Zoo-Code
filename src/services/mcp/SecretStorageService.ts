@@ -1,4 +1,4 @@
-import { type HostStorage, type SecretStore } from "../../host"
+import { type HostStorage, type SecretStore } from "@roo-code/providers/host"
 import type { OAuthClientInformationFull, OAuthTokens } from "@modelcontextprotocol/sdk/shared/auth.js"
 
 export interface StoredMcpOAuthData {

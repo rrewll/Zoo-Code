@@ -1,11 +1,11 @@
 import * as fs from "fs/promises"
 import * as path from "path"
 
-import type { HostStorage } from "../../host"
+import type { HostStorage } from "@roo-code/providers/host"
 import { createHash } from "crypto"
 import { ICacheManager } from "./interfaces/cache"
 import debounce from "lodash.debounce"
-import { safeWriteJson } from "../../utils/safeWriteJson"
+import { safeWriteJson } from "@roo-code/providers/utils/safeWriteJson"
 import { TelemetryService } from "@roo-code/telemetry"
 import { TelemetryEventName } from "@roo-code/types"
 

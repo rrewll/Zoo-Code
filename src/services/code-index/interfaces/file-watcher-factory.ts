@@ -1,4 +1,4 @@
-import type { HostStorage } from "../../../host"
+import type { HostStorage } from "@roo-code/providers/host"
 import type { Ignore } from "ignore"
 import type { RooIgnoreController } from "../../../core/ignore/RooIgnoreController"
 import type { CacheManager } from "../cache-manager"

@@ -1,6 +1,6 @@
 import { BedrockRuntimeClient, InvokeModelCommand, InvokeModelCommandInput } from "@aws-sdk/client-bedrock-runtime"
 import { fromIni, fromNodeProviderChain } from "@aws-sdk/credential-providers"
-import { createProxyRoutingRequestHandler } from "../../../utils/networkProxy"
+import { createProxyRoutingRequestHandler } from "@roo-code/providers/utils/networkProxy"
 import { IEmbedder, EmbeddingResponse, EmbedderInfo } from "../interfaces"
 import {
 	MAX_BATCH_TOKENS,
@@ -9,8 +9,8 @@ import {
 	INITIAL_RETRY_DELAY_MS as INITIAL_DELAY_MS,
 } from "../constants"
 import { getDefaultModelId } from "../../../shared/embeddingModels"
-import { Package } from "../../../shared/package"
-import { t } from "../../../i18n"
+import { Package } from "@roo-code/providers/shared/package"
+import { t } from "@roo-code/providers/i18n"
 import { withValidationErrorHandling, formatEmbeddingError } from "../shared/validation-helpers"
 import { TelemetryEventName } from "@roo-code/types"
 import { TelemetryService } from "@roo-code/telemetry"

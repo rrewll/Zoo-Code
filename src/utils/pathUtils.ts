@@ -1,7 +1,7 @@
 import * as path from "path"
 import * as fs from "fs"
 
-import { getHost } from "../host"
+import { getHost } from "@roo-code/providers/host"
 
 /**
  * Checks if a file path is outside all workspace folders

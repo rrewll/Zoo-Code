@@ -87,9 +87,9 @@ vi.mock("../../task/Task", () => ({
 
 vi.mock("../../prompts/sections/custom-instructions")
 
-vi.mock("../../../utils/safeWriteJson")
+vi.mock("@roo-code/providers/utils/safeWriteJson")
 
-vi.mock("../../../api", () => ({
+vi.mock("@roo-code/providers", () => ({
 	buildApiHandler: vi.fn().mockReturnValue({
 		getModel: vi.fn().mockReturnValue({
 			id: "claude-3-sonnet",
@@ -156,7 +156,7 @@ vi.mock("../../prompts/system", () => ({
 	codeMode: "code",
 }))
 
-vi.mock("../../../api/providers/fetchers/modelCache", () => ({
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModels: vi.fn().mockResolvedValue({}),
 	flushModels: vi.fn(),
 	getModelsFromCache: vi.fn().mockReturnValue(undefined),
@@ -181,8 +181,8 @@ vi.mock("fs/promises", () => ({
 	rm: vi.fn().mockResolvedValue(undefined),
 }))
 
-vi.mock("../../../utils/storage", async (importOriginal) => {
-	const actual = await importOriginal<typeof import("../../../utils/storage")>()
+vi.mock("@roo-code/providers/utils/storage", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@roo-code/providers/utils/storage")>()
 	return {
 		...actual,
 		getStorageBasePath: vi.fn().mockImplementation((defaultPath: string) => {

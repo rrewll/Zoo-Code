@@ -1,4 +1,4 @@
-import { PoeHandler } from "../poe"
+import { PoeHandler } from "@roo-code/providers/api/providers/poe"
 import { collectStream, sseResponse } from "../../../test-utils/stream"
 
 // The provider creates a default client during import. Stub HTTP before that happens.
@@ -8,7 +8,7 @@ const { mockFetch } = vi.hoisted(() => {
 	return { mockFetch }
 })
 
-vi.mock("../fetchers/modelCache", () => ({
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModelsFromCache: vi.fn(() => undefined),
 }))
 

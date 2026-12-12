@@ -5,7 +5,7 @@ import { Anthropic } from "@anthropic-ai/sdk"
 
 import { type SambaNovaModelId, sambaNovaDefaultModelId, sambaNovaModels } from "@roo-code/types"
 
-import { SambaNovaHandler } from "../sambanova"
+import { SambaNovaHandler } from "@roo-code/providers/api/providers/sambanova"
 import { asyncStreamFrom } from "../../../test-utils/stream"
 import { clearAllMocks } from "../../../test-utils/reset"
 

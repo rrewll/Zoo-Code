@@ -1,10 +1,10 @@
 import type { WebviewMessage } from "@roo-code/types"
 
 import type { ClineProvider } from "../ClineProvider"
-import { getOpenRouterModelEndpoints } from "../../../api/providers/fetchers/openrouter"
+import { getOpenRouterModelEndpoints } from "@roo-code/providers/api/providers/fetchers/openrouter"
 import { handleRequestProviderInfo } from "../providerInfoHandler"
 
-vi.mock("../../../api/providers/fetchers/openrouter", () => ({ getOpenRouterModelEndpoints: vi.fn() }))
+vi.mock("@roo-code/providers/api/providers/fetchers/openrouter", () => ({ getOpenRouterModelEndpoints: vi.fn() }))
 
 const KEY_INFO = {
 	label: "sk-or-v1-...abc",

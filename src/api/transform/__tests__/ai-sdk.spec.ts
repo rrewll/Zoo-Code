@@ -1,6 +1,10 @@
 import { Anthropic } from "@anthropic-ai/sdk"
 import OpenAI from "openai"
-import { convertToAiSdkMessages, convertToolsForAiSdk, processAiSdkStreamPart } from "../ai-sdk"
+import {
+	convertToAiSdkMessages,
+	convertToolsForAiSdk,
+	processAiSdkStreamPart,
+} from "@roo-code/providers/api/transform/ai-sdk"
 
 vitest.mock("ai", () => ({
 	tool: vitest.fn(function (t) {

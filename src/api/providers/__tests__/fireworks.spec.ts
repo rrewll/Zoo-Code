@@ -5,7 +5,7 @@ import OpenAI from "openai"
 
 import { type FireworksModelId, fireworksDefaultModelId, fireworksModels } from "@roo-code/types"
 
-import { FireworksHandler } from "../fireworks"
+import { FireworksHandler } from "@roo-code/providers/api/providers/fireworks"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 import { clearAllMocks } from "../../../test-utils/reset"
 

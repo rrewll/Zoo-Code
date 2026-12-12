@@ -1,5 +1,5 @@
 import type { Anthropic } from "@anthropic-ai/sdk"
-import { convertToResponsesApiInput } from "../responses-api-input"
+import { convertToResponsesApiInput } from "@roo-code/providers/api/transform/responses-api-input"
 
 describe("convertToResponsesApiInput", () => {
 	it("should return empty array for empty messages", () => {

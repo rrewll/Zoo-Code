@@ -6,8 +6,8 @@ import type { ClineProvider } from "../ClineProvider"
 import { webviewMessageHandler } from "../webviewMessageHandler"
 
 const { getBedrockCatalog } = vi.hoisted(() => ({ getBedrockCatalog: vi.fn() }))
-vi.mock("../../../api/providers/fetchers/bedrock", () => ({ getBedrockCatalog }))
-vi.mock("../../../api/providers/fetchers/modelCache")
+vi.mock("@roo-code/providers/api/providers/fetchers/bedrock", () => ({ getBedrockCatalog }))
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache")
 
 describe("webviewMessageHandler - requestBedrockModels", () => {
 	// The handler uses only these members for this message.

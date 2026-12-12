@@ -1,7 +1,7 @@
 import stringify from "safe-stable-stringify"
 import { normalizeToolRepetitionSoftLimit } from "@roo-code/types"
 import { ToolUse } from "../../shared/tools"
-import { t } from "../../i18n"
+import { t } from "@roo-code/providers/i18n"
 
 /**
  * Result of a repetition check.

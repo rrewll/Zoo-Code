@@ -35,12 +35,15 @@ import { createRateLimitClock } from "../RateLimitClock"
 import { summarizeConversation } from "../../condense"
 import { getEnvironmentDetails } from "../../environment/getEnvironmentDetails"
 import { ClineProvider } from "../../webview/ClineProvider"
-import { ApiStreamChunk } from "../../../api/transform/stream"
-import { ThoughtSignatureReader, applyThoughtSignatures } from "../../../api/providers/utils/thought-signature"
-import { convertToOpenAiMessages } from "../../../api/transform/openai-format"
+import { ApiStreamChunk } from "@roo-code/providers/api/transform/stream"
+import {
+	ThoughtSignatureReader,
+	applyThoughtSignatures,
+} from "@roo-code/providers/api/providers/utils/thought-signature"
+import { convertToOpenAiMessages } from "@roo-code/providers/api/transform/openai-format"
 import { toolResultsMessage } from "../../../test-utils/thought-signature"
-import * as timeoutConfig from "../../../api/providers/utils/timeout-config"
-import { OutputTokenLimitError } from "../../../api/providers/utils/output-token-limit-error"
+import * as timeoutConfig from "@roo-code/providers/api/providers/utils/timeout-config"
+import { OutputTokenLimitError } from "@roo-code/providers/api/providers/utils/output-token-limit-error"
 import { ContextProxy } from "../../config/ContextProxy"
 import { parseMentions } from "../../mentions"
 import { MultiSearchReplaceDiffStrategy } from "../../diff/strategies/multi-search-replace"
@@ -264,7 +267,7 @@ vi.mock("../../environment/getEnvironmentDetails", () => ({
 
 vi.mock("../../ignore/RooIgnoreController")
 
-vi.mock("../../../i18n", () => {
+vi.mock("@roo-code/providers/i18n", () => {
 	return {
 		t: (key: string, args?: Record<string, unknown>) => {
 			if (key === "tools:missingToolParameterWithPath") {
@@ -318,7 +321,7 @@ vi.mock("../../../utils/path", async (importOriginal) => ({
 	getWorkspacePath: (defaultCwdPath = "") => defaultCwdPath,
 }))
 
-vi.mock("../../../utils/storage", () => ({
+vi.mock("@roo-code/providers/utils/storage", () => ({
 	getTaskDirectoryPath: vi
 		.fn()
 		.mockImplementation((globalStoragePath, taskId) => Promise.resolve(`${globalStoragePath}/tasks/${taskId}`)),
@@ -327,7 +330,7 @@ vi.mock("../../../utils/storage", () => ({
 		.mockImplementation((globalStoragePath) => Promise.resolve(`${globalStoragePath}/settings`)),
 }))
 
-vi.mock("../../../utils/fs", () => ({
+vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: vi.fn().mockImplementation((filePath) => {
 		return filePath.includes("ui_messages.json") || filePath.includes("api_conversation_history.json")
 	}),

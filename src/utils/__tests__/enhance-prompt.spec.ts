@@ -3,12 +3,12 @@
 import type { ProviderSettings } from "@roo-code/types"
 
 import { singleCompletionHandler } from "../single-completion-handler"
-import { buildApiHandler, type ApiHandler, type SingleCompletionHandler } from "../../api"
+import { buildApiHandler, type ApiHandler, type SingleCompletionHandler } from "@roo-code/providers"
 import { supportPrompt } from "../../shared/support-prompt"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
 
 // Mock the API handler
-vi.mock("../../api", () => ({
+vi.mock("@roo-code/providers", () => ({
 	buildApiHandler: vi.fn(),
 	disposeApiHandler: vi.fn((handler?: { dispose?: () => void }) => handler?.dispose?.()),
 }))

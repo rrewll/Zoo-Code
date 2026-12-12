@@ -1,7 +1,7 @@
 import { poeDefaultModelId, providerIdentifiers } from "@roo-code/types"
 
-import { PoeHandler } from "../poe"
-import { getModelsFromCache } from "../fetchers/modelCache"
+import { PoeHandler } from "@roo-code/providers/api/providers/poe"
+import { getModelsFromCache } from "@roo-code/providers/api/providers/fetchers/modelCache"
 
 import { makeCreateMessageMetadata } from "../../../test-utils/api"
 import { clearAllMocks } from "../../../test-utils/reset"
@@ -84,7 +84,7 @@ vitest.mock("ai", async (importOriginal) => {
 	}
 })
 
-vitest.mock("../fetchers/modelCache", () => ({
+vitest.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModels: mockGetModels,
 	getModelsFromCache: mockGetModelsFromCache,
 }))

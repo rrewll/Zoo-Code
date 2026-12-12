@@ -1,9 +1,9 @@
 import path from "path"
-import { fileExistsAtPath } from "../../utils/fs"
+import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 import fs from "fs/promises"
 import fsSync from "fs"
 import ignore, { Ignore } from "ignore"
-import { getHost, type Disposable } from "../../host"
+import { getHost, type Disposable } from "@roo-code/providers/host"
 
 export const LOCK_TEXT_SYMBOL = "\u{1F512}"
 

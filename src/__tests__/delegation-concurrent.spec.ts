@@ -19,11 +19,11 @@ vi.mock("fs", () => ({
 	existsSync: vi.fn().mockReturnValue(false),
 }))
 
-vi.mock("../utils/safeWriteJson", () => ({
+vi.mock("@roo-code/providers/utils/safeWriteJson", () => ({
 	safeWriteJson: vi.fn().mockResolvedValue(undefined),
 }))
 
-vi.mock("../utils/storage", () => ({
+vi.mock("@roo-code/providers/utils/storage", () => ({
 	getStorageBasePath: vi.fn().mockResolvedValue("/tmp/test-storage"),
 }))
 

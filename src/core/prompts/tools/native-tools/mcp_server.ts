@@ -1,8 +1,8 @@
 import type OpenAI from "openai"
 import type { McpTool } from "@roo-code/types"
 import type { McpHub } from "../../../../services/mcp/McpHub"
-import { buildMcpToolName, toolNamesMatch } from "../../../../utils/mcp-name"
-import { normalizeToolSchema, type JsonSchema } from "../../../../utils/json-schema"
+import { buildMcpToolName, toolNamesMatch } from "@roo-code/providers/utils/mcp-name"
+import { normalizeToolSchema, type JsonSchema } from "@roo-code/providers/utils/json-schema"
 
 /** The enabled catalog uses hub project priority and first-wins canonical names. */
 export function getMcpToolCatalog(mcpHub?: Pick<McpHub, "getServers">, allowedServers?: string[]) {

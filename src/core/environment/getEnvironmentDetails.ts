@@ -1,7 +1,7 @@
 import path from "path"
 import os from "os"
 
-import { getHost } from "../../host"
+import { getHost } from "@roo-code/providers/host"
 import pWaitFor from "p-wait-for"
 import delay from "delay"
 

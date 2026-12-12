@@ -1,9 +1,9 @@
 import type { ProviderSettings } from "@roo-code/types"
 
 import { supportPrompt } from "../../shared/support-prompt"
-import { mergeAbortSignalAndTimeout, settleOnAbort } from "../../api/providers/utils/abort-signal"
+import { mergeAbortSignalAndTimeout, settleOnAbort } from "@roo-code/providers/api/providers/utils/abort-signal"
 import { singleCompletionHandler } from "../../utils/single-completion-handler"
-import type { CompletePromptOptions } from "../../api"
+import type { CompletePromptOptions } from "@roo-code/providers"
 
 export const TASK_TITLE_TIMEOUT_MS = 15_000
 export const TASK_TITLE_MAX_INPUT_CHARS = 1_000

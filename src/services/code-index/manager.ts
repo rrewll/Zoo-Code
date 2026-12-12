@@ -1,5 +1,5 @@
 import * as vscode from "vscode"
-import type { HostStorage } from "../../host"
+import type { HostStorage } from "@roo-code/providers/host"
 import { ContextProxy } from "../../core/config/ContextProxy"
 import { VectorStoreSearchResult } from "./interfaces"
 import { IndexingState } from "./interfaces/manager"

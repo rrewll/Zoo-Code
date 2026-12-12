@@ -136,8 +136,8 @@ const modelMock = vi.hoisted(() => {
 
 // Note: the module under test imports `../../api` from src/core/webview, which
 // resolves to src/api — from this spec's directory (one level deeper) that is
-// `../../../api`.
-vi.mock("../../../api", () => ({
+// `@roo-code/providers`.
+vi.mock("@roo-code/providers", () => ({
 	buildApiHandler: () => {
 		const handler = {
 			ensureModelFetched: modelMock.ensureModelFetched,

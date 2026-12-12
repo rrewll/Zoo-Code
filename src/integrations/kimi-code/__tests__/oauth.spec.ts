@@ -1,6 +1,6 @@
 import type { ExtensionContext } from "vscode"
 
-import { KIMI_CODE_OAUTH_CONFIG, KimiCodeOAuthManager } from "../oauth"
+import { KIMI_CODE_OAUTH_CONFIG, KimiCodeOAuthManager } from "@roo-code/providers/integrations/kimi-code/oauth"
 
 const createContext = () => {
 	const values = new Map<string, string>()

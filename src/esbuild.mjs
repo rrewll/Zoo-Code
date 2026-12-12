@@ -30,6 +30,7 @@ async function removeDirWithRetries(dirPath, retries = 5, retryDelayMs = 200) {
 
 async function main() {
 	const name = "extension"
+	const manifest = JSON.parse(fs.readFileSync(path.join(__dirname, "package.json"), "utf8"))
 	const production = process.argv.includes("--production")
 	const watch = process.argv.includes("--watch")
 	const minify = production
@@ -47,6 +48,9 @@ async function main() {
 		sourcesContent: false,
 		platform: "node",
 		define: {
+			"process.env.PKG_PUBLISHER": JSON.stringify(manifest.publisher),
+			"process.env.PKG_NAME": JSON.stringify(process.env.PKG_NAME || manifest.name),
+			"process.env.PKG_VERSION": JSON.stringify(process.env.PKG_VERSION || manifest.version),
 			"process.env.PKG_RELEASE_CHANNEL": JSON.stringify(process.env.PKG_RELEASE_CHANNEL || "stable"),
 			"process.env.POSTHOG_API_KEY": JSON.stringify(process.env.POSTHOG_API_KEY || ""),
 		},

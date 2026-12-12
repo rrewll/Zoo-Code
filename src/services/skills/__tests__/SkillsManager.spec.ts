@@ -106,7 +106,7 @@ vi.mock("../../roo-config", () => ({
 }))
 
 // Mock i18n
-vi.mock("../../../i18n", () => ({
+vi.mock("@roo-code/providers/i18n", () => ({
 	t: (key: string, params?: Record<string, any>) => {
 		const translations: Record<string, string> = {
 			"skills:errors.name_length": `Skill name must be 1-${params?.maxLength} characters (got ${params?.length})`,

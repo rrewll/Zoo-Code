@@ -1,9 +1,9 @@
 import type OpenAI from "openai"
 
-import { UnboundHandler } from "../unbound"
+import { UnboundHandler } from "@roo-code/providers/api/providers/unbound"
 import { collectStream, sseResponse } from "../../../test-utils/stream"
 
-vi.mock("../fetchers/modelCache", () => ({
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModels: vi.fn(async () => ({
 		"test-model": {
 			contextWindow: 128000,

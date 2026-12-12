@@ -14,14 +14,14 @@ vi.mock("fs/promises", async (importOriginal) => ({
 	...(await importOriginal<typeof import("fs/promises")>()),
 	readFile: hoisted.readFileMock,
 }))
-vi.mock("../../../utils/safeWriteJson", () => ({
+vi.mock("@roo-code/providers/utils/safeWriteJson", () => ({
 	safeWriteJson: hoisted.safeWriteJsonMock,
 }))
 
 // Import after mocks
 import { saveTaskMessages, readTaskMessages } from "../taskMessages"
 import { formatErrorDetail } from "../readFileWithMissingRetry"
-import { setPersistenceTraceSink } from "../persistenceTrace"
+import { setPersistenceTraceSink } from "@roo-code/providers/core/task-persistence/persistenceTrace"
 
 let tmpBaseDir: string
 

@@ -10,7 +10,7 @@ import { Task } from "../Task"
 import { ClineProvider } from "../../webview/ClineProvider"
 import { initialRunState } from "../run-state/runState"
 
-vi.mock("../../../i18n", () => ({ t: (key: string) => key }))
+vi.mock("@roo-code/providers/i18n", () => ({ t: (key: string) => key }))
 vi.mock("../../ignore/RooIgnoreController")
 
 function makeTask(extensionMode = vscode.ExtensionMode.Production): Task {

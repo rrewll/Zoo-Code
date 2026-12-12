@@ -2,14 +2,14 @@
 
 import type { ModelInfo } from "@roo-code/types"
 
-import { BaseOpenAiCompatibleProvider } from "../base-openai-compatible-provider"
+import { BaseOpenAiCompatibleProvider } from "@roo-code/providers/api/providers/base-openai-compatible-provider"
 
 // Mock the timeout config utility
-vitest.mock("../utils/timeout-config", () => ({
+vitest.mock("@roo-code/providers/api/providers/utils/timeout-config", () => ({
 	getApiRequestTimeout: vitest.fn(),
 }))
 
-import { getApiRequestTimeout } from "../utils/timeout-config"
+import { getApiRequestTimeout } from "@roo-code/providers/api/providers/utils/timeout-config"
 
 import { clearAllMocks } from "../../../test-utils/reset"
 

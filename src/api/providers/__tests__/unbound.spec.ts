@@ -3,7 +3,7 @@ import OpenAI from "openai"
 
 import { unboundDefaultModelInfo } from "@roo-code/types"
 
-import { UnboundHandler } from "../unbound"
+import { UnboundHandler } from "@roo-code/providers/api/providers/unbound"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 import { clearAllMocks } from "../../../test-utils/reset"
 
@@ -22,7 +22,7 @@ vi.mock("openai", () => {
 	}
 })
 
-vi.mock("../fetchers/modelCache", () => ({
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModels: vi.fn().mockResolvedValue({
 		"openai/gpt-4o": {
 			maxTokens: 4096,
@@ -35,7 +35,7 @@ vi.mock("../fetchers/modelCache", () => ({
 		},
 	}),
 	refreshModels: vi.fn(async (options, handler) => {
-		const { getModels } = await import("../fetchers/modelCache")
+		const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 		return getModels(options, handler)
 	}),
 }))

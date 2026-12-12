@@ -1,5 +1,5 @@
 import * as vscode from "vscode"
-import type { HostStorage } from "../../../host"
+import type { HostStorage } from "@roo-code/providers/host"
 import {
 	BATCH_SEGMENT_THRESHOLD,
 	MAX_BATCH_RETRIES,
@@ -23,7 +23,7 @@ import { CacheManager } from "../cache-manager"
 import { TelemetryService } from "@roo-code/telemetry"
 import { TelemetryEventName } from "@roo-code/types"
 import { sanitizeErrorMessage } from "../shared/validation-helpers"
-import { Package } from "../../../shared/package"
+import { Package } from "@roo-code/providers/shared/package"
 
 /**
  * Implementation of the file watcher interface

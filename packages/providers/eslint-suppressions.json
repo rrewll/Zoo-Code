@@ -1,0 +1,147 @@
+{
+	"api/providers/anthropic-vertex.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 3
+		}
+	},
+	"api/providers/anthropic.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 1
+		}
+	},
+	"api/providers/base-openai-compatible-provider.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 6
+		}
+	},
+	"api/providers/base-provider.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 4
+		}
+	},
+	"api/providers/bedrock.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 30
+		}
+	},
+	"api/providers/deepseek.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 2
+		}
+	},
+	"api/providers/fetchers/litellm.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 1
+		}
+	},
+	"api/providers/gemini.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 3
+		}
+	},
+	"api/providers/lite-llm.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 6
+		}
+	},
+	"api/providers/mimo.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 5
+		}
+	},
+	"api/providers/moonshot.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 1
+		}
+	},
+	"api/providers/native-ollama.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 2
+		}
+	},
+	"api/providers/openai-codex.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 31
+		}
+	},
+	"api/providers/openai-native.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 27
+		}
+	},
+	"api/providers/openai.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 2
+		}
+	},
+	"api/providers/openrouter.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 6
+		}
+	},
+	"api/providers/poe.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 2
+		}
+	},
+	"api/providers/requesty.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 3
+		}
+	},
+	"api/providers/unbound.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 3
+		}
+	},
+	"api/providers/utils/error-handler.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 7
+		}
+	},
+	"api/providers/xai.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 4
+		}
+	},
+	"api/transform/ai-sdk.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 2
+		}
+	},
+	"api/transform/bedrock-converse-format.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 2
+		}
+	},
+	"api/transform/gemini-format.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 1
+		}
+	},
+	"api/transform/openai-format.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 7
+		}
+	},
+	"api/transform/r1-format.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 5
+		}
+	},
+	"api/transform/responses-api-input.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 6
+		}
+	},
+	"api/transform/responses-api-stream.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 4
+		}
+	},
+	"api/transform/zai-format.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 5
+		}
+	}
+}

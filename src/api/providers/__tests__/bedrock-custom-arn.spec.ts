@@ -1,11 +1,11 @@
 // npx vitest run src/api/providers/__tests__/bedrock-custom-arn.spec.ts
 
-import { AwsBedrockHandler } from "../bedrock"
-import { ApiHandlerOptions } from "../../../shared/api"
-import { logger } from "../../../utils/logging"
+import { AwsBedrockHandler } from "@roo-code/providers/api/providers/bedrock"
+import { ApiHandlerOptions } from "@roo-code/providers/shared/api"
+import { logger } from "@roo-code/providers/utils/logging"
 
 // Mock the logger
-vitest.mock("../../../utils/logging", () => ({
+vitest.mock("@roo-code/providers/utils/logging", () => ({
 	logger: {
 		debug: vitest.fn(),
 		info: vitest.fn(),

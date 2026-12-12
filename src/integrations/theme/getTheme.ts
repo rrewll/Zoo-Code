@@ -4,7 +4,7 @@ import * as fs from "fs/promises"
 import { convertTheme } from "monaco-vscode-textmate-theme-converter/lib/cjs"
 import type { IVSCodeTheme } from "monaco-vscode-textmate-theme-converter/lib/cjs"
 
-import { Package } from "../../shared/package"
+import { Package } from "@roo-code/providers/shared/package"
 
 const defaultThemes: Record<string, string> = {
 	"Default Dark Modern": "dark_modern",

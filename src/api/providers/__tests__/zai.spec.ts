@@ -14,7 +14,7 @@ import {
 	getZAiModels,
 } from "@roo-code/types"
 
-import { ZAiHandler } from "../zai"
+import { ZAiHandler } from "@roo-code/providers/api/providers/zai"
 import { asyncStreamFrom } from "../../../test-utils/stream"
 import { clearAllMocks } from "../../../test-utils/reset"
 

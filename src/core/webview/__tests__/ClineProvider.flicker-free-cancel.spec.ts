@@ -178,14 +178,14 @@ vi.mock("delay", () => {
 	return { default: delayFn }
 })
 
-vi.mock("../../../utils/storage", () => ({
+vi.mock("@roo-code/providers/utils/storage", () => ({
 	getSettingsDirectoryPath: vi.fn().mockResolvedValue("/test/settings/path"),
 	getTaskDirectoryPath: vi.fn().mockResolvedValue("/test/task/path"),
 	getGlobalStoragePath: vi.fn().mockResolvedValue("/test/storage/path"),
 	getStorageBasePath: vi.fn().mockImplementation((defaultPath: string) => defaultPath),
 }))
 
-vi.mock("../../../utils/safeWriteJson", () => ({
+vi.mock("@roo-code/providers/utils/safeWriteJson", () => ({
 	safeWriteJson: vi.fn().mockResolvedValue(undefined),
 }))
 
@@ -194,7 +194,7 @@ vi.mock("../../../utils/tts", () => ({
 	setTtsSpeed: vi.fn(),
 }))
 
-vi.mock("../../../api", () => ({
+vi.mock("@roo-code/providers", () => ({
 	buildApiHandler: vi.fn().mockReturnValue({
 		getModel: vi.fn().mockReturnValue({ id: "claude-3-sonnet" }),
 	}),
@@ -207,7 +207,7 @@ vi.mock("../../prompts/system", () => ({
 
 vi.mock("../../prompts/sections/custom-instructions")
 
-vi.mock("../../../api/providers/fetchers/modelCache", () => ({
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModels: vi.fn().mockResolvedValue({}),
 	flushModels: vi.fn(),
 	getModelsFromCache: vi.fn().mockReturnValue(undefined),

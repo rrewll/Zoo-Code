@@ -1,7 +1,7 @@
 import * as vscode from "vscode"
 import * as path from "path"
 import * as fs from "fs/promises"
-import { fileExistsAtPath } from "../utils/fs"
+import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 import { GlobalFileNames } from "../shared/globalFileNames"
 import { migrateSettings } from "../utils/migrateSettings"
 
@@ -15,7 +15,7 @@ vitest.mock("fs/promises", () => ({
 	unlink: vitest.fn().mockResolvedValue(undefined),
 }))
 vitest.mock("fs")
-vitest.mock("../utils/fs")
+vitest.mock("@roo-code/providers/utils/fs")
 
 describe("Settings Migration", () => {
 	let mockContext: vscode.ExtensionContext

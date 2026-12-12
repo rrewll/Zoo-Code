@@ -11,7 +11,7 @@ import { ContextProxy } from "../../config/ContextProxy"
 import { Task } from "../../task/Task"
 import { ProfileValidator } from "../../../shared/ProfileValidator"
 import { ClineProvider } from "../ClineProvider"
-import { safeWriteJson } from "../../../utils/safeWriteJson"
+import { safeWriteJson } from "@roo-code/providers/utils/safeWriteJson"
 import { ShadowCheckpointService } from "../../../services/checkpoints/ShadowCheckpointService"
 
 // Mock setup
@@ -50,7 +50,7 @@ vi.mock("delay", () => {
 
 vi.mock("../../prompts/sections/custom-instructions")
 
-vi.mock("../../../utils/storage", () => ({
+vi.mock("@roo-code/providers/utils/storage", () => ({
 	getSettingsDirectoryPath: vi.fn().mockResolvedValue("/test/settings/path"),
 	getTaskDirectoryPath: vi.fn().mockResolvedValue("/test/task/path"),
 	getGlobalStoragePath: vi.fn().mockResolvedValue("/test/storage/path"),
@@ -59,7 +59,7 @@ vi.mock("../../../utils/storage", () => ({
 	}),
 }))
 
-vi.mock("../../../utils/safeWriteJson", () => ({
+vi.mock("@roo-code/providers/utils/safeWriteJson", () => ({
 	safeWriteJson: vi.fn().mockResolvedValue(undefined),
 }))
 
@@ -159,7 +159,7 @@ vi.mock("../../../utils/tts", () => ({
 	setTtsSpeed: vi.fn(),
 }))
 
-vi.mock("../../../api", () => ({
+vi.mock("@roo-code/providers", () => ({
 	buildApiHandler: vi.fn().mockReturnValue({
 		getModel: vi.fn().mockReturnValue({
 			id: "claude-3-sonnet",
@@ -207,7 +207,7 @@ vi.mock("../../../integrations/misc/extract-text", () => ({
 	extractTextFromFile: vi.fn().mockResolvedValue("file content"),
 }))
 
-vi.mock("../../../api/providers/fetchers/modelCache", () => ({
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModels: vi.fn().mockResolvedValue({}),
 	flushModels: vi.fn(),
 	getModelsFromCache: vi.fn().mockReturnValue(undefined),
@@ -1047,7 +1047,7 @@ describe("ClineProvider Task History Synchronization", () => {
 			await provider.resolveWebviewView(mockWebviewView)
 
 			// Temporarily make the store's safeWriteJson throw
-			const { safeWriteJson } = await import("../../../utils/safeWriteJson")
+			const { safeWriteJson } = await import("@roo-code/providers/utils/safeWriteJson")
 			const mockSafeWriteJson = vi.mocked(safeWriteJson)
 			let callCount = 0
 			mockSafeWriteJson.mockImplementation(async () => {

@@ -4,7 +4,7 @@ import axios from "axios"
 
 import { opencodeGoDefaultModelInfo, opencodeGoModels, getOpencodeGoModelInfo } from "@roo-code/types"
 
-import { getOpencodeGoModels, parseOpencodeGoModel } from "../opencode-go"
+import { getOpencodeGoModels, parseOpencodeGoModel } from "@roo-code/providers/api/providers/fetchers/opencode-go"
 
 vitest.mock("axios")
 const mockedAxios = axios as any

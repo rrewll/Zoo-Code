@@ -1,7 +1,7 @@
 import * as path from "path"
 import os from "os"
-import { getHost } from "../host"
-import { Package } from "../shared/package"
+import { getHost } from "@roo-code/providers/host"
+import { Package } from "@roo-code/providers/shared/package"
 
 /*
 The Node.js 'path' module resolves and normalizes paths differently depending on the platform:

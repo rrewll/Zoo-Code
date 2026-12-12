@@ -1,6 +1,6 @@
 // npx vitest services/code-index/processors/__tests__/scanner.spec.ts
 
-import { setHost } from "../../../../host"
+import { setHost } from "@roo-code/providers/host"
 import { createTestHost } from "../../../../test-utils/host"
 import { DirectoryScanner } from "../scanner"
 import { stat } from "fs/promises"

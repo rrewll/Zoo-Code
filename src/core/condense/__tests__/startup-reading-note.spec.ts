@@ -7,9 +7,9 @@ import * as vscode from "vscode"
 
 import { TelemetryService } from "@roo-code/telemetry"
 
-import type { ApiHandler } from "../../../api"
-import { convertToOpenAiMessages } from "../../../api/transform/openai-format"
-import { convertAnthropicMessageToGemini } from "../../../api/transform/gemini-format"
+import type { ApiHandler } from "@roo-code/providers"
+import { convertToOpenAiMessages } from "@roo-code/providers/api/transform/openai-format"
+import { convertAnthropicMessageToGemini } from "@roo-code/providers/api/transform/gemini-format"
 import { convertToVsCodeLmMessages } from "../../../api/transform/vscode-lm-format"
 import { manageContext } from "../../context-management"
 import { readApiMessages, saveApiMessages, type ApiMessage } from "../../task-persistence/apiMessages"

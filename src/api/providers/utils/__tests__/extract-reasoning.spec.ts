@@ -1,6 +1,6 @@
 // npx vitest run api/providers/utils/__tests__/extract-reasoning.spec.ts
 
-import { extractReasoningFromDelta } from "../extract-reasoning"
+import { extractReasoningFromDelta } from "@roo-code/providers/api/providers/utils/extract-reasoning"
 
 describe("extractReasoningFromDelta", () => {
 	it("returns reasoning_content when present and non-blank", () => {

@@ -400,6 +400,118 @@ importers:
         specifier: 9.2.3
         version: 9.2.3
 
+  packages/providers:
+    dependencies:
+      '@anthropic-ai/sdk':
+        specifier: ^0.137.0
+        version: 0.137.0(zod@4.6.7)
+      '@anthropic-ai/vertex-sdk':
+        specifier: 0.22.0
+        version: 0.22.0(zod@4.6.7)
+      '@aws-sdk/client-bedrock':
+        specifier: ^3.1162.0
+        version: 3.1162.0
+      '@aws-sdk/client-bedrock-runtime':
+        specifier: ^3.922.0
+        version: 3.1162.0
+      '@aws-sdk/credential-providers':
+        specifier: ^3.922.0
+        version: 3.1162.0
+      '@google/genai':
+        specifier: ^1.29.1
+        version: 1.52.0(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))
+      '@lmstudio/sdk':
+        specifier: ^1.1.1
+        version: 1.5.0
+      '@mistralai/mistralai':
+        specifier: ^1.9.18
+        version: 1.15.1
+      '@roo-code/core':
+        specifier: workspace:^
+        version: link:../core
+      '@roo-code/host':
+        specifier: workspace:^
+        version: link:../host
+      '@roo-code/telemetry':
+        specifier: workspace:^
+        version: link:../telemetry
+      '@roo-code/types':
+        specifier: workspace:^
+        version: link:../types
+      '@smithy/node-http-handler':
+        specifier: ^4.0.0
+        version: 4.14.2
+      ai:
+        specifier: 7.0.179
+        version: 7.0.179(zod@4.6.7)
+      ai-sdk-provider-poe:
+        specifier: 2.0.18
+        version: 2.0.18(ai@7.0.179(zod@4.6.7))(zod@4.6.7)
+      axios:
+        specifier: ^1.18.1
+        version: 1.20.0
+      global-agent:
+        specifier: ^3.0.0
+        version: 3.0.0
+      google-auth-library:
+        specifier: ^10.2.0
+        version: 10.9.1
+      http-proxy-agent:
+        specifier: ^7.0.0
+        version: 7.0.2
+      https-proxy-agent:
+        specifier: ^7.0.0
+        version: 7.0.6
+      i18next:
+        specifier: ^25.0.0
+        version: 25.10.10(typescript@5.9.3)
+      json-stream-stringify:
+        specifier: ^3.1.7
+        version: 3.1.7
+      node-cache:
+        specifier: ^5.1.2
+        version: 5.1.2
+      ollama:
+        specifier: ^0.6.0
+        version: 0.6.4
+      openai:
+        specifier: ^5.12.2
+        version: 5.23.2(ws@8.22.0)(zod@4.6.7)
+      proper-lockfile:
+        specifier: 'catalog:'
+        version: 4.1.2
+      sanitize-filename:
+        specifier: ^1.6.4
+        version: 1.6.4
+      tiktoken:
+        specifier: ^1.0.21
+        version: 1.0.22
+      undici:
+        specifier: 6.29.1
+        version: 6.29.1
+      uuid:
+        specifier: ^11.1.0
+        version: 11.1.1
+      workerpool:
+        specifier: ^9.2.0
+        version: 9.3.4
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@roo-code/config-eslint':
+        specifier: workspace:^
+        version: link:../config-eslint
+      '@types/node':
+        specifier: 'catalog:'
+        version: 22.20.5
+      '@types/node-cache':
+        specifier: 4.2.5
+        version: 4.2.5
+      '@types/proper-lockfile':
+        specifier: 'catalog:'
+        version: 4.1.4
+
   packages/telemetry:
     dependencies:
       '@roo-code/types':
@@ -521,6 +633,9 @@ importers:
       '@roo-code/ipc':
         specifier: workspace:^
         version: link:../packages/ipc
+      '@roo-code/providers':
+        specifier: workspace:^
+        version: link:../packages/providers
       '@roo-code/telemetry':
         specifier: workspace:^
         version: link:../packages/telemetry

@@ -2,7 +2,7 @@ import fs from "fs"
 import path from "path"
 
 import { DEFAULT_WORKSPACE_COMMAND_LISTS_ENABLED } from "@roo-code/types"
-import { getHost } from "../../host"
+import { getHost } from "@roo-code/providers/host"
 
 import {
 	type CommandDecision,

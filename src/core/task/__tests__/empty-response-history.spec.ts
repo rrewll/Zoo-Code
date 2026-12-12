@@ -25,12 +25,12 @@ import { ContextProxy } from "../../config/ContextProxy"
 import { readApiMessages, type ApiMessage } from "../../task-persistence"
 import { getEffectiveApiHistory } from "../../condense"
 import { mergeConsecutiveApiMessages } from "../mergeConsecutiveApiMessages"
-import { convertToOpenAiMessages } from "../../../api/transform/openai-format"
+import { convertToOpenAiMessages } from "@roo-code/providers/api/transform/openai-format"
 import { setAbortLatch } from "../../../test-utils/run-state"
 import { asyncStreamFrom } from "../../../test-utils/stream"
 import { getEnvironmentDetails } from "../../environment/getEnvironmentDetails"
-import type { ApiStreamChunk } from "../../../api/transform/stream"
-import * as safeWriteJsonModule from "../../../utils/safeWriteJson"
+import type { ApiStreamChunk } from "@roo-code/providers/api/transform/stream"
+import * as safeWriteJsonModule from "@roo-code/providers/utils/safeWriteJson"
 
 vi.mock("delay", () => ({
 	__esModule: true,

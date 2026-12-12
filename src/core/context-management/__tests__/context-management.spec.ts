@@ -5,9 +5,9 @@ import { Anthropic } from "@anthropic-ai/sdk"
 import type { ModelInfo } from "@roo-code/types"
 import { TelemetryService } from "@roo-code/telemetry"
 
-import { BaseProvider } from "../../../api/providers/base-provider"
-import type { ApiHandlerCreateMessageMetadata } from "../../../api"
-import type { ApiStream } from "../../../api/transform/stream"
+import { BaseProvider } from "@roo-code/providers/api/providers/base-provider"
+import type { ApiHandlerCreateMessageMetadata } from "@roo-code/providers"
+import type { ApiStream } from "@roo-code/providers/api/transform/stream"
 import { ApiMessage } from "../../task-persistence/apiMessages"
 import * as condenseModule from "../../condense"
 

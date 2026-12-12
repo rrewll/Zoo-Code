@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { prepareApiConversationMessage } from "../apiConversationHistory.js"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
-import type { ApiHandler } from "../../../api"
+import type { ApiHandler } from "@roo-code/providers"
 
 describe("prepareApiConversationMessage", () => {
 	beforeEach(() => {

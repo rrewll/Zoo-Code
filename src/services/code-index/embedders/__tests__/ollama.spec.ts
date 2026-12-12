@@ -17,7 +17,7 @@ vitest.mock("@roo-code/telemetry", () => ({
 }))
 
 // Mock i18n
-vitest.mock("../../../../i18n", () => ({
+vitest.mock("@roo-code/providers/i18n", () => ({
 	t: (key: string, params?: Record<string, any>) => {
 		const translations: Record<string, string> = {
 			"embeddings:validation.serviceUnavailable":

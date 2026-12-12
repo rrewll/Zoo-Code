@@ -1,6 +1,6 @@
 // npx vitest utils/__tests__/tiktoken.spec.ts
 
-import { tiktoken } from "../tiktoken"
+import { tiktoken } from "@roo-code/providers/utils/tiktoken"
 import { Anthropic } from "@anthropic-ai/sdk"
 
 type TextContentBlockWithoutText = Omit<Anthropic.Messages.TextBlockParam, "text"> & { text?: string }

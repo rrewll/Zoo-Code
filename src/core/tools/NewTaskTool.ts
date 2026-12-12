@@ -1,4 +1,4 @@
-import { getHost } from "../../host"
+import { getHost } from "@roo-code/providers/host"
 
 import type { PendingTaskAction, TodoItem } from "@roo-code/types"
 
@@ -6,10 +6,10 @@ import { Task } from "../task/Task"
 import { getModeBySlug } from "../../shared/modes"
 import { formatResponse } from "../prompts/responses"
 import { parseMarkdownChecklist } from "./UpdateTodoListTool"
-import { Package } from "../../shared/package"
+import { Package } from "@roo-code/providers/shared/package"
 import { BaseTool, ToolCallbacks } from "./BaseTool"
 import type { ToolUse } from "../../shared/tools"
-import { sanitizeToolUseId } from "../../utils/tool-id"
+import { sanitizeToolUseId } from "@roo-code/providers/utils/tool-id"
 
 interface NewTaskParams {
 	mode: string

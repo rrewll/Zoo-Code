@@ -48,7 +48,7 @@ vi.mock("../../tools/validateToolUse", () => ({
 // key plus serialized options instead, so tests can assert both which message
 // was selected and which tool name was interpolated, without depending on the
 // English wording.
-vi.mock("../../../i18n", () => ({
+vi.mock("@roo-code/providers/i18n", () => ({
 	t: (key: string, options?: Record<string, unknown>) => (options ? `${key} ${JSON.stringify(options)}` : key),
 }))
 

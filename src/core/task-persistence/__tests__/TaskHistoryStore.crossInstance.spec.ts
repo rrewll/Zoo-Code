@@ -9,14 +9,14 @@ import type { HistoryItem } from "@roo-code/types"
 import { TaskHistoryStore, DeltaRejectedError } from "../TaskHistoryStore"
 import { GlobalFileNames } from "../../../shared/globalFileNames"
 
-vi.mock("../../../utils/storage", () => ({
+vi.mock("@roo-code/providers/utils/storage", () => ({
 	getStorageBasePath: vi.fn().mockImplementation((defaultPath: string) => {
 		return defaultPath
 	}),
 }))
 
 // Mock safeWriteJson to use plain fs writes but honor the merge callback.
-vi.mock("../../../utils/safeWriteJson", () => ({
+vi.mock("@roo-code/providers/utils/safeWriteJson", () => ({
 	safeWriteJson: vi
 		.fn()
 		.mockImplementation(
@@ -217,7 +217,7 @@ describe("TaskHistoryStore cross-instance safety", () => {
 		const cached = makeHistoryItem({ id: "settlement-error-task", pendingAction })
 		await storeA.upsert(cached)
 
-		const { safeWriteJson } = await import("../../../utils/safeWriteJson")
+		const { safeWriteJson } = await import("@roo-code/providers/utils/safeWriteJson")
 		const lockError = Object.assign(new Error("lock acquisition failed"), { code: "ELOCKED" })
 		vi.mocked(safeWriteJson).mockRejectedValueOnce(lockError)
 

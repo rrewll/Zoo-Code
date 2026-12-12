@@ -3,19 +3,19 @@
 import type { Mock } from "vitest"
 
 // Mock dependencies - must come before imports
-vi.mock("../../../api/providers/fetchers/modelCache")
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache")
 // The refactor routes model-list fetches through an ApiHandler built by buildApiHandler.
 // Mock it so the handler is a lightweight double instead of a real provider (which would
 // require credentials and other un-mocked collaborators).
-vi.mock("../../../api", () => ({
+vi.mock("@roo-code/providers", () => ({
 	buildApiHandler: vi.fn().mockReturnValue({
 		getModel: vi.fn().mockReturnValue({ id: "claude-3-sonnet" }),
 	}),
 }))
-vi.mock("../../../services/zoo-code-auth", () => ({
+vi.mock("@roo-code/providers/services/zoo-code-auth", () => ({
 	disconnectZooCode: vi.fn().mockResolvedValue(undefined),
 }))
-vi.mock("../../../api/providers/fetchers/lmstudio", () => ({
+vi.mock("@roo-code/providers/api/providers/fetchers/lmstudio", () => ({
 	getLMStudioModels: vi.fn(),
 }))
 
@@ -23,7 +23,7 @@ vi.mock("../../../integrations/theme/getTheme", () => ({
 	getTheme: vi.fn().mockResolvedValue({}),
 }))
 
-vi.mock("../../../integrations/openai-codex/oauth", () => ({
+vi.mock("@roo-code/providers/integrations/openai-codex/oauth", () => ({
 	openAiCodexOAuthManager: {
 		getAccessToken: vi.fn(),
 		getAccountId: vi.fn(),
@@ -95,7 +95,7 @@ import type { ModelRecord, WebviewMessage } from "@roo-code/types"
 import * as vsCodeLmProvider from "../../../api/providers/vscode-lm"
 import * as copilotProvider from "../../../api/providers/github-copilot"
 
-import { Package } from "../../../shared/package"
+import { Package } from "@roo-code/providers/shared/package"
 import { importSettingsWithFeedback, withCommandListLock } from "../../config/importExport"
 import { readCommandListScopes } from "../../auto-approval/commandScope"
 import { makeWorkspaceConfiguration } from "../../../test-utils/vscode"
@@ -104,8 +104,8 @@ import { webviewMessageHandler } from "../webviewMessageHandler"
 import { registerCopilotModelBroadcast } from "../../../services/language-models/copilotModelBroadcast"
 import type { ClineProvider } from "../ClineProvider"
 import { experimentDefault } from "../../../shared/experiments"
-import { flushModels, getModels } from "../../../api/providers/fetchers/modelCache"
-import { getLMStudioModels } from "../../../api/providers/fetchers/lmstudio"
+import { flushModels, getModels } from "@roo-code/providers/api/providers/fetchers/modelCache"
+import { getLMStudioModels } from "@roo-code/providers/api/providers/fetchers/lmstudio"
 import { getCommands } from "../../../services/command/commands"
 import { ensureDcgInstalled } from "../../../services/destructive-command-guard"
 import {
@@ -115,7 +115,7 @@ import {
 	handleOpenRulesDirectory,
 	handleRequestRules,
 } from "../rulesMessageHandler"
-const { openAiCodexOAuthManager } = await import("../../../integrations/openai-codex/oauth")
+const { openAiCodexOAuthManager } = await import("@roo-code/providers/integrations/openai-codex/oauth")
 const { fetchOpenAiCodexRateLimitInfo } = await import("../../../integrations/openai-codex/rate-limits")
 
 const mockGetModels = getModels as Mock<typeof getModels>
@@ -792,7 +792,7 @@ describe("webviewMessageHandler - theme fixture probes", () => {
 	})
 })
 
-import { changeLanguage, t } from "../../../i18n"
+import { changeLanguage, t } from "@roo-code/providers/i18n"
 
 // Mutable so a test can script a multi-root workspace. Every other test sees
 // the single folder the command-list configuration resolves against.
@@ -835,7 +835,7 @@ vi.mock("vscode", () => {
 	}
 })
 
-vi.mock("../../../i18n", () => ({
+vi.mock("@roo-code/providers/i18n", () => ({
 	changeLanguage: vi.fn(),
 	t: vi.fn((key: string, args?: Record<string, any>) => {
 		// For the delete confirmation with rules, we need to return the interpolated string
@@ -878,13 +878,13 @@ import * as vscode from "vscode"
 import * as fs from "fs/promises"
 import * as os from "os"
 import * as path from "path"
-import * as fsUtils from "../../../utils/fs"
+import * as fsUtils from "@roo-code/providers/utils/fs"
 import { getWorkspacePath } from "../../../utils/path"
 import { ensureSettingsDirectoryExists } from "../../../utils/globalContext"
 import { generateErrorDiagnostics } from "../diagnosticsHandler"
 import type { ModeConfig } from "@roo-code/types"
 
-vi.mock("../../../utils/fs")
+vi.mock("@roo-code/providers/utils/fs")
 vi.mock("../../../utils/path")
 vi.mock("../../../utils/globalContext")
 
@@ -5947,7 +5947,7 @@ describe("zooCodeSignOut", () => {
 	})
 
 	it("disconnects Zoo Code and clears tokens from all Zoo Gateway profiles", async () => {
-		const { disconnectZooCode } = await import("../../../services/zoo-code-auth")
+		const { disconnectZooCode } = await import("@roo-code/providers/services/zoo-code-auth")
 		const upsertProviderProfile = vi.fn().mockResolvedValue(undefined)
 		const saveConfig = vi.fn().mockResolvedValue(undefined)
 
@@ -6040,7 +6040,7 @@ describe("webviewMessageHandler - kimiCodeSignIn", () => {
 			expiresAt: Date.now() + 3600000,
 		})
 
-		vi.doMock("../../../integrations/kimi-code/oauth", () => ({
+		vi.doMock("@roo-code/providers/integrations/kimi-code/oauth", () => ({
 			kimiCodeOAuthManager: {
 				startAuthorization: mockStartAuthorization,
 				waitForAuthorization: mockWaitForAuthorization,
@@ -6071,7 +6071,7 @@ describe("webviewMessageHandler - kimiCodeSignIn", () => {
 			expiresAt: Date.now() + 3600000,
 		})
 
-		vi.doMock("../../../integrations/kimi-code/oauth", () => ({
+		vi.doMock("@roo-code/providers/integrations/kimi-code/oauth", () => ({
 			kimiCodeOAuthManager: {
 				startAuthorization: mockStartAuthorization,
 				waitForAuthorization: mockWaitForAuthorization,
@@ -6096,7 +6096,7 @@ describe("webviewMessageHandler - kimiCodeSignIn", () => {
 		})
 		const mockWaitForAuthorization = vi.fn().mockRejectedValue(new Error("Authorization cancelled"))
 
-		vi.doMock("../../../integrations/kimi-code/oauth", () => ({
+		vi.doMock("@roo-code/providers/integrations/kimi-code/oauth", () => ({
 			kimiCodeOAuthManager: {
 				startAuthorization: mockStartAuthorization,
 				waitForAuthorization: mockWaitForAuthorization,
@@ -6116,7 +6116,7 @@ describe("webviewMessageHandler - kimiCodeSignIn", () => {
 	it("handles startAuthorization error", async () => {
 		const mockStartAuthorization = vi.fn().mockRejectedValue(new Error("Network error"))
 
-		vi.doMock("../../../integrations/kimi-code/oauth", () => ({
+		vi.doMock("@roo-code/providers/integrations/kimi-code/oauth", () => ({
 			kimiCodeOAuthManager: {
 				startAuthorization: mockStartAuthorization,
 			},
@@ -6138,7 +6138,7 @@ describe("webviewMessageHandler - kimiCodeSignOut", () => {
 	it("clears credentials and shows success message", async () => {
 		const mockClearCredentials = vi.fn().mockResolvedValue(undefined)
 
-		vi.doMock("../../../integrations/kimi-code/oauth", () => ({
+		vi.doMock("@roo-code/providers/integrations/kimi-code/oauth", () => ({
 			kimiCodeOAuthManager: {
 				clearCredentials: mockClearCredentials,
 			},
@@ -6154,7 +6154,7 @@ describe("webviewMessageHandler - kimiCodeSignOut", () => {
 	it("handles sign out error", async () => {
 		const mockClearCredentials = vi.fn().mockRejectedValue(new Error("Clear failed"))
 
-		vi.doMock("../../../integrations/kimi-code/oauth", () => ({
+		vi.doMock("@roo-code/providers/integrations/kimi-code/oauth", () => ({
 			kimiCodeOAuthManager: {
 				clearCredentials: mockClearCredentials,
 			},

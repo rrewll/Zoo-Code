@@ -1,4 +1,4 @@
-import { getLoggableOrigin } from "../endpoint-origin"
+import { getLoggableOrigin } from "@roo-code/providers/api/providers/utils/endpoint-origin"
 
 describe("getLoggableOrigin", () => {
 	it.each([

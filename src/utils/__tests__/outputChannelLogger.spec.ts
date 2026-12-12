@@ -1,6 +1,6 @@
 import * as vscode from "vscode"
 
-import { createOutputChannelLogger, createDualLogger } from "../outputChannelLogger"
+import { createOutputChannelLogger, createDualLogger } from "@roo-code/providers/utils/outputChannelLogger"
 
 // Mock VSCode output channel
 const mockOutputChannel = {

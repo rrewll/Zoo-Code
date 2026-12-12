@@ -19,10 +19,10 @@ import {
 	isOpencodeGoResponsesFormatModel,
 } from "@roo-code/types"
 
-import { OpencodeGoHandler } from "../opencode-go"
-import { getModels } from "../fetchers/modelCache"
-import { ApiHandlerOptions } from "../../../shared/api"
-import { Package } from "../../../shared/package"
+import { OpencodeGoHandler } from "@roo-code/providers/api/providers/opencode-go"
+import { getModels } from "@roo-code/providers/api/providers/fetchers/modelCache"
+import { ApiHandlerOptions } from "@roo-code/providers/shared/api"
+import { Package } from "@roo-code/providers/shared/package"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 import { clearAllMocks } from "../../../test-utils/reset"
 
@@ -32,7 +32,7 @@ vitest.mock("delay", () => ({
 		return Promise.resolve()
 	}),
 }))
-vitest.mock("../fetchers/modelCache", () => ({
+vitest.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModels: vitest.fn().mockImplementation(function () {
 		return Promise.resolve({
 			// Use the native registry entry so capability flags (reasoning

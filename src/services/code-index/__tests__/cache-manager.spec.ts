@@ -3,18 +3,18 @@ import * as fs from "fs/promises"
 import * as path from "path"
 import { createHash } from "crypto"
 import debounce from "lodash.debounce"
-import type { HostStorage } from "../../../host"
+import type { HostStorage } from "@roo-code/providers/host"
 import { CacheManager } from "../cache-manager"
 
 import { clearAllMocks } from "../../../test-utils/reset"
 
 // Mock safeWriteJson utility
-vitest.mock("../../../utils/safeWriteJson", () => ({
+vitest.mock("@roo-code/providers/utils/safeWriteJson", () => ({
 	safeWriteJson: vitest.fn().mockResolvedValue(undefined),
 }))
 
 // Import the mocked version
-import { safeWriteJson } from "../../../utils/safeWriteJson"
+import { safeWriteJson } from "@roo-code/providers/utils/safeWriteJson"
 
 vitest.mock("fs/promises", () => ({
 	readFile: vitest.fn(),

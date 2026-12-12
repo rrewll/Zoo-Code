@@ -1,5 +1,5 @@
 import type { Task } from "../task/Task"
-import { t } from "../../i18n"
+import { t } from "@roo-code/providers/i18n"
 
 // `git init` honours the user's init.defaultObjectFormat, so full hashes are SHA-1 or SHA-256.
 const FULL_COMMIT_HASH = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/

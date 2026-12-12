@@ -1,15 +1,15 @@
-import { getHost } from "../../host"
+import { getHost } from "@roo-code/providers/host"
 
 import { RooCodeEventName, type HistoryItem, type PendingTaskAction } from "@roo-code/types"
 
 import { Task } from "../task/Task"
 import { formatResponse } from "../prompts/responses"
-import { Package } from "../../shared/package"
+import { Package } from "@roo-code/providers/shared/package"
 import type { ToolUse } from "../../shared/tools"
-import { t } from "../../i18n"
+import { t } from "@roo-code/providers/i18n"
 
 import { BaseTool, ToolCallbacks } from "./BaseTool"
-import { sanitizeToolUseId } from "../../utils/tool-id"
+import { sanitizeToolUseId } from "@roo-code/providers/utils/tool-id"
 import { parentAwaitsChild } from "../task-persistence/taskLifecycle"
 
 interface AttemptCompletionParams {

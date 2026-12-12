@@ -1,5 +1,5 @@
 import type * as vscode from "vscode"
-import type { HostStorage } from "../../host"
+import type { HostStorage } from "@roo-code/providers/host"
 import { CodeIndexManagerRegistry } from "./code-index-manager-registry"
 import { CodeIndexStatusManager } from "./code-index-status-manager"
 

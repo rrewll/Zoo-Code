@@ -4,7 +4,7 @@ import {
 	convertOpenAIToolToAnthropic,
 	convertOpenAIToolsToAnthropic,
 	convertOpenAIToolChoiceToAnthropic,
-} from "../converters"
+} from "@roo-code/providers/core/prompts/tools/native-tools/converters"
 
 describe("converters", () => {
 	describe("convertOpenAIToolToAnthropic", () => {

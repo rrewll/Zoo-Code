@@ -34,10 +34,10 @@ vi.mock("openai", () => {
 
 import type { Anthropic } from "@anthropic-ai/sdk"
 import { mimoDefaultModelId, mimoModels } from "@roo-code/types"
-import type { ApiHandlerOptions } from "../../../shared/api"
-import { MimoHandler } from "../mimo"
-import { convertToR1Format } from "../../transform/r1-format"
-import { sanitizeOpenAiCallId } from "../../../utils/tool-id"
+import type { ApiHandlerOptions } from "@roo-code/providers/shared/api"
+import { MimoHandler } from "@roo-code/providers/api/providers/mimo"
+import { convertToR1Format } from "@roo-code/providers/api/transform/r1-format"
+import { sanitizeOpenAiCallId } from "@roo-code/providers/utils/tool-id"
 
 describe("MimoHandler", () => {
 	let handler: MimoHandler

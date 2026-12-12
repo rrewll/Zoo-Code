@@ -22,7 +22,7 @@ vi.mock("fs/promises", () => ({
 	rmdir: vi.fn().mockResolvedValue(undefined),
 }))
 
-vi.mock("../../../utils/storage", () => ({
+vi.mock("@roo-code/providers/utils/storage", () => ({
 	getSettingsDirectoryPath: vi.fn().mockResolvedValue("/test/settings/path"),
 	getTaskDirectoryPath: vi.fn().mockResolvedValue("/test/task/path"),
 	getGlobalStoragePath: vi.fn().mockResolvedValue("/test/storage/path"),
@@ -88,7 +88,7 @@ vi.mock("../../../utils/tts", () => ({
 	setTtsSpeed: vi.fn(),
 }))
 
-vi.mock("../../../api", () => ({
+vi.mock("@roo-code/providers", () => ({
 	buildApiHandler: vi.fn(),
 }))
 
@@ -270,7 +270,7 @@ describe("ClineProvider - API Handler Rebuild Guard", () => {
 		}
 
 		// Get the buildApiHandler mock
-		const { buildApiHandler } = await import("../../../api")
+		const { buildApiHandler } = await import("@roo-code/providers")
 		buildApiHandlerMock = vi.mocked(buildApiHandler)
 
 		// Setup default mock implementation

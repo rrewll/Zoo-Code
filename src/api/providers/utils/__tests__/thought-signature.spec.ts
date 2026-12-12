@@ -1,12 +1,16 @@
 import OpenAI from "openai"
 
-import { convertToR1Format } from "../../../transform/r1-format"
-import { convertToOpenAiMessages } from "../../../transform/openai-format"
-import { sanitizeToolUseId } from "../../../../utils/tool-id"
+import { convertToR1Format } from "@roo-code/providers/api/transform/r1-format"
+import { convertToOpenAiMessages } from "@roo-code/providers/api/transform/openai-format"
+import { sanitizeToolUseId } from "@roo-code/providers/utils/tool-id"
 import { toolResultsMessage } from "../../../../test-utils/thought-signature"
-import { sanitizeOpenAiCallId } from "../../../../utils/tool-id"
+import { sanitizeOpenAiCallId } from "@roo-code/providers/utils/tool-id"
 import { signedAssistantMessage, TEST_THOUGHT_SIGNATURE as signature } from "../../../../test-utils/thought-signature"
-import { applyThoughtSignatures, thoughtSignatureOrigin, ThoughtSignatureReader } from "../thought-signature"
+import {
+	applyThoughtSignatures,
+	thoughtSignatureOrigin,
+	ThoughtSignatureReader,
+} from "@roo-code/providers/api/providers/utils/thought-signature"
 
 const origin = "litellm|http://localhost:4000|gemini-3-pro"
 const bypass = "bypass"

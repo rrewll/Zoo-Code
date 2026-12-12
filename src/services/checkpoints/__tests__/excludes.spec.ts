@@ -2,7 +2,7 @@
 
 import { join } from "path"
 import fs from "fs/promises"
-import { fileExistsAtPath } from "../../../utils/fs"
+import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 import { getExcludePatterns } from "../excludes"
 
 // Mock fs/promises
@@ -13,7 +13,7 @@ vi.mock("fs/promises", () => ({
 }))
 
 // Mock fileExistsAtPath
-vi.mock("../../../utils/fs", () => ({
+vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: vi.fn(),
 }))
 

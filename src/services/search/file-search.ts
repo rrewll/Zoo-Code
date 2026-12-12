@@ -1,11 +1,11 @@
-import { getHost } from "../../host"
+import { getHost } from "@roo-code/providers/host"
 import * as path from "path"
 import * as fs from "fs"
 import * as childProcess from "child_process"
 import * as readline from "readline"
 import { byLengthAsc, Fzf } from "fzf"
 import { getBinPath } from "../ripgrep"
-import { Package } from "../../shared/package"
+import { Package } from "@roo-code/providers/shared/package"
 
 export type FileResult = { path: string; type: "file" | "folder"; label?: string }
 

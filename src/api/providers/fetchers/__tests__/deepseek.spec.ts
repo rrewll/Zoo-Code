@@ -1,6 +1,6 @@
 import { deepSeekModels } from "@roo-code/types"
 
-import { getDeepSeekModels } from "../deepseek"
+import { getDeepSeekModels } from "@roo-code/providers/api/providers/fetchers/deepseek"
 
 describe("getDeepSeekModels", () => {
 	const originalFetch = globalThis.fetch

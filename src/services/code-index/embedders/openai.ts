@@ -1,6 +1,6 @@
 import { OpenAI } from "openai"
-import { OpenAiNativeHandler } from "../../../api/providers/openai-native"
-import { ApiHandlerOptions } from "../../../shared/api"
+import { OpenAiNativeHandler } from "@roo-code/providers/api/providers/openai-native"
+import { ApiHandlerOptions } from "@roo-code/providers/shared/api"
 import { IEmbedder, EmbeddingResponse, EmbedderInfo } from "../interfaces"
 import {
 	MAX_BATCH_TOKENS,
@@ -9,11 +9,11 @@ import {
 	INITIAL_RETRY_DELAY_MS as INITIAL_DELAY_MS,
 } from "../constants"
 import { getModelQueryPrefix } from "../../../shared/embeddingModels"
-import { t } from "../../../i18n"
+import { t } from "@roo-code/providers/i18n"
 import { withValidationErrorHandling, formatEmbeddingError, HttpError } from "../shared/validation-helpers"
 import { TelemetryEventName } from "@roo-code/types"
 import { TelemetryService } from "@roo-code/telemetry"
-import { handleOpenAIError } from "../../../api/providers/utils/error-handler"
+import { handleOpenAIError } from "@roo-code/providers/api/providers/utils/error-handler"
 
 /**
  * OpenAI implementation of the embedder interface with batching and rate limiting

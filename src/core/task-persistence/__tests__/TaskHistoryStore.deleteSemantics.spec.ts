@@ -11,20 +11,22 @@ import * as path from "path"
 import type { HistoryItem } from "@roo-code/types"
 
 import { TaskHistoryStore } from "../TaskHistoryStore"
-import { withFileLock } from "../../../utils/fileLock"
+import { withFileLock } from "@roo-code/providers/utils/fileLock"
 import { GlobalFileNames } from "../../../shared/globalFileNames"
 import { readFileWithMissingRetry } from "../readFileWithMissingRetry"
-import { safeWriteJson } from "../../../utils/safeWriteJson"
+import { safeWriteJson } from "@roo-code/providers/utils/safeWriteJson"
 
-vi.mock("../../../utils/storage", () => ({
+vi.mock("@roo-code/providers/utils/storage", () => ({
 	getStorageBasePath: vi.fn().mockImplementation((defaultPath: string) => defaultPath),
 }))
 
 // The default implementation stays the real one, so `safeWriteJson` writes
 // and per-file locking behave exactly as in production unless a test forces
 // a failure.
-vi.mock("../../../utils/fileLock", async () => {
-	const actual = await vi.importActual<typeof import("../../../utils/fileLock")>("../../../utils/fileLock")
+vi.mock("@roo-code/providers/utils/fileLock", async () => {
+	const actual = await vi.importActual<typeof import("@roo-code/providers/utils/fileLock")>(
+		"@roo-code/providers/utils/fileLock",
+	)
 	return { ...actual, withFileLock: vi.fn(actual.withFileLock) }
 })
 
@@ -34,7 +36,9 @@ vi.mock("fs/promises", async () => {
 })
 
 const actualFs = await vi.importActual<typeof import("fs/promises")>("fs/promises")
-const actualFileLock = await vi.importActual<typeof import("../../../utils/fileLock")>("../../../utils/fileLock")
+const actualFileLock = await vi.importActual<typeof import("@roo-code/providers/utils/fileLock")>(
+	"@roo-code/providers/utils/fileLock",
+)
 
 function makeHistoryItem(overrides: Partial<HistoryItem> = {}): HistoryItem {
 	return {

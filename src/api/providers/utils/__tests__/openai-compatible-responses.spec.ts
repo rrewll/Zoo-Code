@@ -1,7 +1,7 @@
 import { openAiModelInfoSaneDefaults, providerIdentifiers } from "@roo-code/types"
-import { buildResponsesRequest } from "../openai-compatible-responses"
+import { buildResponsesRequest } from "@roo-code/providers/api/providers/utils/openai-compatible-responses"
 import { expectNoLoneSurrogates } from "../../../../test-utils/surrogates"
-import { OPENAI_CALL_ID_MAX_LENGTH } from "../../../../utils/tool-id"
+import { OPENAI_CALL_ID_MAX_LENGTH } from "@roo-code/providers/utils/tool-id"
 
 type RequestInput = Parameters<typeof buildResponsesRequest>[0]
 

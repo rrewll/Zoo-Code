@@ -1,4 +1,4 @@
-import { type Disposable, type HostStorage, getHost } from "../../host"
+import { type Disposable, type HostStorage, getHost } from "@roo-code/providers/host"
 import * as path from "path"
 import * as fs from "fs/promises"
 import * as os from "os"
@@ -8,13 +8,13 @@ import stripBom from "strip-bom"
 
 import { type ModeConfig, type PromptComponent, customModesSettingsSchema, modeConfigSchema } from "@roo-code/types"
 
-import { fileExistsAtPath } from "../../utils/fs"
+import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 import { getWorkspacePath } from "../../utils/path"
 import { getGlobalRooDirectory } from "../../services/roo-config"
-import { logger } from "../../utils/logging"
+import { logger } from "@roo-code/providers/utils/logging"
 import { GlobalFileNames } from "../../shared/globalFileNames"
 import { ensureSettingsDirectoryExists } from "../../utils/globalContext"
-import { t } from "../../i18n"
+import { t } from "@roo-code/providers/i18n"
 
 const ROOMODES_FILENAME = ".roomodes"
 

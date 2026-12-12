@@ -1,7 +1,7 @@
 import { expect, vi, type Mock } from "vitest"
 
-import type { ApiHandlerCreateMessageMetadata } from "../api"
-import type { ApiHandlerOptions } from "../shared/api"
+import type { ApiHandlerCreateMessageMetadata } from "@roo-code/providers"
+import type { ApiHandlerOptions } from "@roo-code/providers/shared/api"
 
 export function makeApiHandlerOptions(overrides: Partial<ApiHandlerOptions> = {}): ApiHandlerOptions {
 	return {

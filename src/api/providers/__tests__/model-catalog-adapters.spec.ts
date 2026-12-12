@@ -6,8 +6,8 @@
 
 import { providerIdentifiers, type ModelRecord } from "@roo-code/types"
 
-import type { GetModelsOptions } from "../../../shared/api"
-import type { ApiHandler, ModelCacheScope } from "../../index"
+import type { GetModelsOptions } from "@roo-code/providers/shared/api"
+import type { ApiHandler, ModelCacheScope } from "@roo-code/providers"
 
 const fetchers = vi.hoisted(() => ({
 	getDeepSeekModels: vi.fn(),
@@ -35,89 +35,89 @@ const modelCache = vi.hoisted(() => ({
 	getModelsFromCache: vi.fn(),
 }))
 
-vi.mock("../fetchers/modelCache", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../fetchers/modelCache")>()),
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/providers/api/providers/fetchers/modelCache")>()),
 	getModels: modelCache.getModels,
 	getModelsFromCache: modelCache.getModelsFromCache,
 }))
 
-vi.mock("../fetchers/deepseek", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../fetchers/deepseek")>()),
+vi.mock("@roo-code/providers/api/providers/fetchers/deepseek", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/providers/api/providers/fetchers/deepseek")>()),
 	getDeepSeekModels: fetchers.getDeepSeekModels,
 }))
-vi.mock("../fetchers/kenari", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../fetchers/kenari")>()),
+vi.mock("@roo-code/providers/api/providers/fetchers/kenari", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/providers/api/providers/fetchers/kenari")>()),
 	getKenariModels: fetchers.getKenariModels,
 }))
-vi.mock("../fetchers/kimi-code", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../fetchers/kimi-code")>()),
+vi.mock("@roo-code/providers/api/providers/fetchers/kimi-code", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/providers/api/providers/fetchers/kimi-code")>()),
 	getKimiCodeModels: fetchers.getKimiCodeModels,
 }))
-vi.mock("../fetchers/litellm", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../fetchers/litellm")>()),
+vi.mock("@roo-code/providers/api/providers/fetchers/litellm", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/providers/api/providers/fetchers/litellm")>()),
 	getLiteLLMModels: fetchers.getLiteLLMModels,
 }))
-vi.mock("../fetchers/lmstudio", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../fetchers/lmstudio")>()),
+vi.mock("@roo-code/providers/api/providers/fetchers/lmstudio", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/providers/api/providers/fetchers/lmstudio")>()),
 	getLMStudioModels: fetchers.getLMStudioModels,
 }))
-vi.mock("../fetchers/moonshot", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../fetchers/moonshot")>()),
+vi.mock("@roo-code/providers/api/providers/fetchers/moonshot", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/providers/api/providers/fetchers/moonshot")>()),
 	getMoonshotModels: fetchers.getMoonshotModels,
 }))
-vi.mock("../fetchers/nanogpt", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../fetchers/nanogpt")>()),
+vi.mock("@roo-code/providers/api/providers/fetchers/nanogpt", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/providers/api/providers/fetchers/nanogpt")>()),
 	getNanoGptModels: fetchers.getNanoGptModels,
 }))
-vi.mock("../fetchers/ollama", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../fetchers/ollama")>()),
+vi.mock("@roo-code/providers/api/providers/fetchers/ollama", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/providers/api/providers/fetchers/ollama")>()),
 	getOllamaModels: fetchers.getOllamaModels,
 }))
-vi.mock("../fetchers/opencode-go", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../fetchers/opencode-go")>()),
+vi.mock("@roo-code/providers/api/providers/fetchers/opencode-go", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/providers/api/providers/fetchers/opencode-go")>()),
 	getOpencodeGoModels: fetchers.getOpencodeGoModels,
 }))
-vi.mock("../fetchers/openrouter", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../fetchers/openrouter")>()),
+vi.mock("@roo-code/providers/api/providers/fetchers/openrouter", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/providers/api/providers/fetchers/openrouter")>()),
 	getOpenRouterModels: fetchers.getOpenRouterModels,
 }))
-vi.mock("../fetchers/poe", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../fetchers/poe")>()),
+vi.mock("@roo-code/providers/api/providers/fetchers/poe", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/providers/api/providers/fetchers/poe")>()),
 	getPoeModels: fetchers.getPoeModels,
 }))
-vi.mock("../fetchers/requesty", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../fetchers/requesty")>()),
+vi.mock("@roo-code/providers/api/providers/fetchers/requesty", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/providers/api/providers/fetchers/requesty")>()),
 	getRequestyModels: fetchers.getRequestyModels,
 }))
-vi.mock("../fetchers/unbound", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../fetchers/unbound")>()),
+vi.mock("@roo-code/providers/api/providers/fetchers/unbound", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/providers/api/providers/fetchers/unbound")>()),
 	getUnboundModels: fetchers.getUnboundModels,
 }))
-vi.mock("../fetchers/vercel-ai-gateway", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../fetchers/vercel-ai-gateway")>()),
+vi.mock("@roo-code/providers/api/providers/fetchers/vercel-ai-gateway", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/providers/api/providers/fetchers/vercel-ai-gateway")>()),
 	getVercelAiGatewayModels: fetchers.getVercelAiGatewayModels,
 }))
-vi.mock("../fetchers/zoo-gateway", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../fetchers/zoo-gateway")>()),
+vi.mock("@roo-code/providers/api/providers/fetchers/zoo-gateway", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/providers/api/providers/fetchers/zoo-gateway")>()),
 	getZooGatewayModels: fetchers.getZooGatewayModels,
 }))
 
-import { AnthropicHandler } from "../anthropic"
-import { DeepSeekHandler } from "../deepseek"
-import { KenariHandler } from "../kenari"
-import { KimiCodeHandler } from "../kimi-code"
-import { LiteLLMHandler } from "../lite-llm"
-import { LmStudioHandler } from "../lm-studio"
-import { MoonshotHandler } from "../moonshot"
-import { NanoGptHandler } from "../nanogpt"
-import { NativeOllamaHandler } from "../native-ollama"
-import { OpencodeGoHandler } from "../opencode-go"
-import { OpenRouterHandler } from "../openrouter"
-import { PoeHandler } from "../poe"
-import { RequestyHandler } from "../requesty"
-import { UnboundHandler } from "../unbound"
-import { VercelAiGatewayHandler } from "../vercel-ai-gateway"
-import { ZooGatewayHandler } from "../zoo-gateway"
+import { AnthropicHandler } from "@roo-code/providers/api/providers/anthropic"
+import { DeepSeekHandler } from "@roo-code/providers/api/providers/deepseek"
+import { KenariHandler } from "@roo-code/providers/api/providers/kenari"
+import { KimiCodeHandler } from "@roo-code/providers/api/providers/kimi-code"
+import { LiteLLMHandler } from "@roo-code/providers/api/providers/lite-llm"
+import { LmStudioHandler } from "@roo-code/providers/api/providers/lm-studio"
+import { MoonshotHandler } from "@roo-code/providers/api/providers/moonshot"
+import { NanoGptHandler } from "@roo-code/providers/api/providers/nanogpt"
+import { NativeOllamaHandler } from "@roo-code/providers/api/providers/native-ollama"
+import { OpencodeGoHandler } from "@roo-code/providers/api/providers/opencode-go"
+import { OpenRouterHandler } from "@roo-code/providers/api/providers/openrouter"
+import { PoeHandler } from "@roo-code/providers/api/providers/poe"
+import { RequestyHandler } from "@roo-code/providers/api/providers/requesty"
+import { UnboundHandler } from "@roo-code/providers/api/providers/unbound"
+import { VercelAiGatewayHandler } from "@roo-code/providers/api/providers/vercel-ai-gateway"
+import { ZooGatewayHandler } from "@roo-code/providers/api/providers/zoo-gateway"
 import { flushMacrotasks } from "../../../test-utils/timers"
 
 const BASE_URL = "https://catalog.example.com/v1"

@@ -2,7 +2,7 @@ import * as fs from "fs/promises"
 import * as path from "path"
 import type { ClineSayTool } from "@roo-code/types"
 import type { Task } from "../core/task/Task"
-import { createDirectoriesForFile } from "../utils/fs"
+import { createDirectoriesForFile } from "@roo-code/providers/utils/fs"
 import { getReadablePath } from "../utils/path"
 
 interface SaveResult {

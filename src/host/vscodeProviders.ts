@@ -1,6 +1,6 @@
 import { providerIdentifiers } from "@roo-code/types"
 
-import { providerRegistry } from "../api/providerRegistry"
+import { providerRegistry } from "@roo-code/providers/api/providerRegistry"
 import { GitHubCopilotHandler } from "../api/providers/github-copilot"
 import { VsCodeLmHandler } from "../api/providers/vscode-lm"
 

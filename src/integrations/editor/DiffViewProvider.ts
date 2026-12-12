@@ -12,10 +12,10 @@ import {
 	DEFAULT_WRITE_DELAY_MS,
 } from "@roo-code/types"
 
-import { createDirectoriesForFile } from "../../utils/fs"
+import { createDirectoriesForFile } from "@roo-code/providers/utils/fs"
 import { arePathsEqual } from "../../utils/path"
 import { formatResponse } from "../../core/prompts/responses"
-import { getHost, type ReadProblems } from "../../host"
+import { getHost, type ReadProblems } from "@roo-code/providers/host"
 import { Task } from "../../core/task/Task"
 
 import { DecorationController } from "./DecorationController"

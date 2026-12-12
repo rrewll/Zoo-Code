@@ -2,7 +2,7 @@ import type OpenAI from "openai"
 
 import { KIMI_CODE_BASE_URL } from "@roo-code/types"
 
-import { KimiCodeHandler } from "../kimi-code"
+import { KimiCodeHandler } from "@roo-code/providers/api/providers/kimi-code"
 import { collectStream, sseResponse } from "../../../test-utils/stream"
 
 const { mockGetAccessToken, mockForceRefreshAccessToken, mockGetModels } = vi.hoisted(() => ({
@@ -11,14 +11,14 @@ const { mockGetAccessToken, mockForceRefreshAccessToken, mockGetModels } = vi.ho
 	mockGetModels: vi.fn<() => Promise<Record<string, never>>>(),
 }))
 
-vi.mock("../../../integrations/kimi-code/oauth", () => ({
+vi.mock("@roo-code/providers/integrations/kimi-code/oauth", () => ({
 	kimiCodeOAuthManager: {
 		getAccessToken: mockGetAccessToken,
 		forceRefreshAccessToken: mockForceRefreshAccessToken,
 	},
 }))
 
-vi.mock("../fetchers/modelCache", () => ({ getModels: mockGetModels }))
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({ getModels: mockGetModels }))
 
 const mockFetch = vi.fn<typeof fetch>()
 const finalUsage: OpenAI.CompletionUsage = {

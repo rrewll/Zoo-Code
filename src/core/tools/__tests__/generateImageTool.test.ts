@@ -4,18 +4,18 @@ import { ToolUse } from "../../../shared/tools"
 import { Task } from "../../task/Task"
 import * as fs from "fs/promises"
 import * as pathUtils from "../../../utils/pathUtils"
-import * as fileUtils from "../../../utils/fs"
+import * as fileUtils from "@roo-code/providers/utils/fs"
 import { formatResponse } from "../../prompts/responses"
-import { t } from "../../../i18n"
+import { t } from "@roo-code/providers/i18n"
 import { EXPERIMENT_IDS } from "../../../shared/experiments"
-import { OpenRouterHandler } from "../../../api/providers/openrouter"
+import { OpenRouterHandler } from "@roo-code/providers/api/providers/openrouter"
 
 // Mock dependencies
 vi.mock("fs/promises")
 vi.mock("../../../utils/pathUtils")
-vi.mock("../../../utils/fs")
-vi.mock("../../../utils/safeWriteJson")
-vi.mock("../../../api/providers/openrouter")
+vi.mock("@roo-code/providers/utils/fs")
+vi.mock("@roo-code/providers/utils/safeWriteJson")
+vi.mock("@roo-code/providers/api/providers/openrouter")
 
 describe("generateImageTool", () => {
 	let mockCline: any

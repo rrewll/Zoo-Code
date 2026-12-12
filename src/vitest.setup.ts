@@ -1,7 +1,7 @@
 import nock from "nock"
 
 import "./utils/path" // Import to enable String.prototype.toPosix().
-import { setHost } from "./host"
+import { setHost } from "@roo-code/providers/host"
 import { createVscodeHost, type VscodeApi } from "./host/vscode"
 
 // Disable network requests by default for all tests.

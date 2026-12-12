@@ -1,3 +1,4 @@
+import { version } from "./package.json"
 import { defineConfig } from "vitest/config"
 import path from "path"
 import { resolveVerbosity } from "./utils/vitest-verbosity"
@@ -8,6 +9,7 @@ const isWindowsCI = process.platform === "win32" && process.env.CI === "true"
 export default defineConfig({
 	test: {
 		globals: true,
+		env: { PKG_VERSION: version },
 		setupFiles: ["./vitest.setup.ts"],
 		watch: false,
 		reporters,

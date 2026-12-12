@@ -1,7 +1,7 @@
 import { MAX_ATTACHED_DURING_ROLLING } from "@roo-code/types"
 import { ToolRouter } from "../../services/tools/ToolRouter"
 import type { ToolDoc } from "../../services/tools/types"
-import { buildMcpToolName, isMcpTool, normalizeMcpToolName } from "../../utils/mcp-name"
+import { buildMcpToolName, isMcpTool, normalizeMcpToolName } from "@roo-code/providers/utils/mcp-name"
 import { resolveMcpToolFromCatalog } from "../prompts/tools/native-tools/mcp_server"
 import type { ApiMessage } from "../task-persistence/apiMessages"
 

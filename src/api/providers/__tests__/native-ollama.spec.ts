@@ -2,10 +2,10 @@
 
 import { Anthropic } from "@anthropic-ai/sdk"
 
-import { NativeOllamaHandler } from "../native-ollama"
-import { ApiHandlerOptions } from "../../../shared/api"
-import { getOllamaModels } from "../fetchers/ollama"
-import { MODEL_CATALOG_FETCH_TIMEOUT_MS } from "../fetchers/modelCache"
+import { NativeOllamaHandler } from "@roo-code/providers/api/providers/native-ollama"
+import { ApiHandlerOptions } from "@roo-code/providers/shared/api"
+import { getOllamaModels } from "@roo-code/providers/api/providers/fetchers/ollama"
+import { MODEL_CATALOG_FETCH_TIMEOUT_MS } from "@roo-code/providers/api/providers/fetchers/modelCache"
 
 import { makeCreateMessageMetadata } from "../../../test-utils/api"
 import { clearAllMocks } from "../../../test-utils/reset"
@@ -14,7 +14,7 @@ import { collectStream } from "../../../test-utils/stream"
 // Mock the ollama package
 const mockChat = vitest.fn()
 const mockIsProxyEnabled = vi.hoisted(() => vitest.fn(() => false))
-vitest.mock("../../../utils/networkProxy", () => ({ isProxyEnabled: mockIsProxyEnabled }))
+vitest.mock("@roo-code/providers/utils/networkProxy", () => ({ isProxyEnabled: mockIsProxyEnabled }))
 
 // Use vi.hoisted to define mocks that can be referenced both inside and outside the hoisted vi.mock
 const mockedOllama = vi.hoisted(() => ({
@@ -42,10 +42,10 @@ const OllamaMock = mockedOllama.OllamaMock
 
 // Mock only the model-list fetch. The real isSecureOllamaEndpoint is kept so
 // the credential-gating assertions exercise the production predicate.
-vitest.mock("../fetchers/ollama", async (importOriginal) => {
+vitest.mock("@roo-code/providers/api/providers/fetchers/ollama", async (importOriginal) => {
 	// The factory's importOriginal is typed as unknown; recover the module's
 	// real type so the production predicate can be spread without `any`.
-	const actual = (await importOriginal()) as typeof import("../fetchers/ollama")
+	const actual = (await importOriginal()) as typeof import("@roo-code/providers/api/providers/fetchers/ollama")
 	return {
 		...actual,
 		getOllamaModels: vitest.fn(),

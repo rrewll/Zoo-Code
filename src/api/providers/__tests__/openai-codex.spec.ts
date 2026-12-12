@@ -11,8 +11,8 @@ vitest.mock("@roo-code/telemetry", () => ({
 import { Anthropic } from "@anthropic-ai/sdk"
 import { TelemetryService } from "@roo-code/telemetry"
 import { OPEN_AI_CODEX_SERVICE_TIER_KEY, OpenAiCodexServiceTier, SERVICE_TIER_KEY } from "@roo-code/types"
-import { OpenAiCodexHandler, transformResponsesLiteBody } from "../openai-codex"
-import { openAiCodexOAuthManager } from "../../../integrations/openai-codex/oauth"
+import { OpenAiCodexHandler, transformResponsesLiteBody } from "@roo-code/providers/api/providers/openai-codex"
+import { openAiCodexOAuthManager } from "@roo-code/providers/integrations/openai-codex/oauth"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 import { flushMacrotasks } from "../../../test-utils/timers"
 

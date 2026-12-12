@@ -1,6 +1,6 @@
 // npx vitest run api/transform/__tests__/strict-tool-schema.spec.ts
 
-import { stripUnsupportedStrictKeywords } from "../strict-tool-schema"
+import { stripUnsupportedStrictKeywords } from "@roo-code/providers/api/transform/strict-tool-schema"
 
 type Schema = Record<string, unknown>
 

@@ -2,8 +2,8 @@ import { Anthropic } from "@anthropic-ai/sdk"
 
 import type { ModelInfo } from "@roo-code/types"
 
-import { BaseProvider } from "../base-provider"
-import type { ApiStream } from "../../transform/stream"
+import { BaseProvider } from "@roo-code/providers/api/providers/base-provider"
+import type { ApiStream } from "@roo-code/providers/api/transform/stream"
 import { expectNoLoneSurrogates } from "../../../test-utils/surrogates"
 import { flushMacrotasks } from "../../../test-utils/timers"
 

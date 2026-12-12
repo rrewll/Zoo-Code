@@ -4,7 +4,7 @@ import { saveTaskMessages } from "../task-persistence"
 import * as vscode from "vscode"
 import pWaitFor from "p-wait-for"
 
-import { t } from "../../i18n"
+import { t } from "@roo-code/providers/i18n"
 
 export interface CheckpointRestoreConfig {
 	provider: ClineProvider

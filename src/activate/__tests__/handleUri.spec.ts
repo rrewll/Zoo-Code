@@ -19,7 +19,7 @@ vi.mock("vscode", () => ({
 // i18next loads no locale resources in the test environment, so t() would return
 // the key. Resolve keys from the en bundle so dialog text and interpolation match
 // production behavior.
-vi.mock("../../i18n", async () => {
+vi.mock("@roo-code/providers/i18n", async () => {
 	const { default: enCommon } = await import("../../i18n/locales/en/common.json")
 	return {
 		t: (key: string, options?: Record<string, unknown>) => {
@@ -66,13 +66,13 @@ vi.mock("../../core/webview/ClineProvider", () => ({
 	},
 }))
 
-vi.mock("../../services/zoo-code-auth", () => ({
+vi.mock("@roo-code/providers/services/zoo-code-auth", () => ({
 	handleAuthCallback: mockHandleZooCodeAuthCallback,
 	setZooCodeUserInfo: mockSetZooCodeUserInfo,
 }))
 
 import { handleUri } from "../handleUri"
-import { toRequestyServiceUrl } from "../../shared/utils/requesty"
+import { toRequestyServiceUrl } from "@roo-code/providers/shared/utils/requesty"
 import type { ClineProvider } from "../../core/webview/ClineProvider"
 
 const makeUri = (uri: Pick<vscode.Uri, "path" | "query">): vscode.Uri => uri as vscode.Uri

@@ -44,7 +44,7 @@ vi.mock("vscode", () => ({
 
 vi.mock("../../core/webview/ClineProvider")
 
-vi.mock("../../shared/package", () => ({
+vi.mock("@roo-code/providers/shared/package", () => ({
 	Package: {
 		name: "zoo-code",
 	},
@@ -88,7 +88,7 @@ vi.mock("../../core/config/ContextProxy", () => ({
 	},
 }))
 
-vi.mock("../../i18n", () => ({
+vi.mock("@roo-code/providers/i18n", () => ({
 	t: (key: string) => key,
 }))
 

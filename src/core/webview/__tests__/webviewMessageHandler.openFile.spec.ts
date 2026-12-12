@@ -11,7 +11,7 @@ import { decodeUntrustedPathToStable, isRealPathOutsideWorkspace } from "../../.
 import type { ClineProvider } from "../ClineProvider"
 import type { Task } from "../../task/Task"
 
-vi.mock("../../../api/providers/fetchers/modelCache")
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache")
 
 // Platform-native mock roots: the production isPathOutsideWorkspace resolves
 // with node's path module, so POSIX-style roots would not match on Windows.
@@ -50,13 +50,13 @@ vi.mock("vscode", () => ({
 	},
 }))
 
-vi.mock("../../../i18n", () => ({
+vi.mock("@roo-code/providers/i18n", () => ({
 	// Echo the key with params serialized so tests can assert the full
 	// message arguments without loading a real i18n catalogue.
 	t: vi.fn((key: string, params?: Record<string, unknown>) => (params ? `${key}:${JSON.stringify(params)}` : key)),
 }))
 
-vi.mock("../../../utils/fs")
+vi.mock("@roo-code/providers/utils/fs")
 vi.mock("../../../utils/path")
 vi.mock("../../../utils/globalContext")
 

@@ -13,7 +13,7 @@ import type { McpHub as McpHubType, McpConnection, ConnectedMcpConnection, Disco
 import { ServerConfigSchema, McpHub } from "../McpHub"
 import { McpOAuthClientProvider } from "../McpOAuthClientProvider"
 import { OAUTH_FLOW_TIMEOUT_MS } from "../constants"
-import { t } from "../../../i18n"
+import { t } from "@roo-code/providers/i18n"
 
 type McpHubPrivate = {
 	watchMcpSettingsFile: () => Promise<void>
@@ -37,7 +37,7 @@ vi.mock("fs/promises", () => {
 // Import safeWriteJson to use in mocks
 
 // Mock safeWriteJson
-vi.mock("../../../utils/safeWriteJson", () => ({
+vi.mock("@roo-code/providers/utils/safeWriteJson", () => ({
 	safeWriteJson: vi.fn(
 		async (
 			filePath: string,

@@ -1,13 +1,13 @@
-import { DeepSeekHandler } from "../deepseek"
-import { responsesReasoningScope } from "../../transform/responses-api-reasoning"
-import { KimiCodeHandler } from "../kimi-code"
-import { MoonshotHandler } from "../moonshot"
-import { MimoHandler } from "../mimo"
+import { DeepSeekHandler } from "@roo-code/providers/api/providers/deepseek"
+import { responsesReasoningScope } from "@roo-code/providers/api/transform/responses-api-reasoning"
+import { KimiCodeHandler } from "@roo-code/providers/api/providers/kimi-code"
+import { MoonshotHandler } from "@roo-code/providers/api/providers/moonshot"
+import { MimoHandler } from "@roo-code/providers/api/providers/mimo"
 import { prepareApiConversationMessage } from "../../../core/task/apiConversationHistory"
 // npx vitest run api/providers/__tests__/openai.spec.ts
 
-import { OpenAiHandler, getOpenAiModels } from "../openai"
-import { ApiHandlerOptions } from "../../../shared/api"
+import { OpenAiHandler, getOpenAiModels } from "@roo-code/providers/api/providers/openai"
+import { ApiHandlerOptions } from "@roo-code/providers/shared/api"
 import { Anthropic } from "@anthropic-ai/sdk"
 import OpenAI, { AzureOpenAI } from "openai"
 import {
@@ -17,7 +17,7 @@ import {
 	type ModelInfo,
 	providerIdentifiers,
 } from "@roo-code/types"
-import { Package } from "../../../shared/package"
+import { Package } from "@roo-code/providers/shared/package"
 import { makeApiHandlerOptions, makeCreateMessageMetadata } from "../../../test-utils/api"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 import { expectNoLoneSurrogates } from "../../../test-utils/surrogates"
@@ -27,9 +27,9 @@ import {
 	toolResultsMessage,
 	TEST_THOUGHT_SIGNATURE,
 } from "../../../test-utils/thought-signature"
-import { sanitizeToolUseId } from "../../../utils/tool-id"
+import { sanitizeToolUseId } from "@roo-code/providers/utils/tool-id"
 
-vitest.mock("../utils/timeout-config", () => ({
+vitest.mock("@roo-code/providers/api/providers/utils/timeout-config", () => ({
 	getApiRequestTimeout: vitest.fn().mockReturnValue(300_000),
 }))
 

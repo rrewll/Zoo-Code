@@ -1,4 +1,4 @@
-import { getPoeModels } from "../poe"
+import { getPoeModels } from "@roo-code/providers/api/providers/fetchers/poe"
 
 const mockFetchPoeModels = vitest.fn()
 const mockGetModels = vitest.fn()

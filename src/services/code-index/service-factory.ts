@@ -1,7 +1,7 @@
-import type { HostStorage } from "../../host"
+import type { HostStorage } from "@roo-code/providers/host"
 import { Ignore } from "ignore"
 
-import { t } from "../../i18n"
+import { t } from "@roo-code/providers/i18n"
 
 import { RooIgnoreController } from "../../core/ignore/RooIgnoreController"
 

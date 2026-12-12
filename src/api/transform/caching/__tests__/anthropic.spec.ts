@@ -2,7 +2,7 @@
 
 import OpenAI from "openai"
 
-import { addCacheBreakpoints } from "../anthropic"
+import { addCacheBreakpoints } from "@roo-code/providers/api/transform/caching/anthropic"
 
 describe("addCacheBreakpoints (Anthropic)", () => {
 	const systemPrompt = "You are a helpful assistant."

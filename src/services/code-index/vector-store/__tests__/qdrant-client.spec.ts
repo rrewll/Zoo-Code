@@ -11,7 +11,7 @@ import { clearAllMocks } from "../../../../test-utils/reset"
 vitest.mock("@qdrant/js-client-rest")
 vitest.mock("crypto")
 vitest.mock("../../../../utils/path")
-vitest.mock("../../../../i18n", () => ({
+vitest.mock("@roo-code/providers/i18n", () => ({
 	t: (key: string, params?: any) => {
 		// Mock translation function that includes parameters for testing
 		if (key === "embeddings:vectorStore.vectorDimensionMismatch" && params?.errorMessage) {

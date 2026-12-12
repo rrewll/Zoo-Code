@@ -1,6 +1,6 @@
 import { Task } from "../task/Task"
 import { codeIndexProvider } from "../../host/codeIndex"
-import { getHost } from "../../host"
+import { getHost } from "@roo-code/providers/host"
 import { getWorkspacePath } from "../../utils/path"
 import { formatResponse } from "../prompts/responses"
 import type { VectorStoreSearchResult } from "../../services/code-index/interfaces/vector-store"

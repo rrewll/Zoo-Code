@@ -1,4 +1,4 @@
-import { type HostStorage, getHost } from "../../host"
+import { type HostStorage, getHost } from "@roo-code/providers/host"
 import * as path from "path"
 import * as fs from "fs/promises"
 import * as yaml from "yaml"

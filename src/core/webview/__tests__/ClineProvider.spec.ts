@@ -39,18 +39,18 @@ import { ProviderSettingsManager } from "../../config/ProviderSettingsManager"
 import { importSettingsFromPath } from "../../config/importExport"
 import { WorkspaceIndexingEnablementManager } from "../../../services/code-index/workspace-indexing-enablement-manager"
 import { Task, TaskOptions } from "../../task/Task"
-import { safeWriteJson } from "../../../utils/safeWriteJson"
+import { safeWriteJson } from "@roo-code/providers/utils/safeWriteJson"
 
 import { checkAutoApproval } from "../../auto-approval"
 import { ClineProvider } from "../ClineProvider"
 import { webviewMessageHandler } from "../webviewMessageHandler"
 import { Terminal } from "../../../integrations/terminal/Terminal"
 import { MessageManager } from "../../message-manager"
-import { forceFullModelDetailsLoad, hasLoadedFullDetails } from "../../../api/providers/fetchers/lmstudio"
+import { forceFullModelDetailsLoad, hasLoadedFullDetails } from "@roo-code/providers/api/providers/fetchers/lmstudio"
 import { makeCompositeDisposable, makeEventEmitter } from "../../../test-utils/vscode"
 import { WebviewFocusTracker } from "../WebviewFocusTracker"
 import { resolveChatProvider } from "../../../activate/resolveChatProvider"
-import { t } from "../../../i18n"
+import { t } from "@roo-code/providers/i18n"
 
 // Mock setup must come before imports.
 vi.mock("../../prompts/sections/custom-instructions")
@@ -90,7 +90,7 @@ vi.mock("axios", async (importOriginal) => ({
 	post: vi.fn(),
 }))
 
-vi.mock("../../../utils/safeWriteJson")
+vi.mock("@roo-code/providers/utils/safeWriteJson")
 
 vi.mock("../../../utils/path", async (importOriginal) => {
 	const actual = await importOriginal<typeof import("../../../utils/path")>()
@@ -100,7 +100,7 @@ vi.mock("../../../utils/path", async (importOriginal) => {
 	}
 })
 
-vi.mock("../../../utils/storage", () => ({
+vi.mock("@roo-code/providers/utils/storage", () => ({
 	getSettingsDirectoryPath: vi.fn().mockResolvedValue("/test/settings/path"),
 	getTaskDirectoryPath: vi.fn().mockResolvedValue("/test/task/path"),
 	getGlobalStoragePath: vi.fn().mockResolvedValue("/test/storage/path"),
@@ -256,7 +256,7 @@ vi.mock("../../../utils/export", () => ({
 	saveLastExportPath: vi.fn().mockResolvedValue(undefined),
 }))
 
-vi.mock("../../../integrations/openai-codex/oauth", () => ({
+vi.mock("@roo-code/providers/integrations/openai-codex/oauth", () => ({
 	openAiCodexOAuthManager: {
 		getAccessToken: vi.fn(),
 		getAccountId: vi.fn(),
@@ -267,7 +267,7 @@ vi.mock("../../../integrations/openai-codex/rate-limits", () => ({
 	fetchOpenAiCodexRateLimitInfo: vi.fn(),
 }))
 
-vi.mock("../../../api", () => ({
+vi.mock("@roo-code/providers", () => ({
 	buildApiHandler: vi.fn(),
 }))
 
@@ -316,18 +316,18 @@ vi.mock("../../../integrations/misc/extract-text", () => ({
 	}),
 }))
 
-vi.mock("../../../api/providers/fetchers/modelCache", () => ({
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModels: vi.fn().mockResolvedValue({}),
 	flushModels: vi.fn(),
 	getModelsFromCache: vi.fn().mockReturnValue(undefined),
 }))
 
-vi.mock("../../../api/providers/fetchers/lmstudio", () => ({
+vi.mock("@roo-code/providers/api/providers/fetchers/lmstudio", () => ({
 	hasLoadedFullDetails: vi.fn().mockReturnValue(false),
 	forceFullModelDetailsLoad: vi.fn().mockResolvedValue(undefined),
 }))
 
-vi.mock("../../../services/zoo-code-auth", () => ({
+vi.mock("@roo-code/providers/services/zoo-code-auth", () => ({
 	getZooCodeBaseUrl: vi.fn(() => "https://www.zoocode.dev"),
 	getCachedZooCodeToken: vi.fn(),
 	handleAuthCallback: vi.fn(),
@@ -383,7 +383,7 @@ vi.mock("../../prompts/system", () => ({
 	codeMode: "code",
 }))
 
-vi.mock("../../../api", () => ({
+vi.mock("@roo-code/providers", () => ({
 	buildApiHandler: vi.fn().mockReturnValue({
 		getModel: vi.fn().mockReturnValue({
 			id: "claude-3-sonnet",
@@ -399,7 +399,7 @@ vi.mock("../../../integrations/misc/extract-text", () => ({
 	}),
 }))
 
-vi.mock("../../../api/providers/fetchers/modelCache", () => ({
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModels: vi.fn().mockResolvedValue({}),
 	flushModels: vi.fn(),
 	getModelsFromCache: vi.fn().mockReturnValue(undefined),
@@ -636,7 +636,7 @@ describe("ClineProvider", () => {
 
 	describe("manual context condensation", () => {
 		beforeEach(async () => {
-			vi.spyOn(await import("../../../i18n"), "t").mockImplementation((key) => key)
+			vi.spyOn(await import("@roo-code/providers/i18n"), "t").mockImplementation((key) => key)
 		})
 
 		afterEach(() => {
@@ -1232,7 +1232,7 @@ describe("ClineProvider", () => {
 	test("loads full model details when preparing an LM Studio task", async () => {
 		// buildApiHandler is a module-level mock shared across describes; pin its return value
 		// so this test always passes a handler double to forceFullModelDetailsLoad.
-		const { buildApiHandler } = await import("../../../api")
+		const { buildApiHandler } = await import("@roo-code/providers")
 		vi.mocked(buildApiHandler).mockReturnValue({
 			getModel: vi.fn().mockReturnValue({ id: "claude-3-sonnet" }),
 		} as unknown as ReturnType<typeof buildApiHandler>)
@@ -4950,7 +4950,7 @@ describe("ClineProvider", () => {
 		await provider.addClineToStack(task)
 		vi.spyOn(provider, "getCurrentTask").mockReturnValue(task)
 		const status = { attachedToolNames: ["mcp--s--a"], totalScoped: 60 }
-		const { kimiCodeOAuthManager } = await import("../../../integrations/kimi-code/oauth")
+		const { kimiCodeOAuthManager } = await import("@roo-code/providers/integrations/kimi-code/oauth")
 		let releaseAuth!: (authenticated: boolean) => void
 		const auth = vi.spyOn(kimiCodeOAuthManager, "isAuthenticated").mockReturnValue(
 			new Promise((resolve) => {
@@ -5712,7 +5712,7 @@ describe("ClineProvider", () => {
 		})
 
 		it("drops local choices and re-reads the mapping when state is reset", async () => {
-			const { t } = await import("../../../i18n")
+			const { t } = await import("@roo-code/providers/i18n")
 			vi.mocked(vscode.window.showInformationMessage).mockResolvedValueOnce(t("common:answers.yes") as never)
 			vi.spyOn(provider.providerSettingsManager, "setModeConfig").mockResolvedValue(undefined)
 			vi.spyOn(provider.providerSettingsManager, "resetAllConfigs").mockResolvedValue(undefined)
@@ -6783,7 +6783,7 @@ describe("ClineProvider", () => {
 			const messageHandler = (mockWebviewView.webview.onDidReceiveMessage as any).mock.calls[0][0]
 
 			// Mock buildApiHandler to throw an error
-			const { buildApiHandler } = await import("../../../api")
+			const { buildApiHandler } = await import("@roo-code/providers")
 
 			;(buildApiHandler as any).mockImplementationOnce(() => {
 				throw new Error("API handler error")
@@ -7079,7 +7079,7 @@ describe("webviewMessageHandler no-floating-promises coverage", () => {
 
 	it("covers changed cloud sign-out and rate-limit error responses", async () => {
 		const { CloudService } = await import("@roo-code/cloud")
-		const { openAiCodexOAuthManager } = await import("../../../integrations/openai-codex/oauth")
+		const { openAiCodexOAuthManager } = await import("@roo-code/providers/integrations/openai-codex/oauth")
 		const provider = createProvider()
 
 		vi.mocked(CloudService.hasInstance).mockReturnValueOnce(false)
@@ -7455,7 +7455,7 @@ describe("Project MCP Settings", () => {
 		mockedFs.writeFile.mockResolvedValue(undefined)
 
 		// Mock fileExistsAtPath to return false (file doesn't exist)
-		const fsUtils = await import("../../../utils/fs")
+		const fsUtils = await import("@roo-code/providers/utils/fs")
 		vi.spyOn(fsUtils, "fileExistsAtPath").mockResolvedValue(false)
 
 		// Mock openFile
@@ -7724,7 +7724,7 @@ describe("ClineProvider - Router Models", () => {
 		// vi.clearAllMocks() does not remove. Reset it so the router-model fetches receive a
 		// real handler double instead of throwing on the first provider. The double assertion
 		// is required because the mock only needs the getModel member the tests exercise.
-		const { buildApiHandler } = await import("../../../api")
+		const { buildApiHandler } = await import("@roo-code/providers")
 		handlersByProvider = new Map()
 		vi.mocked(buildApiHandler).mockReset()
 		vi.mocked(buildApiHandler).mockImplementation((configuration) => {
@@ -7848,7 +7848,7 @@ describe("ClineProvider - Router Models", () => {
 			},
 		}
 
-		const { getModels } = await import("../../../api/providers/fetchers/modelCache")
+		const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 		vi.mocked(getModels).mockResolvedValue(mockModels)
 
 		await messageHandler({ type: "requestRouterModels" })
@@ -7939,7 +7939,7 @@ describe("ClineProvider - Router Models", () => {
 		const mockModels = {
 			"model-1": { maxTokens: 4096, contextWindow: 8192, description: "Test model", supportsPromptCache: false },
 		}
-		const { getModels } = await import("../../../api/providers/fetchers/modelCache")
+		const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 
 		// Mock some providers to succeed and others to fail
 		vi.mocked(getModels)
@@ -8012,7 +8012,7 @@ describe("ClineProvider - Router Models", () => {
 		const mockModels = {
 			"model-1": { maxTokens: 4096, contextWindow: 8192, description: "Test model", supportsPromptCache: false },
 		}
-		const { getModels } = await import("../../../api/providers/fetchers/modelCache")
+		const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 		vi.mocked(getModels).mockResolvedValue(mockModels)
 
 		await messageHandler({
@@ -8049,7 +8049,7 @@ describe("ClineProvider - Router Models", () => {
 		const mockModels = {
 			"model-1": { maxTokens: 4096, contextWindow: 8192, description: "Test model", supportsPromptCache: false },
 		}
-		const { getModels } = await import("../../../api/providers/fetchers/modelCache")
+		const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 		vi.mocked(getModels).mockResolvedValue(mockModels)
 
 		await messageHandler({ type: "requestRouterModels" })
@@ -8101,7 +8101,7 @@ describe("ClineProvider - Router Models", () => {
 		const mockModels = {
 			"model-1": { maxTokens: 4096, contextWindow: 8192, description: "Test model", supportsPromptCache: false },
 		}
-		const { getModels } = await import("../../../api/providers/fetchers/modelCache")
+		const { getModels } = await import("@roo-code/providers/api/providers/fetchers/modelCache")
 		vi.mocked(getModels).mockResolvedValue(mockModels)
 
 		await messageHandler({
@@ -9240,7 +9240,7 @@ describe("ClineProvider - Comprehensive Edit/Delete Edge Cases", () => {
 			})
 
 			// Make fileExistsAtPath return true so the read path is exercised
-			const fsUtils = await import("../../../utils/fs")
+			const fsUtils = await import("@roo-code/providers/utils/fs")
 			vi.spyOn(fsUtils, "fileExistsAtPath").mockResolvedValue(true)
 
 			// Make readFile return corrupted JSON
@@ -9262,7 +9262,7 @@ describe("ClineProvider - Comprehensive Edit/Delete Edge Cases", () => {
 
 	describe("Zoo Code auth profile sync", () => {
 		beforeEach(async () => {
-			const { getCachedZooCodeToken } = await import("../../../services/zoo-code-auth")
+			const { getCachedZooCodeToken } = await import("@roo-code/providers/services/zoo-code-auth")
 			vi.mocked(getCachedZooCodeToken).mockReturnValue("")
 		})
 
@@ -9380,7 +9380,7 @@ describe("ClineProvider - Comprehensive Edit/Delete Edge Cases", () => {
 			})
 
 			it("skips seeding when every zoo-gateway profile already has the current token and base URL", async () => {
-				const { getCachedZooCodeToken } = await import("../../../services/zoo-code-auth")
+				const { getCachedZooCodeToken } = await import("@roo-code/providers/services/zoo-code-auth")
 				vi.mocked(getCachedZooCodeToken).mockReturnValue("current-token")
 				const handleSpy = vi.spyOn(provider, "handleZooCodeCallback").mockResolvedValue(undefined)
 				const postMessageSpy = vi.spyOn(provider, "postMessageToWebview").mockResolvedValue(undefined)
@@ -9402,7 +9402,7 @@ describe("ClineProvider - Comprehensive Edit/Delete Edge Cases", () => {
 			})
 
 			it("re-seeds when any zoo-gateway profile has a stale or missing token", async () => {
-				const { getCachedZooCodeToken } = await import("../../../services/zoo-code-auth")
+				const { getCachedZooCodeToken } = await import("@roo-code/providers/services/zoo-code-auth")
 				vi.mocked(getCachedZooCodeToken).mockReturnValue("fresh-token")
 				const handleSpy = vi.spyOn(provider, "handleZooCodeCallback").mockResolvedValue(undefined)
 
@@ -9422,7 +9422,7 @@ describe("ClineProvider - Comprehensive Edit/Delete Edge Cases", () => {
 			})
 
 			it("re-seeds when any zoo-gateway profile has a stale base URL", async () => {
-				const { getCachedZooCodeToken } = await import("../../../services/zoo-code-auth")
+				const { getCachedZooCodeToken } = await import("@roo-code/providers/services/zoo-code-auth")
 				vi.mocked(getCachedZooCodeToken).mockReturnValue("current-token")
 				const handleSpy = vi.spyOn(provider, "handleZooCodeCallback").mockResolvedValue(undefined)
 

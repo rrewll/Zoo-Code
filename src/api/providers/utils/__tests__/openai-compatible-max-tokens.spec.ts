@@ -1,4 +1,4 @@
-import { resolveOpenAiCompatibleMaxTokens } from "../openai-compatible-max-tokens"
+import { resolveOpenAiCompatibleMaxTokens } from "@roo-code/providers/api/providers/utils/openai-compatible-max-tokens"
 
 const limits = [
 	{ custom: 456, model: 1000, enabled: 456 },

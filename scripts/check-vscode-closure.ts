@@ -23,7 +23,7 @@ import { createRequire } from "node:module"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 
-import { safeWriteJson } from "../src/utils/safeWriteJson"
+import { safeWriteJson } from "../packages/providers/utils/safeWriteJson"
 
 import { compareWithBaseline, computeVscodeClosure, loadCompilerOptions } from "./lib/vscode-closure"
 

@@ -3,7 +3,7 @@ import type * as vscode from "vscode"
 import type { HostStorage } from "@roo-code/host"
 
 import { createTestHost } from "../../test-utils/host"
-import { clearHost, combineDisposables, getHost, setHost } from "../index"
+import { clearHost, combineDisposables, getHost, setHost } from "@roo-code/providers/host"
 import { createVscodeHost, type VscodeApi } from "../vscode"
 
 describe("createTestHost", () => {

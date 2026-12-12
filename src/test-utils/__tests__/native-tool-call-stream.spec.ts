@@ -1,6 +1,6 @@
 import { collectStreamAndParseToolCalls } from "../native-tool-call-stream"
 import { asyncStreamFrom } from "../stream"
-import type { ApiStreamChunk } from "../../api/transform/stream"
+import type { ApiStreamChunk } from "@roo-code/providers/api/transform/stream"
 
 describe("collectStreamAndParseToolCalls", () => {
 	it("returns all chunks and emits a start event for an identified tool call", async () => {

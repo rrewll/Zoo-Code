@@ -28,9 +28,9 @@ vi.mock("@aws-sdk/client-bedrock-runtime", () => {
 	}
 })
 
-import { AwsBedrockHandler } from "../bedrock"
+import { AwsBedrockHandler } from "@roo-code/providers/api/providers/bedrock"
 import { ConverseStreamCommand } from "@aws-sdk/client-bedrock-runtime"
-import type { ApiHandlerCreateMessageMetadata } from "../../index"
+import type { ApiHandlerCreateMessageMetadata } from "@roo-code/providers"
 
 import { clearAllMocks } from "../../../test-utils/reset"
 

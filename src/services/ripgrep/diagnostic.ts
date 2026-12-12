@@ -1,7 +1,7 @@
 import * as childProcess from "child_process"
 import * as vscode from "vscode"
 
-import { fileExistsAtPath } from "../../utils/fs"
+import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 import { getCommand } from "../../utils/commands"
 import { loadRipgrep } from "./internal/loadRipgrep"
 import { getBinPath, ripgrepCandidatePaths } from "./index"

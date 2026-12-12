@@ -8,7 +8,7 @@ import { ClineProvider } from "../ClineProvider"
 import { PendingEditOperationStore } from "../PendingEditOperationStore"
 import { saveTaskMessages } from "../../task-persistence"
 import { MessageManager } from "../../message-manager"
-import { t } from "../../../i18n"
+import { t } from "@roo-code/providers/i18n"
 
 const { showWarningMessage } = vi.hoisted(() => ({
 	showWarningMessage: vi.fn<(message: string, ...items: string[]) => Promise<string | undefined>>(),
@@ -30,7 +30,7 @@ vi.mock("vscode", async (importOriginal) => {
 		window: { ...actual.window, showErrorMessage: vi.fn(), showWarningMessage },
 	}
 })
-vi.mock("../../../i18n", () => ({
+vi.mock("@roo-code/providers/i18n", () => ({
 	t: vi.fn((key: string, options?: { error?: string }) =>
 		options?.error === undefined ? key : `${key}: ${options.error}`,
 	),

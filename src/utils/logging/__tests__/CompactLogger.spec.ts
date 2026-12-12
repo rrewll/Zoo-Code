@@ -1,8 +1,8 @@
 // npx vitest utils/logging/__tests__/CompactLogger.spec.ts
 
-import { CompactLogger } from "../CompactLogger"
+import { CompactLogger } from "@roo-code/providers/utils/logging/CompactLogger"
 import { MockTransport } from "./MockTransport"
-import { LogLevel } from "../types"
+import { LogLevel } from "@roo-code/providers/utils/logging/types"
 
 describe("CompactLogger", () => {
 	let transport: MockTransport

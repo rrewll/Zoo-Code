@@ -1,8 +1,8 @@
-import { openAiCodexOAuthManager } from "../../../integrations/openai-codex/oauth"
+import { openAiCodexOAuthManager } from "@roo-code/providers/integrations/openai-codex/oauth"
 import { makeCreateMessageMetadata } from "../../../test-utils/api"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
-import { OpenAiCodexHandler } from "../openai-codex"
-import { OpenAiNativeHandler } from "../openai-native"
+import { OpenAiCodexHandler } from "@roo-code/providers/api/providers/openai-codex"
+import { OpenAiNativeHandler } from "@roo-code/providers/api/providers/openai-native"
 
 const create = vi.hoisted(() => vi.fn<(body: Record<string, unknown>, options: unknown) => AsyncIterable<unknown>>())
 

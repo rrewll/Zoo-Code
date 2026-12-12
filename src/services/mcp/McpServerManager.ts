@@ -1,4 +1,4 @@
-import { type HostStorage } from "../../host"
+import { type HostStorage } from "@roo-code/providers/host"
 import { McpHub } from "./McpHub"
 import { SecretStorageService } from "./SecretStorageService"
 import type { McpHubHost } from "./McpHubHost"

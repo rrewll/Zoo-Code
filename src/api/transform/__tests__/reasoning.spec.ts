@@ -24,7 +24,7 @@ import {
 	OpenAiReasoningParams,
 	GeminiReasoningParams,
 	GeminiThinkingLevel,
-} from "../reasoning"
+} from "@roo-code/providers/api/transform/reasoning"
 
 describe("reasoning.ts", () => {
 	const baseModel: ModelInfo = {

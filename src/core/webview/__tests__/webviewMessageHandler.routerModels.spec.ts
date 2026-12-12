@@ -16,7 +16,7 @@ const { getKimiCodeAccessTokenMock } = vi.hoisted(() => ({
 	getKimiCodeAccessTokenMock: vi.fn(),
 }))
 
-vi.mock("../../../integrations/kimi-code/oauth", () => ({
+vi.mock("@roo-code/providers/integrations/kimi-code/oauth", () => ({
 	kimiCodeOAuthManager: {
 		getAccessToken: getKimiCodeAccessTokenMock,
 	},
@@ -57,7 +57,7 @@ vi.mock("vscode", () => ({
 // Mock modelCache getModels/flushModels used by the handler
 const getModelsMock = vi.fn()
 const flushModelsMock = vi.fn()
-vi.mock("../../../api/providers/fetchers/modelCache", () => ({
+vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModels: (...args: any[]) => getModelsMock(...args),
 	flushModels: (...args: any[]) => flushModelsMock(...args),
 }))
@@ -68,7 +68,7 @@ const { handlersByProvider } = vi.hoisted(() => ({
 	handlersByProvider: new Map<string | undefined, { providerName: string | undefined }>(),
 }))
 
-vi.mock("../../../api", () => ({
+vi.mock("@roo-code/providers", () => ({
 	buildApiHandler: vi.fn((configuration: { apiProvider?: string }) => {
 		const providerName = configuration.apiProvider
 		let handler = handlersByProvider.get(providerName)

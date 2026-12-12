@@ -9,7 +9,7 @@ import { loadTestGrammar } from "./wasm"
 vi.mock("fs/promises")
 export const mockedFs = vi.mocked(fs)
 
-vi.mock("../../../utils/fs", () => ({
+vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: vi.fn().mockImplementation(() => Promise.resolve(true)),
 }))
 

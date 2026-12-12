@@ -1,6 +1,6 @@
 import { moonshotModels } from "@roo-code/types"
 
-import { getMoonshotModels } from "../moonshot"
+import { getMoonshotModels } from "@roo-code/providers/api/providers/fetchers/moonshot"
 
 describe("getMoonshotModels", () => {
 	const originalFetch = globalThis.fetch

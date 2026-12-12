@@ -20,7 +20,7 @@ vi.mock("../../../integrations/misc/open-file", () => ({
 }))
 
 // Mock i18n
-vi.mock("../../../i18n", () => ({
+vi.mock("@roo-code/providers/i18n", () => ({
 	t: (key: string, params?: Record<string, any>) => {
 		const translations: Record<string, string> = {
 			"skills:errors.missing_create_fields": "Missing required fields: skillName, source, or skillDescription",

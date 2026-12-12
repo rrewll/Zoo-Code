@@ -1,5 +1,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
-import { generateImageWithImagesApi, generateImageWithProvider } from "../image-generation"
+import {
+	generateImageWithImagesApi,
+	generateImageWithProvider,
+} from "@roo-code/providers/api/providers/utils/image-generation"
 
 // Mock the i18n module
 vi.mock("../../../i18n", () => ({

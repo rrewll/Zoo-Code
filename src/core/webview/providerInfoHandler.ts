@@ -3,8 +3,8 @@ import { z } from "zod"
 import type { ProviderInfoKind, ProviderInfoParams, ProviderInfoResultMap, WebviewMessage } from "@roo-code/types"
 
 import type { ClineProvider } from "./ClineProvider"
-import { getOpenRouterModelEndpoints } from "../../api/providers/fetchers/openrouter"
-import { toRequestyServiceUrl } from "../../shared/utils/requesty"
+import { getOpenRouterModelEndpoints } from "@roo-code/providers/api/providers/fetchers/openrouter"
+import { toRequestyServiceUrl } from "@roo-code/providers/shared/utils/requesty"
 
 const FETCH_TIMEOUT_MS = 10_000
 // Far above any real provider response. The cap stops a configured endpoint from filling host memory.

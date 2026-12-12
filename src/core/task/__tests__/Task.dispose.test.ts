@@ -7,7 +7,7 @@ import { ObservationRegistry } from "../observationRegistry"
 import { ClineProvider } from "../../webview/ClineProvider"
 import { OutputInterceptor } from "../../../integrations/terminal/OutputInterceptor"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
-import { getTaskDirectoryPath } from "../../../utils/storage"
+import { getTaskDirectoryPath } from "@roo-code/providers/utils/storage"
 import { withAgentEvents } from "../../../test-utils/agentEvents"
 
 // Mock dependencies
@@ -18,7 +18,7 @@ vi.mock("../../../integrations/terminal/TerminalRegistry", () => ({
 	},
 }))
 // Keep disposal tests independent of the real filesystem and output interceptor.
-vi.mock("../../../utils/storage", () => ({
+vi.mock("@roo-code/providers/utils/storage", () => ({
 	getTaskDirectoryPath: vi.fn().mockResolvedValue("/test/path/tasks/test-task"),
 }))
 vi.mock("../../../integrations/terminal/OutputInterceptor", () => ({
@@ -31,7 +31,7 @@ vi.mock("../../protect/RooProtectedController")
 vi.mock("../../context-tracking/FileContextTracker")
 vi.mock("../../../integrations/editor/DiffViewProvider")
 vi.mock("../../tools/ToolRepetitionDetector")
-vi.mock("../../../api", () => ({
+vi.mock("@roo-code/providers", () => ({
 	buildApiHandler: vi.fn(() => ({
 		getModel: () => ({ info: {}, id: "test-model" }),
 	})),

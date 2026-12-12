@@ -3,7 +3,7 @@
 import { Anthropic } from "@anthropic-ai/sdk"
 import type { ModelInfo } from "@roo-code/types"
 import { TelemetryService } from "@roo-code/telemetry"
-import { BaseProvider } from "../../../api/providers/base-provider"
+import { BaseProvider } from "@roo-code/providers/api/providers/base-provider"
 
 // Mock the tree-sitter module
 vi.mock("../../../services/tree-sitter", () => ({

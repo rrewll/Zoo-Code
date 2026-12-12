@@ -2,9 +2,9 @@ import * as vscode from "vscode"
 import * as path from "path"
 import * as os from "os"
 
-import { Package } from "../shared/package"
-import { fileExistsAtPath } from "./fs"
-import { t } from "../i18n"
+import { Package } from "@roo-code/providers/shared/package"
+import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
+import { t } from "@roo-code/providers/i18n"
 
 import { importSettingsFromPath, ImportOptions } from "../core/config/importExport"
 

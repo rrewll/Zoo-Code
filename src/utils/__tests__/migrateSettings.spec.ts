@@ -20,7 +20,7 @@ vi.mock("vscode", () => ({
 vi.mock("fs/promises")
 
 // Mock fs utils
-vi.mock("../fs", () => ({
+vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: vi.fn(),
 }))
 
@@ -77,7 +77,7 @@ describe("migrateSettings", () => {
 			mockGlobalState.set("allowedCommands", initialCommands)
 
 			// Mock file system
-			const { fileExistsAtPath } = await import("../fs")
+			const { fileExistsAtPath } = await import("@roo-code/providers/utils/fs")
 			vi.mocked(fileExistsAtPath).mockResolvedValue(false)
 
 			// Run migration first time
@@ -108,7 +108,7 @@ describe("migrateSettings", () => {
 			mockGlobalState.set("allowedCommands", initialCommands)
 
 			// Mock file system to indicate no settings directory exists
-			const { fileExistsAtPath } = await import("../fs")
+			const { fileExistsAtPath } = await import("@roo-code/providers/utils/fs")
 			vi.mocked(fileExistsAtPath).mockResolvedValue(false)
 
 			// Run migration
@@ -146,7 +146,7 @@ describe("migrateSettings", () => {
 			mockGlobalState.set("allowedCommands", initialCommands)
 
 			// Mock file system
-			const { fileExistsAtPath } = await import("../fs")
+			const { fileExistsAtPath } = await import("@roo-code/providers/utils/fs")
 			vi.mocked(fileExistsAtPath).mockResolvedValue(false)
 
 			// Run migration
@@ -177,7 +177,7 @@ describe("migrateSettings", () => {
 			mockGlobalState.set("allowedCommands", initialCommands)
 
 			// Mock file system
-			const { fileExistsAtPath } = await import("../fs")
+			const { fileExistsAtPath } = await import("@roo-code/providers/utils/fs")
 			vi.mocked(fileExistsAtPath).mockResolvedValue(false)
 
 			// Run migration
@@ -194,7 +194,7 @@ describe("migrateSettings", () => {
 			mockGlobalState.set("allowedCommands", initialCommands)
 
 			// Mock file system
-			const { fileExistsAtPath } = await import("../fs")
+			const { fileExistsAtPath } = await import("@roo-code/providers/utils/fs")
 			vi.mocked(fileExistsAtPath).mockResolvedValue(false)
 
 			// Run migration
@@ -213,7 +213,7 @@ describe("migrateSettings", () => {
 
 		it("should handle missing or invalid allowedCommands gracefully", async () => {
 			// Test with no allowedCommands set
-			const { fileExistsAtPath } = await import("../fs")
+			const { fileExistsAtPath } = await import("@roo-code/providers/utils/fs")
 			vi.mocked(fileExistsAtPath).mockResolvedValue(false)
 
 			await migrateSettings(mockContext, mockOutputChannel)
@@ -230,7 +230,7 @@ describe("migrateSettings", () => {
 			// Test with non-array value
 			mockGlobalState.set("allowedCommands", "not an array")
 
-			const { fileExistsAtPath } = await import("../fs")
+			const { fileExistsAtPath } = await import("@roo-code/providers/utils/fs")
 			vi.mocked(fileExistsAtPath).mockResolvedValue(false)
 
 			await migrateSettings(mockContext, mockOutputChannel)
@@ -252,7 +252,7 @@ describe("migrateSettings", () => {
 			mockContext.globalState.update = vi.fn().mockRejectedValue(new Error("Update failed"))
 
 			// Mock file system
-			const { fileExistsAtPath } = await import("../fs")
+			const { fileExistsAtPath } = await import("@roo-code/providers/utils/fs")
 			vi.mocked(fileExistsAtPath).mockResolvedValue(false)
 
 			// Run migration - should not throw
@@ -278,7 +278,7 @@ describe("migrateSettings", () => {
 			mockGlobalState.set("allowedCommands", initialCommands)
 
 			// Mock file system
-			const { fileExistsAtPath } = await import("../fs")
+			const { fileExistsAtPath } = await import("@roo-code/providers/utils/fs")
 			vi.mocked(fileExistsAtPath).mockResolvedValue(false)
 
 			// Run migration

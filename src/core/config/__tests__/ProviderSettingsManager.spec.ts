@@ -17,7 +17,7 @@ import { ProviderSettingsManager, ProviderProfiles } from "../ProviderSettingsMa
 // `export()` builds an API handler per profile to read model capabilities. Mock
 // buildApiHandler with the real @roo-code/types model definitions so the token-field
 // filtering is driven by real capability flags, and so this suite stays isolated from
-// sibling specs that also mock "../../../api" (avoids a cross-file mock leak under
+// sibling specs that also mock "@roo-code/providers" (avoids a cross-file mock leak under
 // Vitest's singleFork pool).
 // Every handler export() builds, so tests can check each temporary one is released. A test can
 // set `failGetModel` to make reading model info throw.
@@ -25,7 +25,7 @@ const builtHandlers = vi.hoisted(() =>
 	Object.assign([] as Array<{ apiProvider?: string; dispose: ReturnType<typeof vi.fn> }>, { failGetModel: false }),
 )
 
-vi.mock("../../../api", async () => {
+vi.mock("@roo-code/providers", async () => {
 	const types = await vi.importActual<typeof import("@roo-code/types")>("@roo-code/types")
 	const zaiModels = { ...types.internationalZAiModels, ...types.mainlandZAiModels } as Record<string, unknown>
 	const anthropicModels = types.anthropicModels as Record<string, unknown>

@@ -1,5 +1,5 @@
 import * as http from "http"
-import { t } from "../../../i18n"
+import { t } from "@roo-code/providers/i18n"
 import { OAUTH_FLOW_TIMEOUT_MS } from "../constants"
 
 const HTML_RESPONSE_CONTENT_TYPE = "text/html; charset=utf-8"

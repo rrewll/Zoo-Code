@@ -42,7 +42,7 @@ jobs:
                   set -euo pipefail
                   docker info > /dev/null
                   node --import tsx --input-type=module -e '
-                    import { safeWriteJson } from "./src/utils/safeWriteJson.ts";
+                    import { safeWriteJson } from "./packages/providers/utils/safeWriteJson.ts";
                     const sha = process.env.CANDIDATE_SHA;
                     if (!/^[0-9a-f]{40}$/.test(sha ?? "")) throw new Error("Invalid candidate SHA");
                     await safeWriteJson(process.env.TRUST_FILE, { version: 1, approvedCommits: [sha] });
