@@ -344,11 +344,6 @@
 			"count": 7
 		}
 	},
-	"api/providers/utils/timeout-config.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
 	"api/providers/vscode-lm-capabilities.ts": {
 		"no-restricted-imports": {
 			"count": 1
@@ -558,17 +553,11 @@
 	"core/config/CustomModesManager.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 5
-		},
-		"no-restricted-imports": {
-			"count": 1
 		}
 	},
 	"core/config/ProviderSettingsManager.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 3
-		},
-		"no-restricted-imports": {
-			"count": 1
 		}
 	},
 	"core/config/__tests__/ContextProxy.spec.ts": {
@@ -601,11 +590,6 @@
 			"count": 1
 		}
 	},
-	"core/context-tracking/FileContextTracker.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
 	"core/context-tracking/__tests__/FileContextTracker.spec.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 4
@@ -632,11 +616,6 @@
 		}
 	},
 	"core/environment/getEnvironmentDetails.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
-	"core/ignore/RooIgnoreController.ts": {
 		"no-restricted-imports": {
 			"count": 1
 		}
@@ -699,16 +678,6 @@
 			"count": 55
 		}
 	},
-	"core/prompts/sections/modes.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
-	"core/prompts/system.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
 	"core/prompts/tools/__tests__/filter-tools-for-mode.spec.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 14
@@ -744,17 +713,9 @@
 			"count": 2
 		}
 	},
-	"core/task-persistence/importRooTaskHistory.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
 	"core/task/Task.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 17
-		},
-		"no-restricted-imports": {
-			"count": 1
 		}
 	},
 	"core/task/__tests__/Task.dispose.test.ts": {
@@ -832,11 +793,6 @@
 			"count": 8
 		}
 	},
-	"core/tools/AttemptCompletionTool.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
 	"core/tools/BaseTool.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 1
@@ -844,14 +800,6 @@
 	},
 	"core/tools/CodebaseSearchTool.ts": {
 		"@typescript-eslint/no-explicit-any": {
-			"count": 1
-		},
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
-	"core/tools/ExecuteCommandTool.ts": {
-		"no-restricted-imports": {
 			"count": 1
 		}
 	},
@@ -865,9 +813,6 @@
 	},
 	"core/tools/NewTaskTool.ts": {
 		"@typescript-eslint/no-explicit-any": {
-			"count": 1
-		},
-		"no-restricted-imports": {
 			"count": 1
 		}
 	},
@@ -1116,11 +1061,6 @@
 			"count": 1
 		}
 	},
-	"integrations/kimi-code/oauth.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
 	"integrations/misc/export-markdown.ts": {
 		"no-restricted-imports": {
 			"count": 1
@@ -1137,11 +1077,6 @@
 		}
 	},
 	"integrations/misc/process-images.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
-	"integrations/openai-codex/oauth.ts": {
 		"no-restricted-imports": {
 			"count": 1
 		}
@@ -1181,11 +1116,6 @@
 			"count": 3
 		}
 	},
-	"services/checkpoints/ShadowCheckpointService.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
 	"services/checkpoints/__tests__/ShadowCheckpointService.spec.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 1
@@ -1209,11 +1139,6 @@
 	"services/code-index/__tests__/service-factory.spec.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 43
-		}
-	},
-	"services/code-index/cache-manager.ts": {
-		"no-restricted-imports": {
-			"count": 1
 		}
 	},
 	"services/code-index/code-index-manager-registry.ts": {
@@ -1311,11 +1236,6 @@
 			"count": 1
 		}
 	},
-	"services/code-index/interfaces/file-watcher-factory.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
 	"services/code-index/interfaces/vector-store.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 2
@@ -1329,9 +1249,6 @@
 	"services/code-index/orchestrator.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 2
-		},
-		"no-restricted-imports": {
-			"count": 1
 		}
 	},
 	"services/code-index/processors/__tests__/file-watcher.spec.ts": {
@@ -1367,11 +1284,6 @@
 			"count": 1
 		}
 	},
-	"services/code-index/processors/get-embedding-batch-size.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
 	"services/code-index/processors/scanner.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 2
@@ -1398,19 +1310,11 @@
 	"services/code-index/semble/provider.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 2
-		},
-		"no-restricted-imports": {
-			"count": 1
 		}
 	},
 	"services/code-index/semble/semble-cli.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 3
-		}
-	},
-	"services/code-index/service-factory.ts": {
-		"no-restricted-imports": {
-			"count": 1
 		}
 	},
 	"services/code-index/shared/__tests__/validation-helpers.spec.ts": {
@@ -1463,11 +1367,6 @@
 			"count": 22
 		}
 	},
-	"services/glob/list-files.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
 	"services/language-models/copilotModelBroadcast.ts": {
 		"no-restricted-imports": {
 			"count": 1
@@ -1484,9 +1383,6 @@
 	"services/marketplace/SimpleInstaller.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 7
-		},
-		"no-restricted-imports": {
-			"count": 1
 		}
 	},
 	"services/marketplace/__tests__/MarketplaceManager.spec.ts": {
@@ -1507,9 +1403,6 @@
 	"services/mcp/McpHub.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 7
-		},
-		"no-restricted-imports": {
-			"count": 1
 		}
 	},
 	"services/mcp/McpOAuthClientProvider.ts": {
@@ -1522,14 +1415,6 @@
 	},
 	"services/mcp/McpServerManager.ts": {
 		"@typescript-eslint/no-explicit-any": {
-			"count": 1
-		},
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
-	"services/mcp/SecretStorageService.ts": {
-		"no-restricted-imports": {
 			"count": 1
 		}
 	},
@@ -1578,11 +1463,6 @@
 			"count": 1
 		}
 	},
-	"services/ripgrep/index.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
 	"services/roo-config/__tests__/index.spec.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 20
@@ -1603,16 +1483,6 @@
 			"count": 3
 		}
 	},
-	"services/search/file-search.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
-	"services/skills/SkillsManager.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
 	"services/skills/__tests__/SkillsManager.spec.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 2
@@ -1626,16 +1496,6 @@
 	"services/tree-sitter/__tests__/markdownParser.spec.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 2
-		}
-	},
-	"services/zoo-code-auth.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
-	"shared/modes.ts": {
-		"no-restricted-imports": {
-			"count": 1
 		}
 	},
 	"shared/vsCodeSelectorUtils.ts": {
@@ -1658,16 +1518,6 @@
 			"count": 1
 		}
 	},
-	"utils/git.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
-	"utils/globalContext.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
 	"utils/migrateSettings.ts": {
 		"no-restricted-imports": {
 			"count": 1
@@ -1683,22 +1533,7 @@
 			"count": 1
 		}
 	},
-	"utils/path.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
-	"utils/pathUtils.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
 	"utils/seedAllowedCommands.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
-	"utils/storage.ts": {
 		"no-restricted-imports": {
 			"count": 1
 		}

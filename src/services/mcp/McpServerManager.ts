@@ -1,4 +1,4 @@
-import * as vscode from "vscode"
+import { type HostStorage } from "../../host"
 import { McpHub } from "./McpHub"
 import { SecretStorageService } from "./SecretStorageService"
 import { ClineProvider } from "../../core/webview/ClineProvider"
@@ -18,7 +18,7 @@ export class McpServerManager {
 	 * Creates a new instance if one doesn't exist.
 	 * Thread-safe implementation using a promise-based lock.
 	 */
-	static async getInstance(context: vscode.ExtensionContext, provider: ClineProvider): Promise<McpHub> {
+	static async getInstance(context: HostStorage, provider: ClineProvider): Promise<McpHub> {
 		// Register the provider
 		this.providers.add(provider)
 
@@ -77,7 +77,7 @@ export class McpServerManager {
 	/**
 	 * Clean up the singleton instance and all its resources.
 	 */
-	static async cleanup(context: vscode.ExtensionContext): Promise<void> {
+	static async cleanup(context: HostStorage): Promise<void> {
 		if (this.instance) {
 			await this.instance.dispose()
 			this.instance = null

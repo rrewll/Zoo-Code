@@ -1,7 +1,7 @@
+import { type HostStorage } from "../../host"
 import * as crypto from "crypto"
 import * as http from "http"
 import { URL } from "url"
-import type { ExtensionContext } from "vscode"
 import { z } from "zod"
 import { providerIdentifiers } from "@roo-code/types"
 
@@ -340,7 +340,7 @@ export function isTokenExpired(credentials: OpenAiCodexCredentials): boolean {
  * OpenAiCodexOAuthManager - Handles OAuth flow and token management
  */
 export class OpenAiCodexOAuthManager {
-	private context: ExtensionContext | null = null
+	private context: HostStorage | null = null
 	private credentials: OpenAiCodexCredentials | null = null
 	private logFn: ((message: string) => void) | null = null
 	private refreshPromise: Promise<OpenAiCodexCredentials> | null = null
@@ -368,7 +368,7 @@ export class OpenAiCodexOAuthManager {
 	/**
 	 * Initialize the OAuth manager with VS Code extension context
 	 */
-	initialize(context: ExtensionContext, logFn?: (message: string) => void): void {
+	initialize(context: HostStorage, logFn?: (message: string) => void): void {
 		this.context = context
 		this.logFn = logFn ?? null
 	}

@@ -1,11 +1,11 @@
-import * as vscode from "vscode"
+import { type HostStorage } from "../../../host"
 
 import type { ModeConfig } from "@roo-code/types"
 
 import { getAllModesWithPrompts } from "../../../shared/modes"
 import { ensureSettingsDirectoryExists } from "../../../utils/globalContext"
 
-export async function getModesSection(context: vscode.ExtensionContext): Promise<string> {
+export async function getModesSection(context: HostStorage): Promise<string> {
 	// Make sure path gets created
 	await ensureSettingsDirectoryExists(context)
 

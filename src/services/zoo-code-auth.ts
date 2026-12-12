@@ -1,4 +1,4 @@
-import * as vscode from "vscode"
+import { type HostStorage, type SecretStore, getHost } from "../host"
 
 import { t } from "../i18n"
 
@@ -7,7 +7,7 @@ const ZOO_CODE_USER_NAME_KEY = "zoo-code-user-name"
 const ZOO_CODE_USER_EMAIL_KEY = "zoo-code-user-email"
 const ZOO_CODE_USER_IMAGE_KEY = "zoo-code-user-image"
 
-let secretStorage: vscode.SecretStorage | undefined
+let secretStorage: SecretStore | undefined
 
 // In-memory cache for synchronous access in ZooCodeHandler hot path
 let _cachedToken: string | undefined = undefined
@@ -16,7 +16,7 @@ let _cachedUserName: string | undefined = undefined
 let _cachedUserEmail: string | undefined = undefined
 let _cachedUserImage: string | undefined = undefined
 
-export async function initZooCodeAuth(context: vscode.ExtensionContext): Promise<void> {
+export async function initZooCodeAuth(context: HostStorage): Promise<void> {
 	if (!context.secrets) {
 		// Secret storage unavailable (e.g. test environment without secrets mock).
 		// Treat as unauthenticated startup — all cached values remain undefined.
@@ -162,7 +162,7 @@ export function getZooCodeBaseUrl(): string {
 
 export async function handleAuthCallback(token: string): Promise<boolean> {
 	if (!token || !token.startsWith("zoo_ext_")) {
-		vscode.window.showErrorMessage(t("common:zooAuth.errors.invalid_token_received"))
+		getHost().notifier.showErrorMessage(t("common:zooAuth.errors.invalid_token_received"))
 		return false
 	}
 
@@ -177,25 +177,25 @@ export async function handleAuthCallback(token: string): Promise<boolean> {
 			// Treat 5xx as a transient backend issue (e.g. DB unreachable) so the
 			// user can retry sign-in instead of being told the token is bad.
 			if (response.status >= 500) {
-				vscode.window.showErrorMessage(t("common:zooAuth.errors.could_not_verify_token"))
+				getHost().notifier.showErrorMessage(t("common:zooAuth.errors.could_not_verify_token"))
 			} else {
-				vscode.window.showErrorMessage(t("common:zooAuth.errors.token_verification_failed"))
+				getHost().notifier.showErrorMessage(t("common:zooAuth.errors.token_verification_failed"))
 			}
 			return false
 		}
 		const data = (await response.json()) as { valid?: boolean }
 		if (!data.valid) {
-			vscode.window.showErrorMessage(t("common:zooAuth.errors.invalid_token"))
+			getHost().notifier.showErrorMessage(t("common:zooAuth.errors.invalid_token"))
 			return false
 		}
 	} catch {
-		vscode.window.showErrorMessage(t("common:zooAuth.errors.could_not_verify_token"))
+		getHost().notifier.showErrorMessage(t("common:zooAuth.errors.could_not_verify_token"))
 		return false
 	}
 
 	await setZooCodeToken(token)
 
-	vscode.window.showInformationMessage(t("common:zooAuth.info.connected"))
+	getHost().notifier.showInformationMessage(t("common:zooAuth.info.connected"))
 	return true
 }
 
@@ -260,5 +260,5 @@ export async function disconnectZooCode(): Promise<void> {
 	}
 	await clearZooCodeToken()
 	await clearZooCodeUserInfo()
-	vscode.window.showInformationMessage(t("common:zooAuth.info.disconnected"))
+	getHost().notifier.showInformationMessage(t("common:zooAuth.info.disconnected"))
 }

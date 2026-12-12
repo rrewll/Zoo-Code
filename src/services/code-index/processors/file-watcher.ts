@@ -1,4 +1,5 @@
 import * as vscode from "vscode"
+import type { HostStorage } from "../../../host"
 import {
 	BATCH_SEGMENT_THRESHOLD,
 	MAX_BATCH_RETRIES,
@@ -81,7 +82,7 @@ export class FileWatcher implements IFileWatcher {
 	 */
 	constructor(
 		private workspacePath: string,
-		_context: vscode.ExtensionContext,
+		_context: HostStorage,
 		private readonly cacheManager: CacheManager,
 		private embedder?: IEmbedder,
 		private vectorStore?: IVectorStore,

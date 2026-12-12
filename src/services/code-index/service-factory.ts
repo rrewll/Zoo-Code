@@ -1,4 +1,4 @@
-import type * as vscode from "vscode"
+import type { HostStorage } from "../../host"
 import { Ignore } from "ignore"
 
 import { t } from "../../i18n"
@@ -50,7 +50,7 @@ export class CodeIndexServiceFactory {
 	 * @throws Error if the service is not properly configured
 	 */
 	public createServices(
-		context: vscode.ExtensionContext,
+		context: HostStorage,
 		cacheManager: CacheManager,
 		ignoreInstance: Ignore,
 		rooIgnoreController?: RooIgnoreController,

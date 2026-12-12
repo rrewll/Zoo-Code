@@ -2,7 +2,14 @@ import * as fs from "fs/promises"
 import * as path from "path"
 import { EventEmitter } from "node:events"
 
-import * as vscode from "vscode"
+import {
+	combineDisposables,
+	getHost,
+	type CancellationSignal,
+	type Disposable,
+	type FileWatcher,
+	type Progress,
+} from "../../host"
 import { Client } from "@modelcontextprotocol/sdk/client/index.js"
 import { StdioClientTransport, getDefaultEnvironment } from "@modelcontextprotocol/sdk/client/stdio.js"
 import { SSEClientTransport } from "@modelcontextprotocol/sdk/client/sse.js"
@@ -100,7 +107,7 @@ const createServerTypeSchema = () => {
 			type: z.enum(["stdio"]).optional(),
 			command: z.string().min(1, "Command cannot be empty"),
 			args: z.array(z.string()).optional(),
-			cwd: z.string().default(() => vscode.workspace.workspaceFolders?.at(0)?.uri.fsPath ?? process.cwd()),
+			cwd: z.string().default(() => getHost().workspace.folders?.at(0)?.path ?? process.cwd()),
 			env: z.record(z.string(), z.string()).optional(),
 			// Ensure no SSE fields are present
 			url: z.undefined().optional(),
@@ -187,10 +194,10 @@ export class McpHub {
 	}
 
 	private providerRef: WeakRef<ClineProvider>
-	private disposables: vscode.Disposable[] = []
-	private settingsWatcher?: vscode.FileSystemWatcher
+	private disposables: Disposable[] = []
+	private settingsWatcher?: FileWatcher
 	private fileWatchers: Map<string, FSWatcher[]> = new Map()
-	private projectMcpWatcher?: vscode.FileSystemWatcher
+	private projectMcpWatcher?: FileWatcher
 	private isDisposed: boolean = false
 	connections: McpConnection[] = []
 	isConnecting: boolean = false
@@ -333,7 +340,7 @@ export class McpHub {
 		}
 
 		this.disposables.push(
-			vscode.workspace.onDidChangeWorkspaceFolders(async () => {
+			getHost().workspace.onDidChangeFolders(async () => {
 				await this.updateProjectMcpServers()
 				await this.watchProjectMcpFile()
 			}),
@@ -376,7 +383,7 @@ export class McpHub {
 			} catch (parseError) {
 				const errorMessage = t("mcp:errors.invalid_settings_syntax")
 				console.error(errorMessage, parseError)
-				vscode.window.showErrorMessage(errorMessage)
+				getHost().notifier.showErrorMessage(errorMessage)
 				return
 			}
 
@@ -386,7 +393,7 @@ export class McpHub {
 				const errorMessages = result.error.issues
 					.map((err) => `${err.path.join(".")}: ${err.message}`)
 					.join("\n")
-				vscode.window.showErrorMessage(t("mcp:errors.invalid_settings_validation", { errorMessages }))
+				getHost().notifier.showErrorMessage(t("mcp:errors.invalid_settings_validation", { errorMessages }))
 				return
 			}
 
@@ -397,7 +404,7 @@ export class McpHub {
 				// File was deleted, clean up project MCP servers
 				await this.cleanupProjectMcpServers()
 				await this.notifyWebviewOfServerChanges()
-				vscode.window.showInformationMessage(t("mcp:info.project_config_deleted"))
+				getHost().notifier.showInformationMessage(t("mcp:info.project_config_deleted"))
 			} else {
 				this.showErrorMessage(t("mcp:errors.failed_update_project"), error)
 			}
@@ -405,8 +412,8 @@ export class McpHub {
 	}
 
 	private async watchProjectMcpFile(): Promise<void> {
-		// Skip if test environment is detected or VSCode APIs are not available
-		if (process.env.NODE_ENV === "test" || !vscode.workspace.createFileSystemWatcher) {
+		// Skip if test environment is detected
+		if (process.env.NODE_ENV === "test") {
 			return
 		}
 
@@ -416,24 +423,25 @@ export class McpHub {
 			this.projectMcpWatcher = undefined
 		}
 
-		if (!vscode.workspace.workspaceFolders?.length) {
+		if (!getHost().workspace.folders?.length) {
 			return
 		}
 
 		const workspaceFolder = this.providerRef.deref()?.cwd ?? getWorkspacePath()
-		const projectMcpPattern = new vscode.RelativePattern(workspaceFolder, ".roo/mcp.json")
-
 		// Create a file system watcher for the project MCP file pattern
-		this.projectMcpWatcher = vscode.workspace.createFileSystemWatcher(projectMcpPattern)
+		this.projectMcpWatcher = getHost().fileWatchers.createFileWatcher({
+			base: workspaceFolder,
+			pattern: ".roo/mcp.json",
+		})
 
 		// Watch for file changes
-		const changeDisposable = this.projectMcpWatcher.onDidChange((uri) => {
-			this.debounceConfigChange(uri.fsPath, "project")
+		const changeDisposable = this.projectMcpWatcher.onDidChange((filePath) => {
+			this.debounceConfigChange(filePath, "project")
 		})
 
 		// Watch for file creation
-		const createDisposable = this.projectMcpWatcher.onDidCreate((uri) => {
-			this.debounceConfigChange(uri.fsPath, "project")
+		const createDisposable = this.projectMcpWatcher.onDidCreate((filePath) => {
+			this.debounceConfigChange(filePath, "project")
 		})
 
 		// Watch for file deletion
@@ -441,11 +449,11 @@ export class McpHub {
 			// Clean up all project MCP servers when the file is deleted
 			await this.cleanupProjectMcpServers()
 			await this.notifyWebviewOfServerChanges()
-			vscode.window.showInformationMessage(t("mcp:info.project_config_deleted"))
+			getHost().notifier.showInformationMessage(t("mcp:info.project_config_deleted"))
 		})
 
 		this.disposables.push(
-			vscode.Disposable.from(changeDisposable, createDisposable, deleteDisposable, this.projectMcpWatcher),
+			combineDisposables(changeDisposable, createDisposable, deleteDisposable, this.projectMcpWatcher),
 		)
 	}
 
@@ -462,7 +470,7 @@ export class McpHub {
 			} catch (parseError) {
 				const errorMessage = t("mcp:errors.invalid_settings_syntax")
 				console.error(errorMessage, parseError)
-				vscode.window.showErrorMessage(errorMessage)
+				getHost().notifier.showErrorMessage(errorMessage)
 				return
 			}
 
@@ -476,7 +484,7 @@ export class McpHub {
 					.map((err) => `${err.path.join(".")}: ${err.message}`)
 					.join("\n")
 				console.error("Invalid project MCP settings format:", errorMessages)
-				vscode.window.showErrorMessage(t("mcp:errors.invalid_settings_validation", { errorMessages }))
+				getHost().notifier.showErrorMessage(t("mcp:errors.invalid_settings_validation", { errorMessages }))
 			}
 		} catch (error) {
 			this.showErrorMessage(t("mcp:errors.failed_update_project"), error)
@@ -572,8 +580,8 @@ export class McpHub {
 	}
 
 	private async watchMcpSettingsFile(): Promise<void> {
-		// Skip if test environment is detected or VSCode APIs are not available
-		if (process.env.NODE_ENV === "test" || !vscode.workspace.createFileSystemWatcher) {
+		// Skip if test environment is detected
+		if (process.env.NODE_ENV === "test") {
 			return
 		}
 
@@ -584,26 +592,27 @@ export class McpHub {
 		}
 
 		const settingsPath = await this.getMcpSettingsFilePath()
-		const settingsPattern = new vscode.RelativePattern(path.dirname(settingsPath), path.basename(settingsPath))
-
 		// Create a file system watcher for the global MCP settings file
-		this.settingsWatcher = vscode.workspace.createFileSystemWatcher(settingsPattern)
+		this.settingsWatcher = getHost().fileWatchers.createFileWatcher({
+			base: path.dirname(settingsPath),
+			pattern: path.basename(settingsPath),
+		})
 
 		// Watch for file changes
-		const changeDisposable = this.settingsWatcher.onDidChange((uri) => {
-			if (arePathsEqual(uri.fsPath, settingsPath)) {
+		const changeDisposable = this.settingsWatcher.onDidChange((filePath) => {
+			if (arePathsEqual(filePath, settingsPath)) {
 				this.debounceConfigChange(settingsPath, "global")
 			}
 		})
 
 		// Watch for file creation
-		const createDisposable = this.settingsWatcher.onDidCreate((uri) => {
-			if (arePathsEqual(uri.fsPath, settingsPath)) {
+		const createDisposable = this.settingsWatcher.onDidCreate((filePath) => {
+			if (arePathsEqual(filePath, settingsPath)) {
 				this.debounceConfigChange(settingsPath, "global")
 			}
 		})
 
-		this.disposables.push(vscode.Disposable.from(changeDisposable, createDisposable, this.settingsWatcher))
+		this.disposables.push(combineDisposables(changeDisposable, createDisposable, this.settingsWatcher))
 	}
 
 	private async initializeMcpServers(source: "global" | "project"): Promise<void> {
@@ -627,7 +636,7 @@ export class McpHub {
 					.map((err) => `${err.path.join(".")}: ${err.message}`)
 					.join("\n")
 				console.error(`Invalid ${source} MCP settings format:`, errorMessages)
-				vscode.window.showErrorMessage(t("mcp:errors.invalid_settings_validation", { errorMessages }))
+				getHost().notifier.showErrorMessage(t("mcp:errors.invalid_settings_validation", { errorMessages }))
 
 				if (source === "global") {
 					// Still try to connect with the raw config, but show warnings
@@ -642,7 +651,7 @@ export class McpHub {
 			if (error instanceof SyntaxError) {
 				const errorMessage = t("mcp:errors.invalid_settings_syntax")
 				console.error(errorMessage, error)
-				vscode.window.showErrorMessage(errorMessage)
+				getHost().notifier.showErrorMessage(errorMessage)
 			} else {
 				this.showErrorMessage(`Failed to initialize ${source} MCP servers`, error)
 			}
@@ -694,7 +703,7 @@ export class McpHub {
 				status: "disconnected",
 				disabled: reason === DisableReason.SERVER_DISABLED ? true : config.disabled,
 				source,
-				projectPath: source === "project" ? vscode.workspace.workspaceFolders?.[0]?.uri.fsPath : undefined,
+				projectPath: source === "project" ? getHost().workspace.folders?.[0]?.path : undefined,
 				errorHistory: [],
 			},
 			client: null,
@@ -765,7 +774,7 @@ export class McpHub {
 			// Inject variables to the config (environment, magic variables,...)
 			const configInjected = (await injectVariables(config, {
 				env: process.env,
-				workspaceFolder: vscode.workspace.workspaceFolders?.[0]?.uri.fsPath ?? "",
+				workspaceFolder: getHost().workspace.folders?.[0]?.path ?? "",
 			})) as typeof config
 
 			if (configInjected.type === "stdio") {
@@ -1013,7 +1022,7 @@ export class McpHub {
 					status: "connecting",
 					disabled: configInjected.disabled,
 					source,
-					projectPath: source === "project" ? vscode.workspace.workspaceFolders?.[0]?.uri.fsPath : undefined,
+					projectPath: source === "project" ? getHost().workspace.folders?.[0]?.path : undefined,
 					errorHistory: [],
 				},
 				client,
@@ -1156,9 +1165,8 @@ export class McpHub {
 
 		// Persistent progress notification gives the user a visible Cancel button
 		// for the duration of the flow (even if they switch away from VS Code).
-		await vscode.window.withProgress(
+		await getHost().notifier.withProgress(
 			{
-				location: vscode.ProgressLocation.Notification,
 				title: t("mcp:oauth.flow.authenticating", { name }),
 				cancellable: true,
 			},
@@ -1186,8 +1194,8 @@ export class McpHub {
 		authProvider: McpOAuthClientProvider,
 		transport: StreamableHTTPClientTransport,
 		connection: ConnectedMcpConnection,
-		progress: vscode.Progress<{ message?: string; increment?: number }>,
-		cancellationToken: vscode.CancellationToken,
+		progress: Progress,
+		cancellationToken: CancellationSignal,
 		oauthClientId?: string,
 	): Promise<void> {
 		const watcherKey = `${name}:${source}`
@@ -1203,7 +1211,7 @@ export class McpHub {
 		return new Promise<void>((resolve) => {
 			let disposed = false
 
-			const cleanup = (disposable?: vscode.Disposable) => {
+			const cleanup = (disposable?: Disposable) => {
 				if (disposed) return
 				disposed = true
 				clearTimeout(timeoutHandle)
@@ -1317,7 +1325,7 @@ export class McpHub {
 			// the flow stays alive via the persistent progress bar (Cancel to abort).
 			const authenticateLabel = t("mcp:oauth.flow.authenticateButton")
 			void (async () => {
-				const choice = await vscode.window.showInformationMessage(
+				const choice = await getHost().notifier.showInformationMessage(
 					t("mcp:oauth.flow.clickAuthenticate", { name }),
 					authenticateLabel,
 				)
@@ -1363,14 +1371,14 @@ export class McpHub {
 		connection: ConnectedMcpConnection,
 		name: string,
 		source: "global" | "project",
-		cancellationToken: vscode.CancellationToken,
+		cancellationToken: CancellationSignal,
 	): Promise<void> {
 		const config = JSON.parse(connection.server.config)
 
 		// Build a promise that rejects when the progress bar Cancel is pressed,
 		// so we can race it against waitForAuthCode() which blocks indefinitely.
 		const cancelledError = new Error(t("mcp:oauth.flow.cancelled"))
-		let cancelListener: vscode.Disposable | undefined
+		let cancelListener: Disposable | undefined
 		const cancellationPromise = new Promise<never>((_, reject) => {
 			if (cancellationToken.isCancellationRequested) {
 				reject(cancelledError)
@@ -1405,7 +1413,7 @@ export class McpHub {
 			await this.connectToServer(name, validatedConfig, source)
 
 			await this.notifyWebviewOfServerChanges()
-			void vscode.window.showInformationMessage(t("mcp:oauth.flow.connected", { name }))
+			void getHost().notifier.showInformationMessage(t("mcp:oauth.flow.connected", { name }))
 		} catch (error) {
 			await authProvider.close()
 			const conn = this.findConnection(name, source)
@@ -1799,7 +1807,7 @@ export class McpHub {
 		const connection = this.findConnection(serverName, source)
 		const config = connection?.server.config
 		if (config) {
-			vscode.window.showInformationMessage(t("mcp:info.server_restarting", { serverName }))
+			getHost().notifier.showInformationMessage(t("mcp:info.server_restarting", { serverName }))
 			connection.server.status = "connecting"
 			connection.server.error = ""
 			await this.notifyWebviewOfServerChanges()
@@ -1819,7 +1827,7 @@ export class McpHub {
 
 					// Try to connect again using validated config
 					await this.connectToServer(serverName, validatedConfig, connection.server.source || "global")
-					vscode.window.showInformationMessage(t("mcp:info.server_connected", { serverName }))
+					getHost().notifier.showInformationMessage(t("mcp:info.server_connected", { serverName }))
 				} catch (validationError) {
 					this.showErrorMessage(`Invalid configuration for MCP server "${serverName}"`, validationError)
 				}
@@ -2228,9 +2236,9 @@ export class McpHub {
 				// Update server connections with the correct source
 				await this.updateServerConnections(config.mcpServers, serverSource)
 
-				vscode.window.showInformationMessage(t("mcp:info.server_deleted", { serverName }))
+				getHost().notifier.showInformationMessage(t("mcp:info.server_deleted", { serverName }))
 			} else {
-				vscode.window.showWarningMessage(t("mcp:info.server_not_found", { serverName }))
+				getHost().notifier.showWarningMessage(t("mcp:info.server_not_found", { serverName }))
 			}
 		} catch (error) {
 			this.showErrorMessage(`Failed to delete MCP server ${serverName}`, error)
@@ -2508,7 +2516,7 @@ export class McpHub {
 			// If there were errors, notify the user
 			if (disconnectionErrors.length > 0) {
 				const errorSummary = disconnectionErrors.map((e) => `${e.serverName}: ${e.error}`).join("\n")
-				vscode.window.showWarningMessage(
+				getHost().notifier.showWarningMessage(
 					t("mcp:errors.disconnect_servers_partial", {
 						count: disconnectionErrors.length,
 						errors: errorSummary,
@@ -2521,7 +2529,7 @@ export class McpHub {
 				await this.refreshAllConnections()
 			} catch (error) {
 				console.error(`Failed to refresh MCP connections after disabling: ${error}`)
-				vscode.window.showErrorMessage(t("mcp:errors.refresh_after_disable"))
+				getHost().notifier.showErrorMessage(t("mcp:errors.refresh_after_disable"))
 			}
 		} else {
 			// If MCP is being enabled, reconnect all servers
@@ -2529,7 +2537,7 @@ export class McpHub {
 				await this.refreshAllConnections()
 			} catch (error) {
 				console.error(`Failed to refresh MCP connections after enabling: ${error}`)
-				vscode.window.showErrorMessage(t("mcp:errors.refresh_after_enable"))
+				getHost().notifier.showErrorMessage(t("mcp:errors.refresh_after_enable"))
 			}
 		}
 	}

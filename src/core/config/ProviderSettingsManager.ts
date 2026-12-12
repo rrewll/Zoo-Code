@@ -1,4 +1,4 @@
-import { ExtensionContext } from "vscode"
+import { type HostStorage } from "../../host"
 import { z, ZodError } from "zod"
 import deepEqual from "fast-deep-equal"
 
@@ -78,10 +78,10 @@ export class ProviderSettingsManager {
 		},
 	}
 
-	private readonly context: ExtensionContext
+	private readonly context: HostStorage
 
 	constructor(
-		context: ExtensionContext,
+		context: HostStorage,
 		private readonly onImport?: (modeConfigIds: Record<string, string>) => void,
 	) {
 		this.context = context

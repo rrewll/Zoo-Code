@@ -1,4 +1,5 @@
 import * as vscode from "vscode"
+import type { HostStorage } from "../../host"
 import type { CodeIndexManager } from "./manager"
 import { CodeIndexWorkspaceScope } from "./code-index-workspace-scope"
 
@@ -6,15 +7,12 @@ import { CodeIndexWorkspaceScope } from "./code-index-workspace-scope"
 export class CodeIndexManagerRegistry {
 	private static codeIndexWorkspaceScopes = new Map<string, CodeIndexWorkspaceScope>()
 
-	public static getOrCreate(context: vscode.ExtensionContext, workspacePath?: string): CodeIndexManager | undefined {
+	public static getOrCreate(context: HostStorage, workspacePath?: string): CodeIndexManager | undefined {
 		return this.getOrCreateScope(context, workspacePath)?.codeIndexManager
 	}
 
 	/** Returns the complete, initialized service scope for the resolved workspace. */
-	public static getOrCreateScope(
-		context: vscode.ExtensionContext,
-		workspacePath?: string,
-	): CodeIndexWorkspaceScope | undefined {
+	public static getOrCreateScope(context: HostStorage, workspacePath?: string): CodeIndexWorkspaceScope | undefined {
 		const folder = this.resolveWorkspaceFolder(workspacePath)
 		const resolvedPath = workspacePath || folder?.uri.fsPath
 		if (!resolvedPath) {

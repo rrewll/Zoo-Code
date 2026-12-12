@@ -1,7 +1,9 @@
 import type { Mock } from "vitest"
-import * as vscode from "vscode"
+import * as fs from "fs/promises"
+import * as path from "path"
 import { createHash } from "crypto"
 import debounce from "lodash.debounce"
+import type { HostStorage } from "../../../host"
 import { CacheManager } from "../cache-manager"
 
 import { clearAllMocks } from "../../../test-utils/reset"
@@ -14,18 +16,8 @@ vitest.mock("../../../utils/safeWriteJson", () => ({
 // Import the mocked version
 import { safeWriteJson } from "../../../utils/safeWriteJson"
 
-// Mock vscode
-vitest.mock("vscode", () => ({
-	Uri: {
-		joinPath: vitest.fn(),
-	},
-	workspace: {
-		fs: {
-			readFile: vitest.fn(),
-			writeFile: vitest.fn(),
-			delete: vitest.fn(),
-		},
-	},
+vitest.mock("fs/promises", () => ({
+	readFile: vitest.fn(),
 }))
 
 // Mock debounce to execute immediately
@@ -45,9 +37,9 @@ vitest.mock("@roo-code/telemetry", () => ({
 }))
 
 describe("CacheManager", () => {
-	let mockContext: vscode.ExtensionContext
+	let mockContext: HostStorage
 	let mockWorkspacePath: string
-	let mockCachePath: vscode.Uri
+	let mockCachePath: string
 	let cacheManager: CacheManager
 
 	beforeEach(() => {
@@ -56,26 +48,22 @@ describe("CacheManager", () => {
 
 		// Mock context
 		mockWorkspacePath = "/mock/workspace"
-		mockCachePath = { fsPath: "/mock/storage/cache.json" } as vscode.Uri
-		mockContext = {
-			globalStorageUri: { fsPath: "/mock/storage" } as vscode.Uri,
-		} as vscode.ExtensionContext
-
-		// Mock Uri.joinPath
-		;(vscode.Uri.joinPath as Mock).mockReturnValue(mockCachePath)
+		const expectedHash = createHash("sha256").update(mockWorkspacePath).digest("hex")
+		mockCachePath = path.join("/mock/storage", `roo-index-cache-${expectedHash}.json`)
+		// The cache manager reads only globalStorageUri. The double has only this member.
+		mockContext = { globalStorageUri: { fsPath: "/mock/storage" } } as unknown as HostStorage
 
 		// Create cache manager instance
 		cacheManager = new CacheManager(mockContext, mockWorkspacePath)
 	})
 
 	describe("constructor", () => {
-		it("should correctly set up cachePath using Uri.joinPath and crypto.createHash", () => {
-			const expectedHash = createHash("sha256").update(mockWorkspacePath).digest("hex")
+		it("puts the cache file, named by the workspace hash, in the global storage folder", async () => {
+			;(fs.readFile as Mock).mockResolvedValue("{}")
 
-			expect(vscode.Uri.joinPath).toHaveBeenCalledWith(
-				mockContext.globalStorageUri,
-				`roo-index-cache-${expectedHash}.json`,
-			)
+			await cacheManager.initialize()
+
+			expect(fs.readFile).toHaveBeenCalledWith(mockCachePath, "utf8")
 		})
 
 		it("should set up debounced save function", () => {
@@ -86,17 +74,16 @@ describe("CacheManager", () => {
 	describe("initialize", () => {
 		it("should load existing cache file successfully", async () => {
 			const mockCache = { "file1.ts": "hash1", "file2.ts": "hash2" }
-			const mockBuffer = Buffer.from(JSON.stringify(mockCache))
-			;(vscode.workspace.fs.readFile as Mock).mockResolvedValue(mockBuffer)
+			;(fs.readFile as Mock).mockResolvedValue(JSON.stringify(mockCache))
 
 			await cacheManager.initialize()
 
-			expect(vscode.workspace.fs.readFile).toHaveBeenCalledWith(mockCachePath)
+			expect(fs.readFile).toHaveBeenCalledWith(mockCachePath, "utf8")
 			expect(cacheManager.getAllHashes()).toEqual(mockCache)
 		})
 
 		it("should handle missing cache file by creating empty cache", async () => {
-			;(vscode.workspace.fs.readFile as Mock).mockRejectedValue(new Error("File not found"))
+			;(fs.readFile as Mock).mockRejectedValue(new Error("File not found"))
 
 			await cacheManager.initialize()
 
@@ -148,7 +135,7 @@ describe("CacheManager", () => {
 
 			cacheManager.updateHash(filePath, hash)
 
-			expect(safeWriteJson).toHaveBeenCalledWith(mockCachePath.fsPath, expect.any(Object))
+			expect(safeWriteJson).toHaveBeenCalledWith(mockCachePath, expect.any(Object))
 
 			// Verify the saved data
 			const savedData = (safeWriteJson as Mock).mock.calls[0][1]
@@ -180,7 +167,7 @@ describe("CacheManager", () => {
 
 			await cacheManager.clearCacheFile()
 
-			expect(safeWriteJson).toHaveBeenCalledWith(mockCachePath.fsPath, {})
+			expect(safeWriteJson).toHaveBeenCalledWith(mockCachePath, {})
 			expect(cacheManager.getAllHashes()).toEqual({})
 		})
 

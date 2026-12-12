@@ -1,4 +1,4 @@
-import * as vscode from "vscode"
+import { type HostStorage, getHost } from "../../host"
 import * as path from "path"
 import * as fs from "fs/promises"
 import * as yaml from "yaml"
@@ -14,7 +14,7 @@ export interface InstallOptions extends InstallMarketplaceItemOptions {
 
 export class SimpleInstaller {
 	constructor(
-		private readonly context: vscode.ExtensionContext,
+		private readonly context: HostStorage,
 		private readonly customModesManager?: CustomModesManager,
 	) {}
 
@@ -345,11 +345,11 @@ export class SimpleInstaller {
 
 	private async getModeFilePath(target: "project" | "global"): Promise<string> {
 		if (target === "project") {
-			const workspaceFolder = vscode.workspace.workspaceFolders?.[0]
+			const workspaceFolder = getHost().workspace.folders?.[0]
 			if (!workspaceFolder) {
 				throw new Error("No workspace folder found")
 			}
-			return path.join(workspaceFolder.uri.fsPath, ".roomodes")
+			return path.join(workspaceFolder.path, ".roomodes")
 		} else {
 			const globalSettingsPath = await ensureSettingsDirectoryExists(this.context)
 			return path.join(globalSettingsPath, GlobalFileNames.customModes)
@@ -358,11 +358,11 @@ export class SimpleInstaller {
 
 	private async getMcpFilePath(target: "project" | "global"): Promise<string> {
 		if (target === "project") {
-			const workspaceFolder = vscode.workspace.workspaceFolders?.[0]
+			const workspaceFolder = getHost().workspace.folders?.[0]
 			if (!workspaceFolder) {
 				throw new Error("No workspace folder found")
 			}
-			return path.join(workspaceFolder.uri.fsPath, ".roo", "mcp.json")
+			return path.join(workspaceFolder.path, ".roo", "mcp.json")
 		} else {
 			const globalSettingsPath = await ensureSettingsDirectoryExists(this.context)
 			return path.join(globalSettingsPath, GlobalFileNames.mcpSettings)

@@ -1,7 +1,6 @@
-import * as vscode from "vscode"
-
 import { Task } from "../task/Task"
 import { CodeIndexManagerRegistry } from "../../services/code-index/code-index-manager-registry"
+import { getHost } from "../../host"
 import { getWorkspacePath } from "../../utils/path"
 import { formatResponse } from "../prompts/responses"
 import { VectorStoreSearchResult } from "../../services/code-index/interfaces"
@@ -103,7 +102,7 @@ export class CodebaseSearchTool extends BaseTool<"codebase_search"> {
 				if (!result.payload) return
 				if (!("filePath" in result.payload)) return
 
-				const relativePath = vscode.workspace.asRelativePath(result.payload.filePath, false)
+				const relativePath = getHost().workspace.asRelativePath(result.payload.filePath, false)
 
 				jsonResult.results.push({
 					filePath: relativePath,

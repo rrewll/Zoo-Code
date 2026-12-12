@@ -1,4 +1,4 @@
-import * as vscode from "vscode"
+import { getHost } from "../../host"
 import * as path from "path"
 import * as fs from "fs"
 import * as childProcess from "child_process"
@@ -18,7 +18,7 @@ export async function executeRipgrep({
 	workspacePath: string
 	limit?: number
 }): Promise<FileResult[]> {
-	const rgPath = await getBinPath(vscode.env.appRoot)
+	const rgPath = await getBinPath(getHost().environment.appRoot)
 
 	if (!rgPath) {
 		throw new Error(`ripgrep not found: ${rgPath}`)
@@ -87,24 +87,24 @@ export async function executeRipgrep({
 }
 
 /**
- * Get extra ripgrep arguments based on VSCode search configuration
+ * Get extra ripgrep arguments based on the editor search settings
  */
 function getRipgrepSearchOptions(): string[] {
-	const config = vscode.workspace.getConfiguration("search")
+	const { config } = getHost()
 	const extraArgs: string[] = []
 
-	// Respect VSCode's search.useIgnoreFiles setting
-	if (config.get("useIgnoreFiles") === false) {
+	// Respect the search.useIgnoreFiles setting
+	if (config.get("search", "useIgnoreFiles") === false) {
 		extraArgs.push("--no-ignore")
 	}
 
-	// Respect VSCode's search.useGlobalIgnoreFiles setting
-	if (config.get("useGlobalIgnoreFiles") === false) {
+	// Respect the search.useGlobalIgnoreFiles setting
+	if (config.get("search", "useGlobalIgnoreFiles") === false) {
 		extraArgs.push("--no-ignore-global")
 	}
 
-	// Respect VSCode's search.useParentIgnoreFiles setting
-	if (config.get("useParentIgnoreFiles") === false) {
+	// Respect the search.useParentIgnoreFiles setting
+	if (config.get("search", "useParentIgnoreFiles") === false) {
 		extraArgs.push("--no-ignore-parent")
 	}
 
@@ -117,7 +117,7 @@ export async function executeRipgrepForFiles(
 ): Promise<{ path: string; type: "file" | "folder"; label?: string }[]> {
 	// Get limit from configuration if not provided
 	const effectiveLimit =
-		limit ?? vscode.workspace.getConfiguration(Package.name).get<number>("maximumIndexedFilesForFileSearch", 10000)
+		limit ?? getHost().config.get<number>(Package.name, "maximumIndexedFilesForFileSearch", 10000)
 
 	const args = [
 		"--files",

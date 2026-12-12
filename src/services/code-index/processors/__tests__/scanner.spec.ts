@@ -1,5 +1,7 @@
 // npx vitest services/code-index/processors/__tests__/scanner.spec.ts
 
+import { setHost } from "../../../../host"
+import { createTestHost } from "../../../../test-utils/host"
 import { DirectoryScanner } from "../scanner"
 import { stat } from "fs/promises"
 
@@ -77,6 +79,9 @@ describe("DirectoryScanner", () => {
 	let mockStats: any
 
 	beforeEach(async () => {
+		// No workspace folders: the scan resolves the workspace to "", and the
+		// relative paths from the listFiles mock stay as they are.
+		setHost(createTestHost())
 		mockEmbedder = {
 			createEmbeddings: vi.fn().mockResolvedValue({ embeddings: [[0.1, 0.2, 0.3]] }),
 			embedderInfo: { name: "mock-embedder", dimensions: 384 },

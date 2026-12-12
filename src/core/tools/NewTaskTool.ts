@@ -1,4 +1,4 @@
-import * as vscode from "vscode"
+import { getHost } from "../../host"
 
 import type { PendingTaskAction, TodoItem } from "@roo-code/types"
 
@@ -52,12 +52,10 @@ export class NewTaskTool extends BaseTool<"new_task"> {
 
 			const state = await provider.getState()
 
-			// Use the package name as the VSCode configuration namespace.
-			const requireTodos = vscode.workspace
-				.getConfiguration(Package.name)
-				.get<boolean>("newTaskRequireTodos", false)
+			// Use the package name as the settings section.
+			const requireTodos = getHost().config.get<boolean>(Package.name, "newTaskRequireTodos", false)
 
-			// Check if todos are required based on VSCode setting.
+			// Check if todos are required based on the setting.
 			// Note: `undefined` means not provided, empty string is valid.
 			if (requireTodos && todos === undefined) {
 				task.consecutiveMistakeCount++

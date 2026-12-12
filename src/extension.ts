@@ -45,6 +45,8 @@ import { migrateSettings } from "./utils/migrateSettings"
 import { seedCommandList } from "./utils/seedAllowedCommands"
 import { autoImportSettings } from "./utils/autoImportSettings"
 import { API } from "./extension/api"
+import { setHost } from "./host"
+import { createVscodeHost } from "./host/vscode"
 
 import {
 	handleUri,
@@ -124,6 +126,8 @@ async function checkWorktreeAutoOpen(
 // This method is called when your extension is activated.
 // Your extension is activated the very first time the command is executed.
 export async function activate(context: vscode.ExtensionContext) {
+	// Set the host first. The agent code reads settings and host values through it.
+	setHost(createVscodeHost(vscode))
 	extensionContext = context
 	outputChannel = vscode.window.createOutputChannel(Package.outputChannel)
 	context.subscriptions.push(outputChannel)

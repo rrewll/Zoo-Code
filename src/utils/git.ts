@@ -1,4 +1,3 @@
-import * as vscode from "vscode"
 import * as path from "path"
 import { promises as fs } from "fs"
 import { exec } from "child_process"
@@ -6,6 +5,7 @@ import { promisify } from "util"
 
 import type { GitRepositoryInfo, GitCommit } from "@roo-code/types"
 
+import { getHost } from "../host"
 import { truncateOutput } from "../integrations/misc/extract-text"
 
 const execAsync = promisify(exec)
@@ -177,17 +177,17 @@ export function extractRepositoryName(url: string): string {
 }
 
 /**
- * Gets git repository information for the current VSCode workspace
+ * Gets git repository information for the current workspace
  * @returns Git repository information or empty object if not available
  */
 export async function getWorkspaceGitInfo(): Promise<GitRepositoryInfo> {
-	const workspaceFolders = vscode.workspace.workspaceFolders
+	const workspaceFolders = getHost().workspace.folders
 	if (!workspaceFolders || workspaceFolders.length === 0) {
 		return {}
 	}
 
 	// Use the first workspace folder.
-	const workspaceRoot = workspaceFolders[0].uri.fsPath
+	const workspaceRoot = workspaceFolders[0].path
 	return getGitRepositoryInfo(workspaceRoot)
 }
 

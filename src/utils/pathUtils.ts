@@ -1,6 +1,7 @@
-import * as vscode from "vscode"
 import * as path from "path"
 import * as fs from "fs"
+
+import { getHost } from "../host"
 
 /**
  * Checks if a file path is outside all workspace folders
@@ -9,7 +10,8 @@ import * as fs from "fs"
  */
 export function isPathOutsideWorkspace(filePath: string): boolean {
 	// If there are no workspace folders, consider everything outside workspace for safety
-	if (!vscode.workspace.workspaceFolders || vscode.workspace.workspaceFolders.length === 0) {
+	const folders = getHost().workspace.folders
+	if (!folders || folders.length === 0) {
 		return true
 	}
 
@@ -17,8 +19,8 @@ export function isPathOutsideWorkspace(filePath: string): boolean {
 	const absolutePath = path.resolve(filePath)
 
 	// Check if the path is within any workspace folder
-	return !vscode.workspace.workspaceFolders.some((folder) => {
-		const folderPath = folder.uri.fsPath
+	return !folders.some((folder) => {
+		const folderPath = folder.path
 		// Path is inside a workspace if it equals the workspace path or is a subfolder
 		return absolutePath === folderPath || absolutePath.startsWith(folderPath + path.sep)
 	})
@@ -115,7 +117,7 @@ async function realPathOfExistingAncestor(filePath: string): Promise<string | nu
  * fs error, counts as outside.
  */
 export async function isRealPathOutsideWorkspace(filePath: string): Promise<boolean> {
-	const folders = vscode.workspace.workspaceFolders
+	const folders = getHost().workspace.folders
 	// Stryker disable next-line ConditionalExpression,LogicalOperator: equivalent - with no folders the realFolders set stays empty and the empty-set fail-closed below returns the same result
 	if (!folders || folders.length === 0) {
 		// Stryker disable next-line BlockStatement: no workspace means no allowed root; everything is outside (mirrors isPathOutsideWorkspace)
@@ -129,7 +131,7 @@ export async function isRealPathOutsideWorkspace(filePath: string): Promise<bool
 	// Stryker disable next-line ArrayDeclaration: equivalent - the array is always populated (or fails closed at the empty check) before the containment test, so the initial literal is unobservable
 	const realFolders: string[] = []
 	for (const folder of folders) {
-		const real = await realPathOfExistingAncestor(folder.uri.fsPath)
+		const real = await realPathOfExistingAncestor(folder.path)
 		// Stryker disable next-line ConditionalExpression: equivalent - a null real can never match a resolved target, and the empty-set fail-closed is unaffected by an extra null entry
 		if (real) {
 			realFolders.push(real)

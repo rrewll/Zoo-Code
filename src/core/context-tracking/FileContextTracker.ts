@@ -1,6 +1,6 @@
 import { safeWriteJson } from "../../utils/safeWriteJson"
 import * as path from "path"
-import * as vscode from "vscode"
+import { getHost, type FileWatcher } from "../../host"
 import { getTaskDirectoryPath } from "../../utils/storage"
 import { GlobalFileNames } from "../../shared/globalFileNames"
 import { fileExistsAtPath } from "../../utils/fs"
@@ -25,7 +25,7 @@ export class FileContextTracker {
 	private providerRef: WeakRef<ClineProvider>
 
 	// File tracking and watching
-	private fileWatchers = new Map<string, vscode.FileSystemWatcher>()
+	private fileWatchers = new Map<string, FileWatcher>()
 	private recentlyModifiedFiles = new Set<string>()
 	private recentlyEditedByRoo = new Set<string>()
 	private checkpointPossibleFiles = new Set<string>()
@@ -37,7 +37,9 @@ export class FileContextTracker {
 
 	// Gets the current working directory or returns undefined if it cannot be determined
 	private getCwd(): string | undefined {
-		const cwd = vscode.workspace.workspaceFolders?.map((folder) => folder.uri.fsPath).at(0)
+		const cwd = getHost()
+			.workspace.folders?.map((folder) => folder.path)
+			.at(0)
 		if (!cwd) {
 			console.info("No workspace folder available - cannot determine current working directory")
 		}
@@ -57,10 +59,11 @@ export class FileContextTracker {
 		}
 
 		// Create a file system watcher for this specific file
-		const fileUri = vscode.Uri.file(path.resolve(cwd, filePath))
-		const watcher = vscode.workspace.createFileSystemWatcher(
-			new vscode.RelativePattern(path.dirname(fileUri.fsPath), path.basename(fileUri.fsPath)),
-		)
+		const absolutePath = path.resolve(cwd, filePath)
+		const watcher = getHost().fileWatchers.createFileWatcher({
+			base: path.dirname(absolutePath),
+			pattern: path.basename(absolutePath),
+		})
 
 		// Track file changes
 		watcher.onDidChange(() => {

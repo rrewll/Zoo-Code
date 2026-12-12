@@ -1,7 +1,6 @@
 import * as path from "path"
 import os from "os"
-import * as vscode from "vscode"
-
+import { getHost } from "../host"
 import { Package } from "../shared/package"
 
 /*
@@ -120,7 +119,7 @@ export const toRelativePath = (filePath: string, cwd: string) => {
  *   the active editor; fall back to the first workspace folder when no editor
  *   is open or the active file lives outside any workspace folder.
  * - `firstFolder`: Always use the first workspace folder
- *   (`vscode.workspace.workspaceFolders[0]`). Deterministic — independent of
+ *   (`workspaceFolders[0]`). Deterministic — independent of
  *   which file is currently focused.
  *
  * Surfaced to users via the `zoo-code.workspace.rootResolution` setting.
@@ -133,16 +132,14 @@ const DEFAULT_ROOT_RESOLUTION: WorkspaceRootResolution = "activeEditor"
  * Read the `zoo-code.workspace.rootResolution` setting safely.
  *
  * Wrapped in try/catch because:
- *   1. `vscode.workspace.getConfiguration` is unavailable in some test/CLI
- *      execution contexts.
+ *   1. The host is not set in some test/CLI execution contexts, and the
+ *      settings read then throws.
  *   2. The path utilities are imported very early during extension activation,
  *      so we must never throw from a config read.
  */
 function getRootResolutionStrategy(): WorkspaceRootResolution {
 	try {
-		const value = vscode.workspace
-			.getConfiguration(Package.name)
-			.get<string>("workspace.rootResolution", DEFAULT_ROOT_RESOLUTION)
+		const value = getHost().config.get<string>(Package.name, "workspace.rootResolution", DEFAULT_ROOT_RESOLUTION)
 		return value === "firstFolder" ? "firstFolder" : DEFAULT_ROOT_RESOLUTION
 	} catch {
 		return DEFAULT_ROOT_RESOLUTION
@@ -150,8 +147,8 @@ function getRootResolutionStrategy(): WorkspaceRootResolution {
 }
 
 export const getWorkspacePath = (defaultCwdPath = "") => {
-	const firstFolderPath =
-		vscode.workspace.workspaceFolders?.map((folder) => folder.uri.fsPath).at(0) || defaultCwdPath
+	const { workspace } = getHost()
+	const firstFolderPath = workspace.folders?.map((folder) => folder.path).at(0) || defaultCwdPath
 
 	// Deterministic mode: always use the first workspace folder.
 	if (getRootResolutionStrategy() === "firstFolder") {
@@ -159,12 +156,7 @@ export const getWorkspacePath = (defaultCwdPath = "") => {
 	}
 
 	// Default behavior: prefer the workspace folder containing the active editor.
-	const currentFileUri = vscode.window.activeTextEditor?.document.uri
-	if (currentFileUri) {
-		const workspaceFolder = vscode.workspace.getWorkspaceFolder(currentFileUri)
-		return workspaceFolder?.uri.fsPath || firstFolderPath
-	}
-	return firstFolderPath
+	return workspace.getActiveFolder()?.path || firstFolderPath
 }
 
 export const getWorkspacePathForContext = (contextPath?: string): string => {
@@ -176,9 +168,9 @@ export const getWorkspacePathForContext = (contextPath?: string): string => {
 
 	// If context path provided, find its workspace
 	if (contextPath) {
-		const workspaceFolder = vscode.workspace.getWorkspaceFolder(vscode.Uri.file(contextPath))
+		const workspaceFolder = getHost().workspace.getFolder(contextPath)
 		if (workspaceFolder) {
-			return workspaceFolder.uri.fsPath
+			return workspaceFolder.path
 		}
 		// Debug logging when falling back
 		console.debug(`[CodeIndex] No workspace found for context path: ${contextPath}, falling back to default`)

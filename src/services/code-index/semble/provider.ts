@@ -1,5 +1,5 @@
 import * as path from "path"
-import * as vscode from "vscode"
+import { type HostStorage } from "../../../host"
 
 import { IndexingState } from "../interfaces/manager"
 import { VectorStoreSearchResult } from "../interfaces/vector-store"
@@ -26,7 +26,7 @@ export class SembleProvider implements ISembleProvider {
 	private readonly workspacePath: string
 	private readonly config: SembleConfig
 	private readonly stateManager: CodeIndexStateManager
-	private readonly context: vscode.ExtensionContext
+	private readonly context: HostStorage
 
 	private _state: IndexingState = "Standby"
 	private _isInitialized = false
@@ -34,7 +34,7 @@ export class SembleProvider implements ISembleProvider {
 
 	constructor(
 		workspacePath: string,
-		context: vscode.ExtensionContext,
+		context: HostStorage,
 		stateManager: CodeIndexStateManager,
 		options?: { topK?: number; content?: SembleContentType },
 	) {

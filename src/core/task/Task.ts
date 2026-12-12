@@ -1,5 +1,4 @@
 import * as path from "path"
-import * as vscode from "vscode"
 import os from "os"
 import crypto from "crypto"
 import { v7 as uuidv7 } from "uuid"
@@ -16,6 +15,7 @@ import delay from "delay"
 import pWaitFor from "p-wait-for"
 import { serializeError } from "serialize-error"
 import { Package } from "../../shared/package"
+import { getHost } from "../../host"
 
 import {
 	type TaskLike,
@@ -5490,12 +5490,9 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 				rooIgnoreInstructions,
 				{
 					todoListEnabled: apiConfiguration?.todoListEnabled ?? true,
-					useAgentRules:
-						vscode.workspace.getConfiguration(Package.name).get<boolean>("useAgentRules") ?? true,
+					useAgentRules: getHost().config.get<boolean>(Package.name, "useAgentRules") ?? true,
 					enableSubfolderRules: enableSubfolderRules ?? false,
-					newTaskRequireTodos: vscode.workspace
-						.getConfiguration(Package.name)
-						.get<boolean>("newTaskRequireTodos", false),
+					newTaskRequireTodos: getHost().config.get<boolean>(Package.name, "newTaskRequireTodos", false),
 					isStealthModel: modelInfo?.isStealthModel,
 				},
 				undefined, // todoList

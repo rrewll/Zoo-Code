@@ -1,4 +1,4 @@
-import * as vscode from "vscode"
+import { type HostStorage, type SecretStore } from "../../host"
 import type { OAuthClientInformationFull, OAuthTokens } from "@modelcontextprotocol/sdk/shared/auth.js"
 
 export interface StoredMcpOAuthData {
@@ -30,10 +30,10 @@ export interface StoredMcpOAuthData {
  * registrations keep the legacy per-server key for backward compatibility.
  */
 export class SecretStorageService {
-	private readonly _storage: vscode.SecretStorage
+	private readonly _storage: SecretStore
 	private readonly _namespace = "mcp.oauth."
 
-	constructor(context: vscode.ExtensionContext) {
+	constructor(context: HostStorage) {
 		this._storage = context.secrets
 	}
 

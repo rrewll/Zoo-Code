@@ -2,7 +2,7 @@ import * as childProcess from "child_process"
 import * as path from "path"
 import * as readline from "readline"
 
-import * as vscode from "vscode"
+import { getHost } from "../../host"
 
 import { RooIgnoreController } from "../../core/ignore/RooIgnoreController"
 import { fileExistsAtPath } from "../../utils/fs"
@@ -173,7 +173,7 @@ export async function regexSearchFiles(
 	filePattern?: string,
 	rooIgnoreController?: RooIgnoreController,
 ): Promise<string> {
-	const vscodeAppRoot = vscode.env.appRoot
+	const vscodeAppRoot = getHost().environment.appRoot
 	const rgPath = await getBinPath(vscodeAppRoot)
 
 	if (!rgPath) {

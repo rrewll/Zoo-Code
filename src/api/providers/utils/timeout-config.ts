@@ -1,4 +1,4 @@
-import * as vscode from "vscode"
+import { getHost } from "../../../host"
 import { Package } from "../../../shared/package"
 
 const DEFAULT_TIMEOUT_SECONDS = 600
@@ -10,9 +10,7 @@ function isValidTimeout(value: unknown): value is number {
 }
 
 export function getApiRequestTimeout(): number {
-	const configTimeout = vscode.workspace
-		.getConfiguration(Package.name)
-		.get<number>("apiRequestTimeout", DEFAULT_TIMEOUT_SECONDS)
+	const configTimeout = getHost().config.get<number>(Package.name, "apiRequestTimeout", DEFAULT_TIMEOUT_SECONDS)
 
 	const seconds = isValidTimeout(configTimeout) ? configTimeout : DEFAULT_TIMEOUT_SECONDS
 	return Math.round(seconds * 1000)

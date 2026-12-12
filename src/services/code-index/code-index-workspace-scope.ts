@@ -1,4 +1,5 @@
 import type * as vscode from "vscode"
+import type { HostStorage } from "../../host"
 
 import { CodeIndexManager } from "./manager"
 import { CodeIndexStateManager } from "./state-manager"
@@ -14,7 +15,7 @@ export class CodeIndexWorkspaceScope implements vscode.Disposable {
 	public constructor(
 		private readonly workspacePath: string,
 		private readonly folderUri: vscode.Uri,
-		private readonly context: vscode.ExtensionContext,
+		private readonly context: HostStorage,
 	) {}
 
 	public get codeIndexManager(): CodeIndexManager {

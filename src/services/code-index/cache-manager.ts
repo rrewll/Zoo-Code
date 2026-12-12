@@ -1,4 +1,7 @@
-import * as vscode from "vscode"
+import * as fs from "fs/promises"
+import * as path from "path"
+
+import type { HostStorage } from "../../host"
 import { createHash } from "crypto"
 import { ICacheManager } from "./interfaces/cache"
 import debounce from "lodash.debounce"
@@ -10,18 +13,18 @@ import { TelemetryEventName } from "@roo-code/types"
  * Manages the cache for code indexing
  */
 export class CacheManager implements ICacheManager {
-	private cachePath: vscode.Uri
+	private cachePath: string
 	private fileHashes: Record<string, string> = {}
 	private _debouncedSaveCache: () => void
 
 	/**
 	 * Creates a new cache manager
-	 * @param context VS Code extension context
+	 * @param context The host storage. The cache file is in its global storage folder.
 	 * @param workspacePath Path to the workspace
 	 */
-	constructor(context: vscode.ExtensionContext, workspacePath: string) {
-		this.cachePath = vscode.Uri.joinPath(
-			context.globalStorageUri,
+	constructor(context: HostStorage, workspacePath: string) {
+		this.cachePath = path.join(
+			context.globalStorageUri.fsPath,
 			`roo-index-cache-${createHash("sha256").update(workspacePath).digest("hex")}.json`,
 		)
 		this._debouncedSaveCache = debounce(async () => {
@@ -34,8 +37,8 @@ export class CacheManager implements ICacheManager {
 	 */
 	async initialize(): Promise<void> {
 		try {
-			const cacheData = await vscode.workspace.fs.readFile(this.cachePath)
-			this.fileHashes = JSON.parse(cacheData.toString())
+			const cacheData = await fs.readFile(this.cachePath, "utf8")
+			this.fileHashes = JSON.parse(cacheData)
 		} catch (error) {
 			this.fileHashes = {}
 			TelemetryService.instance.captureEvent(TelemetryEventName.CODE_INDEX_ERROR, {
@@ -51,7 +54,7 @@ export class CacheManager implements ICacheManager {
 	 */
 	private async _performSave(): Promise<void> {
 		try {
-			await safeWriteJson(this.cachePath.fsPath, this.fileHashes)
+			await safeWriteJson(this.cachePath, this.fileHashes)
 		} catch (error) {
 			console.error("Failed to save cache:", error)
 			TelemetryService.instance.captureEvent(TelemetryEventName.CODE_INDEX_ERROR, {
@@ -67,7 +70,7 @@ export class CacheManager implements ICacheManager {
 	 */
 	async clearCacheFile(): Promise<void> {
 		try {
-			await safeWriteJson(this.cachePath.fsPath, {})
+			await safeWriteJson(this.cachePath, {})
 			this.fileHashes = {}
 		} catch (error) {
 			console.error("Failed to clear cache file:", error, this.cachePath)

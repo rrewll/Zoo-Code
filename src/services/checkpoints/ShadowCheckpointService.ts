@@ -6,7 +6,7 @@ import EventEmitter from "events"
 
 import { simpleGit, SimpleGit, SimpleGitOptions } from "simple-git"
 import pWaitFor from "p-wait-for"
-import * as vscode from "vscode"
+import { getHost } from "../../host"
 
 import { fileExistsAtPath } from "../../utils/fs"
 import { arePathsEqual } from "../../utils/path"
@@ -173,7 +173,7 @@ export abstract class ShadowCheckpointService extends EventEmitter {
 			// Show persistent error message with the offending path
 			const relativePath = path.relative(this.workspaceDir, nestedGitPath)
 			const message = t("common:errors.nested_git_repos_warning", { path: relativePath })
-			vscode.window.showErrorMessage(message)
+			getHost().notifier.showErrorMessage(message)
 
 			throw new Error(
 				`Checkpoints are disabled because a nested git repository was detected at: ${relativePath}. ` +

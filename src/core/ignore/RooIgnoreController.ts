@@ -3,7 +3,7 @@ import { fileExistsAtPath } from "../../utils/fs"
 import fs from "fs/promises"
 import fsSync from "fs"
 import ignore, { Ignore } from "ignore"
-import * as vscode from "vscode"
+import { getHost, type Disposable } from "../../host"
 
 export const LOCK_TEXT_SYMBOL = "\u{1F512}"
 
@@ -15,7 +15,7 @@ export const LOCK_TEXT_SYMBOL = "\u{1F512}"
 export class RooIgnoreController {
 	private cwd: string
 	private ignoreInstance: Ignore
-	private disposables: vscode.Disposable[] = []
+	private disposables: Disposable[] = []
 	rooIgnoreContent: string | undefined
 
 	constructor(cwd: string) {
@@ -38,8 +38,7 @@ export class RooIgnoreController {
 	 * Set up the file watcher for .rooignore changes
 	 */
 	private setupFileWatcher(): void {
-		const rooignorePattern = new vscode.RelativePattern(this.cwd, ".rooignore")
-		const fileWatcher = vscode.workspace.createFileSystemWatcher(rooignorePattern)
+		const fileWatcher = getHost().fileWatchers.createFileWatcher({ base: this.cwd, pattern: ".rooignore" })
 
 		// Watch for changes and updates
 		this.disposables.push(

@@ -1,4 +1,4 @@
-import * as vscode from "vscode"
+import { type HostStorage, getHost } from "../../host"
 
 import {
 	type ModeConfig,
@@ -47,7 +47,7 @@ export function getPromptComponent(
 }
 
 async function generatePrompt(
-	context: vscode.ExtensionContext,
+	context: HostStorage,
 	cwd: string,
 	_supportsComputerUse: boolean,
 	mode: Mode,
@@ -117,7 +117,7 @@ ${getSystemInfoSection(cwd, policy)}
 ${getObjectiveSection(policy)}
 
 ${await addCustomInstructions(baseInstructions, globalCustomInstructions || "", cwd, mode, {
-	language: language ?? formatLanguage(vscode.env.language),
+	language: language ?? formatLanguage(getHost().environment.language),
 	rooIgnoreInstructions,
 	settings,
 	failures,
@@ -127,7 +127,7 @@ ${await addCustomInstructions(baseInstructions, globalCustomInstructions || "", 
 }
 
 export const SYSTEM_PROMPT = async (
-	context: vscode.ExtensionContext,
+	context: HostStorage,
 	cwd: string,
 	supportsComputerUse: boolean,
 	mcpHub?: McpHub,

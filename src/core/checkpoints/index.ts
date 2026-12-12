@@ -1,5 +1,6 @@
 import pWaitFor from "p-wait-for"
 import * as vscode from "vscode"
+import { getHost } from "../../host"
 
 import type { ClineApiReqInfo } from "@roo-code/types"
 import { TelemetryService } from "@roo-code/telemetry"
@@ -146,7 +147,7 @@ async function checkGitInstallation(
 			task.checkpointServiceInitializing = false
 
 			// Show user-friendly notification
-			const selection = await vscode.window.showWarningMessage(
+			const selection = await getHost().notifier.showWarningMessage(
 				t("common:errors.git_not_installed"),
 				t("common:buttons.learn_more"),
 			)
@@ -322,7 +323,7 @@ export async function checkpointDiff(task: Task, { commitHash, mode }: Checkpoin
 	try {
 		assertRecordedCheckpoint(task, commitHash)
 	} catch (error) {
-		void vscode.window.showErrorMessage(error instanceof Error ? error.message : String(error))
+		void getHost().notifier.showErrorMessage(error instanceof Error ? error.message : String(error))
 		return
 	}
 
@@ -341,7 +342,7 @@ export async function checkpointDiff(task: Task, { commitHash, mode }: Checkpoin
 	const checkpoints = task.clineMessages.filter(({ say }) => say === "checkpoint_saved").map(({ text }) => text!)
 
 	if (["from-init", "full"].includes(mode) && checkpoints.length < 1) {
-		vscode.window.showInformationMessage(t("common:errors.checkpoint_no_first"))
+		getHost().notifier.showInformationMessage(t("common:errors.checkpoint_no_first"))
 		return
 	}
 
@@ -370,7 +371,7 @@ export async function checkpointDiff(task: Task, { commitHash, mode }: Checkpoin
 	}
 
 	if (!fromHash) {
-		vscode.window.showInformationMessage(t("common:errors.checkpoint_no_previous"))
+		getHost().notifier.showInformationMessage(t("common:errors.checkpoint_no_previous"))
 		return
 	}
 
@@ -378,7 +379,7 @@ export async function checkpointDiff(task: Task, { commitHash, mode }: Checkpoin
 		const changes = await service.getDiff({ from: fromHash, to: toHash })
 
 		if (!changes?.length) {
-			vscode.window.showInformationMessage(t("common:errors.checkpoint_no_changes"))
+			getHost().notifier.showInformationMessage(t("common:errors.checkpoint_no_changes"))
 			return
 		}
 

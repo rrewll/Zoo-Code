@@ -1,6 +1,6 @@
 import * as fs from "fs/promises"
 import * as path from "path"
-import * as vscode from "vscode"
+import { getHost, type Disposable } from "../../host"
 import matter from "gray-matter"
 import { parseFrontmatter } from "../../utils/safeFrontmatter"
 
@@ -68,9 +68,9 @@ export class SkillsManager {
 	// resolve still covers the skills found under its target
 	private rootRealPaths: Map<string, string> = new Map()
 	private providerRef: WeakRef<ClineProvider>
-	private disposables: vscode.Disposable[] = []
+	private disposables: Disposable[] = []
 	// Keyed by container real path. VS Code watchers don't follow symlinks.
-	private containerWatchers: Map<string, vscode.Disposable> = new Map()
+	private containerWatchers: Map<string, Disposable> = new Map()
 	// Runs discovery passes one at a time, so an older pass can't finish after a newer one
 	private discoveryQueue: Promise<void> = Promise.resolve()
 	private isDisposed = false
@@ -1052,8 +1052,8 @@ Add your skill instructions here.
 	}
 
 	private async setupFileWatchers(): Promise<void> {
-		// Skip if test environment is detected or VSCode APIs are not available
-		if (process.env.NODE_ENV === "test" || !vscode.workspace.createFileSystemWatcher) {
+		// Skip if test environment is detected
+		if (process.env.NODE_ENV === "test") {
 			return
 		}
 
@@ -1117,18 +1117,17 @@ Add your skill instructions here.
 		}
 	}
 
-	private createSkillsWatcher(dirPath: string): vscode.Disposable | undefined {
-		if (process.env.NODE_ENV === "test" || !vscode.workspace.createFileSystemWatcher) {
+	private createSkillsWatcher(dirPath: string): Disposable | undefined {
+		if (process.env.NODE_ENV === "test") {
 			return undefined
 		}
 
-		const pattern = new vscode.RelativePattern(dirPath, SKILLS_WATCH_PATTERN)
-		const watcher = vscode.workspace.createFileSystemWatcher(pattern)
+		const watcher = getHost().fileWatchers.createFileWatcher({ base: dirPath, pattern: SKILLS_WATCH_PATTERN })
 
-		const onEvent = async (uri: vscode.Uri) => {
+		const onEvent = async (filePath: string) => {
 			if (this.isDisposed) return
 			// Skip hidden entries, such as the staging and trash dirs of a cross-filesystem move
-			const relativePath = path.relative(dirPath, uri.fsPath)
+			const relativePath = path.relative(dirPath, filePath)
 			if (relativePath.split(path.sep).some(isHiddenEntry)) return
 			await this.discoverSkills()
 		}

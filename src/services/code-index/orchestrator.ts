@@ -1,5 +1,6 @@
-import * as vscode from "vscode"
 import * as path from "path"
+
+import { getHost, type Disposable } from "../../host"
 import { CodeIndexConfigManager } from "./config-manager"
 import { CodeIndexStateManager, IndexingState } from "./state-manager"
 import { IFileWatcher, IVectorStore, BatchProcessingSummary } from "./interfaces"
@@ -14,7 +15,7 @@ import { t } from "../../i18n"
  * Manages the code indexing workflow, coordinating between different services and managers.
  */
 export class CodeIndexOrchestrator {
-	private _fileWatcherSubscriptions: vscode.Disposable[] = []
+	private _fileWatcherSubscriptions: Disposable[] = []
 	private _isProcessing: boolean = false
 	private _abortController: AbortController | null = null
 	private readonly scanExecutor: CodeIndexScanExecutor
@@ -105,7 +106,8 @@ export class CodeIndexOrchestrator {
 	 */
 	public async startIndexing(): Promise<void> {
 		// Check if workspace is available first
-		if (!vscode.workspace.workspaceFolders || vscode.workspace.workspaceFolders.length === 0) {
+		const workspaceFolders = getHost().workspace.folders
+		if (!workspaceFolders || workspaceFolders.length === 0) {
 			this.stateManager.setSystemState("Error", t("embeddings:orchestrator.indexingRequiresWorkspace"))
 			console.warn("[CodeIndexOrchestrator] Start rejected: No workspace folder open.")
 			return

@@ -1,4 +1,4 @@
-import type { ExtensionContext } from "vscode"
+import { type HostStorage } from "../../host"
 import { z } from "zod"
 import { providerIdentifiers } from "@roo-code/types"
 
@@ -176,7 +176,7 @@ const delay = (milliseconds: number, signal: AbortSignal) =>
 	})
 
 export class KimiCodeOAuthManager {
-	private context: ExtensionContext | null = null
+	private context: HostStorage | null = null
 	private credentials: KimiCodeCredentials | null = null
 	private state: KimiCodeOAuthState = { status: "idle" }
 	private refreshPromise: Promise<KimiCodeCredentials | null> | null = null
@@ -185,7 +185,7 @@ export class KimiCodeOAuthManager {
 	private credentialsGeneration = 0
 	private authorizationGeneration = 0
 
-	initialize(context: ExtensionContext): void {
+	initialize(context: HostStorage): void {
 		this.context = context
 	}
 

@@ -1,7 +1,7 @@
 import type { Dirent } from "fs"
 import * as fs from "fs/promises"
 import * as path from "path"
-import * as vscode from "vscode"
+import { getHost } from "../../host"
 
 import { historyItemSchema } from "@roo-code/types"
 
@@ -72,10 +72,7 @@ const dedupePaths = (paths: string[]) => {
 
 const getConfiguredCustomStoragePath = (configurationSection: string) => {
 	try {
-		const configuredPath = vscode.workspace
-			.getConfiguration(configurationSection)
-			.get<string>("customStoragePath", "")
-			.trim()
+		const configuredPath = getHost().config.get<string>(configurationSection, "customStoragePath", "").trim()
 		return configuredPath || undefined
 	} catch {
 		return undefined

@@ -1,4 +1,4 @@
-import * as vscode from "vscode"
+import { getHost } from "../../host"
 
 import { RooCodeEventName, type HistoryItem, type PendingTaskAction } from "@roo-code/types"
 
@@ -59,9 +59,11 @@ export class AttemptCompletionTool extends BaseTool<"attempt_completion"> {
 			return
 		}
 
-		const preventCompletionWithOpenTodos = vscode.workspace
-			.getConfiguration(Package.name)
-			.get<boolean>("preventCompletionWithOpenTodos", false)
+		const preventCompletionWithOpenTodos = getHost().config.get<boolean>(
+			Package.name,
+			"preventCompletionWithOpenTodos",
+			false,
+		)
 
 		const hasIncompleteTodos = task.todoList && task.todoList.some((todo) => todo.status !== "completed")
 

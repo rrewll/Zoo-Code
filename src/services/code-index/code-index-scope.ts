@@ -1,4 +1,5 @@
 import type * as vscode from "vscode"
+import type { HostStorage } from "../../host"
 import { CodeIndexManagerRegistry } from "./code-index-manager-registry"
 import { CodeIndexStatusManager } from "./code-index-status-manager"
 
@@ -6,7 +7,7 @@ export class CodeIndexScope implements vscode.Disposable {
 	private statusManager?: CodeIndexStatusManager
 	private _isInitialized = false
 
-	public constructor(private readonly context: vscode.ExtensionContext) {}
+	public constructor(private readonly context: HostStorage) {}
 
 	public init(): void {
 		if (this._isInitialized) {

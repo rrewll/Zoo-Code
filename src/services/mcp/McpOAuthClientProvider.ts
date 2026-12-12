@@ -1,6 +1,7 @@
 import * as http from "http"
 
 import * as vscode from "vscode"
+import { getHost } from "../../host"
 import type { OAuthClientProvider } from "@modelcontextprotocol/sdk/client/auth.js"
 import type {
 	OAuthClientInformation,
@@ -529,7 +530,9 @@ export class McpOAuthClientProvider implements OAuthClientProvider {
 		try {
 			await vscode.env.openExternal(vscode.Uri.parse(url.toString()))
 		} catch {
-			void vscode.window.showInformationMessage(`Please open this URL in your browser to authenticate: ${url}`)
+			void getHost().notifier.showInformationMessage(
+				`Please open this URL in your browser to authenticate: ${url}`,
+			)
 		}
 	}
 

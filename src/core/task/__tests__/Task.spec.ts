@@ -307,6 +307,16 @@ vi.mock("../../prompts/system", async (importOriginal) => {
 })
 
 // Mock storagePathManager to prevent dynamic import issues.
+// These cases were written when getWorkspacePath() read the default "vscode" mock,
+// which has no workspace folders, so a task without workspacePath used the
+// fallback folder (the Desktop). Keep that behavior. When the working directory
+// is the workspace folder of the mock below, or another folder, eight cases fail.
+// Fix those cases in a separate change.
+vi.mock("../../../utils/path", async (importOriginal) => ({
+	...(await importOriginal<typeof import("../../../utils/path")>()),
+	getWorkspacePath: (defaultCwdPath = "") => defaultCwdPath,
+}))
+
 vi.mock("../../../utils/storage", () => ({
 	getTaskDirectoryPath: vi
 		.fn()

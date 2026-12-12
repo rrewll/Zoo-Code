@@ -2,7 +2,7 @@ import { markToolRejected } from "../task/toolExecutionContext"
 import fs from "fs/promises"
 import { constants as fsConstants } from "fs"
 import * as path from "path"
-import * as vscode from "vscode"
+import { getHost } from "../../host"
 
 import delay from "delay"
 
@@ -336,15 +336,15 @@ export class ExecuteCommandTool extends BaseTool<"execute_command"> {
 				}
 			}
 
-			// Get command execution timeout from VSCode configuration (in seconds)
-			const commandExecutionTimeoutSeconds = vscode.workspace
-				.getConfiguration(Package.name)
-				.get<number>("commandExecutionTimeout", 0)
+			// Get the command execution timeout from the settings (in seconds).
+			const commandExecutionTimeoutSeconds = getHost().config.get<number>(
+				Package.name,
+				"commandExecutionTimeout",
+				0,
+			)
 
-			// Get command timeout allowlist from VSCode configuration
-			const commandTimeoutAllowlist = vscode.workspace
-				.getConfiguration(Package.name)
-				.get<string[]>("commandTimeoutAllowlist", [])
+			// Get the command timeout allowlist from the settings.
+			const commandTimeoutAllowlist = getHost().config.get<string[]>(Package.name, "commandTimeoutAllowlist", [])
 
 			// Check if command matches any prefix in the allowlist
 			const isCommandAllowlisted = commandTimeoutAllowlist.some((prefix) =>

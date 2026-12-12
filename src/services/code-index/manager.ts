@@ -1,4 +1,5 @@
 import * as vscode from "vscode"
+import type { HostStorage } from "../../host"
 import { ContextProxy } from "../../core/config/ContextProxy"
 import { VectorStoreSearchResult } from "./interfaces"
 import { IndexingState } from "./interfaces/manager"
@@ -31,13 +32,13 @@ export class CodeIndexManager {
 
 	private readonly workspacePath: string
 	private readonly _folderUri: vscode.Uri
-	private readonly context: vscode.ExtensionContext
+	private readonly context: HostStorage
 
 	/** @internal — construct only via {@link CodeIndexManagerRegistry} */
 	public constructor(
 		workspacePath: string,
 		folderUri: vscode.Uri,
-		context: vscode.ExtensionContext,
+		context: HostStorage,
 		stateManager: CodeIndexStateManager,
 	) {
 		this.workspacePath = workspacePath

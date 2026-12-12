@@ -1,4 +1,5 @@
 import * as vscode from "vscode"
+import { getHost } from "../../host"
 import { Anthropic } from "@anthropic-ai/sdk"
 import OpenAI from "openai"
 
@@ -120,7 +121,7 @@ async function surfaceGatewayApiError(error: unknown): Promise<void> {
 		case "sign_in": {
 			// Wipe before sign-in so the callback rebinds against an empty slot.
 			await clearZooCodeToken()
-			const clicked = await vscode.window.showErrorMessage(
+			const clicked = await getHost().notifier.showErrorMessage(
 				t("common:zooAuth.errors.session_expired"),
 				t("common:zooAuth.buttons.sign_in"),
 			)
@@ -133,14 +134,14 @@ async function surfaceGatewayApiError(error: unknown): Promise<void> {
 			const message = action.budgetExceeded
 				? t("common:zooAuth.errors.budget_exceeded")
 				: t("common:zooAuth.errors.out_of_credits")
-			const clicked = await vscode.window.showErrorMessage(message, t("common:zooAuth.buttons.add_credits"))
+			const clicked = await getHost().notifier.showErrorMessage(message, t("common:zooAuth.buttons.add_credits"))
 			if (clicked) {
 				void vscode.env.openExternal(vscode.Uri.parse(`${getZooCodeBaseUrl()}/dashboard/credits`))
 			}
 			return
 		}
 		case "contact_support": {
-			const clicked = await vscode.window.showErrorMessage(
+			const clicked = await getHost().notifier.showErrorMessage(
 				t("common:zooAuth.errors.account_unavailable"),
 				t("common:zooAuth.buttons.contact_support"),
 			)

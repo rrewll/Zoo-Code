@@ -1,4 +1,4 @@
-import * as vscode from "vscode"
+import { type Disposable, type HostStorage, getHost } from "../../host"
 import * as path from "path"
 import * as fs from "fs/promises"
 import * as os from "os"
@@ -47,14 +47,14 @@ interface ImportResult {
 export class CustomModesManager {
 	private static readonly cacheTTL = 10_000
 
-	private disposables: vscode.Disposable[] = []
+	private disposables: Disposable[] = []
 	private isWriting = false
 	private writeQueue: Array<() => Promise<void>> = []
 	private cachedModes: ModeConfig[] | null = null
 	private cachedAt: number = 0
 
 	constructor(
-		private readonly context: vscode.ExtensionContext,
+		private readonly context: HostStorage,
 		private readonly onUpdate: () => Promise<void>,
 	) {
 		this.watchCustomModesFiles().catch((error) => {
@@ -91,7 +91,7 @@ export class CustomModesManager {
 	}
 
 	private async getWorkspaceRoomodes(): Promise<string | undefined> {
-		const workspaceFolders = vscode.workspace.workspaceFolders
+		const workspaceFolders = getHost().workspace.folders
 
 		if (!workspaceFolders || workspaceFolders.length === 0) {
 			return undefined
@@ -166,7 +166,7 @@ export class CustomModesManager {
 
 					const lineMatch = errorMsg.match(/at line (\d+)/)
 					const line = lineMatch ? lineMatch[1] : "unknown"
-					vscode.window.showErrorMessage(t("common:customModes.errors.yamlParseError", { line }))
+					getHost().notifier.showErrorMessage(t("common:customModes.errors.yamlParseError", { line }))
 
 					// Return empty object to prevent duplicate error handling
 					return {}
@@ -201,7 +201,9 @@ export class CustomModesManager {
 						.map((issue) => `• ${issue.path.join(".")}: ${issue.message}`)
 						.join("\n")
 
-					vscode.window.showErrorMessage(t("common:customModes.errors.schemaValidationError", { issues }))
+					getHost().notifier.showErrorMessage(
+						t("common:customModes.errors.schemaValidationError", { issues }),
+					)
 				}
 
 				return []
@@ -267,7 +269,7 @@ export class CustomModesManager {
 		const settingsPath = await this.getCustomModesFilePath()
 
 		// Watch settings file
-		const settingsWatcher = vscode.workspace.createFileSystemWatcher(settingsPath)
+		const settingsWatcher = getHost().fileWatchers.createFileWatcher(settingsPath)
 
 		const handleSettingsChange = async () => {
 			try {
@@ -283,14 +285,14 @@ export class CustomModesManager {
 					config = this.parseYamlSafely(content, settingsPath)
 				} catch (error) {
 					console.error(error)
-					vscode.window.showErrorMessage(errorMessage)
+					getHost().notifier.showErrorMessage(errorMessage)
 					return
 				}
 
 				const result = customModesSettingsSchema.safeParse(config)
 
 				if (!result.success) {
-					vscode.window.showErrorMessage(errorMessage)
+					getHost().notifier.showErrorMessage(errorMessage)
 					return
 				}
 
@@ -314,11 +316,11 @@ export class CustomModesManager {
 		this.disposables.push(settingsWatcher)
 
 		// Watch .roomodes file - watch the path even if it doesn't exist yet
-		const workspaceFolders = vscode.workspace.workspaceFolders
+		const workspaceFolders = getHost().workspace.folders
 		if (workspaceFolders && workspaceFolders.length > 0) {
 			const workspaceRoot = getWorkspacePath()
 			const roomodesPath = path.join(workspaceRoot, ROOMODES_FILENAME)
-			const roomodesWatcher = vscode.workspace.createFileSystemWatcher(roomodesPath)
+			const roomodesWatcher = getHost().fileWatchers.createFileWatcher(roomodesPath)
 
 			const handleRoomodesChange = async () => {
 				try {
@@ -411,7 +413,9 @@ export class CustomModesManager {
 					.join(", ")
 				const errorMessage = `Invalid mode configuration: ${errorMessages}`
 				logger.error("Mode validation failed", { slug, errors: validationResult.error.issues })
-				vscode.window.showErrorMessage(t("common:customModes.errors.updateFailed", { error: errorMessage }))
+				getHost().notifier.showErrorMessage(
+					t("common:customModes.errors.updateFailed", { error: errorMessage }),
+				)
 				throw new Error(errorMessage)
 			}
 
@@ -419,7 +423,7 @@ export class CustomModesManager {
 			let targetPath: string
 
 			if (isProjectMode) {
-				const workspaceFolders = vscode.workspace.workspaceFolders
+				const workspaceFolders = getHost().workspace.folders
 
 				if (!workspaceFolders || workspaceFolders.length === 0) {
 					logger.error("Failed to update project mode: No workspace folder found", { slug })
@@ -457,7 +461,7 @@ export class CustomModesManager {
 		} catch (error) {
 			const errorMessage = error instanceof Error ? error.message : String(error)
 			logger.error("Failed to update custom mode", { slug, error: errorMessage })
-			vscode.window.showErrorMessage(t("common:customModes.errors.updateFailed", { error: errorMessage }))
+			getHost().notifier.showErrorMessage(t("common:customModes.errors.updateFailed", { error: errorMessage }))
 			throw error
 		}
 	}
@@ -549,7 +553,7 @@ export class CustomModesManager {
 			})
 		} catch (error) {
 			const errorMessage = error instanceof Error ? error.message : String(error)
-			vscode.window.showErrorMessage(t("common:customModes.errors.deleteFailed", { error: errorMessage }))
+			getHost().notifier.showErrorMessage(t("common:customModes.errors.deleteFailed", { error: errorMessage }))
 		}
 	}
 
@@ -590,7 +594,7 @@ export class CustomModesManager {
 					const messageKey = fromMarketplace
 						? "common:marketplace.mode.rulesCleanupFailed"
 						: "common:customModes.errors.rulesCleanupFailed"
-					vscode.window.showWarningMessage(t(messageKey, { rulesFolderPath }))
+					getHost().notifier.showWarningMessage(t(messageKey, { rulesFolderPath }))
 					// Continue even if folder deletion fails
 				}
 			}
@@ -610,7 +614,7 @@ export class CustomModesManager {
 			await this.onUpdate()
 		} catch (error) {
 			const errorMessage = error instanceof Error ? error.message : String(error)
-			vscode.window.showErrorMessage(t("common:customModes.errors.resetFailed", { error: errorMessage }))
+			getHost().notifier.showErrorMessage(t("common:customModes.errors.resetFailed", { error: errorMessage }))
 		}
 	}
 
