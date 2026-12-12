@@ -224,7 +224,175 @@ In the extension, an adapter in `ClineProvider` changes these events into the cu
 | `--stdin-prompt-stream` | The same NDJSON protocol as CLI v1 (`start`, `message`, `cancel`, `ping`, `shutdown`). Harnesses can change from v1 to v2 without a protocol change. |
 | `--acp`                 | ACP agent over stdio.                                                                                                                                |
 
-The commands `list commands`, `list modes`, `list models`, and `list sessions` keep the CLI v1 shape.
+The "Command line" section gives the flags and commands for each mode.
+
+### Command line
+
+#### Compatibility rule
+
+CLI v2 accepts each CLI v1 command, argument, flag, and short alias. Each one has the same name, value format, default, validation, and exit code as in CLI v1. A command line that works with CLI v1 gives the same result with CLI v2. "Changes from CLI v1" lists the exceptions.
+
+New flags and commands must not use a CLI v1 name or short alias. They must not change the meaning of a CLI v1 command line.
+
+The binary name is open question 1. The examples in this section use `zoo`.
+
+Values come from these sources, in this order. This is the same order as in CLI v1.
+
+1. The command line flag.
+2. The environment variable. This applies to API keys only.
+3. The CLI settings file.
+4. The default.
+
+#### Root command
+
+`zoo [options] [prompt]`
+
+| Argument   | Description                                                                           |
+| ---------- | ------------------------------------------------------------------------------------- |
+| `[prompt]` | The task prompt. Quote a prompt that has spaces. `--prompt-file` replaces this value. |
+
+Prompt and session flags:
+
+| Flag                                    | Default | Description                                                                                                                                              |
+| --------------------------------------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--prompt-file <path>`                  | none    | Reads the prompt from a file. The file must exist.                                                                                                       |
+| `--create-with-session-id <session-id>` | none    | Creates a new task with this ID. The ID must be a UUID. Not with `--session-id`, `--continue`, or `--stdin-prompt-stream`.                               |
+| `--session-id <session-id>`             | none    | Resumes the task with this ID. The ID must be a UUID and the task must be in the workspace history. Not with `--continue`, a prompt, or `--prompt-file`. |
+| `-c, --continue`                        | `false` | Resumes the most recent task in the workspace. Not with a prompt or `--prompt-file`.                                                                     |
+| `-w, --workspace <path>`                | cwd     | Sets the workspace directory. The directory must exist.                                                                                                  |
+
+Run mode and output flags:
+
+| Flag                       | Default | Description                                                                                                                                                                                                  |
+| -------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `-p, --print`              | `false` | Runs one task without the TUI, prints the result, and exits. Without a TTY, CLI v2 uses this mode and writes a warning, as CLI v1 does.                                                                      |
+| `--output-format <format>` | `text`  | `text`, `json` (one result), or `stream-json` (one event on each line). Needs `--print`.                                                                                                                     |
+| `--stdin-prompt-stream`    | `false` | Reads NDJSON commands (`start`, `message`, `cancel`, `ping`, `shutdown`) from stdin. Needs `--print`, `--output-format stream-json`, and piped stdin. Not with a prompt or `--prompt-file`.                  |
+| `--signal-only-exit`       | `false` | Does not exit when a task completes or fails. Exits only on `SIGINT` or `SIGTERM`. Needs `--stdin-prompt-stream`.                                                                                            |
+| `--oneshot`                | `false` | Exits when the task completes. `--print` sets this behavior too.                                                                                                                                             |
+| `--exit-on-error`          | `false` | Exits on an API request error. Without this flag, the agent retries.                                                                                                                                         |
+| `--acp`                    | `false` | New in CLI v2. Runs as an ACP agent over stdio. Not with a prompt, `--prompt-file`, `--print`, `--stdin-prompt-stream`, or a session flag. The ACP client sends the workspace, the session, and the prompts. |
+
+Agent flags:
+
+| Flag                                  | Default                     | Description                                                                                                                                    |
+| ------------------------------------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--provider <provider>`               | `openrouter`                | Sets the API provider. CLI v2 accepts each provider ID in `@roo-code/types`. CLI v1 accepts 5 of them.                                         |
+| `-k, --api-key <key>`                 | from the environment        | Sets the API key for the provider. CLI v2 does not save this key.                                                                              |
+| `-m, --model <model>`                 | `anthropic/claude-opus-4.6` | Sets the model ID. CLI v1 and CLI v2 read this default from one shared constant.                                                               |
+| `--mode <mode>`                       | `code`                      | Sets the start mode. The value is a built-in or custom mode slug.                                                                              |
+| `-r, --reasoning-effort <effort>`     | `medium`                    | `unspecified`, `disabled`, `none`, `minimal`, `low`, `medium`, `high`, or `xhigh`. `unspecified` uses the model default.                       |
+| `--consecutive-mistake-limit <limit>` | `10`                        | Sets the number of errors or repetitions before the agent asks for guidance. `0` disables the limit. The value must be a non-negative integer. |
+| `-a, --require-approval`              | `false`                     | Asks the user to approve each action. Without this flag, CLI v2 approves all actions, as CLI v1 does.                                          |
+| `--terminal-shell <path>`             | system shell                | Sets the absolute path to the shell for commands. CLI v2 ignores a path that is not valid and writes a warning.                                |
+| `--profile <name>`                    | none                        | New in CLI v2. Uses a saved provider profile. `--provider`, `--model`, and `--api-key` override the values of the profile.                     |
+| `--base-url <url>`                    | provider default            | New in CLI v2. Sets the API base URL for providers that use one, for example `openai`, `ollama`, and `lmstudio`.                               |
+
+Other flags:
+
+| Flag                     | Default        | Description                                                                           |
+| ------------------------ | -------------- | ------------------------------------------------------------------------------------- |
+| `--ephemeral`            | `false`        | Uses temporary storage. CLI v2 does not write task history or settings.               |
+| `--data-dir <path>`      | `~/.roo`       | New in CLI v2. Sets the data directory. See "Storage".                                |
+| `-e, --extension <path>` | none           | Kept so that CLI v1 command lines work. CLI v2 ignores it. See "Changes from CLI v1". |
+| `-d, --debug`            | `false`        | Writes debug output.                                                                  |
+| `-V, --version`          | not applicable | Writes the version.                                                                   |
+| `-h, --help`             | not applicable | Writes the help text.                                                                 |
+
+#### Commands
+
+| Command           | Options                                                                                     | Description                                                                                       |
+| ----------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `list commands`   | `-w, --workspace`, `-k, --api-key`, `--format json\|text`, `-d, --debug`, `-e, --extension` | Lists the slash commands.                                                                         |
+| `list modes`      | same as `list commands`                                                                     | Lists the modes.                                                                                  |
+| `list models`     | same as `list commands`                                                                     | Lists the models of the provider.                                                                 |
+| `list sessions`   | same as `list commands`                                                                     | Lists the tasks of the workspace. The text format is `<id>\t<started at>\t<title>`, as in CLI v1. |
+| `list profiles`   | same as `list commands`                                                                     | New in CLI v2. Lists the saved provider profiles.                                                 |
+| `upgrade`         | none                                                                                        | Installs the latest CLI v2 release.                                                               |
+| `auth status`     | `-v, --verbose`                                                                             | Shows if a legacy Roo auth token is still stored.                                                 |
+| `auth logout`     | `-v, --verbose`                                                                             | Removes a stored legacy Roo auth token.                                                           |
+| `import history`  | `--from <source>`, `--dry-run`, `--overwrite`, `--format json\|text`, `--data-dir`          | New in CLI v2. Copies task history into the data directory. See "Import".                         |
+| `import settings` | `--from <source>`, `--dry-run`, `--overwrite`, `--format json\|text`, `--data-dir`          | New in CLI v2. Copies provider profiles and settings into the data directory. See "Import".       |
+
+The `--format` default is `json` for all `list` commands and `text` for the `import` commands. The `list` commands also accept `--data-dir`.
+
+#### Environment variables
+
+| Variable                    | Use                                                                                     |
+| --------------------------- | --------------------------------------------------------------------------------------- |
+| `ANTHROPIC_API_KEY`         | API key for `anthropic`. Same as CLI v1.                                                |
+| `OPENAI_API_KEY`            | API key for `openai-native`. Same as CLI v1.                                            |
+| `GOOGLE_API_KEY`            | API key for `gemini`. Same as CLI v1.                                                   |
+| `OPENROUTER_API_KEY`        | API key for `openrouter`. Same as CLI v1.                                               |
+| `VERCEL_AI_GATEWAY_API_KEY` | API key for `vercel-ai-gateway`. Same as CLI v1.                                        |
+| Other `<PROVIDER>_API_KEY`  | New in CLI v2. One name for each other provider. The provider definition sets the name. |
+| `ROO_EXTENSION_PATH`        | CLI v2 ignores it, as it ignores `--extension`.                                         |
+
+#### Output and exit codes
+
+- `--output-format json` and `stream-json` write the same event schema as CLI v1. Move the schema types from `apps/cli/src/types/json-events.ts` to `@roo-code/types`, so that both CLIs use one definition.
+- The `--stdin-prompt-stream` commands use the `RooCliInputCommand` types in `@roo-code/types`, as in CLI v1.
+- The `list --format json` output has the same shape as in CLI v1.
+- The exit code is `0` on success and `1` on an error, as in CLI v1. Error text goes to stderr with the `[CLI]` prefix.
+
+#### Changes from CLI v1
+
+| Item                                    | CLI v1                                                         | CLI v2                                                                                                                                 |
+| --------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `-e, --extension`, `ROO_EXTENSION_PATH` | Loads the extension bundle from this path.                     | No extension bundle. CLI v2 accepts the value, ignores it, and writes a deprecation warning to stderr. It does not exit with an error. |
+| `--provider`                            | 5 providers.                                                   | All providers. A value that CLI v1 accepts has the same meaning.                                                                       |
+| `upgrade`                               | Installs the latest CLI v1 release.                            | Installs the latest CLI v2 release.                                                                                                    |
+| Task history and provider profiles      | In `~/.vscode-mock/global-storage`, the `vscode-shim` default. | In `<data-dir>/storage`. `list sessions`, `--session-id`, and `--continue` find CLI v1 tasks after `import history`.                   |
+
+CLI v2 reads these settings keys with the same meaning as CLI v1: `mode`, `provider`, `model`, `reasoningEffort`, `consecutiveMistakeLimit`, `requireApproval`, `dangerouslySkipPermissions`, `oneshot`, and `onboardingProviderChoice`.
+
+CLI v2 does not add Cline flags that conflict with CLI v1 short aliases. For example, Cline uses `-p` for plan mode, `-c` for the working directory, and `-a` for act mode.
+
+[cli-v2-comparison.md](cli-v2-comparison.md) compares the flags and commands of Cline, CLI v2, and CLI v1.
+
+### Interactive mode
+
+The TUI keeps each CLI v1 slash command, input trigger, and key. The new commands use names that CLI v1 does not use.
+
+#### Slash commands
+
+| Command                | Alias      | Description                                                                                                                                                                                                                                                                       |
+| ---------------------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/new`                 | `/clear`   | Starts a new task. Same as CLI v1.                                                                                                                                                                                                                                                |
+| `/model [id]`          | none       | Without an argument, opens a picker for the provider profile and the model. With an argument, sets the model.                                                                                                                                                                     |
+| `/mode [slug]`         | none       | Without an argument, opens the mode picker. With an argument, switches to the mode. The `!` trigger and `Ctrl+M` do the same as in CLI v1.                                                                                                                                        |
+| `/approval [all\|ask]` | none       | `all` approves all actions, as CLI v2 does without `-a`. `ask` asks for each action, as `-a` does. Without an argument, opens an editor for the auto-approval settings of the extension: `autoApprovalEnabled`, the `alwaysAllow*` keys, `allowedCommands`, and `deniedCommands`. |
+| `/history`             | none       | Shows the tasks of the workspace, the same list as `list sessions`. The user can resume or delete a task. A filter shows the tasks of all workspaces. The `#` trigger does the same as in CLI v1.                                                                                 |
+| `/resume [id]`         | none       | Resumes the task with this ID. Without an argument, resumes the most recent task of the workspace, as `--continue` does.                                                                                                                                                          |
+| `/settings`            | `/config`  | Shows the settings and lets the user change them: provider profiles and API keys, model, reasoning effort, default mode, approval, consecutive mistake limit, and terminal shell. It also shows the data directory. "Save" writes the values to the data directory.               |
+| `/condense`            | `/compact` | Condenses the context of the active task.                                                                                                                                                                                                                                         |
+| `/help`                | none       | Shows the slash commands, the triggers, and the keys. The `?` trigger shows the keys, as in CLI v1.                                                                                                                                                                               |
+| `/exit`                | `/quit`    | Stops the active task, saves it, and exits.                                                                                                                                                                                                                                       |
+
+Rules:
+
+- `/model`, `/mode`, and `/approval` change the active session only. `/settings` changes the saved defaults.
+- `/model`, `/mode`, `/approval`, `/new`, and `/resume` are not available while the agent runs. The TUI shows a message, as CLI v1 does for `Ctrl+M`. Press `Esc` to stop the agent first.
+- A built-in command takes precedence over a custom slash command with the same name, as `/new` does in CLI v1. The TUI shows a warning for the custom command.
+- The built-in commands are for the TUI only. In `--print` and `--stdin-prompt-stream` modes, CLI v2 sends slash commands in a prompt to the agent, as CLI v1 does.
+- In ACP mode, the available commands update contains only the slash commands of the agent. The client uses `session/set_mode` to switch the mode.
+
+#### Input triggers and keys
+
+| Trigger or key | Action                                                                        | Source        |
+| -------------- | ----------------------------------------------------------------------------- | ------------- |
+| `/`            | Shows the slash commands.                                                     | CLI v1        |
+| `@`            | Shows files and folders to mention.                                           | CLI v1        |
+| `!`            | Shows the modes.                                                              | CLI v1        |
+| `#`            | Shows the task history. Select a task to resume it.                           | CLI v1        |
+| `?`            | Shows the keys.                                                               | CLI v1        |
+| `Shift+Enter`  | Adds a new line.                                                              | CLI v1        |
+| `Tab`          | Moves the focus between the input and the message list.                       | CLI v1        |
+| `Ctrl+M`       | Switches to the next mode.                                                    | CLI v1        |
+| `Ctrl+T`       | Shows or hides the todo list.                                                 | CLI v1        |
+| `Esc`          | Closes a picker or the todo list. When the agent runs, stops the active turn. | CLI v1        |
+| `Ctrl+C`       | Closes a picker. Otherwise, press it two times to exit.                       | CLI v1        |
+| `Shift+Tab`    | Toggles the approval between `all` and `ask`.                                 | New in CLI v2 |
 
 ### ACP mapping
 
@@ -242,7 +410,48 @@ The commands `list commands`, `list modes`, `list models`, and `list sessions` k
 
 ### Storage
 
-CLI v1 uses `~/.roo`. The extension uses VS Code global storage and the OS secret store. CLI v2 needs its own data directory. The location, and whether CLI v2 reads extension history, are open questions.
+CLI v1 keeps its data in two directories:
+
+| Path                                         | Content                                                                                 |
+| -------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `~/.roo/cli-settings.json`                   | CLI settings (`mode`, `provider`, `model`, and the other keys in "Changes from CLI v1") |
+| `~/.roo/cli-history.json`                    | Prompt input history of the TUI                                                         |
+| `~/.vscode-mock/global-storage/`             | The `vscode-shim` global storage: task folders, global state, and provider profiles     |
+| `~/.vscode-mock/global-storage/secrets.json` | API keys, in a plain JSON file                                                          |
+
+The VS Code extension keeps task folders in the VS Code global storage folder. It keeps settings in the VS Code state database and API keys in the OS secret store.
+
+#### Data directory
+
+- The default data directory is `~/.roo`. `--data-dir <path>` sets a different directory.
+- CLI v2 reads and writes `cli-settings.json` and `cli-history.json` in the data directory. The files have the same format as in CLI v1. When CLI v1 and CLI v2 use the same directory, they share these files.
+- CLI v2 keeps the agent storage in `<data-dir>/storage`. The layout is the same as the extension global storage (`tasks/<taskId>/`, settings, and provider profiles), so the agent code does not need a CLI-specific path.
+- The location of API keys is open question 3.
+- CLI v1 and CLI v2 can run at the same time. Each write to a shared file is atomic and uses a lock, as `safeWriteJson` does.
+- `--ephemeral` uses a temporary directory and does not read or write the data directory.
+
+#### Import
+
+`zoo import history` and `zoo import settings` copy data from CLI v1 or from the VS Code extension into the data directory.
+
+| `--from` value     | `import history` reads                                                                     | `import settings` reads                                                                                     |
+| ------------------ | ------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| `cli-v1` (default) | `~/.vscode-mock/global-storage/tasks`                                                      | Provider profiles, global state, and `secrets.json` from `~/.vscode-mock/global-storage`                    |
+| `vscode`           | The Zoo Code extension folder `zoocodeorganization.zoo-code` in the VS Code global storage | Not available. CLI v2 cannot read the VS Code state database or the OS secret store. Use an export file.    |
+| `roo-code`         | The Roo Code extension folder `rooveterinaryinc.roo-cline` in the VS Code global storage   | Not available. Use an export file.                                                                          |
+| A path             | A storage folder that contains `tasks/`                                                    | A settings export file from the extension ("Export settings"), with `providerProfiles` and `globalSettings` |
+
+For `vscode` and `roo-code`, CLI v2 looks in the default VS Code user data folder for each OS. For VS Code Insiders, VSCodium, or other editors, give the path.
+
+Rules:
+
+- The import copies files. It does not change or remove the source.
+- `import history` uses the same checks as `importRooTaskHistory.ts`: it validates `history_item.json` with `historyItemSchema` and rejects unsafe task IDs. Move the shared part of this code to the agent package, so that the extension and CLI v2 use one implementation.
+- `import settings` uses the validation and sanitization in `src/core/config/importExport.ts`.
+- The import does not replace a task or a profile that has the same ID or name. `--overwrite` replaces it.
+- `--dry-run` shows what the import will copy, and does not write.
+- The import writes a summary: the number of items found, imported, and skipped. It exits with `1` if an error occurs.
+- When the TUI starts and the data directory has no tasks, and CLI v1 or extension data is available, the TUI offers to import it.
 
 ### Packaging
 
@@ -382,8 +591,9 @@ Work:
 1. Create `apps/cli-v2` and `packages/host-node`.
 2. Add `LocalRuntimeHost`.
 3. Add the TUI, `--print`, and `--stdin-prompt-stream` modes.
-4. Add session resume, continue, and list.
-5. Add provider settings for all providers, with environment variables and flags.
+4. Add session resume, continue, and list, and the interactive commands.
+5. Add the data directory and the `import history` and `import settings` commands.
+6. Add provider settings for all providers, with environment variables and flags.
 
 The TUI work can start after Phase 2. It can use a fake agent event stream until Phase 4 is complete.
 
@@ -448,9 +658,9 @@ Follow the test placement rules in `AGENTS.md`:
 ## Open questions
 
 1. What is the CLI v2 binary name (for example, `zoo`)? Does the package name stay in the `@roo-code/` scope?
-2. Where does CLI v2 keep its data (for example, `~/.zoo`)? Does it read or import the extension task history and settings?
+2. Closed: the data directory is `~/.roo` by default. `--data-dir` sets a different directory. CLI v2 imports history and settings with `import history` and `import settings`. See "Storage".
 3. Where does CLI v2 keep secrets: in a file with restricted permissions, or in the OS secret store?
-4. What are the default approval rules for CLI v2: auto-approve, as in CLI v1, or the extension auto-approval settings?
+4. Closed: CLI v2 approves all actions by default, as CLI v1 does. `-a, --require-approval` asks for approval. See "Command line".
 5. Do maintainers want ADRs for the package layout and the `TaskHost` contract?
 6. Which ACP protocol version is the minimum?
 7. Do we want a second TUI frontend (OpenTUI)? If yes, does it run on Node FFI or as a Bun binary?
