@@ -14,7 +14,7 @@ import { formatLanguage } from "../../shared/language"
 import { isEmpty } from "../../utils/object"
 
 import { McpHub } from "../../services/mcp/McpHub"
-import { CodeIndexManagerRegistry } from "../../services/code-index/code-index-manager-registry"
+import { codeIndexProvider } from "../../host/codeIndex"
 import { SkillsManager } from "../../services/skills/SkillsManager"
 
 import type { SystemPromptSettings } from "./types"
@@ -73,7 +73,7 @@ async function generatePrompt(
 
 	const { roleDefinition, baseInstructions } = getModeSelection(mode, promptComponent, customModeConfigs)
 
-	const codeIndexManager = CodeIndexManagerRegistry.getOrCreate(context, cwd)
+	const codeIndexManager = codeIndexProvider.getOrCreate(context, cwd)
 
 	// Resolve the single, request-scoped effective tool policy ONCE, then have every
 	// prompt section and the MCP short-circuit derive from it. This is the one source of

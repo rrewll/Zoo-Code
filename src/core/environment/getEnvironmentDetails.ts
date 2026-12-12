@@ -1,15 +1,14 @@
 import path from "path"
 import os from "os"
 
-import * as vscode from "vscode"
+import { getHost } from "../../host"
 import pWaitFor from "p-wait-for"
 import delay from "delay"
 
 import { formatLanguage } from "../../shared/language"
 import { getApiMetrics } from "../../shared/getApiMetrics"
 import { listFiles } from "../../services/glob/list-files"
-import { TerminalRegistry } from "../../integrations/terminal/TerminalRegistry"
-import { Terminal } from "../../integrations/terminal/Terminal"
+import { getTerminalFactory } from "../../host/terminals"
 import { arePathsEqual } from "../../utils/path"
 import { formatResponse } from "../prompts/responses"
 import { getGitStatus } from "../../utils/git"
@@ -27,10 +26,8 @@ export async function getEnvironmentDetails(cline: Task, includeFileDetails: boo
 
 	// It could be useful for cline to know if the user went from one or no
 	// file to another between messages, so we always include this context.
-	const visibleFilePaths = vscode.window.visibleTextEditors
-		?.map((editor) => editor.document?.uri?.fsPath)
-		.filter(Boolean)
-		.map((absolutePath) => path.relative(cline.cwd, absolutePath))
+	const visibleFilePaths = getHost()
+		.workspace.visibleFiles.map((absolutePath) => path.relative(cline.cwd, absolutePath))
 		.slice(0, maxWorkspaceFiles)
 
 	// Filter paths through rooIgnoreController
@@ -45,12 +42,8 @@ export async function getEnvironmentDetails(cline: Task, includeFileDetails: boo
 
 	const { maxOpenTabsContext } = state ?? {}
 	const maxTabs = maxOpenTabsContext ?? 20
-	const openTabPaths = vscode.window.tabGroups.all
-		.flatMap((group) => group.tabs)
-		.filter((tab) => tab.input instanceof vscode.TabInputText)
-		.map((tab) => (tab.input as vscode.TabInputText).uri.fsPath)
-		.filter(Boolean)
-		.map((absolutePath) => path.relative(cline.cwd, absolutePath).toPosix())
+	const openTabPaths = getHost()
+		.workspace.openTabs.map((absolutePath) => path.relative(cline.cwd, absolutePath).toPosix())
 		.slice(0, maxTabs)
 
 	// Filter paths through rooIgnoreController
@@ -64,14 +57,12 @@ export async function getEnvironmentDetails(cline: Task, includeFileDetails: boo
 	}
 
 	// Get task-specific and background terminals.
-	const busyTerminals = [
-		...TerminalRegistry.getTerminals(true, cline.taskId),
-		...TerminalRegistry.getBackgroundTerminals(true),
-	]
+	const terminals = getTerminalFactory()
+	const busyTerminals = [...terminals.getTerminals(true, cline.taskId), ...terminals.getBackgroundTerminals(true)]
 
 	const inactiveTerminals = [
-		...TerminalRegistry.getTerminals(false, cline.taskId),
-		...TerminalRegistry.getBackgroundTerminals(false),
+		...terminals.getTerminals(false, cline.taskId),
+		...terminals.getBackgroundTerminals(false),
 	]
 
 	if (busyTerminals.length > 0) {
@@ -80,7 +71,7 @@ export async function getEnvironmentDetails(cline: Task, includeFileDetails: boo
 		}
 
 		// Wait for terminals to cool down.
-		await pWaitFor(() => busyTerminals.every((t) => !TerminalRegistry.isProcessHot(t.id)), {
+		await pWaitFor(() => busyTerminals.every((t) => !terminals.isProcessHot(t.id)), {
 			interval: 100,
 			timeout: 5_000,
 		}).catch(() => {})
@@ -102,10 +93,10 @@ export async function getEnvironmentDetails(cline: Task, includeFileDetails: boo
 			terminalDetails += `\n## Terminal ${busyTerminal.id} (Active)`
 			terminalDetails += `\n### Working Directory: \`${cwd}\``
 			terminalDetails += `\n### Original command: \`${busyTerminal.getLastCommand()}\``
-			let newOutput = TerminalRegistry.getUnretrievedOutput(busyTerminal.id)
+			let newOutput = terminals.getUnretrievedOutput(busyTerminal.id)
 
 			if (newOutput) {
-				newOutput = Terminal.compressTerminalOutput(newOutput)
+				newOutput = terminals.compressTerminalOutput(newOutput)
 				terminalDetails += `\n### New Output\n${newOutput}`
 			}
 		}
@@ -133,7 +124,7 @@ export async function getEnvironmentDetails(cline: Task, includeFileDetails: boo
 				let output = process.getUnretrievedOutput()
 
 				if (output) {
-					output = Terminal.compressTerminalOutput(output)
+					output = terminals.compressTerminalOutput(output)
 					terminalOutputs.push(`Command: \`${process.command}\`\n${output}`)
 				}
 			}
@@ -211,7 +202,7 @@ export async function getEnvironmentDetails(cline: Task, includeFileDetails: boo
 	const modeDetails = await getFullModeDetails(currentMode, customModes, customModePrompts, {
 		cwd: cline.cwd,
 		globalCustomInstructions,
-		language: language ?? formatLanguage(vscode.env.language),
+		language: language ?? formatLanguage(getHost().environment.language),
 	})
 
 	details += `\n\n# Current Mode\n`

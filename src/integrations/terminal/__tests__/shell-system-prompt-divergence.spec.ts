@@ -23,6 +23,9 @@ const mockedExistsSync = existsSync as unknown as ReturnType<typeof vi.fn>
 
 const { BaseTerminal } = await import("../BaseTerminal")
 const { Terminal } = await import("../Terminal")
+const { setTerminalFactory } = await import("../../../host/terminals")
+const { vscodeTerminals } = await import("../../../host/vscodeTerminals")
+setTerminalFactory(vscodeTerminals)
 const { getShell } = await import("../../../utils/shell")
 
 describe("issue #634 — system prompt shell vs actual terminal shell divergence", () => {

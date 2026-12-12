@@ -1,10 +1,7 @@
+import { commandListConfiguration } from "../host/vscodeCommandLists"
 import * as vscode from "vscode"
 
-import {
-	commandListConfiguration,
-	selectWorkspaceCommandListLayer,
-	workspaceCommandListsEnabled,
-} from "../core/auto-approval/commandScope"
+import { selectWorkspaceCommandListLayer, workspaceCommandListsEnabled } from "../core/auto-approval/commandScope"
 import type { CommandListConfigKey, CommandListInspection } from "../core/auto-approval/commandScope"
 
 /**

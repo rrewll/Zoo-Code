@@ -15,7 +15,10 @@ export class ExecaTerminalProcess extends BaseTerminalProcess {
 	private subprocess?: ReturnType<typeof execa>
 	private pidUpdatePromise?: Promise<void>
 
-	constructor(terminal: RooTerminal) {
+	constructor(
+		terminal: RooTerminal,
+		private readonly shellPath?: string,
+	) {
 		super()
 
 		this.terminalRef = new WeakRef(terminal)
@@ -42,7 +45,7 @@ export class ExecaTerminalProcess extends BaseTerminalProcess {
 			this.isHot = true
 
 			this.subprocess = execa({
-				shell: BaseTerminal.getExecaShellPath() || getShell(),
+				shell: this.shellPath || BaseTerminal.getExecaShellPath() || getShell(),
 				cwd: this.terminal.getCurrentWorkingDirectory(),
 				all: true,
 				// Ignore stdin to ensure non-interactive mode and prevent hanging

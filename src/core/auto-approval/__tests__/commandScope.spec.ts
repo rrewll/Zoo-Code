@@ -1,3 +1,4 @@
+import { resolveWorkspaceWriteTarget } from "../../../host/vscodeCommandLists"
 import * as fs from "fs"
 import * as os from "os"
 import * as path from "path"
@@ -15,7 +16,6 @@ import {
 	getEffectiveCommandDecision,
 	readCommandListScopes,
 	resolveEffectiveCommandLists,
-	resolveWorkspaceWriteTarget,
 	rollbackFailedCommandListWrite,
 	selectLiveGlobalCommandList,
 	splitCommandListScopes,

@@ -1,3 +1,4 @@
+import { commandListConfiguration } from "../../host/vscodeCommandLists"
 import { safeWriteJson } from "../../utils/safeWriteJson"
 import os from "os"
 import * as path from "path"
@@ -23,7 +24,6 @@ import { downgradeLegacyRooConfig, ROUTER_REMOVAL_IMPORT_WARNING } from "./route
 import { resolveDefaultSaveUri, saveLastExportPath } from "../../utils/export"
 import { t } from "../../i18n"
 import {
-	commandListConfiguration,
 	rollbackFailedCommandListWrite,
 	sanitizeCommandList,
 	type CommandListConfigKey,

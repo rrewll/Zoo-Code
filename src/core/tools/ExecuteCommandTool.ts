@@ -25,8 +25,7 @@ import {
 	ShellIntegrationError,
 	ShellIntegrationErrorDetails,
 } from "../../integrations/terminal/types"
-import { TerminalRegistry } from "../../integrations/terminal/TerminalRegistry"
-import { Terminal } from "../../integrations/terminal/Terminal"
+import { getTerminalFactory } from "../../host/terminals"
 import { OutputInterceptor } from "../../integrations/terminal/OutputInterceptor"
 import { Package } from "../../shared/package"
 import { t } from "../../i18n"
@@ -43,8 +42,9 @@ export function getTerminalProviderForExecution(terminalShellIntegrationDisabled
 	terminalProvider: RooTerminalProvider
 	isCmdExeFallback: boolean
 } {
-	const isCmdExeFallback = !terminalShellIntegrationDisabled && Terminal.isActiveShellCmdExe()
-	const terminalProvider = terminalShellIntegrationDisabled || isCmdExeFallback ? "execa" : "vscode"
+	const isCmdExeFallback = !terminalShellIntegrationDisabled && getTerminalFactory().isActiveShellCmdExe()
+	const terminalProvider =
+		!getTerminalFactory().integrated || terminalShellIntegrationDisabled || isCmdExeFallback ? "execa" : "vscode"
 
 	return { terminalProvider, isCmdExeFallback }
 }
@@ -585,7 +585,7 @@ export async function executeCommandInTerminal(
 			interceptor?.write(lines)
 
 			// Continue sending compressed output to webview for UI display (unchanged behavior)
-			const compressedOutput = Terminal.compressTerminalOutput(accumulatedOutput)
+			const compressedOutput = getTerminalFactory().compressTerminalOutput(accumulatedOutput)
 			latestCompressedOutput = compressedOutput
 			const status: CommandExecutionStatus = { executionId, status: "output", output: compressedOutput }
 			postCommandExecutionStatus(provider, task.taskId, status)
@@ -607,7 +607,7 @@ export async function executeCommandInTerminal(
 			}
 
 			// Continue using compressed output for UI display
-			result = Terminal.compressTerminalOutput(output ?? "")
+			result = getTerminalFactory().compressTerminalOutput(output ?? "")
 			latestCompressedOutput = result
 			completed = true
 
@@ -643,16 +643,10 @@ export async function executeCommandInTerminal(
 		}
 	}
 
-	const terminal = await TerminalRegistry.getOrCreateTerminal(workingDir, task.taskId, terminalProvider)
+	const terminal = await getTerminalFactory().getOrCreateTerminal(workingDir, task.taskId, terminalProvider)
 
-	if (terminal instanceof Terminal) {
-		terminal.terminal.show(true)
-
-		// Update the working directory in case the terminal we asked for has
-		// a different working directory so that the model will know where the
-		// command actually executed.
-		workingDir = terminal.getCurrentWorkingDirectory()
-	}
+	// The integrated terminal can open in a different working directory.
+	workingDir = getTerminalFactory().show(terminal) ?? workingDir
 
 	const process = terminal.runCommand(command, callbacks)
 	task.terminalProcesses.set(toolCallId, process)

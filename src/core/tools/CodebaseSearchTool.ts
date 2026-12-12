@@ -1,9 +1,9 @@
 import { Task } from "../task/Task"
-import { CodeIndexManagerRegistry } from "../../services/code-index/code-index-manager-registry"
+import { codeIndexProvider } from "../../host/codeIndex"
 import { getHost } from "../../host"
 import { getWorkspacePath } from "../../utils/path"
 import { formatResponse } from "../prompts/responses"
-import { VectorStoreSearchResult } from "../../services/code-index/interfaces"
+import type { VectorStoreSearchResult } from "../../services/code-index/interfaces/vector-store"
 import type { ToolUse } from "../../shared/tools"
 
 import { BaseTool, ToolCallbacks } from "./BaseTool"
@@ -55,7 +55,7 @@ export class CodebaseSearchTool extends BaseTool<"codebase_search"> {
 				throw new Error("Extension context is not available.")
 			}
 
-			const manager = CodeIndexManagerRegistry.getOrCreate(context, workspacePath)
+			const manager = codeIndexProvider.getOrCreate(context, workspacePath)
 
 			if (!manager) {
 				throw new Error("CodeIndexManager is not available.")

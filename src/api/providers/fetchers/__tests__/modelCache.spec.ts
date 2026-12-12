@@ -40,16 +40,11 @@ vi.mock("fs", () => ({
 	readFileSync: vi.fn().mockReturnValue("{}"),
 }))
 
-// Mock ContextProxy with a simple static instance
-vi.mock("../../../core/config/ContextProxy", () => ({
-	ContextProxy: {
-		instance: {
-			globalStorageUri: {
-				fsPath: "/mock/storage/path",
-			},
-		},
-	},
-}))
+import { getHost, setHost } from "../../../../host"
+
+beforeEach(() => {
+	setHost({ ...getHost(), globalStoragePath: "/mock/storage/path" })
+})
 
 // Then imports
 import { getEventListeners } from "events"
@@ -345,10 +340,6 @@ describe("getModelsFromCache disk fallback", () => {
 	})
 
 	it("returns disk cache data when memory cache misses and context is available", () => {
-		// Note: This test validates the logic but the ContextProxy mock in test environment
-		// returns undefined for getCacheDirectoryPathSync, which is expected behavior
-		// when the context is not fully initialized. The actual disk cache loading
-		// is validated through integration tests.
 		const diskModels = {
 			"disk-model": {
 				maxTokens: 4096,
@@ -362,9 +353,7 @@ describe("getModelsFromCache disk fallback", () => {
 
 		const result = getModelsFromCache({ provider: providerIdentifiers.openrouter }, openRouterHandler)
 
-		// In the test environment, ContextProxy.instance may not be fully initialized,
-		// so getCacheDirectoryPathSync returns undefined and disk cache is not attempted
-		expect(result).toBeUndefined()
+		expect(result).toEqual(diskModels)
 	})
 
 	it("handles disk read errors gracefully", () => {

@@ -10,7 +10,17 @@
  * which works with axios, fetch, and most SDKs that use native Node.js http/https.
  */
 
-import * as vscode from "vscode"
+import { getHost, type Disposable } from "../host"
+
+interface ProxyContext {
+	subscriptions: Disposable[]
+	development: boolean
+	onDidChangeConfiguration?: (listener: (event: { affectsConfiguration(key: string): boolean }) => void) => Disposable
+}
+
+interface ProxyLog {
+	appendLine(message: string): void
+}
 import { NodeHttpHandler } from "@smithy/node-http-handler"
 import { HttpProxyAgent } from "http-proxy-agent"
 import { HttpsProxyAgent } from "https-proxy-agent"
@@ -30,12 +40,12 @@ export interface ProxyConfig {
 	isDebugMode: boolean
 }
 
-let extensionContext: vscode.ExtensionContext | null = null
+let extensionContext: ProxyContext | null = null
 let proxyInitialized = false
 let undiciProxyInitialized = false
 let fetchPatched = false
 let originalFetch: typeof fetch | undefined
-let outputChannel: vscode.OutputChannel | null = null
+let outputChannel: ProxyLog | null = null
 
 let loggingEnabled = false
 let consoleLoggingEnabled = false
@@ -115,15 +125,12 @@ function applyTlsVerificationOverride(config: ProxyConfig): void {
  * @param context The VS Code extension context
  * @param channel Optional output channel for logging
  */
-export async function initializeNetworkProxy(
-	context: vscode.ExtensionContext,
-	channel?: vscode.OutputChannel,
-): Promise<void> {
+export async function initializeNetworkProxy(context: ProxyContext, channel?: ProxyLog): Promise<void> {
 	extensionContext = context
 
 	// extensionMode is immutable for the process lifetime - exit early if not in debug mode.
 	// This avoids any overhead (listeners, logging, etc.) in production.
-	const isDebugMode = context.extensionMode === vscode.ExtensionMode.Development
+	const isDebugMode = context.development
 	if (!isDebugMode) {
 		return
 	}
@@ -141,9 +148,9 @@ export async function initializeNetworkProxy(
 
 	// Listen for configuration changes to allow toggling proxy during a debug session.
 	// Guard for test environments where onDidChangeConfiguration may not be mocked.
-	if (typeof vscode.workspace.onDidChangeConfiguration === "function") {
+	if (typeof context.onDidChangeConfiguration === "function") {
 		context.subscriptions.push(
-			vscode.workspace.onDidChangeConfiguration((e) => {
+			context.onDidChangeConfiguration((e) => {
 				if (
 					e.affectsConfiguration(`${Package.name}.debugProxy.enabled`) ||
 					e.affectsConfiguration(`${Package.name}.debugProxy.serverUrl`) ||
@@ -200,14 +207,14 @@ export function getProxyConfig(): ProxyConfig {
 		}
 	}
 
-	const config = vscode.workspace.getConfiguration(Package.name)
-	const enabled = Boolean(config.get<unknown>("debugProxy.enabled"))
-	const rawServerUrl = config.get<unknown>("debugProxy.serverUrl")
+	const config = getHost().config
+	const enabled = Boolean(config.get<unknown>(Package.name, "debugProxy.enabled"))
+	const rawServerUrl = config.get<unknown>(Package.name, "debugProxy.serverUrl")
 	const serverUrl = typeof rawServerUrl === "string" && rawServerUrl.trim() ? rawServerUrl.trim() : defaultServerUrl
-	const tlsInsecure = Boolean(config.get<unknown>("debugProxy.tlsInsecure"))
+	const tlsInsecure = Boolean(config.get<unknown>(Package.name, "debugProxy.tlsInsecure"))
 
 	// Debug mode only.
-	const isDebugMode = extensionContext.extensionMode === vscode.ExtensionMode.Development
+	const isDebugMode = extensionContext.development
 
 	return {
 		enabled,
@@ -350,7 +357,7 @@ export function isDebugMode(): boolean {
 	if (!extensionContext) {
 		return false
 	}
-	return extensionContext.extensionMode === vscode.ExtensionMode.Development
+	return extensionContext.development
 }
 
 /**
@@ -417,7 +424,7 @@ export function getSystemProxyUrl(targetUrl?: string): string | undefined {
 
 	// Fall back to VS Code's http.proxy setting
 	try {
-		const vsCodeProxy = vscode.workspace.getConfiguration("http").get<string>("proxy")
+		const vsCodeProxy = getHost().config.get<string>("http", "proxy")
 		if (vsCodeProxy?.trim()) return vsCodeProxy.trim()
 	} catch {
 		// VS Code API may be unavailable in test environments

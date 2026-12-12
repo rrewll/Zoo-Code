@@ -1,3 +1,4 @@
+import { commandListConfiguration, resolveWorkspaceWriteTarget } from "../../host/vscodeCommandLists"
 import { safeWriteJson } from "../../utils/safeWriteJson"
 import * as path from "path"
 import * as os from "os"
@@ -72,10 +73,8 @@ import {
 	type CommandListInspection,
 	type WorkspaceCommandListLayer,
 	classifyCommandListBaseline,
-	commandListConfiguration,
 	displayedCommandListScopes,
 	readCommandListScopes,
-	resolveWorkspaceWriteTarget,
 	rollbackFailedCommandListWrite,
 	sanitizeCommandList,
 	selectLiveGlobalCommandList,
@@ -110,7 +109,7 @@ import {
 	getGitHubCopilotModels,
 	openGitHubAccountManagement,
 } from "../../api/providers/github-copilot"
-import { openMention } from "../mentions"
+import { openMention } from "./openMention"
 import { generatedSegments, normalizeSegments, userText } from "../../shared/mentionSegments"
 import { resolveImageMentions } from "../mentions/resolveImageMentions"
 import { RooIgnoreController } from "../ignore/RooIgnoreController"

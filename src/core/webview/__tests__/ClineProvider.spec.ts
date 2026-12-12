@@ -247,7 +247,7 @@ vi.mock("../../../integrations/misc/image-handler", () => ({
 	saveImage: vi.fn().mockResolvedValue(undefined),
 }))
 
-vi.mock("../../mentions", () => ({
+vi.mock("../openMention", () => ({
 	openMention: vi.fn().mockResolvedValue(undefined),
 }))
 
@@ -6977,7 +6977,7 @@ describe("webviewMessageHandler no-floating-promises coverage", () => {
 	it("covers changed file, image, mention, settings, and TTS dispatch paths", async () => {
 		const { openFile } = await import("../../../integrations/misc/open-file")
 		const { openImage, saveImage } = await import("../../../integrations/misc/image-handler")
-		const { openMention } = await import("../../mentions")
+		const { openMention } = await import("../openMention")
 		const { playTts } = await import("../../../utils/tts")
 		const provider = createProvider()
 

@@ -1,7 +1,7 @@
 import type { ModeConfig, ToolGroup, ModelInfo, GroupEntry } from "@roo-code/types"
 import { getModeBySlug, defaultModeSlug, getGroupName, getToolsForMode } from "../../../shared/modes"
 import { TOOL_ALIASES, TOOL_GROUPS } from "../../../shared/tools"
-import type { CodeIndexManager } from "../../../services/code-index/manager"
+import type { CodeIndex } from "../../../host/codeIndex"
 import { isToolAllowedForMode } from "../../../core/tools/validateToolUse"
 
 type EffectiveMcpHub = {
@@ -150,7 +150,7 @@ export interface EffectiveToolPolicyInput {
 	modelInfo?: ModelInfo
 	experiments?: Record<string, boolean>
 	todoListEnabled?: boolean
-	codeIndexManager?: CodeIndexManager
+	codeIndexManager?: CodeIndex
 	/**
 	 * Optional explicit per-mode MCP server allowlist. When provided it takes
 	 * precedence; when omitted the resolver falls back to the mode config's own

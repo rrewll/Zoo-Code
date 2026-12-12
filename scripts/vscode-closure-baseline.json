@@ -1,30 +1,4 @@
 {
 	"entries": ["src/core/task/Task.ts"],
-	"vscodeImporters": [
-		"packages/telemetry/src/PostHogTelemetryClient.ts",
-		"src/core/auto-approval/commandScope.ts",
-		"src/core/checkpoints/index.ts",
-		"src/core/config/ContextProxy.ts",
-		"src/core/environment/getEnvironmentDetails.ts",
-		"src/core/mentions/index.ts",
-		"src/core/tools/GenerateImageTool.ts",
-		"src/integrations/editor/DecorationController.ts",
-		"src/integrations/editor/DiffViewProvider.ts",
-		"src/integrations/misc/open-file.ts",
-		"src/integrations/terminal/ShellIntegrationManager.ts",
-		"src/integrations/terminal/Terminal.ts",
-		"src/integrations/terminal/TerminalProcess.ts",
-		"src/integrations/terminal/TerminalRegistry.ts",
-		"src/services/code-index/code-index-manager-registry.ts",
-		"src/services/code-index/code-index-workspace-scope.ts",
-		"src/services/code-index/interfaces/file-processor.ts",
-		"src/services/code-index/manager.ts",
-		"src/services/code-index/processors/file-preparation-dependencies.ts",
-		"src/services/code-index/processors/file-preparation.ts",
-		"src/services/code-index/processors/file-watcher.ts",
-		"src/services/code-index/processors/scanner.ts",
-		"src/services/code-index/state-manager.ts",
-		"src/utils/networkProxy.ts",
-		"src/utils/outputChannelLogger.ts"
-	]
+	"vscodeImporters": []
 }

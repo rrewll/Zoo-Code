@@ -84,9 +84,9 @@ import { McpHub } from "../../services/mcp/McpHub"
 import { RepoPerTaskCheckpointService } from "../../services/checkpoints"
 
 // integrations
-import { DiffViewProvider } from "../../integrations/editor/DiffViewProvider"
+import { createEditor, type EditorBridge } from "../../host/editor"
 import { RooTerminalProcess } from "../../integrations/terminal/types"
-import { TerminalRegistry } from "../../integrations/terminal/TerminalRegistry"
+import { getTerminalFactory } from "../../host/terminals"
 import { OutputInterceptor } from "../../integrations/terminal/OutputInterceptor"
 
 // utils
@@ -481,7 +481,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 	activeToolContexts = new Map<string, ToolExecutionContext>()
 
 	// Editing
-	diffViewProvider: DiffViewProvider
+	diffViewProvider: EditorBridge
 	diffStrategy?: DiffStrategy
 	didEditFile: boolean = false
 
@@ -835,7 +835,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 		this.providerRef = new WeakRef(provider)
 		this.globalStoragePath = provider.context.globalStorageUri.fsPath
 		this.divergenceCheckEnabled = isDivergenceCheckEnabled(Package.releaseChannel, provider.context.extensionMode)
-		this.diffViewProvider = new DiffViewProvider(this.cwd, this)
+		this.diffViewProvider = createEditor(this.cwd, this)
 		this.enableCheckpoints = enableCheckpoints
 		this.checkpointTimeout = checkpointTimeout
 
@@ -3832,7 +3832,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 		// Release any terminals associated with this task.
 		try {
 			// Release any terminals associated with this task.
-			TerminalRegistry.releaseTerminalsForTask(this.taskId)
+			getTerminalFactory().releaseTerminalsForTask(this.taskId)
 		} catch (error) {
 			console.error("Error releasing terminals:", error)
 		}

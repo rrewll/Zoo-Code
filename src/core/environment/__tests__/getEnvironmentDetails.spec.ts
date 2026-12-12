@@ -52,6 +52,11 @@ vi.mock("../../../utils/git")
 vi.mock("../../prompts/responses")
 vi.mock("../../tools/validateToolUse")
 
+import { setTerminalFactory } from "../../../host/terminals"
+import { vscodeTerminals } from "../../../host/vscodeTerminals"
+
+beforeEach(() => setTerminalFactory(vscodeTerminals))
+
 describe("getEnvironmentDetails", () => {
 	const mockCwd = "/test/path"
 	const mockTaskId = "test-task-id"

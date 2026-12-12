@@ -32,12 +32,14 @@ import { ClineProvider } from "./core/webview/ClineProvider"
 import { registerCopilotModelBroadcast } from "./services/language-models/copilotModelBroadcast"
 import { ClineProviderFactory } from "./core/webview/ClineProviderFactory"
 import { WebviewFocusTracker } from "./core/webview/WebviewFocusTracker"
-import { DIFF_VIEW_URI_SCHEME } from "./integrations/editor/DiffViewProvider"
+import { setEditorFactory } from "./host/editor"
+import { DIFF_VIEW_URI_SCHEME, DiffViewProvider } from "./integrations/editor/DiffViewProvider"
 import { Terminal } from "./integrations/terminal/Terminal"
 import { TerminalRegistry } from "./integrations/terminal/TerminalRegistry"
 import { openAiCodexOAuthManager } from "./integrations/openai-codex/oauth"
 import { kimiCodeOAuthManager } from "./integrations/kimi-code/oauth"
 import { McpServerManager } from "./services/mcp/McpServerManager"
+import { setCodeIndexProvider } from "./host/codeIndex"
 import { CodeIndexManagerRegistry } from "./services/code-index/code-index-manager-registry"
 import { CodeIndexScope } from "./services/code-index/code-index-scope"
 import { MdmService } from "./services/mdm/MdmService"
@@ -46,6 +48,8 @@ import { seedCommandList } from "./utils/seedAllowedCommands"
 import { autoImportSettings } from "./utils/autoImportSettings"
 import { API } from "./extension/api"
 import { setHost } from "./host"
+import { setTerminalFactory } from "./host/terminals"
+import { vscodeTerminals } from "./host/vscodeTerminals"
 import { registerVscodeProviders } from "./host/vscodeProviders"
 import { createVscodeHost } from "./host/vscode"
 
@@ -128,8 +132,11 @@ async function checkWorktreeAutoOpen(
 // Your extension is activated the very first time the command is executed.
 export async function activate(context: vscode.ExtensionContext) {
 	// Set the host first. The agent code reads settings and host values through it.
-	setHost(createVscodeHost(vscode))
+	setHost(createVscodeHost(vscode, context.globalStorageUri.fsPath))
 	registerVscodeProviders()
+	setTerminalFactory(vscodeTerminals)
+	setCodeIndexProvider(CodeIndexManagerRegistry)
+	setEditorFactory((cwd, task) => new DiffViewProvider(cwd, task))
 	extensionContext = context
 	outputChannel = vscode.window.createOutputChannel(Package.outputChannel)
 	context.subscriptions.push(outputChannel)
@@ -142,7 +149,14 @@ export async function activate(context: vscode.ExtensionContext) {
 	// Initialize network proxy configuration early, before any network requests.
 	// When proxyUrl is configured, all HTTP/HTTPS traffic will be routed through it.
 	// Only applied in debug mode (F5).
-	await initializeNetworkProxy(context, outputChannel)
+	await initializeNetworkProxy(
+		{
+			subscriptions: context.subscriptions,
+			development: context.extensionMode === vscode.ExtensionMode.Development,
+			onDidChangeConfiguration: vscode.workspace.onDidChangeConfiguration,
+		},
+		outputChannel,
+	)
 
 	// Set extension path for custom tool registry to find bundled esbuild
 	customToolRegistry.setExtensionPath(context.extensionPath)
@@ -154,7 +168,11 @@ export async function activate(context: vscode.ExtensionContext) {
 	const telemetryService = TelemetryService.createInstance()
 
 	try {
-		telemetryService.register(new PostHogTelemetryClient())
+		telemetryService.register(
+			new PostHogTelemetryClient(vscode.env.machineId, () =>
+				vscode.workspace.getConfiguration("telemetry").get<string>("telemetryLevel", "all"),
+			),
+		)
 	} catch (error) {
 		console.warn("Failed to register PostHogTelemetryClient:", error)
 	}

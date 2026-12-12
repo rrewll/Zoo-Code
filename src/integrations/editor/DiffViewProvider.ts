@@ -6,7 +6,6 @@ import stripBom from "strip-bom"
 import delay from "delay"
 
 import {
-	type ClineSayTool,
 	DEFAULT_AUTO_CLOSE_ZOO_OPENED_FILES,
 	DEFAULT_AUTO_CLOSE_ZOO_OPENED_FILES_AFTER_USER_EDITED,
 	DEFAULT_AUTO_CLOSE_ZOO_OPENED_NEW_FILES,
@@ -14,21 +13,20 @@ import {
 } from "@roo-code/types"
 
 import { createDirectoriesForFile } from "../../utils/fs"
-import { arePathsEqual, getReadablePath } from "../../utils/path"
+import { arePathsEqual } from "../../utils/path"
 import { formatResponse } from "../../core/prompts/responses"
 import { getHost, type ReadProblems } from "../../host"
 import { Task } from "../../core/task/Task"
 
 import { DecorationController } from "./DecorationController"
 
-export const DIFF_VIEW_URI_SCHEME = "cline-diff"
+import { DIFF_VIEW_URI_SCHEME } from "../../host/diffScheme"
+import { EditorWriteResult } from "../../host/editor"
+export { DIFF_VIEW_URI_SCHEME }
 export const DIFF_VIEW_LABEL_CHANGES = "Original ↔ Zoo's Changes"
 
 // TODO: https://github.com/cline/cline/pull/3354
-export class DiffViewProvider {
-	// Properties to store the results of saveChanges
-	newProblemsMessage?: string
-	userEdits?: string
+export class DiffViewProvider extends EditorWriteResult {
 	editType?: "create" | "modify"
 	isEditing = false
 	originalContent: string | undefined
@@ -38,7 +36,6 @@ export class DiffViewProvider {
 	// Closing the tab to open the diff drops VS Code's pin state, so we restore
 	// it when re-showing the edited file afterward.
 	private documentWasPinned = false
-	private relPath?: string
 	private newContent?: string
 	private activeDiffEditor?: vscode.TextEditor
 	private fadedOverlayController?: DecorationController
@@ -87,6 +84,7 @@ export class DiffViewProvider {
 		private cwd: string,
 		task: Task,
 	) {
+		super()
 		this.taskRef = new WeakRef(task)
 	}
 
@@ -444,66 +442,6 @@ export class DiffViewProvider {
 
 			return { newProblemsMessage, userEdits: undefined, finalContent: normalizedEditedContent }
 		}
-	}
-
-	/**
-	 * Formats a standardized response for file write operations
-	 *
-	 * @param task Task instance to get protocol info
-	 * @param cwd Current working directory for path resolution
-	 * @param isNewFile Whether this is a new file or an existing file being modified
-	 * @returns Formatted message (JSON)
-	 */
-	async pushToolWriteResult(task: Task, cwd: string, isNewFile: boolean): Promise<string> {
-		if (!this.relPath) {
-			throw new Error("No file path available in DiffViewProvider")
-		}
-
-		// Only send user_feedback_diff if userEdits exists
-		if (this.userEdits) {
-			// Create say object for UI feedback
-			const say: ClineSayTool = {
-				tool: isNewFile ? "newFileCreated" : "editedExistingFile",
-				path: getReadablePath(cwd, this.relPath),
-				diff: this.userEdits,
-			}
-
-			// Send the user feedback
-			await task.say("user_feedback_diff", JSON.stringify(say))
-		}
-
-		// Build notices array
-		const notices = [
-			"You do not need to re-read the file, as you have seen all changes",
-			"Proceed with the task using these changes as the new baseline.",
-			...(this.userEdits
-				? [
-						"If the user's edits have addressed part of the task or changed the requirements, adjust your approach accordingly.",
-					]
-				: []),
-		]
-
-		const result: {
-			path: string
-			operation: "created" | "modified"
-			notice: string
-			user_edits?: string
-			problems?: string
-		} = {
-			path: this.relPath,
-			operation: isNewFile ? "created" : "modified",
-			notice: notices.join(" "),
-		}
-
-		if (this.userEdits) {
-			result.user_edits = this.userEdits
-		}
-
-		if (this.newProblemsMessage) {
-			result.problems = this.newProblemsMessage
-		}
-
-		return JSON.stringify(result)
 	}
 
 	async revertChanges(): Promise<void> {

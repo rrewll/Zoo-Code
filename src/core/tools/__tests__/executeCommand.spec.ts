@@ -30,6 +30,11 @@ import { executeCommandInTerminal } from "../ExecuteCommandTool"
 import { withAgentEvents } from "../../../test-utils/agentEvents"
 
 // Tests for the executeCommand function
+import { setTerminalFactory } from "../../../host/terminals"
+import { vscodeTerminals } from "../../../host/vscodeTerminals"
+
+beforeEach(() => setTerminalFactory(vscodeTerminals))
+
 describe("executeCommand", () => {
 	let mockTask: any
 	let mockTerminal: any

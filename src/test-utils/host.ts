@@ -103,6 +103,9 @@ export function createTestHost({
 		)
 
 	const workspace: WorkspaceAccess = {
+		visibleFiles: [],
+		openTabs: [],
+		getLatestTerminalOutput: async () => "",
 		get folders() {
 			return folders
 		},

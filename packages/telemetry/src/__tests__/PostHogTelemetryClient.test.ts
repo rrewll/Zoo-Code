@@ -55,7 +55,7 @@ describe("PostHogTelemetryClient", () => {
 
 	describe("isEventCapturable", () => {
 		it("should return true for events not in exclude list", () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 
 			const isEventCapturable = getPrivateProperty<(eventName: TelemetryEventName) => boolean>(
 				client,
@@ -67,7 +67,7 @@ describe("PostHogTelemetryClient", () => {
 		})
 
 		it("should return false for events in exclude list", () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 
 			const isEventCapturable = getPrivateProperty<(eventName: TelemetryEventName) => boolean>(
 				client,
@@ -80,7 +80,7 @@ describe("PostHogTelemetryClient", () => {
 
 	describe("isPropertyCapturable", () => {
 		it("should filter out git repository properties", () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 
 			const isPropertyCapturable = getPrivateProperty<(propertyName: string) => boolean>(
 				client,
@@ -103,7 +103,7 @@ describe("PostHogTelemetryClient", () => {
 
 	describe("getEventProperties", () => {
 		it("should merge provider properties with event properties", async () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 
 			const mockProvider: TelemetryPropertiesProvider = {
 				getTelemetryProperties: vi.fn().mockResolvedValue({
@@ -144,7 +144,7 @@ describe("PostHogTelemetryClient", () => {
 		})
 
 		it("should filter out git repository properties", async () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 
 			const mockProvider: TelemetryPropertiesProvider = {
 				getTelemetryProperties: vi.fn().mockResolvedValue({
@@ -192,7 +192,7 @@ describe("PostHogTelemetryClient", () => {
 		})
 
 		it("should handle errors from provider gracefully", async () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 
 			const mockProvider: TelemetryPropertiesProvider = {
 				getTelemetryProperties: vi.fn().mockRejectedValue(new Error("Provider error")),
@@ -219,7 +219,7 @@ describe("PostHogTelemetryClient", () => {
 		})
 
 		it("should return event properties when no provider is set", async () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 
 			const getEventProperties = getPrivateProperty<
 				(event: { event: TelemetryEventName; properties?: Record<string, any> }) => Promise<Record<string, any>>
@@ -236,7 +236,7 @@ describe("PostHogTelemetryClient", () => {
 
 	describe("capture", () => {
 		it("should not capture events when telemetry is disabled", async () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 			client.updateTelemetryState(false)
 
 			await client.capture({
@@ -248,7 +248,7 @@ describe("PostHogTelemetryClient", () => {
 		})
 
 		it("should not capture events that are not capturable", async () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 			client.updateTelemetryState(true)
 
 			await client.capture({
@@ -260,7 +260,7 @@ describe("PostHogTelemetryClient", () => {
 		})
 
 		it("should capture events when telemetry is enabled and event is capturable", async () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 			client.updateTelemetryState(true)
 
 			const mockProvider: TelemetryPropertiesProvider = {
@@ -292,7 +292,7 @@ describe("PostHogTelemetryClient", () => {
 		})
 
 		it("never uses the raw VS Code machine ID as the PostHog distinct ID", async () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 			client.updateTelemetryState(true)
 
 			await client.capture({
@@ -308,7 +308,7 @@ describe("PostHogTelemetryClient", () => {
 		})
 
 		it("should filter out git repository properties when capturing events", async () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 			client.updateTelemetryState(true)
 
 			const mockProvider: TelemetryPropertiesProvider = {
@@ -352,7 +352,7 @@ describe("PostHogTelemetryClient", () => {
 
 	describe("updateTelemetryState", () => {
 		it("should enable telemetry when user opts in and global telemetry is enabled", () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 
 			;(vscode.workspace.getConfiguration as any).mockReturnValue({
 				get: vi.fn().mockReturnValue("all"),
@@ -365,7 +365,7 @@ describe("PostHogTelemetryClient", () => {
 		})
 
 		it("should disable telemetry when user opts out", () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 
 			;(vscode.workspace.getConfiguration as any).mockReturnValue({
 				get: vi.fn().mockReturnValue("all"),
@@ -378,7 +378,7 @@ describe("PostHogTelemetryClient", () => {
 		})
 
 		it("should disable telemetry when global telemetry is disabled, regardless of user opt-in", () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 
 			;(vscode.workspace.getConfiguration as any).mockReturnValue({
 				get: vi.fn().mockReturnValue("off"),
@@ -392,7 +392,7 @@ describe("PostHogTelemetryClient", () => {
 
 	describe("captureException", () => {
 		it("should not capture exceptions when telemetry is disabled", async () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 			client.updateTelemetryState(false)
 
 			const error = new Error("Test error")
@@ -402,7 +402,7 @@ describe("PostHogTelemetryClient", () => {
 		})
 
 		it("should capture exceptions with app version from provider", async () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 			client.updateTelemetryState(true)
 
 			const mockProvider: TelemetryPropertiesProvider = {
@@ -432,7 +432,7 @@ describe("PostHogTelemetryClient", () => {
 		})
 
 		it("should capture exceptions with undefined app version when no provider is set", async () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 			client.updateTelemetryState(true)
 
 			const error = new Error("Test error")
@@ -446,7 +446,7 @@ describe("PostHogTelemetryClient", () => {
 
 	describe("shutdown", () => {
 		it("should call shutdown on the PostHog client", async () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 			await client.shutdown()
 			expect(mockPostHogClient.shutdown).toHaveBeenCalled()
 		})
@@ -454,7 +454,7 @@ describe("PostHogTelemetryClient", () => {
 
 	describe("captureException error filtering", () => {
 		it("should filter out 429 rate limit errors (via status property)", () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 			client.updateTelemetryState(true)
 
 			// Create an error with status property (like OpenAI SDK errors)
@@ -466,7 +466,7 @@ describe("PostHogTelemetryClient", () => {
 		})
 
 		it("should filter out 402 billing errors (via status property)", () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 			client.updateTelemetryState(true)
 
 			// Create an error with status 402 (Payment Required)
@@ -478,7 +478,7 @@ describe("PostHogTelemetryClient", () => {
 		})
 
 		it("should filter out errors with '429' in message", () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 			client.updateTelemetryState(true)
 
 			const error = new Error("429 Rate limit exceeded: free-models-per-day")
@@ -489,7 +489,7 @@ describe("PostHogTelemetryClient", () => {
 		})
 
 		it("should filter out errors containing 'rate limit' (case insensitive)", () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 			client.updateTelemetryState(true)
 
 			const error = new Error("Request failed due to Rate Limit")
@@ -500,7 +500,7 @@ describe("PostHogTelemetryClient", () => {
 		})
 
 		it("should capture non-rate-limit errors", () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 			client.updateTelemetryState(true)
 
 			const error = new Error("Internal server error")
@@ -512,7 +512,7 @@ describe("PostHogTelemetryClient", () => {
 		})
 
 		it("should capture errors with non-429 status codes", () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 			client.updateTelemetryState(true)
 
 			const error = Object.assign(new Error("Internal server error"), { status: 500 })
@@ -524,7 +524,7 @@ describe("PostHogTelemetryClient", () => {
 		})
 
 		it("should use nested error message from OpenAI SDK error structure for filtering", () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 			client.updateTelemetryState(true)
 
 			// Create an error with nested metadata (like OpenRouter upstream errors)
@@ -542,7 +542,7 @@ describe("PostHogTelemetryClient", () => {
 		})
 
 		it("should normalize nested metadata without changing the source message", () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 			client.updateTelemetryState(true)
 
 			// Create an OpenAI SDK-like error with nested metadata (non-rate-limit error)
@@ -565,7 +565,7 @@ describe("PostHogTelemetryClient", () => {
 		})
 
 		it("should normalize nested error.message without changing the source message", () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 			client.updateTelemetryState(true)
 
 			// Create an OpenAI SDK-like error with nested message but no metadata.raw
@@ -587,7 +587,7 @@ describe("PostHogTelemetryClient", () => {
 		})
 
 		it("should use primary message when no nested error structure exists", () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 			client.updateTelemetryState(true)
 
 			// Create an OpenAI SDK-like error without nested error object
@@ -605,7 +605,7 @@ describe("PostHogTelemetryClient", () => {
 		})
 
 		it("should capture ApiProviderError and auto-extract properties", () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 			client.updateTelemetryState(true)
 
 			const error = new ApiProviderError("Test error", "OpenRouter", "gpt-4", "createMessage", 500)
@@ -622,7 +622,7 @@ describe("PostHogTelemetryClient", () => {
 		})
 
 		it("should capture ApiProviderError with additionalProperties merged with auto-extracted properties", () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 			client.updateTelemetryState(true)
 
 			const error = new ApiProviderError("Test error", "OpenRouter", "gpt-4", "createMessage")
@@ -639,7 +639,7 @@ describe("PostHogTelemetryClient", () => {
 		})
 
 		it("should capture regular errors with additionalProperties", () => {
-			const client = new PostHogTelemetryClient()
+			const client = createClient()
 			client.updateTelemetryState(true)
 
 			const error = new Error("Regular error")
@@ -652,3 +652,9 @@ describe("PostHogTelemetryClient", () => {
 		})
 	})
 })
+
+function createClient() {
+	return new PostHogTelemetryClient(vscode.env.machineId, () =>
+		vscode.workspace.getConfiguration("telemetry").get<string>("telemetryLevel", "all"),
+	)
+}

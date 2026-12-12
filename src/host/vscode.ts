@@ -1,10 +1,21 @@
 import type * as vscode from "vscode"
+import { DIFF_VIEW_URI_SCHEME } from "./diffScheme"
+import { Package } from "../shared/package"
 
 import type { FileWatcher, Host, WatchPattern, WorkspaceFolder } from "@roo-code/host"
 
 export type VscodeApi = Pick<
 	typeof vscode,
-	"languages" | "DiagnosticSeverity" | "env" | "workspace" | "window" | "ProgressLocation" | "Uri" | "RelativePattern"
+	| "TabInputText"
+	| "commands"
+	| "languages"
+	| "DiagnosticSeverity"
+	| "env"
+	| "workspace"
+	| "window"
+	| "ProgressLocation"
+	| "Uri"
+	| "RelativePattern"
 >
 
 function toWorkspaceFolder(folder: vscode.WorkspaceFolder): WorkspaceFolder {
@@ -44,7 +55,7 @@ function createFileWatcher(api: VscodeApi, pattern: WatchPattern): FileWatcher {
 	}
 }
 
-export function createVscodeHost(api: VscodeApi): Host {
+export function createVscodeHost(api: VscodeApi, globalStoragePath?: string): Host {
 	function get<T>(section: string, key: string): T | undefined
 	function get<T>(section: string, key: string, defaultValue: T): T
 	function get<T>(section: string, key: string, ...defaultValue: [] | [T]): T | undefined {
@@ -55,7 +66,28 @@ export function createVscodeHost(api: VscodeApi): Host {
 	}
 
 	return {
+		globalStoragePath,
 		config: { get },
+		commandLists: {
+			get folders() {
+				return api.workspace.workspaceFolders ?? []
+			},
+			get enabled() {
+				return (
+					api.workspace
+						.getConfiguration(Package.name, api.workspace.workspaceFolders?.[0]?.uri)
+						.get<boolean>("workspaceCommandListsEnabled") === true
+				)
+			},
+			inspect(key, folder) {
+				const folders = api.workspace.workspaceFolders
+				const resource = folder
+					? folders?.find((candidate) => candidate.uri === folder)?.uri
+					: folders?.[0]?.uri
+				if (folder && !resource) throw new Error("The command workspace folder is no longer open")
+				return api.workspace.getConfiguration(Package.name, resource).inspect<string[]>(key)
+			},
+		},
 		diagnostics: {
 			async problems(cwd, enabled, limit) {
 				const { diagnosticsToProblemsString } = await import("../integrations/diagnostics")
@@ -109,6 +141,33 @@ export function createVscodeHost(api: VscodeApi): Host {
 				api.window.withProgress({ location: api.ProgressLocation.Notification, ...options }, task),
 		},
 		workspace: {
+			async showChanges(title, changes) {
+				await api.commands.executeCommand(
+					"vscode.changes",
+					title,
+					changes.map((change) => [
+						api.Uri.file(change.paths.absolute),
+						api.Uri.parse(`${DIFF_VIEW_URI_SCHEME}:${change.paths.relative}`).with({
+							query: Buffer.from(change.content.before ?? "").toString("base64"),
+						}),
+						api.Uri.parse(`${DIFF_VIEW_URI_SCHEME}:${change.paths.relative}`).with({
+							query: Buffer.from(change.content.after ?? "").toString("base64"),
+						}),
+					]),
+				)
+			},
+			get visibleFiles() {
+				return (
+					api.window.visibleTextEditors?.map((editor) => editor.document?.uri?.fsPath).filter(Boolean) ?? []
+				)
+			},
+			get openTabs() {
+				return api.window.tabGroups.all
+					.flatMap((group) => group.tabs)
+					.flatMap((tab) => (tab.input instanceof api.TabInputText ? [tab.input.uri.fsPath] : []))
+					.filter(Boolean)
+			},
+			getLatestTerminalOutput: () => getLatestTerminalOutput(api),
 			get folders() {
 				return api.workspace.workspaceFolders?.map(toWorkspaceFolder)
 			},
@@ -124,5 +183,52 @@ export function createVscodeHost(api: VscodeApi): Host {
 		fileWatchers: {
 			createFileWatcher: (pattern) => createFileWatcher(api, pattern),
 		},
+	}
+}
+
+/**
+ * Gets the contents of the active terminal
+ * @returns The terminal contents as a string
+ */
+async function getLatestTerminalOutput(vscode: VscodeApi): Promise<string> {
+	// Store original clipboard content to restore later
+	const originalClipboard = await vscode.env.clipboard.readText()
+
+	try {
+		// Select terminal content
+		await vscode.commands.executeCommand("workbench.action.terminal.selectAll")
+
+		// Copy selection to clipboard
+		await vscode.commands.executeCommand("workbench.action.terminal.copySelection")
+
+		// Clear the selection
+		await vscode.commands.executeCommand("workbench.action.terminal.clearSelection")
+
+		// Get terminal contents from clipboard
+		let terminalContents = (await vscode.env.clipboard.readText()).trim()
+
+		// Check if there's actually a terminal open
+		if (terminalContents === originalClipboard) {
+			return ""
+		}
+
+		// Clean up command separation
+		const lines = terminalContents.split("\n")
+		const lastLine = lines.pop()?.trim()
+
+		if (lastLine) {
+			let i = lines.length - 1
+
+			while (i >= 0 && !lines[i].trim().startsWith(lastLine)) {
+				i--
+			}
+
+			terminalContents = lines.slice(Math.max(i, 0)).join("\n")
+		}
+
+		return terminalContents
+	} finally {
+		// Restore original clipboard content
+		await vscode.env.clipboard.writeText(originalClipboard)
 	}
 }

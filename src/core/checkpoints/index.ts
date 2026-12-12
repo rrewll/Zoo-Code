@@ -1,5 +1,4 @@
 import pWaitFor from "p-wait-for"
-import * as vscode from "vscode"
 import { getHost } from "../../host"
 
 import type { ClineApiReqInfo } from "@roo-code/types"
@@ -12,8 +11,6 @@ import { checkGitInstalled } from "../../utils/git"
 import { t } from "../../i18n"
 
 import { getApiMetrics } from "../../shared/getApiMetrics"
-
-import { DIFF_VIEW_URI_SCHEME } from "../../integrations/editor/DiffViewProvider"
 
 import { CheckpointServiceOptions, RepoPerTaskCheckpointService } from "../../services/checkpoints"
 
@@ -154,7 +151,7 @@ async function checkGitInstallation(
 			)
 
 			if (selection === t("common:buttons.learn_more")) {
-				await vscode.env.openExternal(vscode.Uri.parse("https://git-scm.com/downloads"))
+				await getHost().urls.openExternal("https://git-scm.com/downloads")
 			}
 
 			return
@@ -385,19 +382,7 @@ export async function checkpointDiff(task: Task, { commitHash, mode }: Checkpoin
 			return
 		}
 
-		await vscode.commands.executeCommand(
-			"vscode.changes",
-			title,
-			changes.map((change) => [
-				vscode.Uri.file(change.paths.absolute),
-				vscode.Uri.parse(`${DIFF_VIEW_URI_SCHEME}:${change.paths.relative}`).with({
-					query: Buffer.from(change.content.before ?? "").toString("base64"),
-				}),
-				vscode.Uri.parse(`${DIFF_VIEW_URI_SCHEME}:${change.paths.relative}`).with({
-					query: Buffer.from(change.content.after ?? "").toString("base64"),
-				}),
-			]),
-		)
+		await getHost().workspace.showChanges?.(title, changes)
 	} catch {
 		const provider = task.providerRef.deref()
 		provider?.log("[checkpointDiff] disabling checkpoints for this task")

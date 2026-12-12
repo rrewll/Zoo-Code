@@ -19,8 +19,8 @@ import type { McpHub } from "../../../services/mcp/McpHub"
 // real, getOrCreate would construct a live manager from the stubbed context.
 // The all-false flags keep codebase_search out of every filter result, matching
 // the disabled-index baseline the assertions below assume.
-vi.mock("../../../services/code-index/code-index-manager-registry", () => ({
-	CodeIndexManagerRegistry: {
+vi.mock("../../../host/codeIndex", () => ({
+	codeIndexProvider: {
 		getOrCreate: () => ({ isFeatureEnabled: false, isFeatureConfigured: false, isInitialized: false }),
 	},
 }))

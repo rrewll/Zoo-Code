@@ -6,7 +6,7 @@ import type { ClineProvider } from "../../webview/ClineProvider"
 import type { CodeIndexManager } from "../../../services/code-index/manager"
 import type { VectorStoreSearchResult } from "../../../services/code-index/interfaces"
 import type { ToolUse } from "../../../shared/tools"
-import { CodeIndexManagerRegistry } from "../../../services/code-index/code-index-manager-registry"
+import { codeIndexProvider } from "../../../host/codeIndex"
 import { makeExtensionContext } from "../../../test-utils/vscode"
 import { getWorkspacePath } from "../../../utils/path"
 import { formatResponse } from "../../prompts/responses"
@@ -15,8 +15,8 @@ import { CodebaseSearchTool, codebaseSearchTool } from "../CodebaseSearchTool"
 
 vi.mock("vscode", () => ({ workspace: { asRelativePath: vi.fn() } }))
 vi.mock("../../../utils/path", () => ({ getWorkspacePath: vi.fn() }))
-vi.mock("../../../services/code-index/code-index-manager-registry", () => ({
-	CodeIndexManagerRegistry: { getOrCreate: vi.fn() },
+vi.mock("../../../host/codeIndex", () => ({
+	codeIndexProvider: { getOrCreate: vi.fn() },
 }))
 
 describe("CodebaseSearchTool", () => {
@@ -77,7 +77,7 @@ describe("CodebaseSearchTool", () => {
 			initialize: vi.fn<CodeIndexManager["initialize"]>().mockResolvedValue({ requiresRestart: false }),
 			searchIndex: vi.fn<CodeIndexManager["searchIndex"]>().mockResolvedValue([]),
 		}
-		vi.mocked(CodeIndexManagerRegistry.getOrCreate).mockReturnValue(manager as CodeIndexManager)
+		vi.mocked(codeIndexProvider.getOrCreate).mockReturnValue(manager as CodeIndexManager)
 		vi.mocked(getWorkspacePath).mockReturnValue("/fallback")
 		vi.mocked(vscode.workspace.asRelativePath).mockReturnValue("src/result.ts")
 	})
@@ -115,7 +115,7 @@ describe("CodebaseSearchTool", () => {
 		expect(task.consecutiveMistakeCount).toBe(3)
 		expect(task.didToolFailInCurrentTurn).toBe(false)
 		expect(deref).not.toHaveBeenCalled()
-		expect(CodeIndexManagerRegistry.getOrCreate).not.toHaveBeenCalled()
+		expect(codeIndexProvider.getOrCreate).not.toHaveBeenCalled()
 		expect(manager.searchIndex).not.toHaveBeenCalled()
 		expect(vscode.workspace.asRelativePath).not.toHaveBeenCalled()
 		expect(task.say).not.toHaveBeenCalled()
@@ -133,7 +133,7 @@ describe("CodebaseSearchTool", () => {
 		expect(callbacks.askApproval).not.toHaveBeenCalled()
 		expect(callbacks.handleError).not.toHaveBeenCalled()
 		expect(deref).not.toHaveBeenCalled()
-		expect(CodeIndexManagerRegistry.getOrCreate).not.toHaveBeenCalled()
+		expect(codeIndexProvider.getOrCreate).not.toHaveBeenCalled()
 		expect(manager.searchIndex).not.toHaveBeenCalled()
 		expect(vscode.workspace.asRelativePath).not.toHaveBeenCalled()
 		expect(task.say).not.toHaveBeenCalled()
@@ -151,7 +151,7 @@ describe("CodebaseSearchTool", () => {
 		expect(task.didToolFailInCurrentTurn).toBe(false)
 		expect(callbacks.handleError).not.toHaveBeenCalled()
 		expect(deref).not.toHaveBeenCalled()
-		expect(CodeIndexManagerRegistry.getOrCreate).not.toHaveBeenCalled()
+		expect(codeIndexProvider.getOrCreate).not.toHaveBeenCalled()
 		expect(manager.searchIndex).not.toHaveBeenCalled()
 		expect(vscode.workspace.asRelativePath).not.toHaveBeenCalled()
 		expect(task.say).not.toHaveBeenCalled()
@@ -165,7 +165,7 @@ describe("CodebaseSearchTool", () => {
 			new Error("Extension context is not available."),
 		)
 		expect(task.consecutiveMistakeCount).toBe(0)
-		expect(CodeIndexManagerRegistry.getOrCreate).not.toHaveBeenCalled()
+		expect(codeIndexProvider.getOrCreate).not.toHaveBeenCalled()
 		expect(callbacks.pushToolResult).not.toHaveBeenCalled()
 		expect(manager.searchIndex).not.toHaveBeenCalled()
 		expect(vscode.workspace.asRelativePath).not.toHaveBeenCalled()
@@ -173,11 +173,11 @@ describe("CodebaseSearchTool", () => {
 	})
 
 	it("reports a missing manager without searching", async () => {
-		vi.mocked(CodeIndexManagerRegistry.getOrCreate).mockReturnValue(undefined)
+		vi.mocked(codeIndexProvider.getOrCreate).mockReturnValue(undefined)
 
 		await tool.execute({ query }, task, callbacks)
 
-		expect(CodeIndexManagerRegistry.getOrCreate).toHaveBeenCalledExactlyOnceWith(context, "/task")
+		expect(codeIndexProvider.getOrCreate).toHaveBeenCalledExactlyOnceWith(context, "/task")
 		expect(callbacks.handleError).toHaveBeenCalledExactlyOnceWith(
 			toolNamesSchema.enum.codebase_search,
 			new Error("CodeIndexManager is not available."),
@@ -267,7 +267,7 @@ describe("CodebaseSearchTool", () => {
 				return []
 			})
 			await tool.execute({ query, path }, task, callbacks)
-			expect(CodeIndexManagerRegistry.getOrCreate).toHaveBeenCalledExactlyOnceWith(context, "/task")
+			expect(codeIndexProvider.getOrCreate).toHaveBeenCalledExactlyOnceWith(context, "/task")
 			expect(manager.searchIndex).toHaveBeenCalledExactlyOnceWith(query, path)
 			expect(callbacks.pushToolResult).toHaveBeenCalledExactlyOnceWith(
 				`No relevant code snippets found for the query: "${query}"`,
@@ -307,7 +307,7 @@ describe("CodebaseSearchTool", () => {
 			.mockReturnValueOnce("src/result.ts")
 			.mockReturnValueOnce("lib/other.ts")
 		await tool.execute({ query }, task, callbacks)
-		expect(CodeIndexManagerRegistry.getOrCreate).toHaveBeenCalledExactlyOnceWith(context, "/task")
+		expect(codeIndexProvider.getOrCreate).toHaveBeenCalledExactlyOnceWith(context, "/task")
 		expect(manager.searchIndex).toHaveBeenCalledExactlyOnceWith(query, undefined)
 		expect(vscode.workspace.asRelativePath).toHaveBeenCalledTimes(2)
 		expect(vscode.workspace.asRelativePath).toHaveBeenNthCalledWith(1, "/task/src/result.ts", false)
@@ -395,7 +395,7 @@ describe("CodebaseSearchTool", () => {
 
 	it("forwards a registry error without attempting search", async () => {
 		const error = new Error("registry failed")
-		vi.mocked(CodeIndexManagerRegistry.getOrCreate).mockImplementation(() => {
+		vi.mocked(codeIndexProvider.getOrCreate).mockImplementation(() => {
 			throw error
 		})
 
@@ -452,7 +452,7 @@ describe("CodebaseSearchTool", () => {
 				JSON.stringify({ tool: "codebaseSearch", query, path: "src", isOutsideWorkspace: false }),
 			)
 			expect(deref).not.toHaveBeenCalled()
-			expect(CodeIndexManagerRegistry.getOrCreate).not.toHaveBeenCalled()
+			expect(codeIndexProvider.getOrCreate).not.toHaveBeenCalled()
 			expect(manager.searchIndex).not.toHaveBeenCalled()
 			expect(task.consecutiveMistakeCount).toBe(3)
 			expect(callbacks.pushToolResult).not.toHaveBeenCalled()
@@ -461,7 +461,7 @@ describe("CodebaseSearchTool", () => {
 			await execution
 		}
 
-		expect(CodeIndexManagerRegistry.getOrCreate).toHaveBeenCalledExactlyOnceWith(context, "/task")
+		expect(codeIndexProvider.getOrCreate).toHaveBeenCalledExactlyOnceWith(context, "/task")
 		expect(manager.searchIndex).toHaveBeenCalledExactlyOnceWith(query, "src")
 		expect(task.consecutiveMistakeCount).toBe(0)
 		expect(callbacks.handleError).not.toHaveBeenCalled()
@@ -492,7 +492,7 @@ describe("CodebaseSearchTool", () => {
 				partial,
 			)
 			expect(deref).not.toHaveBeenCalled()
-			expect(CodeIndexManagerRegistry.getOrCreate).not.toHaveBeenCalled()
+			expect(codeIndexProvider.getOrCreate).not.toHaveBeenCalled()
 			expect(manager.searchIndex).not.toHaveBeenCalled()
 			expect(vscode.workspace.asRelativePath).not.toHaveBeenCalled()
 			expect(task.say).not.toHaveBeenCalled()
@@ -515,7 +515,7 @@ describe("CodebaseSearchTool", () => {
 			expect(callbacks.handleError).not.toHaveBeenCalled()
 			expect(callbacks.pushToolResult).not.toHaveBeenCalled()
 			expect(deref).not.toHaveBeenCalled()
-			expect(CodeIndexManagerRegistry.getOrCreate).not.toHaveBeenCalled()
+			expect(codeIndexProvider.getOrCreate).not.toHaveBeenCalled()
 			expect(manager.searchIndex).not.toHaveBeenCalled()
 			expect(vscode.workspace.asRelativePath).not.toHaveBeenCalled()
 			expect(task.say).not.toHaveBeenCalled()

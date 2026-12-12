@@ -42,8 +42,8 @@ vi.mock("execa", () => ({
 }))
 
 // Task tests do not exercise indexing; keep workspace resolution and its cache out of this suite.
-vi.mock("../../../services/code-index/code-index-manager-registry", () => ({
-	CodeIndexManagerRegistry: {
+vi.mock("../../../host/codeIndex", () => ({
+	codeIndexProvider: {
 		getOrCreate: vi.fn().mockReturnValue(undefined),
 		getAllInstances: vi.fn().mockReturnValue([]),
 		disposeAll: vi.fn(),

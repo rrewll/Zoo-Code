@@ -91,6 +91,16 @@ export interface WorkspaceFolder {
  * The semantics are the same as the VS Code workspace functions.
  */
 export interface WorkspaceAccess {
+	showChanges?(
+		title: string,
+		changes: readonly {
+			paths: { absolute: string; relative: string }
+			content: { before?: string | null; after?: string | null }
+		}[],
+	): Promise<void>
+	readonly visibleFiles: readonly string[]
+	readonly openTabs: readonly string[]
+	getLatestTerminalOutput(): Promise<string>
 	/** The open workspace folders. `undefined` when no workspace is open. */
 	readonly folders: readonly WorkspaceFolder[] | undefined
 	/** Returns the workspace folder that contains the path, or `undefined`. */
@@ -196,6 +206,22 @@ export interface UrlOpener {
 }
 
 export interface Host {
+	readonly commandLists?: {
+		readonly folders: readonly { uri: { readonly fsPath: string } }[]
+		readonly enabled: boolean
+		inspect(
+			key: "allowedCommands" | "deniedCommands",
+			folder?: { readonly fsPath: string },
+		):
+			| {
+					defaultValue?: string[]
+					globalValue?: string[] | null
+					workspaceValue?: string[]
+					workspaceFolderValue?: string[] | null
+			  }
+			| undefined
+	}
+	readonly globalStoragePath?: string
 	readonly diagnostics: DiagnosticsProvider
 	readonly urls: UrlOpener
 	readonly config: ConfigReader

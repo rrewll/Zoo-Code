@@ -19,8 +19,8 @@ vi.mock("vscode", async (importOriginal) => ({
 	},
 }))
 
-vi.mock("../../../services/code-index/code-index-manager-registry", () => ({
-	CodeIndexManagerRegistry: { getOrCreate: () => undefined },
+vi.mock("../../../host/codeIndex", () => ({
+	codeIndexProvider: { getOrCreate: () => undefined },
 }))
 
 type Options = Parameters<typeof buildNativeToolsArrayWithRestrictions>[0]

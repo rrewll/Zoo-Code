@@ -11,7 +11,7 @@ import { TelemetryService } from "@roo-code/telemetry"
 
 import { safeWriteJson } from "../../../utils/safeWriteJson"
 
-import { ContextProxy } from "../../../core/config/ContextProxy"
+import { getHost } from "../../../host"
 import { getCacheDirectoryPath } from "../../../utils/storage"
 import type { RouterName } from "../../../shared/api"
 
@@ -168,7 +168,9 @@ function cacheKeyToFilename(cacheKey: string): string {
 
 async function writeModels(cacheKey: string, data: ModelRecord) {
 	const filename = `${cacheKeyToFilename(cacheKey)}_models.json`
-	const cacheDir = await getCacheDirectoryPath(ContextProxy.instance.globalStorageUri.fsPath)
+	const storage = getHost().globalStoragePath
+	if (!storage) return
+	const cacheDir = await getCacheDirectoryPath(storage)
 	await safeWriteJson(path.join(cacheDir, filename), data)
 }
 
@@ -609,7 +611,7 @@ export function getModelsFromCache(options: GetModelsOptions, handler: ApiHandle
  */
 function getCacheDirectoryPathSync(): string | undefined {
 	try {
-		const globalStoragePath = ContextProxy.instance?.globalStorageUri?.fsPath
+		const globalStoragePath = getHost().globalStoragePath
 		if (!globalStoragePath) {
 			return undefined
 		}

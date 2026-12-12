@@ -36,7 +36,9 @@ describe("analytics identity boundary", () => {
 	it.each(ids)("projects %j at both host sinks", async (raw) => {
 		vi.clearAllMocks()
 		vi.spyOn(vscode.env, "machineId", "get").mockReturnValue(raw)
-		const client = new PostHogTelemetryClient()
+		const client = new PostHogTelemetryClient(vscode.env.machineId, () =>
+			vscode.workspace.getConfiguration("telemetry").get<string>("telemetryLevel", "all"),
+		)
 		client.updateTelemetryState(true)
 		await client.capture({ event: TelemetryEventName.TASK_CREATED })
 		await client.captureException(new Error("Unexpected index failure"))

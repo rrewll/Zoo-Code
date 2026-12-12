@@ -31,6 +31,11 @@ vi.mock("path", async () => {
 // Captured before any test spies patch it, so a suite can restore real profile resolution.
 const getProfileShellOriginal = Terminal.getProfileShell.bind(Terminal)
 
+import { setTerminalFactory } from "../../host/terminals"
+import { vscodeTerminals } from "../../host/vscodeTerminals"
+
+beforeEach(() => setTerminalFactory(vscodeTerminals))
+
 describe("Shell Detection Tests", () => {
 	let originalPlatform: string
 	let originalEnv: NodeJS.ProcessEnv

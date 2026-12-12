@@ -1,12 +1,10 @@
-import * as vscode from "vscode"
-
 export type LogFunction<Args extends unknown[] = unknown[]> = (...args: Args) => void
 
 /**
  * Creates a logging function that writes to a VSCode output channel
  * Based on the outputChannelLog implementation from src/extension/api.ts
  */
-export function createOutputChannelLogger(outputChannel: vscode.OutputChannel): LogFunction {
+export function createOutputChannelLogger(outputChannel: { appendLine(value: string): void }): LogFunction {
 	return (...args: unknown[]) => {
 		for (const arg of args) {
 			if (arg === null) {

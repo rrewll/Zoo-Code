@@ -110,6 +110,11 @@ function canCreateDirectoryLink(): boolean {
 }
 const directoryLinksAvailable = canCreateDirectoryLink()
 
+import { setTerminalFactory } from "../../../host/terminals"
+import { vscodeTerminals } from "../../../host/vscodeTerminals"
+
+beforeEach(() => setTerminalFactory(vscodeTerminals))
+
 describe("executeCommandTool", () => {
 	// Setup common test variables
 	let mockCline: any & { consecutiveMistakeCount: number; didRejectTool: boolean }

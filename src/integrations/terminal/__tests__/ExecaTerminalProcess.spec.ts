@@ -125,6 +125,12 @@ describe("ExecaTerminalProcess", () => {
 			expect(calledOptions.env.LC_ALL).toBe("en_US.UTF-8")
 		})
 
+		it("uses the factory shell before the extension shell setting", async () => {
+			BaseTerminal.setExecaShellPath("/bin/bash")
+			await new ExecaTerminalProcess(mockTerminal, "/bin/sh").run("echo test")
+			expect(execa).toHaveBeenCalledWith(expect.objectContaining({ shell: "/bin/sh" }))
+		})
+
 		it("should use execaShellPath when set", async () => {
 			BaseTerminal.setExecaShellPath("/bin/bash")
 			await terminalProcess.run("echo test")

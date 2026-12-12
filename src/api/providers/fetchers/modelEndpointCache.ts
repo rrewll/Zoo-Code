@@ -6,7 +6,7 @@ import sanitize from "sanitize-filename"
 
 import { providerIdentifiers, type ModelRecord } from "@roo-code/types"
 
-import { ContextProxy } from "../../../core/config/ContextProxy"
+import { getHost } from "../../../host"
 import { RouterName } from "../../../shared/api"
 import { getCacheDirectoryPath } from "../../../utils/storage"
 import { fileExistsAtPath } from "../../../utils/fs"
@@ -22,13 +22,17 @@ const getCacheKey = (router: RouterName, modelId: string) => sanitize(`${router}
 
 async function writeModelEndpoints(key: string, data: ModelRecord) {
 	const filename = `${key}_endpoints.json`
-	const cacheDir = await getCacheDirectoryPath(ContextProxy.instance.globalStorageUri.fsPath)
+	const storage = getHost().globalStoragePath
+	if (!storage) return
+	const cacheDir = await getCacheDirectoryPath(storage)
 	await safeWriteJson(path.join(cacheDir, filename), data)
 }
 
 async function readModelEndpoints(key: string): Promise<ModelRecord | undefined> {
 	const filename = `${key}_endpoints.json`
-	const cacheDir = await getCacheDirectoryPath(ContextProxy.instance.globalStorageUri.fsPath)
+	const storage = getHost().globalStoragePath
+	if (!storage) return
+	const cacheDir = await getCacheDirectoryPath(storage)
 	const filePath = path.join(cacheDir, filename)
 	const exists = await fileExistsAtPath(filePath)
 	return exists ? JSON.parse(await fs.readFile(filePath, "utf8")) : undefined

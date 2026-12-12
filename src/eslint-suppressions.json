@@ -504,11 +504,6 @@
 			"count": 2
 		}
 	},
-	"core/auto-approval/commandScope.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
 	"core/checkpoints/__tests__/checkpoint.test.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 3
@@ -516,9 +511,6 @@
 	},
 	"core/checkpoints/index.ts": {
 		"@typescript-eslint/no-explicit-any": {
-			"count": 1
-		},
-		"no-restricted-imports": {
 			"count": 1
 		}
 	},
@@ -610,11 +602,6 @@
 			"count": 2
 		}
 	},
-	"core/environment/getEnvironmentDetails.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
 	"core/ignore/__tests__/RooIgnoreController.spec.ts": {
 		"@typescript-eslint/no-explicit-any": {
 			"count": 1
@@ -622,9 +609,6 @@
 	},
 	"core/mentions/index.ts": {
 		"@typescript-eslint/no-explicit-any": {
-			"count": 1
-		},
-		"no-restricted-imports": {
 			"count": 1
 		}
 	},
@@ -800,9 +784,6 @@
 	},
 	"core/tools/GenerateImageTool.ts": {
 		"@typescript-eslint/no-explicit-any": {
-			"count": 1
-		},
-		"no-restricted-imports": {
 			"count": 1
 		}
 	},
@@ -1511,16 +1492,6 @@
 		}
 	},
 	"utils/migrateSettings.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
-	"utils/networkProxy.ts": {
-		"no-restricted-imports": {
-			"count": 1
-		}
-	},
-	"utils/outputChannelLogger.ts": {
 		"no-restricted-imports": {
 			"count": 1
 		}

@@ -27,7 +27,9 @@ beforeEach(() => {
 it.each(["upstream failure", "provider|failure", "error\nwith details"])(
 	"preserves the caller message while PostHog normalizes %s",
 	async (raw) => {
-		const client = new PostHogTelemetryClient()
+		const client = new PostHogTelemetryClient(vscode.env.machineId, () =>
+			vscode.workspace.getConfiguration("telemetry").get<string>("telemetryLevel", "all"),
+		)
 		client.updateTelemetryState(true)
 		const service = new TelemetryService([client])
 		const message = `OpenRouter API Error 500: ${raw}`
@@ -61,7 +63,9 @@ describe.each(errorKinds)("$name", ({ create }) => {
 			[false, true].map((frozen) => ({ raw, frozen })),
 		),
 	)("preserves the error shape for $raw with frozen=$frozen", async ({ raw, frozen }) => {
-		const client = new PostHogTelemetryClient()
+		const client = new PostHogTelemetryClient(vscode.env.machineId, () =>
+			vscode.workspace.getConfiguration("telemetry").get<string>("telemetryLevel", "all"),
+		)
 		client.updateTelemetryState(true)
 		const message = `Provider API Error 500: ${raw}`
 		const cause = new Error("original cause")
@@ -99,7 +103,9 @@ it.each([
 	{ message: "429 quota exceeded", calls: 0 },
 	{ message: "upstream failure", calls: 1 },
 ])("applies message filtering without a status for $message", async ({ message, calls }) => {
-	const client = new PostHogTelemetryClient()
+	const client = new PostHogTelemetryClient(vscode.env.machineId, () =>
+		vscode.workspace.getConfiguration("telemetry").get<string>("telemetryLevel", "all"),
+	)
 	client.updateTelemetryState(true)
 	const error = Object.assign(new ApiProviderError(message, "openrouter", "model", "createMessage"), {
 		status: undefined,

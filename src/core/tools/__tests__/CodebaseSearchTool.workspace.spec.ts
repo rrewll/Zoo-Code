@@ -1,3 +1,4 @@
+import { setCodeIndexProvider } from "../../../host/codeIndex"
 import * as vscode from "vscode"
 import { toolNamesSchema } from "@roo-code/types"
 import type { Task } from "../../task/Task"
@@ -61,6 +62,7 @@ describe("CodebaseSearchTool workspace selection", () => {
 	let provider: ClineProvider
 
 	beforeEach(() => {
+		setCodeIndexProvider(CodeIndexManagerRegistry)
 		vi.clearAllMocks()
 		Object.defineProperty(vscode.workspace, "workspaceFolders", { configurable: true, value: [first, second] })
 		Object.defineProperty(vscode.window, "activeTextEditor", {

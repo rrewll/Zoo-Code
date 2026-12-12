@@ -1,5 +1,4 @@
 import { PostHog } from "posthog-node"
-import * as vscode from "vscode"
 
 import {
 	type TelemetryProperties,
@@ -40,11 +39,15 @@ export class PostHogTelemetryClient extends BaseTelemetryClient {
 	private client: PostHog
 	// Pseudonymous distinct ID: salted SHA-256 of the machine ID, never the raw
 	// value (issue #830).
-	private distinctId: string = hashDistinctId(vscode.env.machineId)
+	private readonly distinctId: string
 	// Git repository properties that should be filtered out
 	private readonly gitPropertyNames = ["repositoryUrl", "repositoryName", "defaultBranch"]
 
-	constructor(debug = false) {
+	constructor(
+		machineId: string,
+		private readonly readTelemetryLevel: () => string,
+		debug = false,
+	) {
 		super(
 			{
 				type: "exclude",
@@ -53,6 +56,7 @@ export class PostHogTelemetryClient extends BaseTelemetryClient {
 			debug,
 		)
 
+		this.distinctId = hashDistinctId(machineId)
 		this.client = new PostHog(process.env.POSTHOG_API_KEY || "", { host: "https://us.i.posthog.com" })
 	}
 
@@ -164,7 +168,7 @@ export class PostHogTelemetryClient extends BaseTelemetryClient {
 		this.telemetryEnabled = false
 
 		// First check global telemetry level - telemetry should only be enabled when level is "all".
-		const telemetryLevel = vscode.workspace.getConfiguration("telemetry").get<string>("telemetryLevel", "all")
+		const telemetryLevel = this.readTelemetryLevel()
 		const globalTelemetryEnabled = telemetryLevel === "all"
 
 		// We only enable telemetry if global vscode telemetry is enabled.

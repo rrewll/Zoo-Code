@@ -1,13 +1,13 @@
 import type OpenAI from "openai"
 import { toolNamesSchema } from "@roo-code/types"
 import type { CodeIndexManager } from "../../../services/code-index/manager"
-import { CodeIndexManagerRegistry } from "../../../services/code-index/code-index-manager-registry"
+import { codeIndexProvider } from "../../../host/codeIndex"
 import { makeExtensionContext } from "../../../test-utils/vscode"
 import type { ClineProvider } from "../../webview/ClineProvider"
 import { buildNativeToolsArrayWithRestrictions } from "../build-tools"
 
-vi.mock("../../../services/code-index/code-index-manager-registry", () => ({
-	CodeIndexManagerRegistry: { getOrCreate: vi.fn() },
+vi.mock("../../../host/codeIndex", () => ({
+	codeIndexProvider: { getOrCreate: vi.fn() },
 }))
 
 const tools = toolNamesSchema.enum
@@ -26,7 +26,7 @@ describe.each([
 	{ strategy: "filtered definitions", includeAllToolsWithRestrictions: false },
 	{ strategy: "all definitions with an allowlist", includeAllToolsWithRestrictions: true },
 ])("task readiness with $strategy", ({ includeAllToolsWithRestrictions }) => {
-	beforeEach(() => vi.mocked(CodeIndexManagerRegistry.getOrCreate).mockReset())
+	beforeEach(() => vi.mocked(codeIndexProvider.getOrCreate).mockReset())
 
 	function makeOptions() {
 		const context = makeExtensionContext()
@@ -55,17 +55,14 @@ describe.each([
 			["/tasks/ready", ready],
 			["/tasks/unready", unready],
 		])
-		vi.mocked(CodeIndexManagerRegistry.getOrCreate).mockImplementation((_context, cwd) => managers.get(cwd ?? ""))
+		vi.mocked(codeIndexProvider.getOrCreate).mockImplementation((_context, cwd) => managers.get(cwd ?? ""))
 
 		const first = await buildNativeToolsArrayWithRestrictions(options)
-		expect(CodeIndexManagerRegistry.getOrCreate).toHaveBeenLastCalledWith(options.provider.context, "/tasks/ready")
+		expect(codeIndexProvider.getOrCreate).toHaveBeenLastCalledWith(options.provider.context, "/tasks/ready")
 		expect(callable(first)).toContain(tools.codebase_search)
 
 		const other = await buildNativeToolsArrayWithRestrictions({ ...options, cwd: "/tasks/unready" })
-		expect(CodeIndexManagerRegistry.getOrCreate).toHaveBeenLastCalledWith(
-			options.provider.context,
-			"/tasks/unready",
-		)
+		expect(codeIndexProvider.getOrCreate).toHaveBeenLastCalledWith(options.provider.context, "/tasks/unready")
 		if (includeAllToolsWithRestrictions) {
 			expect(other.allowedFunctionNames).toBeDefined()
 			expect(other.allowedFunctionNames).not.toContain(tools.codebase_search)
@@ -80,13 +77,13 @@ describe.each([
 		}
 
 		const restored = await buildNativeToolsArrayWithRestrictions(options)
-		expect(CodeIndexManagerRegistry.getOrCreate).toHaveBeenLastCalledWith(options.provider.context, "/tasks/ready")
+		expect(codeIndexProvider.getOrCreate).toHaveBeenLastCalledWith(options.provider.context, "/tasks/ready")
 		expect(callable(restored)).toContain(tools.codebase_search)
-		expect(CodeIndexManagerRegistry.getOrCreate).toHaveBeenCalledTimes(3)
+		expect(codeIndexProvider.getOrCreate).toHaveBeenCalledTimes(3)
 	})
 
 	it("omits search without a manager while retaining ordinary read tools", async () => {
-		vi.mocked(CodeIndexManagerRegistry.getOrCreate).mockReturnValue(undefined)
+		vi.mocked(codeIndexProvider.getOrCreate).mockReturnValue(undefined)
 		const result = await buildNativeToolsArrayWithRestrictions({ ...makeOptions(), cwd: "/tasks/missing" })
 
 		if (includeAllToolsWithRestrictions) {
@@ -107,7 +104,7 @@ describe.each([
 		async (flag) => {
 			const options = makeOptions()
 			const flags = { isFeatureEnabled: true, isFeatureConfigured: true, isInitialized: true }
-			vi.mocked(CodeIndexManagerRegistry.getOrCreate).mockReturnValue(makeManager(flags))
+			vi.mocked(codeIndexProvider.getOrCreate).mockReturnValue(makeManager(flags))
 
 			const initial = await buildNativeToolsArrayWithRestrictions(options)
 			expect(callable(initial)).toContain(tools.codebase_search)
@@ -133,7 +130,7 @@ describe.each([
 	)
 
 	it("does not grant read tools to a command-only mode even with a ready manager", async () => {
-		vi.mocked(CodeIndexManagerRegistry.getOrCreate).mockReturnValue(
+		vi.mocked(codeIndexProvider.getOrCreate).mockReturnValue(
 			makeManager({ isFeatureEnabled: true, isFeatureConfigured: true, isInitialized: true }),
 		)
 		const result = await buildNativeToolsArrayWithRestrictions({
@@ -156,7 +153,7 @@ describe.each([
 	})
 
 	it("honors disabledTools with a ready manager without disabling ordinary read tools", async () => {
-		vi.mocked(CodeIndexManagerRegistry.getOrCreate).mockReturnValue(
+		vi.mocked(codeIndexProvider.getOrCreate).mockReturnValue(
 			makeManager({ isFeatureEnabled: true, isFeatureConfigured: true, isInitialized: true }),
 		)
 		const result = await buildNativeToolsArrayWithRestrictions({

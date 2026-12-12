@@ -1,7 +1,7 @@
 import type OpenAI from "openai"
 import type { ModeConfig, ModelInfo } from "@roo-code/types"
 import { defaultModeSlug } from "../../../shared/modes"
-import type { CodeIndexManager } from "../../../services/code-index/manager"
+import type { CodeIndex } from "../../../host/codeIndex"
 import type { McpHub } from "../../../services/mcp/McpHub"
 import { resolveEffectiveToolPolicy, resolveToolAlias, isToolDisabledOrExcluded } from "./effective-tool-policy"
 import { isToolAllowedForMode } from "../../../core/tools/validateToolUse"
@@ -71,7 +71,7 @@ export function filterNativeToolsForMode(
 	mode: string | undefined,
 	customModes: ModeConfig[] | undefined,
 	experiments: Record<string, boolean> | undefined,
-	codeIndexManager?: CodeIndexManager,
+	codeIndexManager?: CodeIndex,
 	settings?: {
 		todoListEnabled?: boolean
 		disabledTools?: string[]

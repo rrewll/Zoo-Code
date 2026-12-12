@@ -2,9 +2,8 @@ import fs from "fs"
 import path from "path"
 
 import { DEFAULT_WORKSPACE_COMMAND_LISTS_ENABLED } from "@roo-code/types"
-import * as vscode from "vscode"
+import { getHost } from "../../host"
 
-import { Package } from "../../shared/package"
 import {
 	type CommandDecision,
 	findLongestPrefixMatch,
@@ -46,19 +45,6 @@ export interface CommandListInspection {
 }
 
 /**
- * The configuration for every command-list read and write. It is scoped to
- * `folderResource` when given, else to the first workspace folder. Read and
- * write share this scoped path, because a `ConfigurationTarget.WorkspaceFolder`
- * update is legal only on a resource-scoped configuration.
- */
-export function commandListConfiguration(folderResource?: vscode.Uri): vscode.WorkspaceConfiguration {
-	return vscode.workspace.getConfiguration(
-		Package.name,
-		folderResource ?? vscode.workspace.workspaceFolders?.[0]?.uri,
-	)
-}
-
-/**
  * Resolves the workspace folder that holds a task's `cwd`, so enforcement
  * reads that folder's configuration and not the window's first folder. A child
  * task inherits the parent cwd and resolves the same way.
@@ -81,7 +67,7 @@ export function commandListConfiguration(folderResource?: vscode.Uri): vscode.Wo
  * @returns The containing folder's registry URI. It stays uncanonicalized,
  * because folder-scoped configuration resolves against the registry.
  */
-export function commandListFolderForResource(cwd?: string): vscode.Uri | undefined {
+export function commandListFolderForResource(cwd?: string): { readonly fsPath: string } | undefined {
 	if (!cwd) {
 		return undefined
 	}
@@ -91,7 +77,7 @@ export function commandListFolderForResource(cwd?: string): vscode.Uri | undefin
 	try {
 		// Longest match wins so an outer root cannot claim a symlinked deeper
 		// root's directory. The separator guard keeps `/root/other` out of `/root`.
-		let match: vscode.Uri | undefined
+		let match: { readonly fsPath: string } | undefined
 		let matchedLength = 0
 		// The deepest claim from a root that may own the cwd but has no real
 		// path. It is recorded rather than answered at once, because a resolving
@@ -100,7 +86,7 @@ export function commandListFolderForResource(cwd?: string): vscode.Uri | undefin
 		// than the last one stops a shallower unresolvable root from ceding the
 		// cwd merely because the registry listed it later.
 		let unresolvedClaimLength: number | undefined
-		for (const candidate of vscode.workspace.workspaceFolders ?? []) {
+		for (const candidate of getHost().commandLists?.folders ?? []) {
 			const rootPath = realPathOrRegistered(candidate.uri.fsPath)
 			if (rootPath === undefined) {
 				// The root's real path is unknown, so its registered path is what
@@ -280,7 +266,7 @@ export function readCommandListScopes(
 	configKey: CommandListConfigKey,
 	globalList: string[] | undefined,
 	inspectionOverride?: CommandListInspection,
-	folderResource?: vscode.Uri,
+	folderResource?: { readonly fsPath: string },
 ): CommandListScopes {
 	const global = sanitizeCommandList(globalList)
 
@@ -289,7 +275,7 @@ export function readCommandListScopes(
 		// Guard only the lookup. It can fail before the workspace is ready. The reads
 		// below have no failure mode of their own.
 		try {
-			inspected = commandListConfiguration(folderResource).inspect<string[]>(configKey)
+			inspected = getHost().commandLists?.inspect(configKey, folderResource)
 		} catch {
 			inspected = undefined
 		}
@@ -343,13 +329,14 @@ export function readCommandListScopes(
 export function readLiveGlobalCommandList(
 	configKey: CommandListConfigKey,
 	stateCopy: string[] | undefined,
-	folderResource?: vscode.Uri,
+	folderResource?: { readonly fsPath: string },
 ): string[] {
 	try {
+		if (!getHost().commandLists) return sanitizeCommandList(stateCopy)
 		return selectLiveGlobalCommandList(
 			configKey,
 			stateCopy,
-			commandListConfiguration(folderResource).inspect<string[]>(configKey),
+			getHost().commandLists?.inspect(configKey, folderResource),
 		)
 	} catch {
 		return sanitizeCommandList(stateCopy)
@@ -547,48 +534,6 @@ export function displayedCommandListScopes(input: {
 	const writableGlobal = global.filter((entry) => !displayedGlobalSet.has(entry) || submitted.has(entry))
 
 	return { displayedGlobal: [...displayedGlobalSet], displayedWorkspace, writableGlobal, writableWorkspace }
-}
-
-/**
- * Picks the configuration target that owns the current workspace layer for
- * `configKey`. It reads through the same scoped configuration as
- * `readCommandListScopes`, and takes the layer from
- * {@link selectWorkspaceCommandListLayer}, so the target is the layer a read
- * saw.
- *
- * - The folder layer gives `WorkspaceFolder`.
- * - Else the workspace layer gives `Workspace`.
- * - No layer gives `undefined`, so an empty workspace layer never appears in
- *   settings.json.
- *
- * @param configKey - The extension configuration key to inspect.
- * @param inspectionOverride - A caller snapshot. When present it alone picks
- * the target, so a save stays on one configuration state. Without it a failed
- * lookup means no workspace layer exists.
- * @returns The workspace-scoped target to write, or `undefined`.
- */
-export function resolveWorkspaceWriteTarget(
-	configKey: CommandListConfigKey,
-	inspectionOverride?: CommandListInspection,
-): vscode.ConfigurationTarget.WorkspaceFolder | vscode.ConfigurationTarget.Workspace | undefined {
-	let inspected: CommandListInspection | undefined = inspectionOverride
-	if (inspected === undefined) {
-		// Same guard as `readCommandListScopes`: a failure means no workspace layer.
-		try {
-			inspected = commandListConfiguration().inspect<string[]>(configKey)
-		} catch {
-			inspected = undefined
-		}
-	}
-
-	switch (selectWorkspaceCommandListLayer(inspected).layer) {
-		case "workspaceFolder":
-			return vscode.ConfigurationTarget.WorkspaceFolder
-		case "workspace":
-			return vscode.ConfigurationTarget.Workspace
-		default:
-			return undefined
-	}
 }
 
 /**
@@ -821,7 +766,7 @@ export async function rollbackFailedCommandListWrite(input: {
  */
 export function workspaceCommandListsEnabled(): boolean {
 	try {
-		return commandListConfiguration().get<boolean>("workspaceCommandListsEnabled") === true
+		return getHost().commandLists?.enabled === true
 	} catch {
 		return DEFAULT_WORKSPACE_COMMAND_LISTS_ENABLED
 	}

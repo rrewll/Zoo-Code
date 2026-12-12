@@ -245,8 +245,8 @@ vi.mock("../../condense", async (importOriginal) => {
 	}
 })
 
-vi.mock("../../../services/code-index/code-index-manager-registry", () => ({
-	CodeIndexManagerRegistry: { getOrCreate: vi.fn().mockReturnValue(undefined) },
+vi.mock("../../../host/codeIndex", () => ({
+	codeIndexProvider: { getOrCreate: vi.fn().mockReturnValue(undefined) },
 }))
 
 vi.mock("../../../utils/storage", () => ({
@@ -1847,7 +1847,10 @@ describe("Task persistence", () => {
 				},
 				startTask: false,
 			})
-			vi.spyOn(task, "ask").mockResolvedValue({ response: "noButtonClicked" })
+			// Let the resume prompt persist history, then stop before the next model request.
+			vi.spyOn(getTaskPersistenceAccess(task), "initiateTaskLoop").mockImplementation(async (content) => {
+				await content
+			})
 
 			mockReadApiMessages.mockResolvedValue([
 				{
@@ -2311,6 +2314,10 @@ describe("Task persistence", () => {
 				},
 				startTask: false,
 			})
+			// Let the resume prompt persist history, then stop before the next model request.
+			vi.spyOn(getTaskPersistenceAccess(task), "initiateTaskLoop").mockImplementation(async (content) => {
+				await content
+			})
 			const taskState = task as unknown as { pendingAction?: PendingTaskAction }
 			const ask = vi.spyOn(task, "ask")
 			const replay = vi.spyOn(getTaskPersistenceAccess(task), "resumePendingTaskAction")
@@ -2354,6 +2361,10 @@ describe("Task persistence", () => {
 					pendingAction: createSubtaskAction,
 				},
 				startTask: false,
+			})
+			// Let the resume prompt persist history, then stop before the next model request.
+			vi.spyOn(getTaskPersistenceAccess(task), "initiateTaskLoop").mockImplementation(async (content) => {
+				await content
 			})
 			const taskState = task as unknown as { pendingAction?: PendingTaskAction }
 			const ask = vi.spyOn(task, "ask")

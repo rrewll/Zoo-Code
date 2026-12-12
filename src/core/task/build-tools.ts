@@ -109,8 +109,8 @@ export async function buildNativeToolsArrayWithRestrictions(options: BuildToolsO
 	const mcpHub = provider.getMcpHub()
 
 	// Get CodeIndexManager for feature checking.
-	const { CodeIndexManagerRegistry } = await import("../../services/code-index/code-index-manager-registry")
-	const codeIndexManager = CodeIndexManagerRegistry.getOrCreate(provider.context, cwd)
+	const { codeIndexProvider } = await import("../../host/codeIndex")
+	const codeIndexManager = codeIndexProvider.getOrCreate(provider.context, cwd)
 
 	// Build settings object for tool filtering.
 	const filterSettings = {
