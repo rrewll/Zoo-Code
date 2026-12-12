@@ -359,7 +359,7 @@ CLI v2 does not read `cli-settings.json`. It keeps its settings as extension set
 
 CLI v2 does not add Cline flags that conflict with CLI v1 short aliases. For example, Cline uses `-p` for plan mode, `-c` for the working directory, and `-a` for act mode.
 
-[cli-v2-comparison.md](cli-v2-comparison.md) compares the flags and commands of Cline, CLI v2, and CLI v1.
+[cli-v2-comparison.md](cli-v2-comparison.md) compares the flags, commands, slash commands, and keys of Cline, OpenCode, CLI v1, and CLI v2.
 
 ### Interactive mode
 
