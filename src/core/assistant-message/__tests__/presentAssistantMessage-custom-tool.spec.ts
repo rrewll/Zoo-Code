@@ -1,15 +1,15 @@
 // npx vitest src/core/assistant-message/__tests__/presentAssistantMessage-custom-tool.spec.ts
 
-import { DispatchState } from "../../task/dispatchState"
+import { DispatchState } from "@roo-code/agent/core/task/dispatchState"
 import { describe, it, expect, beforeEach, vi } from "vitest"
-import { presentAssistantMessage } from "../presentAssistantMessage"
-import { validateToolUse } from "../../tools/validateToolUse"
-import { readFileTool } from "../../tools/ReadFileTool"
-import type { RequestPolicySnapshot } from "../../prompts/tools/effective-tool-policy"
+import { presentAssistantMessage } from "@roo-code/agent/core/assistant-message/presentAssistantMessage"
+import { validateToolUse } from "@roo-code/agent/core/tools/validateToolUse"
+import { readFileTool } from "@roo-code/agent/core/tools/ReadFileTool"
+import type { RequestPolicySnapshot } from "@roo-code/agent/core/prompts/tools/effective-tool-policy"
 
 // Mock dependencies
-vi.mock("../../task/Task")
-vi.mock("../../tools/validateToolUse", () => ({
+vi.mock("@roo-code/agent")
+vi.mock("@roo-code/agent/core/tools/validateToolUse", () => ({
 	validateToolUse: vi.fn(),
 	isValidToolName: vi.fn((toolName: string) =>
 		["read_file", "write_to_file", "ask_followup_question", "attempt_completion", "use_mcp_tool"].includes(
@@ -28,10 +28,10 @@ vi.mock("@roo-code/core", () => ({
 
 // Mock the tool handlers so the tests only exercise validation (toolRequirements)
 // and never the real tool execution logic.
-vi.mock("../../tools/AttemptCompletionTool", () => ({
+vi.mock("@roo-code/agent/core/tools/AttemptCompletionTool", () => ({
 	attemptCompletionTool: { handle: vi.fn().mockResolvedValue(undefined) },
 }))
-vi.mock("../../tools/AskFollowupQuestionTool", () => ({
+vi.mock("@roo-code/agent/core/tools/AskFollowupQuestionTool", () => ({
 	askFollowupQuestionTool: { handle: vi.fn().mockResolvedValue(undefined) },
 }))
 
@@ -682,7 +682,7 @@ describe("presentAssistantMessage - Custom Tool Recording", () => {
 			expect(errorToolResults).toHaveLength(0)
 			expect(mockTask.consecutiveMistakeCount).toBe(0)
 
-			const { attemptCompletionTool } = await import("../../tools/AttemptCompletionTool")
+			const { attemptCompletionTool } = await import("@roo-code/agent/core/tools/AttemptCompletionTool")
 			expect(attemptCompletionTool.handle).toHaveBeenCalledWith(
 				mockTask,
 				expect.objectContaining({
@@ -761,7 +761,7 @@ describe("presentAssistantMessage - Custom Tool Recording", () => {
 			expect(mockTask.consecutiveMistakeCount).toBe(1)
 
 			// The completion handler must not run for the rejected call.
-			const { attemptCompletionTool } = await import("../../tools/AttemptCompletionTool")
+			const { attemptCompletionTool } = await import("@roo-code/agent/core/tools/AttemptCompletionTool")
 			expect(attemptCompletionTool.handle).not.toHaveBeenCalled()
 
 			// Absent model metadata must not derail the requirements build: the
@@ -877,7 +877,7 @@ describe("presentAssistantMessage - Custom Tool Recording", () => {
 			// not from the mutated live list.
 			expect(validateToolUseMock.mock.calls[0][3]).toEqual({})
 			expect(mockTask.recordToolUsage).toHaveBeenCalledWith("attempt_completion")
-			const { attemptCompletionTool } = await import("../../tools/AttemptCompletionTool")
+			const { attemptCompletionTool } = await import("@roo-code/agent/core/tools/AttemptCompletionTool")
 			expect(attemptCompletionTool.handle).toHaveBeenCalledOnce()
 			const errorToolResults = mockTask.userMessageContent.filter((block: unknown) => {
 				const b = block as { type?: string; is_error?: boolean }
@@ -1004,7 +1004,7 @@ describe("presentAssistantMessage - Custom Tool Recording", () => {
 			// Execution followed the snapshot's list: the tool validated, was
 			// recorded, and dispatched instead of drawing a rejection tool_result.
 			expect(mockTask.recordToolUsage).toHaveBeenCalledWith("attempt_completion")
-			const { attemptCompletionTool } = await import("../../tools/AttemptCompletionTool")
+			const { attemptCompletionTool } = await import("@roo-code/agent/core/tools/AttemptCompletionTool")
 			expect(attemptCompletionTool.handle).toHaveBeenCalledOnce()
 			const allowedErrors = mockTask.userMessageContent.filter((block: unknown) => {
 				const b = block as { type?: string; is_error?: boolean }

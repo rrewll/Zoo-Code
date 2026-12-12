@@ -1,20 +1,20 @@
 // npx vitest src/core/assistant-message/__tests__/presentAssistantMessage-unknown-tool.spec.ts
 
-import { DispatchState } from "../../task/dispatchState"
+import { DispatchState } from "@roo-code/agent/core/task/dispatchState"
 import { describe, it, expect, beforeEach, vi } from "vitest"
-import { presentAssistantMessage } from "../presentAssistantMessage"
-import { isValidToolName, validateToolUse } from "../../tools/validateToolUse"
-import type { RequestPolicySnapshot } from "../../prompts/tools/effective-tool-policy"
+import { presentAssistantMessage } from "@roo-code/agent/core/assistant-message/presentAssistantMessage"
+import { isValidToolName, validateToolUse } from "@roo-code/agent/core/tools/validateToolUse"
+import type { RequestPolicySnapshot } from "@roo-code/agent/core/prompts/tools/effective-tool-policy"
 
 const mockNewTaskHandle = vi.hoisted(() => vi.fn())
 
 // Mock dependencies
-vi.mock("../../task/Task")
-vi.mock("../../tools/validateToolUse", () => ({
+vi.mock("@roo-code/agent")
+vi.mock("@roo-code/agent/core/tools/validateToolUse", () => ({
 	validateToolUse: vi.fn(),
 	isValidToolName: vi.fn(() => false),
 }))
-vi.mock("../../tools/NewTaskTool", () => ({
+vi.mock("@roo-code/agent/core/tools/NewTaskTool", () => ({
 	newTaskTool: { handle: mockNewTaskHandle },
 }))
 vi.mock("@roo-code/telemetry", () => ({

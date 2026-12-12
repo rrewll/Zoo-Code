@@ -1,35 +1,35 @@
 import { describe, it, expect, vi, beforeEach } from "vitest"
 import * as path from "path"
 
-import type { Task } from "../../task/Task"
-import type { ToolUse } from "../../../shared/tools"
-import type { ToolCallbacks } from "../BaseTool"
-import { ListFilesTool, listFilesTool } from "../ListFilesTool"
+import type { Task } from "@roo-code/agent"
+import type { ToolUse } from "@roo-code/agent/shared/tools"
+import type { ToolCallbacks } from "@roo-code/agent/core/tools/BaseTool"
+import { ListFilesTool, listFilesTool } from "@roo-code/agent/core/tools/ListFilesTool"
 
 // Mock dependencies
-vi.mock("../../../services/glob/list-files", () => ({
+vi.mock("@roo-code/agent/services/glob/list-files", () => ({
 	listFiles: vi.fn(),
 }))
 
-vi.mock("../../../utils/pathUtils", () => ({
+vi.mock("@roo-code/agent/utils/pathUtils", () => ({
 	isPathOutsideWorkspace: vi.fn(),
 }))
 
-vi.mock("../../../utils/path", () => ({
+vi.mock("@roo-code/agent/utils/path", () => ({
 	getReadablePath: vi.fn(),
 }))
 
 // Mock formatResponse inline
-vi.mock("../../prompts/responses", () => ({
+vi.mock("@roo-code/agent/core/prompts/responses", () => ({
 	formatResponse: {
 		formatFilesList: vi.fn(),
 	},
 }))
 
-import { listFiles } from "../../../services/glob/list-files"
-import { isPathOutsideWorkspace } from "../../../utils/pathUtils"
-import { getReadablePath } from "../../../utils/path"
-import { formatResponse } from "../../prompts/responses"
+import { listFiles } from "@roo-code/agent/services/glob/list-files"
+import { isPathOutsideWorkspace } from "@roo-code/agent/utils/pathUtils"
+import { getReadablePath } from "@roo-code/agent/utils/path"
+import { formatResponse } from "@roo-code/agent/core/prompts/responses"
 
 /**
  * Test suite for the ListFilesTool.

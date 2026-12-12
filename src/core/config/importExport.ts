@@ -10,17 +10,17 @@ import { ZodError } from "zod"
 import type { GlobalSettings } from "@roo-code/types"
 import { TelemetryService } from "@roo-code/telemetry"
 
-import { ProviderSettingsManager } from "./ProviderSettingsManager"
+import { ProviderSettingsManager } from "@roo-code/agent/core/config/ProviderSettingsManager"
 import { ContextProxy } from "./ContextProxy"
-import { CustomModesManager } from "./CustomModesManager"
-import { validateSettingsImport } from "./validateSettingsImport"
+import { CustomModesManager } from "@roo-code/agent/core/config/CustomModesManager"
+import { validateSettingsImport } from "@roo-code/agent/core/config/validateSettingsImport"
 import { resolveDefaultSaveUri, saveLastExportPath } from "../../utils/export"
 import { t } from "@roo-code/providers/i18n"
 import {
 	rollbackFailedCommandListWrite,
 	sanitizeCommandList,
 	type CommandListConfigKey,
-} from "../auto-approval/commandScope"
+} from "@roo-code/agent/core/auto-approval/commandScope"
 
 export type ImportOptions = {
 	providerSettingsManager: ProviderSettingsManager

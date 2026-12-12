@@ -1,6 +1,6 @@
 import nock from "nock"
 
-import "./utils/path" // Import to enable String.prototype.toPosix().
+import "@roo-code/agent/utils/path" // Import to enable String.prototype.toPosix().
 import { setHost } from "@roo-code/providers/host"
 import { createVscodeHost, type VscodeApi } from "./host/vscode"
 

@@ -9,12 +9,12 @@ import * as yaml from "yaml"
 import * as vscode from "vscode"
 
 import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
-import { getWorkspacePath } from "../../../utils/path"
-import { GlobalFileNames } from "../../../shared/globalFileNames"
+import { getWorkspacePath } from "@roo-code/agent/utils/path"
+import { GlobalFileNames } from "@roo-code/agent/shared/globalFileNames"
 import { clearAllMocks } from "../../../test-utils/reset"
 import { makeExtensionContext, makeUri } from "../../../test-utils/vscode"
 
-import { CustomModesManager } from "../CustomModesManager"
+import { CustomModesManager } from "@roo-code/agent/core/config/CustomModesManager"
 
 vi.mock("vscode", () => ({
 	workspace: {
@@ -30,7 +30,7 @@ vi.mock("vscode", () => ({
 vi.mock("fs/promises")
 
 vi.mock("@roo-code/providers/utils/fs")
-vi.mock("../../../utils/path")
+vi.mock("@roo-code/agent/utils/path")
 
 describe("CustomModesManager - YAML Edge Cases", () => {
 	let manager: CustomModesManager

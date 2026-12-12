@@ -1,14 +1,14 @@
-import { setCodeIndexProvider } from "../../../host/codeIndex"
+import { setCodeIndexProvider } from "@roo-code/agent/host/codeIndex"
 import * as vscode from "vscode"
 import { toolNamesSchema } from "@roo-code/types"
-import type { Task } from "../../task/Task"
+import type { Task } from "@roo-code/agent"
 import type { ClineProvider } from "../../webview/ClineProvider"
-import type { ToolCallbacks } from "../BaseTool"
-import { CodebaseSearchTool } from "../CodebaseSearchTool"
+import type { ToolCallbacks } from "@roo-code/agent/core/tools/BaseTool"
+import { CodebaseSearchTool } from "@roo-code/agent/core/tools/CodebaseSearchTool"
 import { CodeIndexManagerRegistry } from "../../../services/code-index/code-index-manager-registry"
 import { CodeIndexManager } from "../../../services/code-index/manager"
 import { CodeIndexStateManager } from "../../../services/code-index/state-manager"
-import { getWorkspacePath } from "../../../utils/path"
+import { getWorkspacePath } from "@roo-code/agent/utils/path"
 import { makeExtensionContext, makeTextDocument, makeTextEditor, makeUri } from "../../../test-utils/vscode"
 
 vi.mock("vscode", () => ({
@@ -16,7 +16,7 @@ vi.mock("vscode", () => ({
 	window: { activeTextEditor: undefined },
 	Uri: { file: vi.fn() },
 }))
-vi.mock("../../../utils/path", () => ({ getWorkspacePath: vi.fn() }))
+vi.mock("@roo-code/agent/utils/path", () => ({ getWorkspacePath: vi.fn() }))
 vi.mock("../../../services/code-index/state-manager")
 vi.mock("../../../services/code-index/manager", () => ({
 	CodeIndexManager: vi.fn().mockImplementation(function (workspacePath: string) {

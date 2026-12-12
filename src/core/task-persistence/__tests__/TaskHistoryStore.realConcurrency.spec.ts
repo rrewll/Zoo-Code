@@ -5,7 +5,7 @@ import * as path from "path"
 import type { HistoryItem } from "@roo-code/types"
 import type { MockInstance } from "vitest"
 
-import { TaskHistoryStore } from "../TaskHistoryStore"
+import { TaskHistoryStore } from "@roo-code/agent/core/task-persistence/TaskHistoryStore"
 
 // Wrap the real fs/promises so a test can pause inside the per-file lock
 // while every call still runs against the real filesystem.

@@ -2,7 +2,7 @@
 
 import type { Mock } from "vitest"
 
-import { RooIgnoreController, LOCK_TEXT_SYMBOL } from "../RooIgnoreController"
+import { RooIgnoreController, LOCK_TEXT_SYMBOL } from "@roo-code/agent/core/ignore/RooIgnoreController"
 import * as vscode from "vscode"
 import * as path from "path"
 import * as fs from "fs/promises"

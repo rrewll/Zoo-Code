@@ -19,8 +19,8 @@ vi.mock("@roo-code/providers/utils/safeWriteJson", () => ({
 }))
 
 // Import after mocks
-import { saveTaskMessages, readTaskMessages } from "../taskMessages"
-import { formatErrorDetail } from "../readFileWithMissingRetry"
+import { saveTaskMessages, readTaskMessages } from "@roo-code/agent/core/task-persistence/taskMessages"
+import { formatErrorDetail } from "@roo-code/agent/core/task-persistence/readFileWithMissingRetry"
 import { setPersistenceTraceSink } from "@roo-code/providers/core/task-persistence/persistenceTrace"
 
 let tmpBaseDir: string

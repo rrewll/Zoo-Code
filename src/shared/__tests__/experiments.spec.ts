@@ -2,7 +2,12 @@
 
 import type { ExperimentId } from "@roo-code/types"
 
-import { EXPERIMENT_IDS, experimentConfigsMap, experimentDefault, experiments as Experiments } from "../experiments"
+import {
+	EXPERIMENT_IDS,
+	experimentConfigsMap,
+	experimentDefault,
+	experiments as Experiments,
+} from "@roo-code/agent/shared/experiments"
 
 describe("experiments", () => {
 	describe("PREVENT_FOCUS_DISRUPTION", () => {

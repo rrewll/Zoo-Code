@@ -23,7 +23,7 @@ TODO: The following C++ structures can be parsed by tree-sitter but lack query s
 */
 
 import { testParseSourceCodeDefinitions } from "./helpers"
-import { cppQuery } from "../queries"
+import { cppQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import sampleCppContent from "./fixtures/sample-cpp"
 
 describe("parseSourceCodeDefinitions (C++)", () => {

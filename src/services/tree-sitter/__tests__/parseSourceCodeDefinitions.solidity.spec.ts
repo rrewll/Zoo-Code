@@ -1,5 +1,5 @@
 import { testParseSourceCodeDefinitions } from "./helpers"
-import { solidityQuery } from "../queries"
+import { solidityQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import { sampleSolidity } from "./fixtures/sample-solidity"
 
 describe("Solidity Source Code Definition Tests", () => {

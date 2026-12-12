@@ -1,7 +1,12 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
-import { checkpointSave, checkpointRestore, checkpointDiff, getCheckpointService } from "../index"
-import { MessageManager } from "../../message-manager"
-import { RepoPerTaskCheckpointService } from "../../../services/checkpoints"
+import {
+	checkpointSave,
+	checkpointRestore,
+	checkpointDiff,
+	getCheckpointService,
+} from "@roo-code/agent/core/checkpoints"
+import { MessageManager } from "@roo-code/agent/core/message-manager"
+import { RepoPerTaskCheckpointService } from "@roo-code/agent/services/checkpoints"
 import * as vscode from "vscode"
 import { withAgentEvents } from "../../../test-utils/agentEvents"
 
@@ -47,8 +52,8 @@ describe("Checkpoint functionality", () => {
 	let mockCheckpointService: any
 
 	beforeEach(async () => {
-		const pathModule = await import("../../../utils/path")
-		const gitModule = await import("../../../utils/git")
+		const pathModule = await import("@roo-code/agent/utils/path")
+		const gitModule = await import("@roo-code/agent/utils/git")
 		const i18nModule = await import("@roo-code/providers/i18n")
 		vi.spyOn(pathModule, "getWorkspacePath").mockReturnValue("/test/workspace")
 		vi.spyOn(gitModule, "checkGitInstalled").mockResolvedValue(true)
@@ -103,7 +108,7 @@ describe("Checkpoint functionality", () => {
 		mockTask.messageManager = new MessageManager(mockTask)
 
 		// Update the mock to return our mockCheckpointService
-		const checkpointsModule = await import("../../../services/checkpoints")
+		const checkpointsModule = await import("@roo-code/agent/services/checkpoints")
 		vi.spyOn(checkpointsModule.RepoPerTaskCheckpointService, "create").mockReturnValue(mockCheckpointService)
 	})
 
@@ -499,7 +504,7 @@ describe("Checkpoint functionality", () => {
 
 			await getCheckpointService(mockTask)
 
-			const checkpointsModule = await import("../../../services/checkpoints")
+			const checkpointsModule = await import("@roo-code/agent/services/checkpoints")
 			expect(vi.mocked(checkpointsModule.RepoPerTaskCheckpointService.create)).toHaveBeenCalledWith({
 				taskId: "test-task-id",
 				workspaceDir: "/test/workspace",
@@ -509,7 +514,7 @@ describe("Checkpoint functionality", () => {
 		})
 
 		it("should disable checkpoints if workspace path is not found", async () => {
-			const pathModule = await import("../../../utils/path")
+			const pathModule = await import("@roo-code/agent/utils/path")
 			vi.mocked(pathModule.getWorkspacePath).mockReturnValue("")
 
 			mockTask.checkpointService = undefined

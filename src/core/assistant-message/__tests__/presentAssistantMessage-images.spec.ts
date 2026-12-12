@@ -1,17 +1,17 @@
 // npx vitest src/core/assistant-message/__tests__/presentAssistantMessage-images.spec.ts
 
-import { DispatchState } from "../../task/dispatchState"
+import { DispatchState } from "@roo-code/agent/core/task/dispatchState"
 import { describe, it, expect, beforeEach, beforeAll, vi } from "vitest"
 import type { Anthropic } from "@anthropic-ai/sdk"
-import { presentAssistantMessage } from "../presentAssistantMessage"
-import { validateToolUse } from "../../tools/validateToolUse"
-import type { RequestPolicySnapshot } from "../../prompts/tools/effective-tool-policy"
+import { presentAssistantMessage } from "@roo-code/agent/core/assistant-message/presentAssistantMessage"
+import { validateToolUse } from "@roo-code/agent/core/tools/validateToolUse"
+import type { RequestPolicySnapshot } from "@roo-code/agent/core/prompts/tools/effective-tool-policy"
 
 type UserContentBlock = Anthropic.TextBlockParam | Anthropic.ImageBlockParam | Anthropic.ToolResultBlockParam
 
 // Mock dependencies
-vi.mock("../../task/Task")
-vi.mock("../../tools/validateToolUse", () => ({
+vi.mock("@roo-code/agent")
+vi.mock("@roo-code/agent/core/tools/validateToolUse", () => ({
 	validateToolUse: vi.fn(),
 	isValidToolName: vi.fn((toolName: string) =>
 		["read_file", "write_to_file", "ask_followup_question", "attempt_completion", "use_mcp_tool"].includes(
@@ -46,7 +46,7 @@ type RealPushToolResult = (
 let realPushToolResultToUserContent: RealPushToolResult
 
 beforeAll(async () => {
-	const actual = await vi.importActual<typeof import("../../task/Task")>("../../task/Task")
+	const actual = await vi.importActual<typeof import("@roo-code/agent")>("@roo-code/agent")
 	realPushToolResultToUserContent = actual.Task.prototype.pushToolResultToUserContent
 })
 

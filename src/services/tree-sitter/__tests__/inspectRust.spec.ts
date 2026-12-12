@@ -1,5 +1,5 @@
 import { inspectTreeStructure, testParseSourceCodeDefinitions, debugLog } from "./helpers"
-import { rustQuery } from "../queries"
+import { rustQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import sampleRustContent from "./fixtures/sample-rust"
 
 describe("inspectRust", () => {

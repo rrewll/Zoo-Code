@@ -1,9 +1,9 @@
 import * as fs from "fs/promises"
 import * as os from "os"
 import * as path from "path"
-import { TaskHistoryStore } from "../TaskHistoryStore"
-import { McpToolSelection } from "../../task/mcpToolSelection"
-import { taskMetadata } from "../taskMetadata"
+import { TaskHistoryStore } from "@roo-code/agent/core/task-persistence/TaskHistoryStore"
+import { McpToolSelection } from "@roo-code/agent/core/task/mcpToolSelection"
+import { taskMetadata } from "@roo-code/agent/core/task-persistence/taskMetadata"
 
 describe("MCP attachment history round trip", () => {
 	it("persists a reset through restart and ignores an old generation save", async () => {

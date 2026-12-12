@@ -1,12 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from "vitest"
-import { runSlashCommandTool } from "../RunSlashCommandTool"
-import { Task } from "../../task/Task"
-import { formatResponse } from "../../prompts/responses"
-import { getCommand, getCommandNames } from "../../../services/command/commands"
-import type { ToolUse } from "../../../shared/tools"
+import { runSlashCommandTool } from "@roo-code/agent/core/tools/RunSlashCommandTool"
+import { Task } from "@roo-code/agent"
+import { formatResponse } from "@roo-code/agent/core/prompts/responses"
+import { getCommand, getCommandNames } from "@roo-code/agent/services/command/commands"
+import type { ToolUse } from "@roo-code/agent/shared/tools"
 
 // Mock dependencies
-vi.mock("../../../services/command/commands", () => ({
+vi.mock("@roo-code/agent/services/command/commands", () => ({
 	getCommand: vi.fn(),
 	getCommandNames: vi.fn(),
 }))

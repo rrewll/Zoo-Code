@@ -2,8 +2,8 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
 import * as vscode from "vscode"
 import { existsSync } from "fs"
 import { userInfo } from "os"
-import { getShell } from "../shell"
-import { BaseTerminal } from "../../integrations/terminal/BaseTerminal"
+import { getShell } from "@roo-code/agent/utils/shell"
+import { BaseTerminal } from "@roo-code/agent/integrations/terminal/BaseTerminal"
 import { Terminal } from "../../integrations/terminal/Terminal"
 
 vi.mock("vscode", () => ({
@@ -31,7 +31,7 @@ vi.mock("path", async () => {
 // Captured before any test spies patch it, so a suite can restore real profile resolution.
 const getProfileShellOriginal = Terminal.getProfileShell.bind(Terminal)
 
-import { setTerminalFactory } from "../../host/terminals"
+import { setTerminalFactory } from "@roo-code/agent/host/terminals"
 import { vscodeTerminals } from "../../host/vscodeTerminals"
 
 beforeEach(() => setTerminalFactory(vscodeTerminals))
@@ -739,7 +739,8 @@ describe("Shell Detection Tests", () => {
 		// declaration defaults are exactly what a fresh process starts with.
 		it("fresh module exposes inline-terminal default matching the execution default", async () => {
 			vi.resetModules()
-			const { BaseTerminal: FreshBaseTerminal } = await import("../../integrations/terminal/BaseTerminal")
+			const { BaseTerminal: FreshBaseTerminal } =
+				await import("@roo-code/agent/integrations/terminal/BaseTerminal")
 			expect(FreshBaseTerminal.getShellIntegrationDisabled()).toBe(true)
 		})
 
@@ -775,7 +776,7 @@ describe("Shell Detection Tests", () => {
 					update: async () => {},
 				}),
 			})
-			const { getShell: freshGetShell } = await import("../shell")
+			const { getShell: freshGetShell } = await import("@roo-code/agent/utils/shell")
 			expect(freshGetShell()).toBe("C:\\Windows\\System32\\cmd.exe")
 		})
 	})

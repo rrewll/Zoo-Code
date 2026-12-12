@@ -10,7 +10,7 @@ vi.mock("fs/promises", async (importOriginal) => ({
 	readFile: hoisted.readFileMock,
 }))
 
-import { readApiMessages, saveApiMessages } from "../apiMessages"
+import { readApiMessages, saveApiMessages } from "@roo-code/agent/core/task-persistence/apiMessages"
 
 let tmpBaseDir: string
 

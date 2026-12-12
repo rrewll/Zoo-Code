@@ -1,5 +1,5 @@
 import { testParseSourceCodeDefinitions, debugLog } from "./helpers"
-import { cssQuery } from "../queries"
+import { cssQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import sampleCSSContent from "./fixtures/sample-css"
 
 describe("parseSourceCodeDefinitionsForFile with CSS", () => {

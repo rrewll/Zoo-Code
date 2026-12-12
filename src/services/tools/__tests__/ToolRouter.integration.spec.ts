@@ -4,10 +4,10 @@ import * as path from "path"
 import type { Mock } from "vitest"
 import type { McpServer } from "@roo-code/types"
 import type { ClineProvider } from "../../../core/webview/ClineProvider"
-import { GlobalFileNames } from "../../../shared/globalFileNames"
-import { McpHub } from "../../mcp/McpHub"
-import { Bm25Ranker } from "../Bm25Ranker"
-import { ToolRouter } from "../ToolRouter"
+import { GlobalFileNames } from "@roo-code/agent/shared/globalFileNames"
+import { McpHub } from "@roo-code/agent/services/mcp/McpHub"
+import { Bm25Ranker } from "@roo-code/agent/services/tools/Bm25Ranker"
+import { ToolRouter } from "@roo-code/agent/services/tools/ToolRouter"
 
 vi.mock("../../../core/webview/ClineProvider")
 

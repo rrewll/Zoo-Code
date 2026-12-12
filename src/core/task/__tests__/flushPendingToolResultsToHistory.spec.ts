@@ -8,7 +8,7 @@ import * as vscode from "vscode"
 import type { GlobalState, ProviderSettings } from "@roo-code/types"
 import { TelemetryService } from "@roo-code/telemetry"
 
-import { Task } from "../Task"
+import { Task } from "@roo-code/agent"
 import { ClineProvider } from "../../webview/ClineProvider"
 import { ContextProxy } from "../../config/ContextProxy"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
@@ -113,7 +113,7 @@ vi.mock("vscode", () => {
 	}
 })
 
-vi.mock("../../mentions", () => ({
+vi.mock("@roo-code/agent/core/mentions", () => ({
 	parseMentions: vi.fn().mockImplementation((text) => {
 		return Promise.resolve({ text: `processed: ${text}`, mode: undefined, contentBlocks: [] })
 	}),
@@ -121,17 +121,17 @@ vi.mock("../../mentions", () => ({
 	getLatestTerminalOutput: vi.fn(),
 }))
 
-vi.mock("../../../integrations/misc/extract-text", () => ({
+vi.mock("@roo-code/agent/integrations/misc/extract-text", () => ({
 	extractTextFromFile: vi.fn().mockResolvedValue("Mock file content"),
 }))
 
-vi.mock("../../environment/getEnvironmentDetails", () => ({
+vi.mock("@roo-code/agent/core/environment/getEnvironmentDetails", () => ({
 	getEnvironmentDetails: vi.fn().mockResolvedValue(""),
 }))
 
-vi.mock("../../ignore/RooIgnoreController")
+vi.mock("@roo-code/agent/core/ignore/RooIgnoreController")
 
-vi.mock("../../condense", async (importOriginal) => {
+vi.mock("@roo-code/agent/core/condense", async (importOriginal) => {
 	const actual = (await importOriginal()) as any
 	return {
 		...actual,

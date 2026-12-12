@@ -53,7 +53,7 @@ describe("file-search", () => {
 			})
 
 			// Import the module - this will call getConfiguration during import
-			await import("../file-search")
+			await import("@roo-code/agent/services/search/file-search")
 
 			// Verify that configuration is accessible
 			expect(vscode.workspace.getConfiguration).toBeDefined()

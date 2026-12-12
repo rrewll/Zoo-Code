@@ -1,17 +1,21 @@
 // npx vitest run core/tools/__tests__/mcpServerRestriction.spec.ts
 
-import type { Task } from "../../task/Task"
-import { isMcpServerAllowed, getAllowedMcpServersForTask, ensureMcpServerAllowed } from "../mcpServerRestriction"
+import type { Task } from "@roo-code/agent"
+import {
+	isMcpServerAllowed,
+	getAllowedMcpServersForTask,
+	ensureMcpServerAllowed,
+} from "@roo-code/agent/core/tools/mcpServerRestriction"
 
-vi.mock("../../../shared/modes", async (importOriginal) => {
-	const actual = await importOriginal<typeof import("../../../shared/modes")>()
+vi.mock("@roo-code/agent/shared/modes", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@roo-code/agent/shared/modes")>()
 	return {
 		...actual,
 		getModeBySlug: vi.fn(),
 	}
 })
 
-import { getModeBySlug } from "../../../shared/modes"
+import { getModeBySlug } from "@roo-code/agent/shared/modes"
 
 const toolError = (error: string) => `ERR:${error}`
 

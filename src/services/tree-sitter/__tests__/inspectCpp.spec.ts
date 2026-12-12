@@ -1,5 +1,5 @@
 import { inspectTreeStructure, testParseSourceCodeDefinitions } from "./helpers"
-import { cppQuery } from "../queries"
+import { cppQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import sampleCppContent from "./fixtures/sample-cpp"
 
 describe("C++ Tree-sitter Parser", () => {

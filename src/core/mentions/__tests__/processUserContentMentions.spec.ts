@@ -1,9 +1,9 @@
 import type { MentionSegment } from "@roo-code/types"
-import { expandUserMentions, wrapUserMessage } from "../processUserContentMentions"
-import { parseMentions } from "../index"
-import { FileContextTracker } from "../../context-tracking/FileContextTracker"
+import { expandUserMentions, wrapUserMessage } from "@roo-code/agent/core/mentions/processUserContentMentions"
+import { parseMentions } from "@roo-code/agent/core/mentions"
+import { FileContextTracker } from "@roo-code/agent/core/context-tracking/FileContextTracker"
 
-vi.mock("../index", () => ({ parseMentions: vi.fn() }))
+vi.mock("@roo-code/agent/core/mentions", () => ({ parseMentions: vi.fn() }))
 
 const user = (text: string): MentionSegment => ({ text, source: "user" })
 const gen = (text: string): MentionSegment => ({ text, source: "generated" })

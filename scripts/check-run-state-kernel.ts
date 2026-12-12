@@ -3,8 +3,8 @@ import { readFileSync } from "node:fs"
 import { isDeepStrictEqual } from "node:util"
 import { fileURLToPath } from "node:url"
 
-import { nextRunState, initialRunState } from "../src/core/task/run-state/runState"
-import type { AbortReason, Ask, RunEvent, RunState, Transition } from "../src/core/task/run-state/runState"
+import { nextRunState, initialRunState } from "../packages/agent/core/task/run-state/runState"
+import type { AbortReason, Ask, RunEvent, RunState, Transition } from "../packages/agent/core/task/run-state/runState"
 
 type Source = "init" | "stream" | "ask" | "cancel" | "dispose" | "turn"
 type EventTag = RunEvent["tag"]
@@ -61,7 +61,7 @@ const MAX_DEPTH = 20
 const MAX_STATES = 20_000
 const MAX_GENERATION = 3
 const MAX_ASK_TS = 3
-const KERNEL_PATH = fileURLToPath(new URL("../src/core/task/run-state/runState.ts", import.meta.url))
+const KERNEL_PATH = fileURLToPath(new URL("../packages/agent/core/task/run-state/runState.ts", import.meta.url))
 
 const abortReasons: Record<AbortReason, true> = { user_cancelled: true, streaming_failed: true }
 const askBuilders: Record<string, (askTs: number) => StartedAsk> = {

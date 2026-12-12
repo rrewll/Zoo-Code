@@ -2,8 +2,8 @@ import * as fs from "fs/promises"
 import * as os from "os"
 import * as path from "path"
 
-import { DirectEditor } from "../editor"
-import { ExecaTerminalFactory } from "../terminals"
+import { DirectEditor } from "@roo-code/agent/host/editor"
+import { ExecaTerminalFactory } from "@roo-code/agent/host/terminals"
 
 describe("headless editing", () => {
 	let cwd: string
@@ -46,7 +46,7 @@ it("reuses idle terminals only within the task and releases active commands", as
 	const other = await factory.getOrCreateTerminal("/tmp", "b")
 	expect(other).not.toBe(terminal)
 	terminal.busy = true
-	const { ExecaTerminalProcess } = await import("../../integrations/terminal/ExecaTerminalProcess")
+	const { ExecaTerminalProcess } = await import("@roo-code/agent/integrations/terminal/ExecaTerminalProcess")
 	terminal.process = new ExecaTerminalProcess(terminal)
 	const abort = vi.spyOn(terminal.process, "abort").mockImplementation(() => {})
 	expect(await factory.getOrCreateTerminal("/tmp", "a")).not.toBe(terminal)

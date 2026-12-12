@@ -8,12 +8,12 @@ import { EventEmitter } from "events"
 import { simpleGit, SimpleGit } from "simple-git"
 
 import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
-import * as fileSearch from "../../../services/search/file-search"
+import * as fileSearch from "@roo-code/agent/services/search/file-search"
 
 import * as i18n from "@roo-code/providers/i18n"
 
-import { RepoPerTaskCheckpointService } from "../RepoPerTaskCheckpointService"
-import { BLOCKED_ENV_KEYS } from "../ShadowCheckpointService"
+import { RepoPerTaskCheckpointService } from "@roo-code/agent/services/checkpoints/RepoPerTaskCheckpointService"
+import { BLOCKED_ENV_KEYS } from "@roo-code/agent/services/checkpoints/ShadowCheckpointService"
 
 const tmpDir = path.join(os.tmpdir(), "CheckpointService")
 

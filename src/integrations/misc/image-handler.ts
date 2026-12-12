@@ -1,7 +1,7 @@
 import * as path from "path"
 import * as os from "os"
 import * as vscode from "vscode"
-import { getWorkspacePath } from "../../utils/path"
+import { getWorkspacePath } from "@roo-code/agent/utils/path"
 import { t } from "@roo-code/providers/i18n"
 
 export async function openImage(dataUriOrPath: string, options?: { values?: { action?: string } }) {

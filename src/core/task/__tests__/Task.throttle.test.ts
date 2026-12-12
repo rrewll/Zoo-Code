@@ -1,8 +1,8 @@
 import { RooCodeEventName, ProviderSettings, TokenUsage, ToolUsage } from "@roo-code/types"
 
-import { Task } from "../Task"
+import { Task } from "@roo-code/agent"
 import { ClineProvider } from "../../webview/ClineProvider"
-import { hasToolUsageChanged, hasTokenUsageChanged } from "../../../shared/getApiMetrics"
+import { hasToolUsageChanged, hasTokenUsageChanged } from "@roo-code/agent/shared/getApiMetrics"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
 import { withAgentEvents } from "../../../test-utils/agentEvents"
 
@@ -13,11 +13,11 @@ vi.mock("../../../integrations/terminal/TerminalRegistry", () => ({
 		releaseTerminalsForTask: vi.fn(),
 	},
 }))
-vi.mock("../../ignore/RooIgnoreController")
-vi.mock("../../protect/RooProtectedController")
-vi.mock("../../context-tracking/FileContextTracker")
+vi.mock("@roo-code/agent/core/ignore/RooIgnoreController")
+vi.mock("@roo-code/agent/core/protect/RooProtectedController")
+vi.mock("@roo-code/agent/core/context-tracking/FileContextTracker")
 vi.mock("../../../integrations/editor/DiffViewProvider")
-vi.mock("../../tools/ToolRepetitionDetector")
+vi.mock("@roo-code/agent/core/tools/ToolRepetitionDetector")
 vi.mock("@roo-code/providers", () => ({
 	buildApiHandler: vi.fn(() => ({
 		getModel: () => ({ info: {}, id: "test-model" }),
@@ -35,8 +35,8 @@ vi.mock("@roo-code/telemetry", () => ({
 }))
 
 // Mock task persistence to avoid disk writes
-vi.mock("../../task-persistence", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../../task-persistence")>()),
+vi.mock("@roo-code/agent/core/task-persistence", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/agent/core/task-persistence")>()),
 	readApiMessages: vi.fn().mockResolvedValue([]),
 	saveApiMessages: vi.fn().mockResolvedValue(undefined),
 	readTaskMessages: vi.fn().mockResolvedValue([]),
@@ -128,7 +128,7 @@ describe("Task token usage throttling", () => {
 	})
 
 	test("should throttle subsequent emissions within 2 seconds", async () => {
-		const { taskMetadata } = await import("../../task-persistence")
+		const { taskMetadata } = await import("@roo-code/agent/core/task-persistence")
 		let callCount = 0
 
 		// Mock to return different token usage on each call
@@ -265,7 +265,7 @@ describe("Task token usage throttling", () => {
 	})
 
 	test("should update tokenUsageSnapshot when throttled emission occurs", async () => {
-		const { taskMetadata } = await import("../../task-persistence")
+		const { taskMetadata } = await import("@roo-code/agent/core/task-persistence")
 		let callCount = 0
 
 		// Mock to return different token usage on each call
@@ -331,7 +331,7 @@ describe("Task token usage throttling", () => {
 	})
 
 	test("should not emit if token usage has not changed even after throttle period", async () => {
-		const { taskMetadata } = await import("../../task-persistence")
+		const { taskMetadata } = await import("@roo-code/agent/core/task-persistence")
 
 		// Mock taskMetadata to return same token usage
 		const constantTokenUsage: TokenUsage = {
@@ -388,7 +388,7 @@ describe("Task token usage throttling", () => {
 	})
 
 	test("should emit when tool usage changes even if token usage is the same", async () => {
-		const { taskMetadata } = await import("../../task-persistence")
+		const { taskMetadata } = await import("@roo-code/agent/core/task-persistence")
 
 		// Mock taskMetadata to return same token usage
 		const constantTokenUsage: TokenUsage = {

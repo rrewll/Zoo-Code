@@ -1,4 +1,4 @@
-import { javaQuery } from "../queries"
+import { javaQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import { testParseSourceCodeDefinitions } from "./helpers"
 import sampleJavaContent from "./fixtures/sample-java"
 

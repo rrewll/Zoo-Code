@@ -2,13 +2,13 @@
 
 import type { ModeConfig } from "@roo-code/types"
 
-vi.mock("../../prompts/sections/custom-instructions", () => ({
+vi.mock("@roo-code/agent/core/prompts/sections/custom-instructions", () => ({
 	addCustomInstructions: vi.fn().mockResolvedValue("Combined instructions"),
 }))
 
-import { modes } from "../../../shared/modes"
-import { addCustomInstructions } from "../../prompts/sections/custom-instructions"
-import { getFullModeDetails } from "../getFullModeDetails"
+import { modes } from "@roo-code/agent/shared/modes"
+import { addCustomInstructions } from "@roo-code/agent/core/prompts/sections/custom-instructions"
+import { getFullModeDetails } from "@roo-code/agent/core/environment/getFullModeDetails"
 
 describe("getFullModeDetails", () => {
 	beforeEach(() => {

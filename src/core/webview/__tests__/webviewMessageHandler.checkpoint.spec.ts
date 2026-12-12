@@ -2,20 +2,20 @@ import pWaitFor from "p-wait-for"
 import * as vscode from "vscode"
 import type { HistoryItem, WebviewMessage } from "@roo-code/types"
 
-import type { Task } from "../../task/Task"
+import type { Task } from "@roo-code/agent"
 import { webviewMessageHandler } from "../webviewMessageHandler"
 import { ClineProvider } from "../ClineProvider"
 import { PendingEditOperationStore } from "../PendingEditOperationStore"
-import { saveTaskMessages } from "../../task-persistence"
-import { MessageManager } from "../../message-manager"
+import { saveTaskMessages } from "@roo-code/agent/core/task-persistence"
+import { MessageManager } from "@roo-code/agent/core/message-manager"
 import { t } from "@roo-code/providers/i18n"
 
 const { showWarningMessage } = vi.hoisted(() => ({
 	showWarningMessage: vi.fn<(message: string, ...items: string[]) => Promise<string | undefined>>(),
 }))
 
-vi.mock("../../task-persistence", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../../task-persistence")>()),
+vi.mock("@roo-code/agent/core/task-persistence", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/agent/core/task-persistence")>()),
 	saveTaskMessages: vi.fn(),
 }))
 vi.mock("p-wait-for", () => ({

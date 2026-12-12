@@ -1,4 +1,4 @@
-import { getUtf8LocaleEnv } from "../localeEnv"
+import { getUtf8LocaleEnv } from "@roo-code/agent/integrations/terminal/localeEnv"
 
 describe("getUtf8LocaleEnv", () => {
 	it("falls back to en_US.UTF-8 when the host provides no locale at all", () => {

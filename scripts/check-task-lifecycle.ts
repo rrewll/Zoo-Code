@@ -8,7 +8,7 @@ import {
 	delegateTaskToChild,
 	interruptDelegatedChild,
 	settleRejectedCreateSubtaskAction,
-} from "../src/core/task-persistence/taskLifecycle"
+} from "../packages/agent/core/task-persistence/taskLifecycle"
 
 const taskIds = ["parent", "child-a", "child-b"] as const
 type TaskId = (typeof taskIds)[number]

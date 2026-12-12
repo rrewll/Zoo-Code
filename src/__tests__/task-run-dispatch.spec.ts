@@ -6,7 +6,7 @@
 // RooIgnoreController, FileContextTracker, etc.).
 
 import { describe, it, expect, vi } from "vitest"
-import { Task } from "../core/task/Task"
+import { Task } from "@roo-code/agent"
 
 // Access private fields at runtime — TypeScript enforces visibility at
 // compile time only; at runtime they're plain properties on the instance.

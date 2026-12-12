@@ -28,19 +28,19 @@ import {
 } from "@roo-code/types"
 
 import { IpcServer } from "@roo-code/ipc"
-import { userSegments } from "../shared/mentionSegments"
+import { userSegments } from "@roo-code/agent/shared/mentionSegments"
 
 import { Package } from "@roo-code/providers/shared/package"
-import type { Mode } from "../shared/modes"
+import type { Mode } from "@roo-code/agent/shared/modes"
 import type { ClineProvider } from "../core/webview/ClineProvider"
 import type { ClineProviderFactory } from "../core/webview/ClineProviderFactory"
-import { withoutInvalidDisplaySettings } from "../core/config/displaySettings"
-import { readTaskMessages, TaskMessagesReadError } from "../core/task-persistence/taskMessages"
-import { getErrorCode } from "../core/task-persistence/readFileWithMissingRetry"
+import { withoutInvalidDisplaySettings } from "@roo-code/agent/core/config/displaySettings"
+import { readTaskMessages, TaskMessagesReadError } from "@roo-code/agent/core/task-persistence/taskMessages"
+import { getErrorCode } from "@roo-code/agent/core/task-persistence/readFileWithMissingRetry"
 import { tracePersistenceEvent } from "@roo-code/providers/core/task-persistence/persistenceTrace"
 import { Terminal } from "../integrations/terminal/Terminal"
 import { TerminalRegistry } from "../integrations/terminal/TerminalRegistry"
-import { getCommands } from "../services/command/commands"
+import { getCommands } from "@roo-code/agent/services/command/commands"
 
 export class API extends EventEmitter<RooCodeEvents> implements RooCodeAPI {
 	private readonly outputChannel: vscode.OutputChannel

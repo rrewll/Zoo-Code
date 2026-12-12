@@ -4,7 +4,7 @@ import { Anthropic } from "@anthropic-ai/sdk"
 import { type ModelInfo, githubCopilotLanguageModel, vscodeLlmBaselineModelInfo } from "@roo-code/types"
 
 import type { ApiHandlerOptions } from "@roo-code/providers/shared/api"
-import { CONTEXT_WINDOW_EXCEEDED_STATUS } from "../../core/context/context-management/context-error-handling"
+import { CONTEXT_WINDOW_EXCEEDED_STATUS } from "@roo-code/agent/core/context/context-management/context-error-handling"
 
 import { convertToVsCodeLmMessages } from "../transform/vscode-lm-format"
 

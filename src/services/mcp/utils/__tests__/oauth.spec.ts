@@ -6,7 +6,7 @@ vi.mock("@modelcontextprotocol/sdk/client/auth.js", () => ({
 }))
 
 import { discoverOAuthProtectedResourceMetadata } from "@modelcontextprotocol/sdk/client/auth.js"
-import { fetchOAuthAuthServerMetadata } from "../oauth"
+import { fetchOAuthAuthServerMetadata } from "@roo-code/agent/services/mcp/utils/oauth"
 
 const mockFetch = vi.fn()
 const originalFetch = global.fetch

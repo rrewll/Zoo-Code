@@ -2,9 +2,9 @@
 
 import type { ProviderSettings } from "@roo-code/types"
 
-import { singleCompletionHandler } from "../single-completion-handler"
+import { singleCompletionHandler } from "@roo-code/agent/utils/single-completion-handler"
 import { buildApiHandler, type ApiHandler, type SingleCompletionHandler } from "@roo-code/providers"
-import { supportPrompt } from "../../shared/support-prompt"
+import { supportPrompt } from "@roo-code/agent/shared/support-prompt"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
 
 // Mock the API handler

@@ -3,7 +3,7 @@ import * as fs from "fs"
 import * as os from "os"
 
 // Mock ripgrep to avoid filesystem dependencies
-vi.mock("../../ripgrep", () => ({
+vi.mock("@roo-code/agent/services/ripgrep", () => ({
 	getBinPath: vi.fn().mockResolvedValue("/mock/path/to/rg"),
 }))
 
@@ -22,7 +22,7 @@ vi.mock("../../path", () => ({
 	arePathsEqual: vi.fn().mockReturnValue(false),
 }))
 
-import { listFiles } from "../list-files"
+import { listFiles } from "@roo-code/agent/services/glob/list-files"
 import * as childProcess from "child_process"
 
 const createMockRipgrepProcess = (chunks: string[] = [], exitCode = 0) => ({

@@ -2,7 +2,7 @@
 
 vi.mock("fs/promises")
 
-vi.mock("../languageParser", () => ({
+vi.mock("@roo-code/agent/services/tree-sitter/languageParser", () => ({
 	loadRequiredLanguageParsers: vi.fn(),
 }))
 
@@ -12,7 +12,7 @@ vi.mock("@roo-code/providers/utils/fs", () => ({
 	}),
 }))
 
-import { rubyQuery } from "../queries"
+import { rubyQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import { testParseSourceCodeDefinitions, debugLog } from "./helpers"
 import sampleRubyContent from "./fixtures/sample-ruby"
 

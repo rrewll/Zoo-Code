@@ -1,4 +1,4 @@
 {
-	"entries": ["src/core/task/Task.ts"],
+	"entries": ["packages/agent/core/task/Task.ts"],
 	"vscodeImporters": []
 }

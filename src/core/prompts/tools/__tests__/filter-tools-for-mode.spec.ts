@@ -3,7 +3,10 @@
 import type OpenAI from "openai"
 import type { ModeConfig } from "@roo-code/types"
 
-import { filterMcpToolsForMode, filterNativeToolsForMode } from "../filter-tools-for-mode"
+import {
+	filterMcpToolsForMode,
+	filterNativeToolsForMode,
+} from "@roo-code/agent/core/prompts/tools/filter-tools-for-mode"
 
 function makeTool(name: string): OpenAI.Chat.ChatCompletionTool {
 	return {

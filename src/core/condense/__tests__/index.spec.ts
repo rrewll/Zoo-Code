@@ -6,7 +6,7 @@ import { Anthropic } from "@anthropic-ai/sdk"
 import { TelemetryService } from "@roo-code/telemetry"
 
 import { ApiHandler } from "@roo-code/providers"
-import { ApiMessage } from "../../task-persistence/apiMessages"
+import { ApiMessage } from "@roo-code/agent/core/task-persistence/apiMessages"
 import { maybeRemoveImageBlocks } from "@roo-code/providers/api/transform/image-cleaning"
 import {
 	summarizeConversation,
@@ -22,7 +22,7 @@ import {
 	transformMessagesForCondensing,
 	trimToolResultTextForCondensing,
 	STARTUP_READING_NOTE,
-} from "../index"
+} from "@roo-code/agent/core/condense"
 
 vi.mock("@roo-code/providers/api/transform/image-cleaning", () => ({
 	maybeRemoveImageBlocks: vi.fn((messages: ApiMessage[], _apiHandler: ApiHandler) => [...messages]),

@@ -1,8 +1,8 @@
 import * as fs from "fs/promises"
 import os from "os"
 import path from "path"
-import { getReadablePath } from "../../../utils/path"
-import { checkAutoApproval } from "../index"
+import { getReadablePath } from "@roo-code/agent/utils/path"
+import { checkAutoApproval } from "@roo-code/agent/core/auto-approval"
 import { baseState, readFileAsk } from "./fixtures"
 
 it("keeps permissions and wildcard exclusions scoped to a real symlinked workspace", async () => {

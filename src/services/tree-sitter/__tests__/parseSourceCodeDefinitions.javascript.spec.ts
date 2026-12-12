@@ -1,5 +1,5 @@
 import { testParseSourceCodeDefinitions } from "./helpers"
-import { javascriptQuery } from "../queries"
+import { javascriptQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import sampleJavaScriptContent from "./fixtures/sample-javascript"
 
 describe("parseSourceCodeDefinitions.javascript", () => {

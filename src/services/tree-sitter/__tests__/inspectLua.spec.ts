@@ -1,5 +1,5 @@
 import { inspectTreeStructure, testParseSourceCodeDefinitions, debugLog } from "./helpers"
-import { luaQuery } from "../queries"
+import { luaQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import sampleLuaContent from "./fixtures/sample-lua"
 
 describe("inspectLua", () => {

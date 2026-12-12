@@ -1,7 +1,7 @@
 import { customToolRegistry } from "@roo-code/core"
 import type { ModeConfig, ModelInfo } from "@roo-code/types"
 
-import type { EffectiveToolPolicy } from "../effective-tool-policy"
+import type { EffectiveToolPolicy } from "@roo-code/agent/core/prompts/tools/effective-tool-policy"
 import {
 	PROTOCOL_TOOLS,
 	resolveEffectiveToolPolicy,
@@ -9,7 +9,7 @@ import {
 	buildToolRequirements,
 	isToolDisabledOrExcluded,
 	partitionDisabledToolsForProtocol,
-} from "../effective-tool-policy"
+} from "@roo-code/agent/core/prompts/tools/effective-tool-policy"
 import type { CodeIndexManager } from "../../../../services/code-index/manager"
 
 /** Build a policy by giving the custom mode `groups` (derived from a real custom mode config). */
@@ -606,8 +606,8 @@ describe("resolveEffectiveToolPolicy - step 3 validator removal", () => {
 		// the forwarded argument itself is the only observable. Wrap the real
 		// validator for one fresh module instance and assert what it receives.
 		const seen: unknown[][] = []
-		vi.doMock("../../../../core/tools/validateToolUse", async (importOriginal) => {
-			const original = await importOriginal<typeof import("../../../../core/tools/validateToolUse")>()
+		vi.doMock("@roo-code/agent/core/tools/validateToolUse", async (importOriginal) => {
+			const original = await importOriginal<typeof import("@roo-code/agent/core/tools/validateToolUse")>()
 			return {
 				...original,
 				isToolAllowedForMode: (...args: Parameters<typeof original.isToolAllowedForMode>) => {
@@ -617,7 +617,7 @@ describe("resolveEffectiveToolPolicy - step 3 validator removal", () => {
 			}
 		})
 		vi.resetModules()
-		const mod = await import("../effective-tool-policy")
+		const mod = await import("@roo-code/agent/core/prompts/tools/effective-tool-policy")
 		try {
 			mod.resolveEffectiveToolPolicy({ mode: "code" })
 			expect(seen.length).toBeGreaterThan(0)
@@ -633,7 +633,7 @@ describe("resolveEffectiveToolPolicy - step 3 validator removal", () => {
 			mod.resolveEffectiveToolPolicy({ mode: "code", customModes })
 			expect(seen.some((args) => args[2] === customModes)).toBe(true)
 		} finally {
-			vi.doUnmock("../../../../core/tools/validateToolUse")
+			vi.doUnmock("@roo-code/agent/core/tools/validateToolUse")
 			vi.resetModules()
 		}
 	})
@@ -748,7 +748,7 @@ describe("resolveEffectiveToolPolicy - protocol tool honoring (fresh module)", (
 	// suppresses it.
 	async function freshResolve() {
 		vi.resetModules()
-		const mod = await import("../effective-tool-policy")
+		const mod = await import("@roo-code/agent/core/prompts/tools/effective-tool-policy")
 		return mod.resolveEffectiveToolPolicy
 	}
 
@@ -759,9 +759,9 @@ describe("resolveEffectiveToolPolicy - protocol tool honoring (fresh module)", (
 		// import time, so the ignored entry is reachable only through alias
 		// resolution, not a literal name match.
 		vi.resetModules()
-		const toolsMod = await import("../../../../shared/tools")
+		const toolsMod = await import("@roo-code/agent/shared/tools")
 		toolsMod.TOOL_ALIASES.wp4_attempt_alias = "attempt_completion"
-		const mod = await import("../effective-tool-policy")
+		const mod = await import("@roo-code/agent/core/prompts/tools/effective-tool-policy")
 		try {
 			expect(
 				mod
@@ -788,8 +788,8 @@ describe("resolveEffectiveToolPolicy - protocol tool honoring (fresh module)", (
 		// roster the tool must STILL be callable — so the re-add step, not the
 		// roster, is what guarantees it.
 		vi.resetModules()
-		const toolsMod = await import("../../../../shared/tools")
-		const mod = await import("../effective-tool-policy")
+		const toolsMod = await import("@roo-code/agent/shared/tools")
+		const mod = await import("@roo-code/agent/core/prompts/tools/effective-tool-policy")
 		const rosterIndex = toolsMod.ALWAYS_AVAILABLE_TOOLS.indexOf("attempt_completion")
 		expect(rosterIndex).toBeGreaterThanOrEqual(0)
 		toolsMod.ALWAYS_AVAILABLE_TOOLS.splice(rosterIndex, 1)

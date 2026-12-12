@@ -1,11 +1,11 @@
 import * as path from "path"
 import * as childProcess from "child_process"
-import { listFiles } from "../list-files"
-import { directoryExists } from "../../../services/roo-config"
+import { listFiles } from "@roo-code/agent/services/glob/list-files"
+import { directoryExists } from "@roo-code/agent/services/roo-config"
 
 vi.mock("child_process")
 vi.mock("fs")
-vi.mock("../../../services/roo-config", () => ({
+vi.mock("@roo-code/agent/services/roo-config", () => ({
 	directoryExists: vi.fn().mockResolvedValue(true),
 }))
 vi.mock("vscode", () => ({
@@ -14,12 +14,12 @@ vi.mock("vscode", () => ({
 	},
 }))
 
-vi.mock("../../ripgrep", () => ({
+vi.mock("@roo-code/agent/services/ripgrep", () => ({
 	getBinPath: vi.fn().mockResolvedValue("/mock/path/to/rg"),
 }))
 
-vi.mock("../list-files", async () => {
-	const actual = await vi.importActual("../list-files")
+vi.mock("@roo-code/agent/services/glob/list-files", async () => {
+	const actual = await vi.importActual("@roo-code/agent/services/glob/list-files")
 	return {
 		...actual,
 		handleSpecialDirectories: vi.fn(),
@@ -35,7 +35,7 @@ describe("listFiles", () => {
 })
 
 // Mock ripgrep to avoid filesystem dependencies
-vi.mock("../../ripgrep", () => ({
+vi.mock("@roo-code/agent/services/ripgrep", () => ({
 	getBinPath: vi.fn().mockResolvedValue("/mock/path/to/rg"),
 }))
 
@@ -432,7 +432,7 @@ describe("listFiles nonexistent directory", () => {
 
 	it("should report the missing directory even when ripgrep binary is also unavailable", async () => {
 		vi.mocked(directoryExists).mockResolvedValue(false)
-		const { getBinPath } = await import("../../ripgrep")
+		const { getBinPath } = await import("@roo-code/agent/services/ripgrep")
 		vi.mocked(getBinPath).mockRejectedValue(new Error("Could not find ripgrep binary"))
 
 		await expect(listFiles("/nonexistent/path", true, 100)).rejects.toThrow(

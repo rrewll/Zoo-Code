@@ -1,4 +1,4 @@
-import { MultiSearchReplaceDiffStrategy } from "../multi-search-replace"
+import { MultiSearchReplaceDiffStrategy } from "@roo-code/agent/core/diff/strategies/multi-search-replace"
 
 describe("MultiSearchReplaceDiffStrategy", () => {
 	describe("validateMarkerSequencing", () => {

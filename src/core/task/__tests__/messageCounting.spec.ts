@@ -1,4 +1,4 @@
-import { shouldAddUserMessageToHistory } from "../messageCounting"
+import { shouldAddUserMessageToHistory } from "@roo-code/agent/core/task/messageCounting"
 
 describe("shouldAddUserMessageToHistory", () => {
 	it.each([

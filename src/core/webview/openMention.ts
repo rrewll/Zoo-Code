@@ -1,6 +1,6 @@
 import * as path from "path"
 import * as vscode from "vscode"
-import { unescapeSpaces } from "../../shared/context-mentions"
+import { unescapeSpaces } from "@roo-code/agent/shared/context-mentions"
 import { openFile } from "../../integrations/misc/open-file"
 
 export async function openMention(cwd: string, mention?: string): Promise<void> {

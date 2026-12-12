@@ -1,6 +1,6 @@
 // Property test for docs/architecture/tla/McpToolStatus.tla: LatestWins, ObsoleteIgnored, and Fresh.
 import type { McpToolStatus } from "@roo-code/types"
-import { McpToolStatusTracker } from "../mcpToolStatus"
+import { McpToolStatusTracker } from "@roo-code/agent/core/task/mcpToolStatus"
 
 type Result = { status: McpToolStatus | null; gated: boolean }
 

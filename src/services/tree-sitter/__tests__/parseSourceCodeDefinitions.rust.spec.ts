@@ -1,6 +1,6 @@
 import { testParseSourceCodeDefinitions, debugLog } from "./helpers"
 import sampleRustContent from "./fixtures/sample-rust"
-import { rustQuery } from "../queries"
+import { rustQuery } from "@roo-code/agent/services/tree-sitter/queries"
 
 // Rust test options
 const rustOptions = {

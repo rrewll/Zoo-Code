@@ -3,12 +3,12 @@ import * as path from "path"
 import type { MockedFunction } from "vitest"
 
 import { fileExistsAtPath, createDirectoriesForFile } from "@roo-code/providers/utils/fs"
-import { isPathOutsideWorkspace } from "../../../utils/pathUtils"
-import { getReadablePath } from "../../../utils/path"
-import { unescapeHtmlEntities } from "../../../utils/text-normalization"
-import { everyLineHasLineNumbers, stripLineNumbers } from "../../../integrations/misc/extract-text"
-import { ToolUse, ToolResponse, AskApproval, HandleError, PushToolResult } from "../../../shared/tools"
-import { writeToFileTool } from "../WriteToFileTool"
+import { isPathOutsideWorkspace } from "@roo-code/agent/utils/pathUtils"
+import { getReadablePath } from "@roo-code/agent/utils/path"
+import { unescapeHtmlEntities } from "@roo-code/agent/utils/text-normalization"
+import { everyLineHasLineNumbers, stripLineNumbers } from "@roo-code/agent/integrations/misc/extract-text"
+import { ToolUse, ToolResponse, AskApproval, HandleError, PushToolResult } from "@roo-code/agent/shared/tools"
+import { writeToFileTool } from "@roo-code/agent/core/tools/WriteToFileTool"
 
 vi.mock("path", async () => {
 	const originalPath = await vi.importActual("path")
@@ -31,7 +31,7 @@ vi.mock("@roo-code/providers/utils/fs", () => ({
 	createDirectoriesForFile: vi.fn().mockResolvedValue([]),
 }))
 
-vi.mock("../../prompts/responses", () => ({
+vi.mock("@roo-code/agent/core/prompts/responses", () => ({
 	formatResponse: {
 		toolError: vi.fn((msg) => `Error: ${msg}`),
 		rooIgnoreError: vi.fn((path) => `Access denied: ${path}`),
@@ -39,21 +39,21 @@ vi.mock("../../prompts/responses", () => ({
 	},
 }))
 
-vi.mock("../../../utils/pathUtils", () => ({
+vi.mock("@roo-code/agent/utils/pathUtils", () => ({
 	isPathOutsideWorkspace: vi.fn().mockReturnValue(false),
 }))
 
-vi.mock("../../../utils/path", () => ({
+vi.mock("@roo-code/agent/utils/path", () => ({
 	getReadablePath: vi.fn().mockReturnValue("test/path.txt"),
 }))
 
-vi.mock("../../../utils/text-normalization", () => ({
+vi.mock("@roo-code/agent/utils/text-normalization", () => ({
 	unescapeHtmlEntities: vi.fn().mockImplementation((content) => {
 		return content
 	}),
 }))
 
-vi.mock("../../../integrations/misc/extract-text", () => ({
+vi.mock("@roo-code/agent/integrations/misc/extract-text", () => ({
 	everyLineHasLineNumbers: vi.fn().mockReturnValue(false),
 	stripLineNumbers: vi.fn().mockImplementation((content) => {
 		return content
@@ -78,7 +78,7 @@ vi.mock("vscode", () => ({
 	},
 }))
 
-vi.mock("../../ignore/RooIgnoreController", () => ({
+vi.mock("@roo-code/agent/core/ignore/RooIgnoreController", () => ({
 	RooIgnoreController: class {
 		initialize() {
 			return Promise.resolve()

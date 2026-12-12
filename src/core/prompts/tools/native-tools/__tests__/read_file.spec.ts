@@ -1,5 +1,5 @@
 import type OpenAI from "openai"
-import { createReadFileTool } from "../read_file"
+import { createReadFileTool } from "@roo-code/agent/core/prompts/tools/native-tools/read_file"
 
 // Helper type to access function tools
 type FunctionTool = OpenAI.Chat.ChatCompletionTool & { type: "function" }

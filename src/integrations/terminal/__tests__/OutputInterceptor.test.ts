@@ -4,7 +4,7 @@ import type { Mock } from "vitest"
 import { vi, describe, it, expect, beforeEach, afterEach } from "vitest"
 
 import { clearAllMocks, restoreGlobals } from "../../../test-utils/reset"
-import { OutputInterceptor } from "../OutputInterceptor"
+import { OutputInterceptor } from "@roo-code/agent/integrations/terminal/OutputInterceptor"
 
 // Mock filesystem operations
 vi.mock("fs", () => ({

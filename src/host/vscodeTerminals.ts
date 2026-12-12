@@ -1,8 +1,8 @@
 import { existsSync } from "fs"
 import { Terminal } from "../integrations/terminal/Terminal"
 import { TerminalRegistry } from "../integrations/terminal/TerminalRegistry"
-import { SHELL_PATHS } from "../utils/shell"
-import type { TerminalFactory } from "./terminals"
+import { SHELL_PATHS } from "@roo-code/agent/utils/shell"
+import type { TerminalFactory } from "@roo-code/agent/host/terminals"
 
 export const vscodeTerminals: TerminalFactory = {
 	integrated: true,

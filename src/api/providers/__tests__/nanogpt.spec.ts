@@ -10,7 +10,7 @@ import { nanoGptDefaultModelId, providerIdentifiers } from "@roo-code/types"
 import { buildApiHandler } from "@roo-code/providers"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 import { clearAllMocks } from "../../../test-utils/reset"
-import { createReadFileTool } from "../../../core/prompts/tools/native-tools/read_file"
+import { createReadFileTool } from "@roo-code/agent/core/prompts/tools/native-tools/read_file"
 import { NanoGptHandler } from "@roo-code/providers/api/providers/nanogpt"
 import { getModels } from "@roo-code/providers/api/providers/fetchers/modelCache"
 

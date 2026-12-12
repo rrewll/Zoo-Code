@@ -1,12 +1,12 @@
 import { initializeTreeSitter, testParseSourceCodeDefinitions } from "./helpers"
-import { tomlQuery } from "../queries"
+import { tomlQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import { sampleToml } from "./fixtures/sample-toml"
 
 // Mock fs module
 vi.mock("fs/promises")
 
 // Mock languageParser module
-vi.mock("../languageParser", () => ({
+vi.mock("@roo-code/agent/services/tree-sitter/languageParser", () => ({
 	loadRequiredLanguageParsers: vi.fn(),
 }))
 

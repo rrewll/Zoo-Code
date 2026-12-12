@@ -1,5 +1,5 @@
 import assert from "node:assert/strict"
-import { initialRunState, nextRunState, type RunState } from "../src/core/task/run-state/runState"
+import { initialRunState, nextRunState, type RunState } from "../packages/agent/core/task/run-state/runState"
 
 // Independent bounded protocol for Task's request/condensation await boundaries.
 // Cancellation uses the production run-state kernel. Stage order and guards are

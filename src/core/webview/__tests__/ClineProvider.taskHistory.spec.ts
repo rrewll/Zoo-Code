@@ -8,11 +8,11 @@ import { providerIdentifiers, RooCodeEventName } from "@roo-code/types"
 import { TelemetryService } from "@roo-code/telemetry"
 
 import { ContextProxy } from "../../config/ContextProxy"
-import { Task } from "../../task/Task"
+import { Task } from "@roo-code/agent"
 import { ProfileValidator } from "../../../shared/ProfileValidator"
 import { ClineProvider } from "../ClineProvider"
 import { safeWriteJson } from "@roo-code/providers/utils/safeWriteJson"
-import { ShadowCheckpointService } from "../../../services/checkpoints/ShadowCheckpointService"
+import { ShadowCheckpointService } from "@roo-code/agent/services/checkpoints/ShadowCheckpointService"
 
 // Mock setup
 vi.mock("p-wait-for", () => ({
@@ -48,7 +48,7 @@ vi.mock("delay", () => {
 	return { default: delayFn }
 })
 
-vi.mock("../../prompts/sections/custom-instructions")
+vi.mock("@roo-code/agent/core/prompts/sections/custom-instructions")
 
 vi.mock("@roo-code/providers/utils/storage", () => ({
 	getSettingsDirectoryPath: vi.fn().mockResolvedValue("/test/settings/path"),
@@ -167,7 +167,7 @@ vi.mock("@roo-code/providers", () => ({
 	}),
 }))
 
-vi.mock("../../prompts/system", () => ({
+vi.mock("@roo-code/agent/core/prompts/system", () => ({
 	SYSTEM_PROMPT: vi.fn().mockImplementation(async () => "mocked system prompt"),
 	codeMode: "code",
 }))
@@ -183,7 +183,7 @@ vi.mock("../../../integrations/workspace/WorkspaceTracker", () => {
 	}
 })
 
-vi.mock("../../task/Task", () => ({
+vi.mock("@roo-code/agent", () => ({
 	Task: vi.fn().mockImplementation(function (options: any) {
 		return {
 			api: undefined,
@@ -203,7 +203,7 @@ vi.mock("../../task/Task", () => ({
 	}),
 }))
 
-vi.mock("../../../integrations/misc/extract-text", () => ({
+vi.mock("@roo-code/agent/integrations/misc/extract-text", () => ({
 	extractTextFromFile: vi.fn().mockResolvedValue("file content"),
 }))
 
@@ -213,7 +213,7 @@ vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModelsFromCache: vi.fn().mockReturnValue(undefined),
 }))
 
-vi.mock("../../../shared/modes", () => ({
+vi.mock("@roo-code/agent/shared/modes", () => ({
 	modes: [{ slug: "code", name: "Code Mode", roleDefinition: "You are a code assistant", groups: ["read", "edit"] }],
 	getModeBySlug: vi.fn().mockReturnValue({
 		slug: "code",

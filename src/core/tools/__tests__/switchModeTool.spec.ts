@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from "vitest"
 
-import type { Task } from "../../task/Task"
-import type { ToolUse } from "../../../shared/tools"
-import type { ToolCallbacks } from "../BaseTool"
-import { switchModeTool } from "../SwitchModeTool"
-import { formatResponse } from "../../prompts/responses"
+import type { Task } from "@roo-code/agent"
+import type { ToolUse } from "@roo-code/agent/shared/tools"
+import type { ToolCallbacks } from "@roo-code/agent/core/tools/BaseTool"
+import { switchModeTool } from "@roo-code/agent/core/tools/SwitchModeTool"
+import { formatResponse } from "@roo-code/agent/core/prompts/responses"
 
 // Mock delay to avoid actual waits in tests
 vi.mock("delay", () => ({
@@ -12,8 +12,8 @@ vi.mock("delay", () => ({
 }))
 
 // Mock the modes module
-vi.mock("../../../shared/modes", async (importOriginal) => {
-	const actual = await importOriginal<typeof import("../../../shared/modes")>()
+vi.mock("@roo-code/agent/shared/modes", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@roo-code/agent/shared/modes")>()
 	return {
 		...actual,
 		defaultModeSlug: "code",

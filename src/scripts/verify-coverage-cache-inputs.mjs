@@ -165,7 +165,7 @@ test("coverage cache input contract", async (context) => {
 
 		await context.test("shared production changes invalidate every extension lane", () => {
 			const before = hashes()
-			const after = withChangedFiles(["src/utils/path.ts"], hashes)
+			const after = withChangedFiles(["packages/agent/utils/path.ts"], hashes)
 			const changed = changedTasks(before, after)
 
 			if (changed.join(",") !== taskNames.join(","))

@@ -9,7 +9,7 @@ import {
 	nextRunState,
 	type RunEvent,
 	type RunState,
-} from "../runState"
+} from "@roo-code/agent/core/task/run-state/runState"
 
 function accept(state: RunState, event: RunEvent): RunState {
 	const result = nextRunState(state, event)

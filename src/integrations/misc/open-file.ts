@@ -1,7 +1,7 @@
 import * as path from "path"
 import * as os from "os"
 import * as vscode from "vscode"
-import { arePathsEqual, getWorkspacePath } from "../../utils/path"
+import { arePathsEqual, getWorkspacePath } from "@roo-code/agent/utils/path"
 import { t } from "@roo-code/providers/i18n"
 
 interface OpenFileOptions {

@@ -47,7 +47,7 @@ Out of scope:
 ## Decisions
 
 1. Use orthogonal regions of discriminated unions and a pure reducer. Do not add xstate.
-2. Keep the persisted reducers (`src/core/task-persistence/taskLifecycle.ts`) unchanged. The kernel is a separate in-memory submodel (`task-lifecycle-model.md`, Extending the model).
+2. Keep the persisted reducers (`packages/agent/core/task-persistence/taskLifecycle.ts`) unchanged. The kernel is a separate in-memory submodel (`task-lifecycle-model.md`, Extending the model).
 3. Model `abort`, `abandoned`, `disposed`, and `reason` as latches. Latches never return to false within one instance. `didFinishAbortingStream` is not a latch. It lives on the live stream as `cleanupFinished`, so every instance gets the same cancel timing (PR-2).
 4. The kernel always runs from RSK-04. Only the divergence comparison is gated.
 5. Route every write of a field through a write helper before any read of that field flips. The helper sets the field and drives the event. The field stays authoritative until its read flip.
@@ -178,7 +178,7 @@ The run-state fields admit illegal combinations, and they overlap in time. Ortho
 
 ### Developer Notes
 
-- [ ] Add `src/core/task/run-state/runState.ts`.
+- [ ] Add `packages/agent/core/task/run-state/runState.ts`.
 - [ ] Define `Phase`, `Stream`, `Ask`, `Latches`, `RunState` (with `lastCompletionAskTs`), `RunEvent`, `AbortReason`, and `Transition` from the design doc. `AbortReason` is `ClineApiReqCancelReason`.
 - [ ] Implement `nextRunState(state, event): Transition` from the guard and effect table. Keep it pure. Return `{ rejected: state }` when a guard fails.
 - [ ] Implement the getters: `abort`, `abandoned`, `abortReason`, `didFinishAbortingStream`, `isStreaming`, `isInitialized`.
@@ -530,7 +530,7 @@ Labels: enhancement
 
 ### Context
 
-The stream and ask regions and the turn fields need their writes routed before RSK-16 flips their reads. `didToolFailInCurrentTurn` alone has 54 writes in `src/core/tools`, so this may exceed 1 SP.
+The stream and ask regions and the turn fields need their writes routed before RSK-16 flips their reads. `didToolFailInCurrentTurn` alone has 54 writes in `packages/agent/core/tools`, so this may exceed 1 SP.
 
 ### Developer Notes
 

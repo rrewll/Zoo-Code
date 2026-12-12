@@ -91,6 +91,9 @@
 		"apps/vscode-e2e/src/**/*.ts": [
 			"pnpm --dir apps/vscode-e2e exec eslint --max-warnings=0 --no-warn-ignored"
 		],
+		"packages/agent/**/*.ts": [
+			"pnpm --dir packages/agent exec eslint --max-warnings=0 --no-warn-ignored"
+		],
 		"packages/providers/**/*.ts": [
 			"pnpm --dir packages/providers exec eslint --max-warnings=0 --no-warn-ignored"
 		],

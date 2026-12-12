@@ -19,7 +19,7 @@ vi.mock("@roo-code/providers/utils/fs", () => ({
 import * as fs from "fs/promises"
 import type { Mock } from "vitest"
 
-import { parseSourceCodeDefinitionsForFile } from "../index"
+import { parseSourceCodeDefinitionsForFile } from "@roo-code/agent/services/tree-sitter"
 
 describe("Markdown Integration Tests", () => {
 	beforeEach(() => {

@@ -1,4 +1,4 @@
-import { checkAutoApproval } from ".."
+import { checkAutoApproval } from "@roo-code/agent/core/auto-approval"
 
 describe("Destructive Command Guard auto-approval precedence", () => {
 	const baseState = {

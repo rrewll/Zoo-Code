@@ -6,7 +6,7 @@ import * as yaml from "yaml"
 import * as vscode from "vscode"
 import * as os from "os"
 import type { MarketplaceItem } from "@roo-code/types"
-import type { CustomModesManager } from "../../../core/config/CustomModesManager"
+import type { CustomModesManager } from "@roo-code/agent/core/config/CustomModesManager"
 import * as path from "path"
 import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 
@@ -28,7 +28,7 @@ vi.mock("vscode", () => ({
 		],
 	},
 }))
-vi.mock("../../../utils/globalContext")
+vi.mock("@roo-code/agent/utils/globalContext")
 vi.mock("@roo-code/providers/utils/fs")
 
 const mockFs = vi.mocked(fs)

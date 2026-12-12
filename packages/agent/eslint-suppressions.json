@@ -1,0 +1,147 @@
+{
+	"core/assistant-message/NativeToolCallParser.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 2
+		}
+	},
+	"core/assistant-message/presentAssistantMessage.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 3
+		}
+	},
+	"core/checkpoints/index.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 1
+		}
+	},
+	"core/config/CustomModesManager.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 5
+		}
+	},
+	"core/config/ProviderSettingsManager.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 3
+		}
+	},
+	"core/context/context-management/context-error-handling.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 2
+		}
+	},
+	"core/diff/stats.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 1
+		}
+	},
+	"core/mentions/index.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 1
+		}
+	},
+	"core/mentions/processUserContentMentions.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 1
+		}
+	},
+	"core/message-manager/index.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 1
+		}
+	},
+	"core/task-persistence/apiMessages.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 2
+		}
+	},
+	"core/task/Task.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 16
+		}
+	},
+	"core/task/apiConversationHistory.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 8
+		}
+	},
+	"core/tools/BaseTool.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 1
+		}
+	},
+	"core/tools/CodebaseSearchTool.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 1
+		}
+	},
+	"core/tools/GenerateImageTool.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 1
+		}
+	},
+	"core/tools/NewTaskTool.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 1
+		}
+	},
+	"core/tools/ReadFileTool.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 4
+		}
+	},
+	"core/tools/ToolRepetitionDetector.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 1
+		}
+	},
+	"core/tools/UpdateTodoListTool.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 1
+		}
+	},
+	"core/tools/UseMcpToolTool.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 3
+		}
+	},
+	"core/tools/helpers/toolResultFormatting.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 1
+		}
+	},
+	"core/tools/validateToolUse.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 2
+		}
+	},
+	"services/code-index/interfaces/vector-store.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 2
+		}
+	},
+	"services/mcp/McpHub.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 7
+		}
+	},
+	"services/mcp/McpOAuthClientProvider.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 2
+		}
+	},
+	"services/mcp/utils/callbackServer.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 3
+		}
+	},
+	"services/mcp/utils/oauth.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 2
+		}
+	},
+	"services/roo-config/index.ts": {
+		"@typescript-eslint/no-explicit-any": {
+			"count": 3
+		}
+	}
+}

@@ -1,12 +1,12 @@
 // npx vitest src/core/assistant-message/__tests__/presentAssistantMessage-tool-repetition.spec.ts
 
-import { DispatchState } from "../../task/dispatchState"
+import { DispatchState } from "@roo-code/agent/core/task/dispatchState"
 import { providerIdentifiers } from "@roo-code/types"
 
-import type { ToolUse } from "../../../shared/tools"
-import { ToolRepetitionDetector } from "../../tools/ToolRepetitionDetector"
-import type { RequestPolicySnapshot } from "../../prompts/tools/effective-tool-policy"
-import { presentAssistantMessage } from "../presentAssistantMessage"
+import type { ToolUse } from "@roo-code/agent/shared/tools"
+import { ToolRepetitionDetector } from "@roo-code/agent/core/tools/ToolRepetitionDetector"
+import type { RequestPolicySnapshot } from "@roo-code/agent/core/prompts/tools/effective-tool-policy"
+import { presentAssistantMessage } from "@roo-code/agent/core/assistant-message/presentAssistantMessage"
 
 // The presenter validates against this frozen request snapshot; the mocked
 // validateToolUse never reads policy fields, and the provider-state double in
@@ -37,8 +37,8 @@ type ToolResultBlock = {
 type MockTask = Record<string, unknown>
 
 // Mock dependencies
-vi.mock("../../task/Task")
-vi.mock("../../tools/validateToolUse", () => ({
+vi.mock("@roo-code/agent")
+vi.mock("@roo-code/agent/core/tools/validateToolUse", () => ({
 	validateToolUse: vi.fn(),
 	isValidToolName: vi.fn(() => true),
 }))
@@ -66,7 +66,7 @@ const { readFileHandle, attemptCompletionHandle } = vi.hoisted(() => ({
 	attemptCompletionHandle: vi.fn(async () => {}),
 }))
 
-vi.mock("../../tools/ReadFileTool", () => ({
+vi.mock("@roo-code/agent/core/tools/ReadFileTool", () => ({
 	readFileTool: {
 		handle: readFileHandle,
 		getReadFileToolDescription: vi.fn(() => "[read_file]"),
@@ -75,7 +75,7 @@ vi.mock("../../tools/ReadFileTool", () => ({
 
 // Mock attempt_completion so we can show the repetition check runs before
 // dispatch for every tool, not just read_file.
-vi.mock("../../tools/AttemptCompletionTool", () => ({
+vi.mock("@roo-code/agent/core/tools/AttemptCompletionTool", () => ({
 	attemptCompletionTool: {
 		handle: attemptCompletionHandle,
 	},

@@ -1,6 +1,9 @@
 import assert from "node:assert/strict"
 
-import { NativeToolCallParser, type ToolCallStreamEvent } from "../src/core/assistant-message/NativeToolCallParser"
+import {
+	NativeToolCallParser,
+	type ToolCallStreamEvent,
+} from "../packages/agent/core/assistant-message/NativeToolCallParser"
 
 const scopeIds = ["A", "B"] as const
 type ScopeId = (typeof scopeIds)[number]

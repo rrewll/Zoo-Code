@@ -2,7 +2,7 @@
 
 import { describe, it, expect, vi } from "vitest"
 import { RooCodeEventName } from "@roo-code/types"
-import { Task } from "../core/task/Task"
+import { Task } from "@roo-code/agent"
 import type { ClineProvider } from "../core/webview/ClineProvider"
 
 describe("Task.startSubtask() metadata-driven delegation", () => {

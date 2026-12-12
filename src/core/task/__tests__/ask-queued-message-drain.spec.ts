@@ -1,4 +1,4 @@
-import { Task } from "../Task"
+import { Task } from "@roo-code/agent"
 import { setAbortLatch } from "../../../test-utils/run-state"
 
 type QueueTaskTestAccess = {
@@ -27,7 +27,7 @@ describe("Task.ask queued message drain", () => {
 		;(task as any).askResponseText = undefined
 		;(task as any).askResponseImages = undefined
 		;(task as any).lastMessageTs = undefined
-		return import("../../message-queue/MessageQueueService").then(({ MessageQueueService }) => {
+		return import("@roo-code/agent/core/message-queue/MessageQueueService").then(({ MessageQueueService }) => {
 			;(task as any).messageQueueService = new MessageQueueService()
 			;(task as any).addToClineMessages = vi.fn(async () => {})
 			;(task as any).saveClineMessages = vi.fn(async () => {})

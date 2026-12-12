@@ -20,8 +20,8 @@
  * comment already claimed.
  */
 
-import { isValidToolName } from "../../tools/validateToolUse"
-import type { ToolUse } from "../../../shared/tools"
+import { isValidToolName } from "@roo-code/agent/core/tools/validateToolUse"
+import type { ToolUse } from "@roo-code/agent/shared/tools"
 
 describe("Truncated native tool-call args on finalize failure (issue #1221)", () => {
 	/**

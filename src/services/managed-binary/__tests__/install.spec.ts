@@ -2,7 +2,11 @@ import { access, chmod, mkdir, mkdtemp, readFile, rm, writeFile } from "fs/promi
 import { tmpdir } from "os"
 import * as path from "path"
 
-import { ensureManagedBinaryInstalled, getManagedBinaryPaths, type ManagedBinaryInstallOptions } from "../install"
+import {
+	ensureManagedBinaryInstalled,
+	getManagedBinaryPaths,
+	type ManagedBinaryInstallOptions,
+} from "@roo-code/agent/services/managed-binary/install"
 
 describe("managed binary installation", () => {
 	let tempDir: string

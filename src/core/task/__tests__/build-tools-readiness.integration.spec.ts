@@ -1,12 +1,12 @@
 import type OpenAI from "openai"
 import { toolNamesSchema } from "@roo-code/types"
 import type { CodeIndexManager } from "../../../services/code-index/manager"
-import { codeIndexProvider } from "../../../host/codeIndex"
+import { codeIndexProvider } from "@roo-code/agent/host/codeIndex"
 import { makeExtensionContext } from "../../../test-utils/vscode"
 import type { ClineProvider } from "../../webview/ClineProvider"
-import { buildNativeToolsArrayWithRestrictions } from "../build-tools"
+import { buildNativeToolsArrayWithRestrictions } from "@roo-code/agent/core/task/build-tools"
 
-vi.mock("../../../host/codeIndex", () => ({
+vi.mock("@roo-code/agent/host/codeIndex", () => ({
 	codeIndexProvider: { getOrCreate: vi.fn() },
 }))
 

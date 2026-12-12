@@ -1,4 +1,4 @@
-import { supportPrompt } from "../support-prompt"
+import { supportPrompt } from "@roo-code/agent/shared/support-prompt"
 
 describe("Code Action Prompts", () => {
 	const testFilePath = "test/file.ts"

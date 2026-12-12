@@ -11,8 +11,8 @@
 
 import { TelemetryService } from "@roo-code/telemetry"
 
-import { getEffectiveApiHistory, cleanupAfterTruncation } from "../index"
-import { ApiMessage } from "../../task-persistence/apiMessages"
+import { getEffectiveApiHistory, cleanupAfterTruncation } from "@roo-code/agent/core/condense"
+import { ApiMessage } from "@roo-code/agent/core/task-persistence/apiMessages"
 
 describe("Rewind After Condense - Issue #8295", () => {
 	beforeEach(() => {

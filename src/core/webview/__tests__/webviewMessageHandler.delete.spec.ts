@@ -1,11 +1,11 @@
 import { describe, it, expect, beforeEach, vi } from "vitest"
 import { webviewMessageHandler } from "../webviewMessageHandler"
 import * as vscode from "vscode"
-import { MessageManager } from "../../message-manager"
+import { MessageManager } from "@roo-code/agent/core/message-manager"
 
 // Mock the saveTaskMessages function
-vi.mock("../../task-persistence", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../../task-persistence")>()),
+vi.mock("@roo-code/agent/core/task-persistence", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/agent/core/task-persistence")>()),
 	saveTaskMessages: vi.fn(),
 }))
 

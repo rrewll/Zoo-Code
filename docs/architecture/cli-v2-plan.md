@@ -38,7 +38,7 @@ Zoo Code does not merge code from Cline. The two code bases split before the Cli
 
 ### Measured coupling
 
-The numbers below come from a static analysis of the import closure of `src/core/task/Task.ts`. The analysis counts the files that import `vscode`. The runtime closure comes from an esbuild bundle. A bundle drops type-only imports. The full closure comes from `pnpm vscode-closure:check`. It follows type-only imports and workspace packages. A type-only `vscode` import also blocks a move into a package without VS Code.
+The numbers below come from a static analysis of the import closure of `packages/agent/core/task/Task.ts`. The analysis counts the files that import `vscode`. The runtime closure comes from an esbuild bundle. A bundle drops type-only imports. The full closure comes from `pnpm vscode-closure:check`. It follows type-only imports and workspace packages. A type-only `vscode` import also blocks a move into a package without VS Code.
 
 | Scope                                   | Files | Files that import `vscode` |
 | --------------------------------------- | ----- | -------------------------- |
@@ -172,7 +172,7 @@ The agent emits typed events to the event sink. Examples: `task.started`, `messa
 
 In the extension, an adapter in `ClineProvider` changes these events into the current webview messages. The webview protocol does not change.
 
-`TaskHost` must agree with the run-state target design in [task-lifecycle-target-architecture.md](./task-lifecycle-target-architecture.md). The persisted lifecycle reducers in `src/core/task-persistence/taskLifecycle.ts` do not change in this work.
+`TaskHost` must agree with the run-state target design in [task-lifecycle-target-architecture.md](./task-lifecycle-target-architecture.md). The persisted lifecycle reducers in `packages/agent/core/task-persistence/taskLifecycle.ts` do not change in this work.
 
 ## Feature scope
 
@@ -469,7 +469,7 @@ Rules:
 
 - The import copies files. It does not change or remove the source.
 - `import history` uses the same checks as `importRooTaskHistory.ts`: it validates `history_item.json` with `historyItemSchema` and rejects unsafe task IDs. Move the shared part of this code to the agent package, so that the extension and CLI v2 use one implementation.
-- `import settings` uses the validation and sanitization in `src/core/config/importExport.ts`. It writes API keys and provider profiles to the secret store, not to a file.
+- `import settings` uses `validateSettingsImport` from `@roo-code/agent/core/config/validateSettingsImport`. It writes API keys and provider profiles to the secret store, not to a file.
 - The import does not replace a task or a profile that has the same ID or name. `--overwrite` replaces it.
 - `--dry-run` shows what the import will copy, and does not write.
 - The import writes a summary: the number of items found, imported, and skipped. It exits with `1` if an error occurs.
@@ -564,7 +564,7 @@ Exit: `Task.ts` does not refer to the `ClineProvider` type. The webview protocol
 
 Progress:
 
-- `TaskHost` is in `src/core/task/TaskHost.ts`. It is in the agent code, not in `@roo-code/host`, because its types (`Task`, `McpHub`, `SkillsManager`, `TaskHistoryStore`) are agent types. It moves to `@roo-code/agent` with them.
+- `TaskHost` is in `packages/agent/core/task/TaskHost.ts`. It is in the agent code, not in `@roo-code/host`, because its types (`Task`, `McpHub`, `SkillsManager`, `TaskHistoryStore`) are agent types.
 - `TaskHost` has the members that `Task.ts`, the tools, `build-tools.ts`, `FileContextTracker.ts`, `presentAssistantMessage.ts`, `getEnvironmentDetails.ts`, the checkpoints, and `DiffViewProvider.ts` use: settings (`getState`, `contextProxy.getValue`), services (`getMcpHub`, `ensureMcpHub`, `getSkillsManager`), task history, mode and profile changes, delegation. It has no webview methods. `convertToWebviewUri` stays until Phase 3 adds `EditorBridge`.
 - `ensureMcpHub` is new. It replaces the `McpServerManager.getInstance(provider.context, provider)` call in `Task.ts`.
 - `contextProxy` has only `getValue` and `globalStorageUri`. `ExecuteCommandTool.ts` reads the stored `destructiveCommandGuardEnabled` value without the `getState()` default, so the tool keeps this read.
@@ -594,6 +594,10 @@ Work:
 Exit: The closure check finds no `vscode` import outside the VS Code host folders.
 
 ### Phase 4: Package extraction
+
+The extension loads `Task` from `@roo-code/agent` and the API handlers from `@roo-code/providers`. The extension supplies VS Code services at activation. The tests in `src` use the package exports and the extension test harness.
+
+The agent exports `validateSettingsImport` from `core/config/validateSettingsImport` and `importRooTaskHistory` from `core/task-persistence/importRooTaskHistory`. The extension selects the storage folders and passes them to the importer.
 
 Work:
 

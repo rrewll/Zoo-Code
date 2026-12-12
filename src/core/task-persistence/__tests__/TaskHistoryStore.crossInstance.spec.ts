@@ -6,8 +6,8 @@ import * as os from "os"
 
 import type { HistoryItem } from "@roo-code/types"
 
-import { TaskHistoryStore, DeltaRejectedError } from "../TaskHistoryStore"
-import { GlobalFileNames } from "../../../shared/globalFileNames"
+import { TaskHistoryStore, DeltaRejectedError } from "@roo-code/agent/core/task-persistence/TaskHistoryStore"
+import { GlobalFileNames } from "@roo-code/agent/shared/globalFileNames"
 
 vi.mock("@roo-code/providers/utils/storage", () => ({
 	getStorageBasePath: vi.fn().mockImplementation((defaultPath: string) => {

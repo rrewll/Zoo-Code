@@ -9,7 +9,12 @@ import * as path from "path"
 // against a `resolve.alias` mapping.
 import * as vscodeMock from "vscode"
 
-import { arePathsEqual, getReadablePath, getWorkspacePath, getWorkspacePathForContext } from "../path"
+import {
+	arePathsEqual,
+	getReadablePath,
+	getWorkspacePath,
+	getWorkspacePathForContext,
+} from "@roo-code/agent/utils/path"
 
 // Loose typing for the mock object — the file is plain JS and exposes a
 // hand-rolled subset of the VS Code API.

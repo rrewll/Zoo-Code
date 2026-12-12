@@ -1,6 +1,6 @@
 import type { PendingTaskAction } from "@roo-code/types"
 
-import { Task } from "../Task"
+import { Task } from "@roo-code/agent"
 
 type PendingActionAccess = {
 	resumePendingTaskAction(action: PendingTaskAction): Promise<void>

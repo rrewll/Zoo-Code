@@ -1,4 +1,9 @@
-import { EXPERIMENT_IDS, experimentConfigsMap, experimentDefault, experiments } from "../experiments"
+import {
+	EXPERIMENT_IDS,
+	experimentConfigsMap,
+	experimentDefault,
+	experiments,
+} from "@roo-code/agent/shared/experiments"
 
 describe("PREVENT_FOCUS_DISRUPTION experiment", () => {
 	it("should include PREVENT_FOCUS_DISRUPTION in EXPERIMENT_IDS", () => {

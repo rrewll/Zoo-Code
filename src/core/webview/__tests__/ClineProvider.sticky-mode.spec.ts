@@ -6,7 +6,7 @@ import { makeCompositeDisposable } from "../../../test-utils/vscode"
 import { TelemetryService } from "@roo-code/telemetry"
 import { ClineProvider } from "../ClineProvider"
 import { ContextProxy } from "../../config/ContextProxy"
-import { Task } from "../../task/Task"
+import { Task } from "@roo-code/agent"
 import type { HistoryItem } from "@roo-code/types"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
 
@@ -63,7 +63,7 @@ vi.mock("vscode", () => ({
 // Create a counter for unique task IDs.
 let taskIdCounter = 0
 
-vi.mock("../../task/Task", () => ({
+vi.mock("@roo-code/agent", () => ({
 	Task: vi.fn().mockImplementation(function (options) {
 		return {
 			taskId: options.taskId || `test-task-id-${++taskIdCounter}`,
@@ -85,7 +85,7 @@ vi.mock("../../task/Task", () => ({
 	}),
 }))
 
-vi.mock("../../prompts/sections/custom-instructions")
+vi.mock("@roo-code/agent/core/prompts/sections/custom-instructions")
 
 vi.mock("@roo-code/providers/utils/safeWriteJson")
 
@@ -106,7 +106,7 @@ vi.mock("../../../integrations/workspace/WorkspaceTracker", () => ({
 	}),
 }))
 
-vi.mock("../../diff/strategies/multi-search-replace", () => ({
+vi.mock("@roo-code/agent/core/diff/strategies/multi-search-replace", () => ({
 	MultiSearchReplaceDiffStrategy: vi.fn().mockImplementation(function () {
 		return {
 			getName: () => "test-strategy",
@@ -127,7 +127,7 @@ vi.mock("@roo-code/cloud", () => ({
 	getRooCodeApiUrl: vi.fn().mockReturnValue("https://app.roocode.com"),
 }))
 
-vi.mock("../../../shared/modes", () => ({
+vi.mock("@roo-code/agent/shared/modes", () => ({
 	modes: [
 		{
 			slug: "code",
@@ -151,7 +151,7 @@ vi.mock("../../../shared/modes", () => ({
 	defaultModeSlug: "code",
 }))
 
-vi.mock("../../prompts/system", () => ({
+vi.mock("@roo-code/agent/core/prompts/system", () => ({
 	SYSTEM_PROMPT: vi.fn().mockResolvedValue("mocked system prompt"),
 	codeMode: "code",
 }))
@@ -162,7 +162,7 @@ vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModelsFromCache: vi.fn().mockReturnValue(undefined),
 }))
 
-vi.mock("../../../integrations/misc/extract-text", () => ({
+vi.mock("@roo-code/agent/integrations/misc/extract-text", () => ({
 	extractTextFromFile: vi.fn().mockResolvedValue("Mock file content"),
 }))
 
@@ -803,7 +803,7 @@ describe("ClineProvider - Sticky Mode", () => {
 			}
 
 			// Mock getModeBySlug to return undefined for deleted mode
-			const { getModeBySlug } = await import("../../../shared/modes")
+			const { getModeBySlug } = await import("@roo-code/agent/shared/modes")
 			vi.mocked(getModeBySlug).mockReturnValue(undefined)
 
 			// Mock getTaskWithId

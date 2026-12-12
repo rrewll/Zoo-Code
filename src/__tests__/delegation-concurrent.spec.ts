@@ -27,7 +27,7 @@ vi.mock("@roo-code/providers/utils/storage", () => ({
 	getStorageBasePath: vi.fn().mockResolvedValue("/tmp/test-storage"),
 }))
 
-import { TaskHistoryStore } from "../core/task-persistence/TaskHistoryStore"
+import { TaskHistoryStore } from "@roo-code/agent/core/task-persistence/TaskHistoryStore"
 
 const makeItem = (id: string, overrides: Partial<HistoryItem> = {}): HistoryItem =>
 	({

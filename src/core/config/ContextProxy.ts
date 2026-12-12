@@ -21,7 +21,7 @@ import {
 import { TelemetryService } from "@roo-code/telemetry"
 
 import { logger } from "@roo-code/providers/utils/logging"
-import { supportPrompt } from "../../shared/support-prompt"
+import { supportPrompt } from "@roo-code/agent/shared/support-prompt"
 import { downgradeLegacyRooConfig } from "@roo-code/providers/core/config/routerRemoval"
 
 type GlobalStateKey = keyof GlobalState

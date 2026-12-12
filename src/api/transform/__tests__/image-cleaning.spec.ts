@@ -3,7 +3,7 @@
 import type { ModelInfo } from "@roo-code/types"
 
 import { ApiHandler } from "@roo-code/providers"
-import { ApiMessage } from "../../../core/task-persistence/apiMessages"
+import { ApiMessage } from "@roo-code/agent/core/task-persistence/apiMessages"
 import { maybeRemoveImageBlocks } from "@roo-code/providers/api/transform/image-cleaning"
 
 describe("maybeRemoveImageBlocks", () => {

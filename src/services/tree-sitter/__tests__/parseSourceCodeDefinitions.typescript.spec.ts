@@ -1,5 +1,5 @@
 import { testParseSourceCodeDefinitions } from "./helpers"
-import { typescriptQuery } from "../queries"
+import { typescriptQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import sampleTypeScriptContent from "./fixtures/sample-typescript"
 
 describe("TypeScript Source Code Definition Tests", () => {

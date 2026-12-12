@@ -1,7 +1,7 @@
 import fs from "fs/promises"
 import * as path from "path"
 
-import { getCommand, getCommands } from "../commands"
+import { getCommand, getCommands } from "@roo-code/agent/services/command/commands"
 
 // Mock fs and path modules
 vi.mock("fs/promises")
@@ -9,7 +9,7 @@ vi.mock("../roo-config", () => ({
 	getGlobalRooDirectory: vi.fn(() => "/mock/global/.roo"),
 	getProjectRooDirectoryForCwd: vi.fn(() => "/mock/project/.roo"),
 }))
-vi.mock("../built-in-commands", () => ({
+vi.mock("@roo-code/agent/services/command/built-in-commands", () => ({
 	getBuiltInCommands: vi.fn(() => Promise.resolve([])),
 	getBuiltInCommand: vi.fn(() => Promise.resolve(undefined)),
 	getBuiltInCommandNames: vi.fn(() => Promise.resolve([])),

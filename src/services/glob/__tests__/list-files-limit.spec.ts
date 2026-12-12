@@ -1,8 +1,8 @@
 import * as fs from "fs"
-import { listFiles } from "../list-files"
+import { listFiles } from "@roo-code/agent/services/glob/list-files"
 
 // Mock ripgrep
-vi.mock("../../ripgrep", () => ({
+vi.mock("@roo-code/agent/services/ripgrep", () => ({
 	getBinPath: vi.fn().mockResolvedValue("/mock/path/to/rg"),
 }))
 
@@ -18,11 +18,11 @@ vi.mock("child_process", () => ({
 	spawn: vi.fn(),
 }))
 
-vi.mock("../../../utils/path", () => ({
+vi.mock("@roo-code/agent/utils/path", () => ({
 	arePathsEqual: vi.fn().mockReturnValue(false),
 }))
 
-vi.mock("../../../services/roo-config", () => ({
+vi.mock("@roo-code/agent/services/roo-config", () => ({
 	directoryExists: vi.fn().mockResolvedValue(true),
 }))
 

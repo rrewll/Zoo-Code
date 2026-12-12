@@ -2,7 +2,7 @@ import * as path from "path"
 import { type HostStorage } from "@roo-code/providers/host"
 
 import { IndexingState } from "../interfaces/manager"
-import { VectorStoreSearchResult } from "../interfaces/vector-store"
+import { VectorStoreSearchResult } from "@roo-code/agent/services/code-index/interfaces/vector-store"
 import { CodeIndexStateManager } from "../state-manager"
 import { SembleCLI } from "./semble-cli"
 import { downloadSemble, isSembleSupportedPlatform, SEMBLE_VERSION } from "./semble-downloader"

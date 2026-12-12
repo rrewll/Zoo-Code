@@ -7,15 +7,15 @@ import { describe, it, expect, vi } from "vitest"
 // implementation: it has its own independent mcp_ prefix carve-out, and a
 // hand-rolled mock allowlist here would mask a regression where
 // toTelemetryToolName's ordering relative to isValidToolName changes.
-vi.mock("../../tools/validateToolUse", async (importOriginal) => {
-	const actual = await importOriginal<typeof import("../../tools/validateToolUse")>()
+vi.mock("@roo-code/agent/core/tools/validateToolUse", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@roo-code/agent/core/tools/validateToolUse")>()
 	return {
 		...actual,
 		validateToolUse: vi.fn(),
 	}
 })
 
-import { toTelemetryToolName } from "../presentAssistantMessage"
+import { toTelemetryToolName } from "@roo-code/agent/core/assistant-message/presentAssistantMessage"
 
 describe("toTelemetryToolName", () => {
 	it("maps a known static tool to its own name", () => {

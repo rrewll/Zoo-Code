@@ -1,22 +1,22 @@
 // npx vitest src/core/assistant-message/__tests__/presentAssistantMessage-tool-usage-attribution.spec.ts
 
 import { buildMcpToolName } from "@roo-code/providers/utils/mcp-name"
-import { NativeToolCallParser } from "../NativeToolCallParser"
-import { DispatchState, type PendingWork } from "../../task/dispatchState"
+import { NativeToolCallParser } from "@roo-code/agent/core/assistant-message/NativeToolCallParser"
+import { DispatchState, type PendingWork } from "@roo-code/agent/core/task/dispatchState"
 import type { Anthropic } from "@anthropic-ai/sdk"
 import { TelemetryEventName } from "@roo-code/types"
 import { describe, it, expect, beforeEach, vi, type Mock } from "vitest"
-import { presentAssistantMessage } from "../presentAssistantMessage"
-import { validateToolUse } from "../../tools/validateToolUse"
-import { getModeBySlug } from "../../../shared/modes"
-import type { Task } from "../../task/Task"
-import type { RequestPolicySnapshot } from "../../prompts/tools/effective-tool-policy"
-import { useMcpToolTool } from "../../tools/UseMcpToolTool"
-import { mcpLoadTool } from "../../tools/McpLoadTool"
+import { presentAssistantMessage } from "@roo-code/agent/core/assistant-message/presentAssistantMessage"
+import { validateToolUse } from "@roo-code/agent/core/tools/validateToolUse"
+import { getModeBySlug } from "@roo-code/agent/shared/modes"
+import type { Task } from "@roo-code/agent"
+import type { RequestPolicySnapshot } from "@roo-code/agent/core/prompts/tools/effective-tool-policy"
+import { useMcpToolTool } from "@roo-code/agent/core/tools/UseMcpToolTool"
+import { mcpLoadTool } from "@roo-code/agent/core/tools/McpLoadTool"
 
-vi.mock("../../task/Task")
-vi.mock("../../../shared/modes", async (importOriginal) => {
-	const actual = await importOriginal<typeof import("../../../shared/modes")>()
+vi.mock("@roo-code/agent")
+vi.mock("@roo-code/agent/shared/modes", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@roo-code/agent/shared/modes")>()
 	return {
 		...actual,
 		getModeBySlug: vi.fn(actual.getModeBySlug),
@@ -26,8 +26,8 @@ vi.mock("../../../shared/modes", async (importOriginal) => {
 // mocked): it has its own independent mcp_ prefix carve-out, and a hand-rolled
 // mock allowlist here would mask a regression in toTelemetryToolName's
 // ordering relative to isValidToolName.
-vi.mock("../../tools/validateToolUse", async (importOriginal) => {
-	const actual = await importOriginal<typeof import("../../tools/validateToolUse")>()
+vi.mock("@roo-code/agent/core/tools/validateToolUse", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@roo-code/agent/core/tools/validateToolUse")>()
 	return {
 		...actual,
 		validateToolUse: vi.fn(),

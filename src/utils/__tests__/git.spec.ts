@@ -13,8 +13,8 @@ import {
 	getWorkspaceGitInfo,
 	convertGitUrlToHttps,
 	getGitStatus,
-} from "../git"
-import { truncateOutput } from "../../integrations/misc/extract-text"
+} from "@roo-code/agent/utils/git"
+import { truncateOutput } from "@roo-code/agent/integrations/misc/extract-text"
 
 type ExecFunction = (
 	command: string,
@@ -72,7 +72,7 @@ vitest.mock("util", () => ({
 }))
 
 // Mock extract-text
-vitest.mock("../../integrations/misc/extract-text", () => ({
+vitest.mock("@roo-code/agent/integrations/misc/extract-text", () => ({
 	truncateOutput: vitest.fn(function (text) {
 		return text
 	}),

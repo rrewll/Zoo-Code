@@ -1,5 +1,5 @@
 import { inspectTreeStructure, testParseSourceCodeDefinitions, debugLog } from "./helpers"
-import { scalaQuery } from "../queries"
+import { scalaQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import { sampleScala } from "./fixtures/sample-scala"
 
 describe("inspectScala", () => {

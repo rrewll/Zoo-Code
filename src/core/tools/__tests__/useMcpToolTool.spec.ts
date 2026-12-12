@@ -1,12 +1,12 @@
 // npx vitest core/tools/__tests__/useMcpToolTool.spec.ts
 
-import { useMcpToolTool } from "../UseMcpToolTool"
-import { Task } from "../../task/Task"
-import { ToolUse, AskApproval, HandleError, PushToolResult } from "../../../shared/tools"
+import { useMcpToolTool } from "@roo-code/agent/core/tools/UseMcpToolTool"
+import { Task } from "@roo-code/agent"
+import { ToolUse, AskApproval, HandleError, PushToolResult } from "@roo-code/agent/shared/tools"
 import { withAgentEvents } from "../../../test-utils/agentEvents"
 
 // Mock dependencies
-vi.mock("../../prompts/responses", () => ({
+vi.mock("@roo-code/agent/core/prompts/responses", () => ({
 	formatResponse: {
 		toolResult: vi.fn((result: string, images?: string[]) => {
 			if (images && images.length > 0) {

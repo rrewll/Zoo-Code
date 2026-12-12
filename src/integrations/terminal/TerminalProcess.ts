@@ -4,8 +4,8 @@ import * as path from "path"
 
 import * as vscode from "vscode"
 
-import type { ExitCodeDetails } from "./types"
-import { BaseTerminalProcess } from "./BaseTerminalProcess"
+import type { ExitCodeDetails } from "@roo-code/agent/integrations/terminal/types"
+import { BaseTerminalProcess } from "@roo-code/agent/integrations/terminal/BaseTerminalProcess"
 import { Terminal } from "./Terminal"
 
 export class TerminalProcess extends BaseTerminalProcess {

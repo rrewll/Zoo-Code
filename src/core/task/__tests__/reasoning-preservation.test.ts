@@ -109,27 +109,27 @@ vi.mock("fs/promises", () => ({
 }))
 
 // Mock mentions
-vi.mock("../../mentions", () => ({
+vi.mock("@roo-code/agent/core/mentions", () => ({
 	parseMentions: vi.fn().mockImplementation((text) => Promise.resolve({ text, mode: undefined, contentBlocks: [] })),
 	openMention: vi.fn(),
 	getLatestTerminalOutput: vi.fn(),
 }))
 
 // Mock extract-text
-vi.mock("../../../integrations/misc/extract-text", () => ({
+vi.mock("@roo-code/agent/integrations/misc/extract-text", () => ({
 	extractTextFromFile: vi.fn().mockResolvedValue("Mock file content"),
 }))
 
 // Mock getEnvironmentDetails
-vi.mock("../../environment/getEnvironmentDetails", () => ({
+vi.mock("@roo-code/agent/core/environment/getEnvironmentDetails", () => ({
 	getEnvironmentDetails: vi.fn().mockResolvedValue(""),
 }))
 
 // Mock RooIgnoreController
-vi.mock("../../ignore/RooIgnoreController")
+vi.mock("@roo-code/agent/core/ignore/RooIgnoreController")
 
 // Mock condense
-vi.mock("../../condense", () => ({
+vi.mock("@roo-code/agent/core/condense", () => ({
 	summarizeConversation: vi.fn().mockResolvedValue({
 		messages: [],
 		summary: "summary",
@@ -154,7 +154,7 @@ vi.mock("@roo-code/providers/utils/fs", () => ({
 }))
 
 // Import Task AFTER all vi.mock() calls - Vitest hoists mocks so this works
-import { Task } from "../Task"
+import { Task } from "@roo-code/agent"
 import { LiteLLMHandler } from "@roo-code/providers/api/providers/lite-llm"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
 import { withAgentEvents } from "../../../test-utils/agentEvents"

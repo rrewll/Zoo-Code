@@ -2,8 +2,8 @@ import fs from "fs/promises"
 import path from "path"
 import type * as vscode from "vscode"
 
-import { SYSTEM_PROMPT } from "../system"
-import type { InstructionFailureCollector } from "../sections/custom-instructions"
+import { SYSTEM_PROMPT } from "@roo-code/agent/core/prompts/system"
+import type { InstructionFailureCollector } from "@roo-code/agent/core/prompts/sections/custom-instructions"
 
 vi.mock("fs/promises", () => {
 	const promises = {
@@ -27,9 +27,9 @@ vi.mock("vscode", () => ({
 	workspace: { workspaceFolders: [], getWorkspaceFolder: vi.fn(), getConfiguration: () => ({ get: vi.fn() }) },
 	window: { activeTextEditor: undefined },
 }))
-vi.mock("../../../utils/shell", () => ({ getShell: () => "/bin/bash" }))
-vi.mock("../sections/modes", () => ({ getModesSection: async () => "MODES" }))
-vi.mock("../../../services/roo-config", () => ({
+vi.mock("@roo-code/agent/utils/shell", () => ({ getShell: () => "/bin/bash" }))
+vi.mock("@roo-code/agent/core/prompts/sections/modes", () => ({ getModesSection: async () => "MODES" }))
+vi.mock("@roo-code/agent/services/roo-config", () => ({
 	getRooDirectoriesForCwd: (cwd: string) => [path.join(cwd, ".roo")],
 	getAllRooDirectoriesForCwd: async (cwd: string) => [path.join(cwd, ".roo")],
 	getAgentsDirectoriesForCwd: async (cwd: string) => [cwd],

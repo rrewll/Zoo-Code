@@ -1,9 +1,9 @@
 import * as fs from "fs/promises"
 import * as path from "path"
 
-import { extractTarGzArchive, extractZipArchive } from "../../managed-binary/archive"
-import { downloadBinaryFile, verifySha256Checksum } from "../../managed-binary/download"
-import { ensureManagedBinaryInstalled } from "../../managed-binary/install"
+import { extractTarGzArchive, extractZipArchive } from "@roo-code/agent/services/managed-binary/archive"
+import { downloadBinaryFile, verifySha256Checksum } from "@roo-code/agent/services/managed-binary/download"
+import { ensureManagedBinaryInstalled } from "@roo-code/agent/services/managed-binary/install"
 
 /**
  * Supported platform/arch combinations for the semble standalone executable.

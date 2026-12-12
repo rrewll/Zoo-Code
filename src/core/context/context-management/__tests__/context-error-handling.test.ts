@@ -1,6 +1,6 @@
 import { APIError } from "openai"
 
-import { checkContextWindowExceededError } from "../context-error-handling"
+import { checkContextWindowExceededError } from "@roo-code/agent/core/context/context-management/context-error-handling"
 
 describe("checkContextWindowExceededError", () => {
 	describe("OpenAI errors", () => {

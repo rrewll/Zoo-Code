@@ -104,7 +104,7 @@ vi.mock("../../../integrations/workspace/WorkspaceTracker", () => {
 	}
 })
 
-vi.mock("../../task/Task", () => ({
+vi.mock("@roo-code/agent", () => ({
 	Task: vi.fn().mockImplementation(() => ({
 		taskId: "mock-task-id",
 		instanceId: "mock-instance-id",

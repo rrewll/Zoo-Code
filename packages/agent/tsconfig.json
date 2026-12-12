@@ -1,0 +1,9 @@
+{
+	"extends": "../../src/tsconfig.json",
+	"compilerOptions": {
+		"types": ["node"],
+		"tsBuildInfoFile": "node_modules/.cache/tsc/agent.tsbuildinfo"
+	},
+	"include": ["**/*.ts", "../providers/types/*.d.ts"],
+	"exclude": ["node_modules"]
+}

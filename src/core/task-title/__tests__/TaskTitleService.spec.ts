@@ -1,13 +1,13 @@
 import { providerIdentifiers, type HistoryItem, type ProviderSettings } from "@roo-code/types"
 
-import { generateTaskTitle, type GenerateTaskTitleOptions } from "../generateTaskTitle"
+import { generateTaskTitle, type GenerateTaskTitleOptions } from "@roo-code/agent/core/task-title/generateTaskTitle"
 import {
 	TASK_TITLE_MAX_CONCURRENT,
 	TaskTitleService,
 	type TaskTitleServiceDeps,
 	type TaskTitleSettings,
 	type TaskTitleTask,
-} from "../TaskTitleService"
+} from "@roo-code/agent/core/task-title/TaskTitleService"
 
 const LONG_PROMPT = "Please refactor the authentication module so that it supports refresh tokens"
 const FALLBACK = "Please refactor the authentication module"

@@ -1,6 +1,6 @@
 // npx vitest core/tools/__tests__/newTaskTool.spec.ts
 
-import type { AskApproval, HandleError, NativeToolArgs, ToolUse } from "../../../shared/tools"
+import type { AskApproval, HandleError, NativeToolArgs, ToolUse } from "@roo-code/agent/shared/tools"
 
 // Mock vscode module
 vi.mock("vscode", () => ({
@@ -22,12 +22,12 @@ vi.mock("@roo-code/providers/shared/package", () => ({
 }))
 
 // Mock other modules first - these are hoisted to the top
-vi.mock("../../../shared/modes", () => ({
+vi.mock("@roo-code/agent/shared/modes", () => ({
 	getModeBySlug: vi.fn(),
 	defaultModeSlug: "ask",
 }))
 
-vi.mock("../../prompts/responses", () => ({
+vi.mock("@roo-code/agent/core/prompts/responses", () => ({
 	formatResponse: {
 		toolError: vi.fn((msg: string) => `Tool Error: ${msg}`),
 	},
@@ -106,8 +106,8 @@ const mockCline = {
 }
 
 // Import the class to test AFTER mocks are set up
-import { newTaskTool } from "../NewTaskTool"
-import { getModeBySlug } from "../../../shared/modes"
+import { newTaskTool } from "@roo-code/agent/core/tools/NewTaskTool"
+import { getModeBySlug } from "@roo-code/agent/shared/modes"
 import * as vscode from "vscode"
 
 const withNativeArgs = (block: ToolUse<"new_task">): ToolUse<"new_task"> => ({

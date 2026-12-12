@@ -1,12 +1,12 @@
 import fs from "fs/promises"
 import path from "path"
 
-import type { DiffResult, ToolResponse } from "../../../shared/tools"
-import type { Task } from "../../task/Task"
+import type { DiffResult, ToolResponse } from "@roo-code/agent/shared/tools"
+import type { Task } from "@roo-code/agent"
 import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
-import { MultiSearchReplaceDiffStrategy } from "../../diff/strategies/multi-search-replace"
-import type { ToolCallbacks } from "../BaseTool"
-import { applyDiffTool } from "../ApplyDiffTool"
+import { MultiSearchReplaceDiffStrategy } from "@roo-code/agent/core/diff/strategies/multi-search-replace"
+import type { ToolCallbacks } from "@roo-code/agent/core/tools/BaseTool"
+import { applyDiffTool } from "@roo-code/agent/core/tools/ApplyDiffTool"
 
 vi.mock("@roo-code/telemetry", () => ({
 	TelemetryService: { instance: { captureDiffApplicationError: vi.fn() } },
@@ -22,15 +22,15 @@ vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: vi.fn().mockResolvedValue(true),
 }))
 
-vi.mock("../../../utils/path", () => ({
+vi.mock("@roo-code/agent/utils/path", () => ({
 	getReadablePath: vi.fn().mockReturnValue("test/file.txt"),
 }))
 
-vi.mock("../../../utils/pathUtils", () => ({
+vi.mock("@roo-code/agent/utils/pathUtils", () => ({
 	isPathOutsideWorkspace: vi.fn().mockReturnValue(false),
 }))
 
-vi.mock("../../prompts/responses", () => ({
+vi.mock("@roo-code/agent/core/prompts/responses", () => ({
 	formatResponse: {
 		toolError: vi.fn((message: string) => `Error: ${message}`),
 		rooIgnoreError: vi.fn((filePath: string) => `Access denied: ${filePath}`),
@@ -38,7 +38,7 @@ vi.mock("../../prompts/responses", () => ({
 	},
 }))
 
-vi.mock("../../diff/stats", () => ({
+vi.mock("@roo-code/agent/core/diff/stats", () => ({
 	sanitizeUnifiedDiff: vi.fn((diff: string) => diff),
 	computeDiffStats: vi.fn(() => ({ additions: 1, deletions: 1 })),
 }))

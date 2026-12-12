@@ -7,17 +7,28 @@
 		},
 		"test:unit": {
 			"dependsOn": ["@roo-code/types#build"],
-			"inputs": ["$TURBO_DEFAULT$", "!__tests__/dist_assets.spec.ts"]
+			"inputs": [
+				"$TURBO_DEFAULT$",
+				"!__tests__/dist_assets.spec.ts",
+				"$TURBO_ROOT$/packages/agent/**",
+				"$TURBO_ROOT$/packages/providers/**"
+			]
 		},
 		"test:dist": {
 			"dependsOn": ["bundle"]
 		},
 		"test:coverage": {
-			"dependsOn": ["$TURBO_EXTENDS$", "bundle"]
+			"dependsOn": ["$TURBO_EXTENDS$", "bundle"],
+			"inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/agent/**", "$TURBO_ROOT$/packages/providers/**"]
 		},
 		"test:coverage:unit": {
 			"dependsOn": ["@roo-code/types#build"],
-			"inputs": ["$TURBO_DEFAULT$", "!__tests__/dist_assets.spec.ts"],
+			"inputs": [
+				"$TURBO_DEFAULT$",
+				"!__tests__/dist_assets.spec.ts",
+				"$TURBO_ROOT$/packages/agent/**",
+				"$TURBO_ROOT$/packages/providers/**"
+			],
 			"outputs": ["coverage/unit/**"]
 		},
 		"test:coverage:api": {
@@ -40,7 +51,9 @@
 				"!test-utils/**/__tests__/**",
 				"!utils/**/__tests__/**",
 				"!core/message-manager/index.spec.ts",
-				"!scripts/verify-lcov.spec.mjs"
+				"!scripts/verify-lcov.spec.mjs",
+				"$TURBO_ROOT$/packages/agent/**",
+				"$TURBO_ROOT$/packages/providers/**"
 			],
 			"outputs": ["coverage/api/**"]
 		},
@@ -63,7 +76,9 @@
 				"!shared/**/__tests__/**",
 				"!test-utils/**/__tests__/**",
 				"!utils/**/__tests__/**",
-				"!scripts/verify-lcov.spec.mjs"
+				"!scripts/verify-lcov.spec.mjs",
+				"$TURBO_ROOT$/packages/agent/**",
+				"$TURBO_ROOT$/packages/providers/**"
 			],
 			"outputs": ["coverage/core/**"]
 		},
@@ -89,7 +104,9 @@
 				"!test-utils/**/__tests__/**",
 				"!utils/**/__tests__/**",
 				"!core/message-manager/index.spec.ts",
-				"!scripts/verify-lcov.spec.mjs"
+				"!scripts/verify-lcov.spec.mjs",
+				"$TURBO_ROOT$/packages/agent/**",
+				"$TURBO_ROOT$/packages/providers/**"
 			],
 			"outputs": ["coverage/services/**"]
 		},
@@ -105,7 +122,9 @@
 				"!core/**/__tests__/**",
 				"!services/**/__tests__/**",
 				"!__tests__/dist_assets.spec.ts",
-				"!core/message-manager/index.spec.ts"
+				"!core/message-manager/index.spec.ts",
+				"$TURBO_ROOT$/packages/agent/**",
+				"$TURBO_ROOT$/packages/providers/**"
 			],
 			"outputs": ["coverage/misc/**"]
 		},
@@ -113,17 +132,15 @@
 			"dependsOn": ["@roo-code/types#build"],
 			"inputs": [
 				"services/tree-sitter/**",
-				"services/shared/fallback-extensions.ts",
-				"core/ignore/RooIgnoreController.ts",
-				"utils/fs.ts",
-				"utils/path.ts",
 				"utils/vitest-verbosity.ts",
 				"__mocks__/**",
 				"vitest.setup.ts",
 				"vitest.config.ts",
 				"vitest.tree-sitter.config.ts",
 				"package.json",
-				"tsconfig.json"
+				"tsconfig.json",
+				"$TURBO_ROOT$/packages/agent/**",
+				"$TURBO_ROOT$/packages/providers/**"
 			],
 			"outputs": ["coverage/tree-sitter/**"]
 		},
@@ -147,7 +164,9 @@
 				"!test-utils/**/__tests__/**",
 				"!utils/**/__tests__/**",
 				"!core/message-manager/index.spec.ts",
-				"!scripts/verify-lcov.spec.mjs"
+				"!scripts/verify-lcov.spec.mjs",
+				"$TURBO_ROOT$/packages/agent/**",
+				"$TURBO_ROOT$/packages/providers/**"
 			]
 		},
 		"test:core": {
@@ -169,7 +188,9 @@
 				"!shared/**/__tests__/**",
 				"!test-utils/**/__tests__/**",
 				"!utils/**/__tests__/**",
-				"!scripts/verify-lcov.spec.mjs"
+				"!scripts/verify-lcov.spec.mjs",
+				"$TURBO_ROOT$/packages/agent/**",
+				"$TURBO_ROOT$/packages/providers/**"
 			]
 		},
 		"test:services": {
@@ -194,7 +215,9 @@
 				"!test-utils/**/__tests__/**",
 				"!utils/**/__tests__/**",
 				"!core/message-manager/index.spec.ts",
-				"!scripts/verify-lcov.spec.mjs"
+				"!scripts/verify-lcov.spec.mjs",
+				"$TURBO_ROOT$/packages/agent/**",
+				"$TURBO_ROOT$/packages/providers/**"
 			]
 		},
 		"test:misc": {
@@ -209,24 +232,24 @@
 				"!core/**/__tests__/**",
 				"!services/**/__tests__/**",
 				"!__tests__/dist_assets.spec.ts",
-				"!core/message-manager/index.spec.ts"
+				"!core/message-manager/index.spec.ts",
+				"$TURBO_ROOT$/packages/agent/**",
+				"$TURBO_ROOT$/packages/providers/**"
 			]
 		},
 		"test:tree-sitter": {
 			"dependsOn": ["@roo-code/types#build"],
 			"inputs": [
 				"services/tree-sitter/**",
-				"services/shared/fallback-extensions.ts",
-				"core/ignore/RooIgnoreController.ts",
-				"utils/fs.ts",
-				"utils/path.ts",
 				"utils/vitest-verbosity.ts",
 				"__mocks__/**",
 				"vitest.setup.ts",
 				"vitest.config.ts",
 				"vitest.tree-sitter.config.ts",
 				"package.json",
-				"tsconfig.json"
+				"tsconfig.json",
+				"$TURBO_ROOT$/packages/agent/**",
+				"$TURBO_ROOT$/packages/providers/**"
 			]
 		},
 		"bundle": {
@@ -245,9 +268,11 @@
 				"$TURBO_ROOT$/CHANGELOG.md",
 				"$TURBO_ROOT$/LICENSE",
 				"$TURBO_ROOT$/.env",
-				"$TURBO_ROOT$/webview-ui/audio/**"
+				"$TURBO_ROOT$/webview-ui/audio/**",
+				"$TURBO_ROOT$/packages/agent/**",
+				"$TURBO_ROOT$/packages/providers/**"
 			],
-			"env": ["PKG_RELEASE_CHANNEL", "POSTHOG_API_KEY"]
+			"env": ["PKG_RELEASE_CHANNEL", "POSTHOG_API_KEY", "PKG_NAME", "PKG_VERSION"]
 		},
 		"vsix": {
 			"dependsOn": ["bundle"],
@@ -257,6 +282,12 @@
 		"watch:bundle": {
 			"dependsOn": ["@roo-code/build#build", "@roo-code/types#build"],
 			"cache": false
+		},
+		"check-types": {
+			"inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/agent/**", "$TURBO_ROOT$/packages/providers/**"]
+		},
+		"build": {
+			"inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/packages/agent/**", "$TURBO_ROOT$/packages/providers/**"]
 		}
 	}
 }

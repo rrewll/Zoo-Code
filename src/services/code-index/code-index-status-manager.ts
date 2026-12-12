@@ -1,6 +1,6 @@
 import * as vscode from "vscode"
 import { ClineProvider } from "../../core/webview/ClineProvider"
-import { getWorkspacePath } from "../../utils/path"
+import { getWorkspacePath } from "@roo-code/agent/utils/path"
 import type { CodeIndexManager } from "./manager"
 
 export type CodeIndexStatus = ReturnType<CodeIndexManager["getCurrentStatus"]>

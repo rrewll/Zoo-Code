@@ -8,8 +8,8 @@ import { TelemetryService } from "@roo-code/telemetry"
 import { BaseProvider } from "@roo-code/providers/api/providers/base-provider"
 import type { ApiHandlerCreateMessageMetadata } from "@roo-code/providers"
 import type { ApiStream } from "@roo-code/providers/api/transform/stream"
-import { ApiMessage } from "../../task-persistence/apiMessages"
-import * as condenseModule from "../../condense"
+import { ApiMessage } from "@roo-code/agent/core/task-persistence/apiMessages"
+import * as condenseModule from "@roo-code/agent/core/condense"
 
 import {
 	TOKEN_BUFFER_PERCENTAGE,
@@ -17,7 +17,7 @@ import {
 	truncateConversation,
 	manageContext,
 	willManageContext,
-} from "../index"
+} from "@roo-code/agent/core/context-management"
 
 // Create a mock ApiHandler for testing
 class MockApiHandler extends BaseProvider {
@@ -882,7 +882,7 @@ describe("Context Management", () => {
 			const cwd = "/test/project"
 			const mockRooIgnoreController = {
 				filterPaths: vi.fn(),
-			} as unknown as import("../../ignore/RooIgnoreController").RooIgnoreController
+			} as unknown as import("@roo-code/agent/core/ignore/RooIgnoreController").RooIgnoreController
 
 			const result = await manageContext({
 				messages: messagesWithSmallContent,

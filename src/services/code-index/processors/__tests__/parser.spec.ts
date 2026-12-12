@@ -1,8 +1,8 @@
 // npx vitest services/code-index/processors/__tests__/parser.spec.ts
 
 import { CodeParser, codeParser } from "../parser"
-import { loadRequiredLanguageParsers } from "../../../tree-sitter/languageParser"
-import { parseMarkdown } from "../../../tree-sitter/markdownParser"
+import { loadRequiredLanguageParsers } from "@roo-code/agent/services/tree-sitter/languageParser"
+import { parseMarkdown } from "@roo-code/agent/services/tree-sitter/markdownParser"
 import { readFile } from "fs/promises"
 import { Node } from "web-tree-sitter"
 
@@ -34,8 +34,8 @@ vi.mock("fs/promises", () => ({
 	rename: vi.fn(),
 }))
 
-vi.mock("../../../tree-sitter/languageParser")
-vi.mock("../../../tree-sitter/markdownParser")
+vi.mock("@roo-code/agent/services/tree-sitter/languageParser")
+vi.mock("@roo-code/agent/services/tree-sitter/markdownParser")
 
 const mockLanguageParser = {
 	js: {

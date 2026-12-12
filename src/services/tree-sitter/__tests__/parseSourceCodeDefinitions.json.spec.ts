@@ -1,5 +1,5 @@
 import { testParseSourceCodeDefinitions, debugLog } from "./helpers"
-import { javascriptQuery } from "../queries"
+import { javascriptQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import sampleJsonContent from "./fixtures/sample-json"
 
 // JSON test options

@@ -22,7 +22,7 @@ vi.mock("os", () => ({
 }))
 
 // Mock executeRipgrep from search service
-vi.mock("../../search/file-search", () => ({
+vi.mock("@roo-code/agent/services/search/file-search", () => ({
 	executeRipgrep: mockExecuteRipgrep,
 }))
 
@@ -39,7 +39,7 @@ import {
 	getAgentsDirectoriesForCwd,
 	discoverSubfolderRooDirectories,
 	loadConfiguration,
-} from "../index"
+} from "@roo-code/agent/services/roo-config"
 
 describe("RooConfigService", () => {
 	beforeEach(() => {

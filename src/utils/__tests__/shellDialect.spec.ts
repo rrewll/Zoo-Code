@@ -1,4 +1,4 @@
-import { describeShellDialect } from "../shellDialect"
+import { describeShellDialect } from "@roo-code/agent/utils/shellDialect"
 
 describe("describeShellDialect", () => {
 	const cmdSyntax = ["`&`", "`&&`", "`%VAR%`", "`set X=Y`", "`%ERRORLEVEL%`", "`!ERRORLEVEL!`"]

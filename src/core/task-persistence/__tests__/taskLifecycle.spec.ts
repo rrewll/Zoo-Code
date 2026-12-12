@@ -9,7 +9,7 @@ import {
 	parentAwaitsChild,
 	parentStillAwaitsChild,
 	settleRejectedCreateSubtaskAction,
-} from "../taskLifecycle"
+} from "@roo-code/agent/core/task-persistence/taskLifecycle"
 
 function item(id: string, overrides: Partial<HistoryItem> = {}): HistoryItem {
 	return {

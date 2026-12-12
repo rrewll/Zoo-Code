@@ -6,8 +6,8 @@ import * as os from "os"
 
 import type { HistoryItem } from "@roo-code/types"
 
-import { TaskHistoryStore, assertValidTransition } from "../TaskHistoryStore"
-import { GlobalFileNames } from "../../../shared/globalFileNames"
+import { TaskHistoryStore, assertValidTransition } from "@roo-code/agent/core/task-persistence/TaskHistoryStore"
+import { GlobalFileNames } from "@roo-code/agent/shared/globalFileNames"
 import { ClineProvider } from "../../webview/ClineProvider"
 
 vi.mock("@roo-code/providers/utils/storage", () => ({

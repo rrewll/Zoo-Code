@@ -1,6 +1,6 @@
 // npx vitest run core/task/__tests__/mergeConsecutiveApiMessages.spec.ts
 
-import { mergeConsecutiveApiMessages } from "../mergeConsecutiveApiMessages"
+import { mergeConsecutiveApiMessages } from "@roo-code/agent/core/task/mergeConsecutiveApiMessages"
 
 describe("mergeConsecutiveApiMessages", () => {
 	it("merges consecutive user messages by default", () => {

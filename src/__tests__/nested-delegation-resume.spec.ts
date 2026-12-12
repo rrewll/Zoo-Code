@@ -42,23 +42,23 @@ vi.mock("vscode", () => {
 })
 
 // Mock persistence helpers used by provider reopen flow BEFORE importing provider
-vi.mock("../core/task-persistence/taskMessages", () => ({
+vi.mock("@roo-code/agent/core/task-persistence/taskMessages", () => ({
 	readTaskMessages: vi.fn().mockResolvedValue([]),
 }))
-vi.mock("../core/task-persistence", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../core/task-persistence")>()),
+vi.mock("@roo-code/agent/core/task-persistence", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/agent/core/task-persistence")>()),
 	readApiMessages: vi.fn().mockResolvedValue([]),
 	saveApiMessages: vi.fn().mockResolvedValue(undefined),
 	saveTaskMessages: vi.fn().mockResolvedValue(undefined),
 }))
 
-import { attemptCompletionTool } from "../core/tools/AttemptCompletionTool"
-import type { AttemptCompletionCallbacks } from "../core/tools/AttemptCompletionTool"
-import type { ToolUse } from "../shared/tools"
+import { attemptCompletionTool } from "@roo-code/agent/core/tools/AttemptCompletionTool"
+import type { AttemptCompletionCallbacks } from "@roo-code/agent/core/tools/AttemptCompletionTool"
+import type { ToolUse } from "@roo-code/agent/shared/tools"
 import { ClineProvider } from "../core/webview/ClineProvider"
-import type { Task } from "../core/task/Task"
-import { readTaskMessages } from "../core/task-persistence/taskMessages"
-import { readApiMessages } from "../core/task-persistence"
+import type { Task } from "@roo-code/agent"
+import { readTaskMessages } from "@roo-code/agent/core/task-persistence/taskMessages"
+import { readApiMessages } from "@roo-code/agent/core/task-persistence"
 
 describe("Nested delegation resume (A → B → C)", () => {
 	beforeEach(() => {

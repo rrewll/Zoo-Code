@@ -1,6 +1,6 @@
 import type { ApiHandler } from "@roo-code/providers"
-import type { ApiMessage } from "../../task-persistence/apiMessages"
-import { summarizeConversation } from "../index"
+import type { ApiMessage } from "@roo-code/agent/core/task-persistence/apiMessages"
+import { summarizeConversation } from "@roo-code/agent/core/condense"
 
 vi.mock("@roo-code/telemetry", () => ({
 	TelemetryService: { instance: { captureContextCondensed: vi.fn() } },

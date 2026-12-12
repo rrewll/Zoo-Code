@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest"
-import { ApiMessage } from "../../task-persistence/apiMessages"
-import { getEffectiveApiHistory, getMessagesSinceLastSummary } from "../index"
+import { ApiMessage } from "@roo-code/agent/core/task-persistence/apiMessages"
+import { getEffectiveApiHistory, getMessagesSinceLastSummary } from "@roo-code/agent/core/condense"
 
 describe("nested condensing scenarios", () => {
 	describe("fresh-start model (user-role summaries)", () => {

@@ -1,4 +1,7 @@
-import { NativeToolCallParser, type ToolCallStreamEvent } from "../NativeToolCallParser"
+import {
+	NativeToolCallParser,
+	type ToolCallStreamEvent,
+} from "@roo-code/agent/core/assistant-message/NativeToolCallParser"
 
 describe("NativeToolCallParser", () => {
 	describe("parseToolCall", () => {

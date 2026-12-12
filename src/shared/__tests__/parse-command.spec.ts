@@ -1,4 +1,4 @@
-import { parseCommand, type UnterminatedQuote } from "../parse-command"
+import { parseCommand, type UnterminatedQuote } from "@roo-code/agent/shared/parse-command"
 
 // Toggle that lets a test force shell-quote's parse() to throw so the
 // parser's tokenizer-rejection path can be exercised deterministically.

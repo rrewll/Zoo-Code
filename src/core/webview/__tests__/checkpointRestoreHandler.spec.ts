@@ -1,25 +1,25 @@
 import * as vscode from "vscode"
 import type { HistoryItem } from "@roo-code/types"
 
-import { Task } from "../../task/Task"
+import { Task } from "@roo-code/agent"
 import { ClineProvider } from "../ClineProvider"
 import { handleCheckpointRestoreOperation, type CheckpointRestoreConfig } from "../checkpointRestoreHandler"
 import { PendingEditOperationStore } from "../PendingEditOperationStore"
-import { saveTaskMessages } from "../../task-persistence"
+import { saveTaskMessages } from "@roo-code/agent/core/task-persistence"
 import { t } from "@roo-code/providers/i18n"
 
 const { constructTask, showWarningMessage } = vi.hoisted(() => ({
 	constructTask: vi.fn<(...arguments_: unknown[]) => object>(),
 	showWarningMessage: vi.fn<(message: string, ...items: string[]) => Promise<string | undefined>>(),
 }))
-vi.mock("../../task/Task", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../../task/Task")>()),
+vi.mock("@roo-code/agent", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/agent")>()),
 	Task: vi.fn(function (...arguments_: unknown[]) {
 		return constructTask(...arguments_)
 	}),
 }))
-vi.mock("../../task-persistence", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../../task-persistence")>()),
+vi.mock("@roo-code/agent/core/task-persistence", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/agent/core/task-persistence")>()),
 	saveTaskMessages: vi.fn(),
 }))
 vi.mock("p-wait-for", () => ({

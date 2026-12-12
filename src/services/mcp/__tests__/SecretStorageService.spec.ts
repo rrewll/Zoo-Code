@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest"
 
 vi.mock("vscode", () => ({}))
 
-import { SecretStorageService, StoredMcpOAuthData } from "../SecretStorageService"
+import { SecretStorageService, StoredMcpOAuthData } from "@roo-code/agent/services/mcp/SecretStorageService"
 
 function createMockContext() {
 	const store = new Map<string, string>()

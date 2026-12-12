@@ -61,11 +61,11 @@ vi.mock("vscode", () => ({
 	},
 }))
 
-vi.mock("../../../../core/ignore/RooIgnoreController")
+vi.mock("@roo-code/agent/core/ignore/RooIgnoreController")
 vi.mock("ignore")
 
 // Override the Jest-based mock with a vitest-compatible version
-vi.mock("../../../glob/list-files", () => ({
+vi.mock("@roo-code/agent/services/glob/list-files", () => ({
 	listFiles: vi.fn(),
 }))
 
@@ -154,13 +154,13 @@ describe("DirectoryScanner", () => {
 		vi.mocked(stat).mockResolvedValue(mockStats)
 
 		// Get and mock the listFiles function
-		const { listFiles } = await import("../../../glob/list-files")
+		const { listFiles } = await import("@roo-code/agent/services/glob/list-files")
 		vi.mocked(listFiles).mockResolvedValue([["test/file1.js", "test/file2.js"], false])
 	})
 
 	describe("scanDirectory", () => {
 		it("should skip files larger than MAX_FILE_SIZE_BYTES", async () => {
-			const { listFiles } = await import("../../../glob/list-files")
+			const { listFiles } = await import("@roo-code/agent/services/glob/list-files")
 			vi.mocked(listFiles).mockResolvedValue([["test/file1.js"], false])
 
 			// Create large file mock stats
@@ -185,7 +185,7 @@ describe("DirectoryScanner", () => {
 				mockIgnoreInstance,
 			)
 
-			const { listFiles } = await import("../../../glob/list-files")
+			const { listFiles } = await import("@roo-code/agent/services/glob/list-files")
 			vi.mocked(listFiles).mockResolvedValue([["test/file1.js"], false])
 			const mockBlocks: any[] = [
 				{
@@ -234,7 +234,7 @@ describe("DirectoryScanner", () => {
 				mockIgnoreInstance,
 				1,
 			)
-			const { listFiles } = await import("../../../glob/list-files")
+			const { listFiles } = await import("@roo-code/agent/services/glob/list-files")
 			vi.mocked(listFiles).mockResolvedValue([["test/file1.js"], false])
 			mockCodeParser.parseFile.mockResolvedValue([
 				{
@@ -264,7 +264,7 @@ describe("DirectoryScanner", () => {
 		})
 
 		it("should filter out files in hidden directories", async () => {
-			const { listFiles } = await import("../../../glob/list-files")
+			const { listFiles } = await import("@roo-code/agent/services/glob/list-files")
 			// Mock listFiles to return files including some in hidden directories
 			vi.mocked(listFiles).mockResolvedValue([
 				[
@@ -306,7 +306,7 @@ describe("DirectoryScanner", () => {
 				mockIgnoreInstance,
 			)
 
-			const { listFiles } = await import("../../../glob/list-files")
+			const { listFiles } = await import("@roo-code/agent/services/glob/list-files")
 			vi.mocked(listFiles).mockResolvedValue([["test/README.md", "test/app.js", "docs/guide.markdown"], false])
 
 			const mockMarkdownBlocks: any[] = [
@@ -373,7 +373,7 @@ describe("DirectoryScanner", () => {
 		})
 
 		it("should generate unique point IDs for each block from the same file", async () => {
-			const { listFiles } = await import("../../../glob/list-files")
+			const { listFiles } = await import("@roo-code/agent/services/glob/list-files")
 			vi.mocked(listFiles).mockResolvedValue([["test/large-doc.md"], false])
 
 			// Mock multiple blocks from the same file with different segmentHash values
@@ -433,7 +433,7 @@ describe("DirectoryScanner", () => {
 		})
 
 		it("should stop processing files when signal is aborted", async () => {
-			const { listFiles } = await import("../../../glob/list-files")
+			const { listFiles } = await import("@roo-code/agent/services/glob/list-files")
 			vi.mocked(listFiles).mockResolvedValue([["test/file1.js", "test/file2.js", "test/file3.js"], false])
 
 			// Create an already-aborted signal
@@ -448,7 +448,7 @@ describe("DirectoryScanner", () => {
 		})
 
 		it("should stop processing batches when signal is aborted mid-scan", async () => {
-			const { listFiles } = await import("../../../glob/list-files")
+			const { listFiles } = await import("@roo-code/agent/services/glob/list-files")
 			vi.mocked(listFiles).mockResolvedValue([["test/file1.js", "test/file2.js"], false])
 
 			const controller = new AbortController()
@@ -479,7 +479,7 @@ describe("DirectoryScanner", () => {
 		})
 
 		it("should not process deleted files when signal is aborted", async () => {
-			const { listFiles } = await import("../../../glob/list-files")
+			const { listFiles } = await import("@roo-code/agent/services/glob/list-files")
 			vi.mocked(listFiles).mockResolvedValue([[], false])
 
 			// Set up cached files that would normally be detected as deleted

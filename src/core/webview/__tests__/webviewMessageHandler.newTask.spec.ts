@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, vi } from "vitest"
 import { webviewMessageHandler } from "../webviewMessageHandler"
 import type { ClineProvider } from "../ClineProvider"
 import type { MentionSegment } from "@roo-code/types"
-import type { WebviewMessage } from "../../../shared/WebviewMessage"
+import type { WebviewMessage } from "@roo-code/agent/shared/WebviewMessage"
 
 vi.mock("@roo-code/providers/i18n", () => ({
 	t: vi.fn((key: string) => key),
@@ -34,10 +34,10 @@ vi.mock("vscode", () => ({
 const { resolveImageMentions } = vi.hoisted(() => ({
 	resolveImageMentions: vi.fn(async ({ images }: { images?: string[] }) => ({ text: "", images: images ?? [] })),
 }))
-vi.mock("../../mentions/resolveImageMentions", () => ({ resolveImageMentions }))
+vi.mock("@roo-code/agent/core/mentions/resolveImageMentions", () => ({ resolveImageMentions }))
 
-vi.mock("../../task-persistence", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../../task-persistence")>()),
+vi.mock("@roo-code/agent/core/task-persistence", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/agent/core/task-persistence")>()),
 	saveTaskMessages: vi.fn(),
 }))
 

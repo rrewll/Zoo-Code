@@ -1,12 +1,12 @@
 import type { ClineMessage } from "@roo-code/types"
 
-import { checkAutoApproval } from "../../auto-approval"
-import { MessageQueueService } from "../../message-queue/MessageQueueService"
-import { Task } from "../Task"
+import { checkAutoApproval } from "@roo-code/agent/core/auto-approval"
+import { MessageQueueService } from "@roo-code/agent/core/message-queue/MessageQueueService"
+import { Task } from "@roo-code/agent"
 import { setAbortLatch } from "../../../test-utils/run-state"
 
-vi.mock("../../auto-approval", async (importOriginal) => {
-	const actual = await importOriginal<typeof import("../../auto-approval")>()
+vi.mock("@roo-code/agent/core/auto-approval", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@roo-code/agent/core/auto-approval")>()
 	return { ...actual, checkAutoApproval: vi.fn(actual.checkAutoApproval) }
 })
 

@@ -1,8 +1,8 @@
 import * as os from "os"
 import * as path from "path"
 import * as vscode from "vscode"
-import { Task } from "../Task"
-import { NativeToolCallParser } from "../../assistant-message/NativeToolCallParser"
+import { Task } from "@roo-code/agent"
+import { NativeToolCallParser } from "@roo-code/agent/core/assistant-message/NativeToolCallParser"
 import { ClineProvider } from "../../webview/ClineProvider"
 import { WebviewFocusTracker } from "../../webview/WebviewFocusTracker"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
@@ -127,7 +127,7 @@ vi.mock("vscode", () => {
 	}
 })
 
-vi.mock("../../mentions", () => ({
+vi.mock("@roo-code/agent/core/mentions", () => ({
 	parseMentions: vi.fn().mockImplementation((text) => {
 		return Promise.resolve({ text: `processed: ${text}`, mode: undefined, contentBlocks: [] })
 	}),
@@ -135,17 +135,17 @@ vi.mock("../../mentions", () => ({
 	getLatestTerminalOutput: vi.fn(),
 }))
 
-vi.mock("../../../integrations/misc/extract-text", () => ({
+vi.mock("@roo-code/agent/integrations/misc/extract-text", () => ({
 	extractTextFromFile: vi.fn().mockResolvedValue("Mock file content"),
 }))
 
-vi.mock("../../environment/getEnvironmentDetails", () => ({
+vi.mock("@roo-code/agent/core/environment/getEnvironmentDetails", () => ({
 	getEnvironmentDetails: vi.fn().mockResolvedValue(""),
 }))
 
-vi.mock("../../ignore/RooIgnoreController")
+vi.mock("@roo-code/agent/core/ignore/RooIgnoreController")
 
-vi.mock("../../condense", async (importOriginal) => {
+vi.mock("@roo-code/agent/core/condense", async (importOriginal) => {
 	const actual = (await importOriginal()) as Record<string, unknown>
 	return {
 		...actual,

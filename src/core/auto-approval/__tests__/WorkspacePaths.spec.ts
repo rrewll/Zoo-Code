@@ -1,5 +1,5 @@
-import { isFileMatchedByPatterns } from "../filePatterns"
-import { WorkspacePaths } from "../WorkspacePaths"
+import { isFileMatchedByPatterns } from "@roo-code/agent/core/auto-approval/filePatterns"
+import { WorkspacePaths } from "@roo-code/agent/core/auto-approval/WorkspacePaths"
 
 const PLATFORMS = [
 	{

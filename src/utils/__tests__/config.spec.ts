@@ -1,6 +1,6 @@
 // npx vitest utils/__tests__/config.spec.ts
 
-import { injectEnv, injectVariables } from "../config"
+import { injectEnv, injectVariables } from "@roo-code/agent/utils/config"
 
 describe("injectEnv", () => {
 	const originalEnv = process.env

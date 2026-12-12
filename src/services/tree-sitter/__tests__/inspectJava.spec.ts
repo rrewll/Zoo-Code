@@ -1,5 +1,5 @@
 import { inspectTreeStructure, testParseSourceCodeDefinitions } from "./helpers"
-import { javaQuery } from "../queries"
+import { javaQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import sampleJavaContent from "./fixtures/sample-java"
 
 describe("inspectJava", () => {

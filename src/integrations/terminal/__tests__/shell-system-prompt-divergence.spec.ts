@@ -21,12 +21,12 @@ vi.mock("os", () => ({ userInfo: vi.fn(() => ({ shell: null })) }))
 
 const mockedExistsSync = existsSync as unknown as ReturnType<typeof vi.fn>
 
-const { BaseTerminal } = await import("../BaseTerminal")
+const { BaseTerminal } = await import("@roo-code/agent/integrations/terminal/BaseTerminal")
 const { Terminal } = await import("../Terminal")
-const { setTerminalFactory } = await import("../../../host/terminals")
+const { setTerminalFactory } = await import("@roo-code/agent/host/terminals")
 const { vscodeTerminals } = await import("../../../host/vscodeTerminals")
 setTerminalFactory(vscodeTerminals)
-const { getShell } = await import("../../../utils/shell")
+const { getShell } = await import("@roo-code/agent/utils/shell")
 
 describe("issue #634 — system prompt shell vs actual terminal shell divergence", () => {
 	let originalPlatform: NodeJS.Platform

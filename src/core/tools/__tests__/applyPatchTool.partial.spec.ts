@@ -2,12 +2,12 @@ import path from "path"
 
 import type { MockedFunction } from "vitest"
 
-import type { ToolUse } from "../../../shared/tools"
-import { isPathOutsideWorkspace } from "../../../utils/pathUtils"
-import type { Task } from "../../task/Task"
-import { ApplyPatchTool } from "../ApplyPatchTool"
+import type { ToolUse } from "@roo-code/agent/shared/tools"
+import { isPathOutsideWorkspace } from "@roo-code/agent/utils/pathUtils"
+import type { Task } from "@roo-code/agent"
+import { ApplyPatchTool } from "@roo-code/agent/core/tools/ApplyPatchTool"
 
-vi.mock("../../../utils/pathUtils", () => ({
+vi.mock("@roo-code/agent/utils/pathUtils", () => ({
 	isPathOutsideWorkspace: vi.fn(),
 }))
 

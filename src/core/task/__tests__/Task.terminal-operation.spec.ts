@@ -1,4 +1,4 @@
-import { Task } from "../Task"
+import { Task } from "@roo-code/agent"
 
 function buildTask() {
 	const task = Object.create(Task.prototype) as Task

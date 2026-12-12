@@ -1,7 +1,7 @@
 // npx vitest run core/auto-approval/__tests__/negation.spec.ts
 
-import { isFileMatchedByPatterns } from "../filePatterns"
-import { checkAutoApproval } from ".."
+import { isFileMatchedByPatterns } from "@roo-code/agent/core/auto-approval/filePatterns"
+import { checkAutoApproval } from "@roo-code/agent/core/auto-approval"
 import { CWD, HOME, baseState, type State } from "./fixtures"
 
 // `isWindows` and `homeDir` are fixed rather than read from the platform, so the

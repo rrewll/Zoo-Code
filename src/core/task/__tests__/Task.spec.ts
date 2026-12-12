@@ -3,7 +3,7 @@ import { WebviewFocusTracker } from "../../webview/WebviewFocusTracker"
 
 import { getEventListeners } from "node:events"
 
-import { DispatchState } from "../dispatchState"
+import { DispatchState } from "@roo-code/agent/core/task/dispatchState"
 import * as fsReal from "fs"
 import * as os from "os"
 import * as path from "path"
@@ -29,11 +29,11 @@ import {
 } from "@roo-code/types"
 import { TelemetryService } from "@roo-code/telemetry"
 
-import { MODEL_FETCH_TIMEOUT_MS, Task } from "../Task"
-import { SYSTEM_PROMPT } from "../../prompts/system"
-import { createRateLimitClock } from "../RateLimitClock"
-import { summarizeConversation } from "../../condense"
-import { getEnvironmentDetails } from "../../environment/getEnvironmentDetails"
+import { MODEL_FETCH_TIMEOUT_MS, Task } from "@roo-code/agent"
+import { SYSTEM_PROMPT } from "@roo-code/agent/core/prompts/system"
+import { createRateLimitClock } from "@roo-code/agent/core/task/RateLimitClock"
+import { summarizeConversation } from "@roo-code/agent/core/condense"
+import { getEnvironmentDetails } from "@roo-code/agent/core/environment/getEnvironmentDetails"
 import { ClineProvider } from "../../webview/ClineProvider"
 import { ApiStreamChunk } from "@roo-code/providers/api/transform/stream"
 import {
@@ -45,19 +45,19 @@ import { toolResultsMessage } from "../../../test-utils/thought-signature"
 import * as timeoutConfig from "@roo-code/providers/api/providers/utils/timeout-config"
 import { OutputTokenLimitError } from "@roo-code/providers/api/providers/utils/output-token-limit-error"
 import { ContextProxy } from "../../config/ContextProxy"
-import { parseMentions } from "../../mentions"
-import { MultiSearchReplaceDiffStrategy } from "../../diff/strategies/multi-search-replace"
-import type { ApiMessage } from "../../task-persistence"
-import type { RequestPolicySnapshot } from "../../prompts/tools/effective-tool-policy"
-import type { InstructionFailureCollector } from "../../prompts/sections/custom-instructions"
+import { parseMentions } from "@roo-code/agent/core/mentions"
+import { MultiSearchReplaceDiffStrategy } from "@roo-code/agent/core/diff/strategies/multi-search-replace"
+import type { ApiMessage } from "@roo-code/agent/core/task-persistence"
+import type { RequestPolicySnapshot } from "@roo-code/agent/core/prompts/tools/effective-tool-policy"
+import type { InstructionFailureCollector } from "@roo-code/agent/core/prompts/sections/custom-instructions"
 import { asyncStreamFrom } from "../../../test-utils/stream"
-import { McpHub } from "../../../services/mcp/McpHub"
+import { McpHub } from "@roo-code/agent/services/mcp/McpHub"
 import { McpServerManager } from "../../../services/mcp/McpServerManager"
-import { readFileTool } from "../../tools/ReadFileTool"
-import { attemptCompletionTool } from "../../tools/AttemptCompletionTool"
-import { writeToFileTool } from "../../tools/WriteToFileTool"
-import { manageContext } from "../../context-management"
-import * as buildTools from "../build-tools"
+import { readFileTool } from "@roo-code/agent/core/tools/ReadFileTool"
+import { attemptCompletionTool } from "@roo-code/agent/core/tools/AttemptCompletionTool"
+import { writeToFileTool } from "@roo-code/agent/core/tools/WriteToFileTool"
+import { manageContext } from "@roo-code/agent/core/context-management"
+import * as buildTools from "@roo-code/agent/core/task/build-tools"
 
 type TaskTestAccess = {
 	getSystemPrompt: (
@@ -181,7 +181,7 @@ vi.mock("p-wait-for", () => ({
 }))
 
 // Task tests do not exercise indexing; keep workspace resolution and its cache out of this suite.
-vi.mock("../../../host/codeIndex", () => ({
+vi.mock("@roo-code/agent/host/codeIndex", () => ({
 	codeIndexProvider: {
 		getOrCreate: vi.fn().mockReturnValue(undefined),
 		getAllInstances: vi.fn().mockReturnValue([]),
@@ -249,7 +249,7 @@ vi.mock("vscode", () => {
 	}
 })
 
-vi.mock("../../mentions", () => ({
+vi.mock("@roo-code/agent/core/mentions", () => ({
 	parseMentions: vi.fn().mockImplementation((text) => {
 		return Promise.resolve({ text: `processed: ${text}`, mode: undefined, contentBlocks: [] })
 	}),
@@ -257,15 +257,15 @@ vi.mock("../../mentions", () => ({
 	getLatestTerminalOutput: vi.fn(),
 }))
 
-vi.mock("../../../integrations/misc/extract-text", () => ({
+vi.mock("@roo-code/agent/integrations/misc/extract-text", () => ({
 	extractTextFromFile: vi.fn().mockResolvedValue("Mock file content"),
 }))
 
-vi.mock("../../environment/getEnvironmentDetails", () => ({
+vi.mock("@roo-code/agent/core/environment/getEnvironmentDetails", () => ({
 	getEnvironmentDetails: vi.fn().mockResolvedValue(""),
 }))
 
-vi.mock("../../ignore/RooIgnoreController")
+vi.mock("@roo-code/agent/core/ignore/RooIgnoreController")
 
 vi.mock("@roo-code/providers/i18n", () => {
 	return {
@@ -281,8 +281,8 @@ vi.mock("@roo-code/providers/i18n", () => {
 	}
 })
 
-vi.mock("../../condense", async (importOriginal) => {
-	const actual = await importOriginal<typeof import("../../condense")>()
+vi.mock("@roo-code/agent/core/condense", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@roo-code/agent/core/condense")>()
 	return {
 		...actual,
 		summarizeConversation: vi.fn().mockResolvedValue({
@@ -294,16 +294,16 @@ vi.mock("../../condense", async (importOriginal) => {
 	}
 })
 
-vi.mock("../../context-management", async (importOriginal) => {
-	const actual = await importOriginal<typeof import("../../context-management")>()
+vi.mock("@roo-code/agent/core/context-management", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@roo-code/agent/core/context-management")>()
 	return {
 		...actual,
 		manageContext: vi.fn(actual.manageContext),
 	}
 })
 
-vi.mock("../../prompts/system", async (importOriginal) => {
-	const actual = await importOriginal<typeof import("../../prompts/system")>()
+vi.mock("@roo-code/agent/core/prompts/system", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@roo-code/agent/core/prompts/system")>()
 	return {
 		...actual,
 		SYSTEM_PROMPT: vi.fn(actual.SYSTEM_PROMPT),
@@ -316,8 +316,8 @@ vi.mock("../../prompts/system", async (importOriginal) => {
 // fallback folder (the Desktop). Keep that behavior. When the working directory
 // is the workspace folder of the mock below, or another folder, eight cases fail.
 // Fix those cases in a separate change.
-vi.mock("../../../utils/path", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../../../utils/path")>()),
+vi.mock("@roo-code/agent/utils/path", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/agent/utils/path")>()),
 	getWorkspacePath: (defaultCwdPath = "") => defaultCwdPath,
 }))
 
@@ -4234,7 +4234,7 @@ describe("Cline", () => {
 
 			// Spied through to the original: this records the exact second
 			// argument while the real presenter's consumption below still runs.
-			const assistantMessageModule = await import("../../assistant-message")
+			const assistantMessageModule = await import("@roo-code/agent/core/assistant-message")
 			const presentSpy = vi.spyOn(assistantMessageModule, "presentAssistantMessage")
 
 			getTaskTestAccess(task).presentAssistantMessageSafe()
@@ -4346,7 +4346,7 @@ describe("Cline", () => {
 			expect(safeEnsureModelFetchedSpy).toHaveBeenCalledTimes(1)
 
 			// The retry request's presenter receives the re-captured snapshot.
-			const assistantMessageModule = await import("../../assistant-message")
+			const assistantMessageModule = await import("@roo-code/agent/core/assistant-message")
 			const presentSpy = vi.spyOn(assistantMessageModule, "presentAssistantMessage").mockResolvedValue(undefined)
 			getTaskTestAccess(task).presentAssistantMessageSafe()
 			await flushMicrotasks()
@@ -9232,7 +9232,7 @@ describe("Cline", () => {
 		})
 
 		it("swallows the expected abort rejection from presentAssistantMessageSafe", async () => {
-			const assistantMessageModule = await import("../../assistant-message")
+			const assistantMessageModule = await import("@roo-code/agent/core/assistant-message")
 			const presentSpy = vi
 				.spyOn(assistantMessageModule, "presentAssistantMessage")
 				.mockRejectedValue(new Error("[Task#presentAssistantMessage] task t.i aborted"))
@@ -9262,7 +9262,7 @@ describe("Cline", () => {
 		})
 
 		it("logs non-abort rejections from presentAssistantMessageSafe", async () => {
-			const assistantMessageModule = await import("../../assistant-message")
+			const assistantMessageModule = await import("@roo-code/agent/core/assistant-message")
 			const boom = new Error("present boom")
 			const presentSpy = vi.spyOn(assistantMessageModule, "presentAssistantMessage").mockRejectedValue(boom)
 
@@ -9289,7 +9289,7 @@ describe("Cline", () => {
 			// state check. Under the previous `if (this.abort) return` guard this
 			// case (a genuine downstream failure racing with an abort flip between
 			// the throw and the catch microtask) would silently swallow the error.
-			const assistantMessageModule = await import("../../assistant-message")
+			const assistantMessageModule = await import("@roo-code/agent/core/assistant-message")
 			const realError = new Error("genuine downstream failure")
 			const presentSpy = vi.spyOn(assistantMessageModule, "presentAssistantMessage").mockRejectedValue(realError)
 
@@ -9320,7 +9320,7 @@ describe("Cline", () => {
 			// arriving before `this.abort` has been observed as true must still be
 			// suppressed, so the catch handler never logs the expected
 			// cancellation rejection as a real failure.
-			const assistantMessageModule = await import("../../assistant-message")
+			const assistantMessageModule = await import("@roo-code/agent/core/assistant-message")
 			const abortError = new Error("[Task#presentAssistantMessage] task t.i aborted")
 			const presentSpy = vi.spyOn(assistantMessageModule, "presentAssistantMessage").mockRejectedValue(abortError)
 

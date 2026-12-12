@@ -3,7 +3,7 @@ import { responsesReasoningScope } from "@roo-code/providers/api/transform/respo
 import { KimiCodeHandler } from "@roo-code/providers/api/providers/kimi-code"
 import { MoonshotHandler } from "@roo-code/providers/api/providers/moonshot"
 import { MimoHandler } from "@roo-code/providers/api/providers/mimo"
-import { prepareApiConversationMessage } from "../../../core/task/apiConversationHistory"
+import { prepareApiConversationMessage } from "@roo-code/agent/core/task/apiConversationHistory"
 // npx vitest run api/providers/__tests__/openai.spec.ts
 
 import { OpenAiHandler, getOpenAiModels } from "@roo-code/providers/api/providers/openai"

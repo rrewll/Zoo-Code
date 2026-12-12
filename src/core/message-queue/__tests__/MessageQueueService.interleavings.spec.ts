@@ -1,6 +1,6 @@
 import type { QueuedMessage } from "@roo-code/types"
 
-import { MessageQueueService } from "../MessageQueueService"
+import { MessageQueueService } from "@roo-code/agent/core/message-queue/MessageQueueService"
 
 // Explores every order of edits, consumer claims, late messages and drain calls on the real service.
 // It checks the invariants of docs/architecture/tla/QueueDrainRetry.tla. The model is an abstraction.

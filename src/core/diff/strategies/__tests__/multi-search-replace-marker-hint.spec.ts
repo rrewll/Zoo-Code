@@ -1,4 +1,4 @@
-import { MultiSearchReplaceDiffStrategy } from "../multi-search-replace"
+import { MultiSearchReplaceDiffStrategy } from "@roo-code/agent/core/diff/strategies/multi-search-replace"
 
 // Guards the POST-FAILURE "LIKELY CAUSE" hint for mistyped start-line markers.
 // The heuristic must never act as an upfront rejection gate.

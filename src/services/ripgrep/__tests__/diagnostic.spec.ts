@@ -55,8 +55,8 @@ vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: (p: string) => Promise.resolve(fsMock.existing.has(p)),
 }))
 
-vi.mock("../index", async (importOriginal) => {
-	const actual = await importOriginal<typeof import("../index")>()
+vi.mock("@roo-code/agent/services/ripgrep", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@roo-code/agent/services/ripgrep")>()
 	return {
 		...actual,
 		getBinPath: () => Promise.resolve(getBinPathMock.value),

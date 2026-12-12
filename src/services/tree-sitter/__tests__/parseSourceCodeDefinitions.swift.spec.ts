@@ -1,6 +1,6 @@
 // npx vitest services/tree-sitter/__tests__/parseSourceCodeDefinitions.swift.spec.ts
 
-import { swiftQuery } from "../queries"
+import { swiftQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import { initializeTreeSitter, testParseSourceCodeDefinitions } from "./helpers"
 import sampleSwiftContent from "./fixtures/sample-swift"
 
@@ -16,7 +16,7 @@ const testOptions = {
 vi.mock("fs/promises")
 
 // Mock languageParser module
-vi.mock("../languageParser", () => ({
+vi.mock("@roo-code/agent/services/tree-sitter/languageParser", () => ({
 	loadRequiredLanguageParsers: vi.fn(),
 }))
 

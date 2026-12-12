@@ -21,12 +21,11 @@ import assert from "node:assert/strict"
 
 import { DEFAULT_MODES } from "../packages/types/src/mode"
 
-import { TOOL_GROUPS, ALWAYS_AVAILABLE_TOOLS, TOOL_ALIASES } from "../src/shared/tools"
-import { selectHandoffExecutionContext, type TaskExecutionContext } from "../src/core/task/providerHandoff"
+import { TOOL_GROUPS, ALWAYS_AVAILABLE_TOOLS, TOOL_ALIASES } from "../packages/agent/shared/tools"
+import { selectHandoffExecutionContext, type TaskExecutionContext } from "../packages/agent/core/task/providerHandoff"
 
 // ---------------------------------------------------------------------------
 // Minimal inline mode-allows-tool check.
-// Avoids importing src/shared/modes.ts, which pulls in VS Code.
 // Only covers built-in modes (no custom modes, no file-regex options).
 // That is enough to prove the behavioral divergence this check needs.
 // ---------------------------------------------------------------------------

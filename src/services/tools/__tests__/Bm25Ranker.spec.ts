@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
-import { Bm25Ranker } from "../Bm25Ranker"
-import { ToolDoc } from "../types"
+import { Bm25Ranker } from "@roo-code/agent/services/tools/Bm25Ranker"
+import { ToolDoc } from "@roo-code/agent/services/tools/types"
 import { jiraTools, searchTickets } from "./fixtures/jiraTools"
 
 const tool = (serverName: string, toolName: string, description: string): ToolDoc => ({

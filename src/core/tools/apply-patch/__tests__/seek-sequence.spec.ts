@@ -1,4 +1,4 @@
-import { seekSequence } from "../seek-sequence"
+import { seekSequence } from "@roo-code/agent/core/tools/apply-patch/seek-sequence"
 
 describe("seek-sequence", () => {
 	describe("seekSequence", () => {

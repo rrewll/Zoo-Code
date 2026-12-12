@@ -1,7 +1,7 @@
 // npx vitest run core/task/__tests__/Task.sticky-profile-race.spec.ts
 
 import type { ProviderSettings } from "@roo-code/types"
-import { Task } from "../Task"
+import { Task } from "@roo-code/agent"
 import { ClineProvider } from "../../webview/ClineProvider"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
 import { withAgentEvents } from "../../../test-utils/agentEvents"
@@ -86,11 +86,11 @@ vi.mock("vscode", () => {
 	}
 })
 
-vi.mock("../../environment/getEnvironmentDetails", () => ({
+vi.mock("@roo-code/agent/core/environment/getEnvironmentDetails", () => ({
 	getEnvironmentDetails: vi.fn().mockResolvedValue(""),
 }))
 
-vi.mock("../../ignore/RooIgnoreController")
+vi.mock("@roo-code/agent/core/ignore/RooIgnoreController")
 
 vi.mock("p-wait-for", () => ({
 	default: vi.fn().mockImplementation(async () => Promise.resolve()),

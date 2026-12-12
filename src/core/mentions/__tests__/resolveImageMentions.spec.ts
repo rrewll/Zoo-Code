@@ -1,9 +1,9 @@
 import * as path from "path"
 
-import { resolveImageMentions } from "../resolveImageMentions"
-import { formatResponse } from "../../prompts/responses"
+import { resolveImageMentions } from "@roo-code/agent/core/mentions/resolveImageMentions"
+import { formatResponse } from "@roo-code/agent/core/prompts/responses"
 
-vi.mock("../../tools/helpers/imageHelpers", () => ({
+vi.mock("@roo-code/agent/core/tools/helpers/imageHelpers", () => ({
 	isSupportedImageFormat: vi.fn((ext: string) =>
 		[".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".bmp", ".ico", ".tiff", ".tif", ".avif"].includes(
 			ext.toLowerCase(),
@@ -24,7 +24,10 @@ vi.mock("../../tools/helpers/imageHelpers", () => ({
 	DEFAULT_MAX_TOTAL_IMAGE_SIZE_MB: 20,
 }))
 
-import { validateImageForProcessing, readImageAsDataUrlWithBuffer } from "../../tools/helpers/imageHelpers"
+import {
+	validateImageForProcessing,
+	readImageAsDataUrlWithBuffer,
+} from "@roo-code/agent/core/tools/helpers/imageHelpers"
 
 const mockReadImageAsDataUrl = vi.mocked(readImageAsDataUrlWithBuffer)
 const mockValidateImage = vi.mocked(validateImageForProcessing)

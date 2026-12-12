@@ -2,7 +2,7 @@
 
 import type { Mock } from "vitest"
 
-import { RooIgnoreController } from "../RooIgnoreController"
+import { RooIgnoreController } from "@roo-code/agent/core/ignore/RooIgnoreController"
 import * as path from "path"
 import * as fs from "fs/promises"
 import { fileExistsAtPath } from "@roo-code/providers/utils/fs"

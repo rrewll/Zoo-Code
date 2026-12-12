@@ -1,6 +1,6 @@
 import { afterEach, describe, it, expect, vi } from "vitest"
 
-import { ObservationRegistry } from "../observationRegistry"
+import { ObservationRegistry } from "@roo-code/agent/core/task/observationRegistry"
 
 describe("ObservationRegistry", () => {
 	afterEach(() => {

@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from "vitest"
-import { skillTool } from "../SkillTool"
-import { Task } from "../../task/Task"
-import { formatResponse } from "../../prompts/responses"
-import type { ToolUse } from "../../../shared/tools"
+import { skillTool } from "@roo-code/agent/core/tools/SkillTool"
+import { Task } from "@roo-code/agent"
+import { formatResponse } from "@roo-code/agent/core/prompts/responses"
+import type { ToolUse } from "@roo-code/agent/shared/tools"
 
 describe("skillTool", () => {
 	let mockTask: any

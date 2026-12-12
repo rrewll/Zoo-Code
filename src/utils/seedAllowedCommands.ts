@@ -1,8 +1,11 @@
 import { commandListConfiguration } from "../host/vscodeCommandLists"
 import * as vscode from "vscode"
 
-import { selectWorkspaceCommandListLayer, workspaceCommandListsEnabled } from "../core/auto-approval/commandScope"
-import type { CommandListConfigKey, CommandListInspection } from "../core/auto-approval/commandScope"
+import {
+	selectWorkspaceCommandListLayer,
+	workspaceCommandListsEnabled,
+} from "@roo-code/agent/core/auto-approval/commandScope"
+import type { CommandListConfigKey, CommandListInspection } from "@roo-code/agent/core/auto-approval/commandScope"
 
 /**
  * The layers one `inspect()` reports for a command-list key: the selector's

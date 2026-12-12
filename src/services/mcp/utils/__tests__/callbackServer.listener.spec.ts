@@ -1,6 +1,6 @@
 import * as net from "net"
 
-import { startCallbackServer, stopCallbackServer } from "../callbackServer"
+import { startCallbackServer, stopCallbackServer } from "@roo-code/agent/services/mcp/utils/callbackServer"
 
 // This spec uses a real loopback listener. callbackServer.spec.ts mocks the http module.
 const STATE = "listener-state"

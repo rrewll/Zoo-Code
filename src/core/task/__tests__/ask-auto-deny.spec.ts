@@ -2,16 +2,16 @@
 
 import { type ClineMessage, type ExtensionState, RooCodeEventName } from "@roo-code/types"
 
-import * as autoApprovalModule from "../../auto-approval"
-import { createRateLimitClock } from "../RateLimitClock"
-import { Task } from "../Task"
+import * as autoApprovalModule from "@roo-code/agent/core/auto-approval"
+import { createRateLimitClock } from "@roo-code/agent/core/task/RateLimitClock"
+import { Task } from "@roo-code/agent"
 import { setAbortLatch } from "../../../test-utils/run-state"
 import { withAgentEvents } from "../../../test-utils/agentEvents"
 
 // The streaming-loop drive below never asserts on environment details; the
 // real collector reaches into the VS Code window API, which this file's
 // lightweight task stub does not model.
-vi.mock("../../environment/getEnvironmentDetails", () => ({
+vi.mock("@roo-code/agent/core/environment/getEnvironmentDetails", () => ({
 	getEnvironmentDetails: vi.fn().mockResolvedValue(""),
 }))
 
@@ -56,7 +56,7 @@ function buildTask(provider: ProviderStub, taskCwd: string) {
 }
 
 async function attachQueue(task: Task) {
-	const { MessageQueueService } = await import("../../message-queue/MessageQueueService")
+	const { MessageQueueService } = await import("@roo-code/agent/core/message-queue/MessageQueueService")
 	const queue = new MessageQueueService()
 	Object.defineProperty(task, "messageQueueService", { value: queue })
 	return queue

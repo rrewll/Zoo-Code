@@ -1,5 +1,5 @@
 import { inspectTreeStructure, testParseSourceCodeDefinitions } from "./helpers"
-import { typescriptQuery } from "../queries"
+import { typescriptQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import sampleTypeScriptContent from "./fixtures/sample-typescript"
 
 describe("inspectTypeScript", () => {

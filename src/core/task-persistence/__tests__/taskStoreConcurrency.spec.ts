@@ -1,6 +1,6 @@
 import type { HistoryItem } from "@roo-code/types"
 
-import { DeltaRejectedError, mergeHistoryDelta } from "../taskStoreConcurrency"
+import { DeltaRejectedError, mergeHistoryDelta } from "@roo-code/agent/core/task-persistence/taskStoreConcurrency"
 
 function item(status: HistoryItem["status"]): HistoryItem {
 	return {

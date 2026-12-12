@@ -24,7 +24,7 @@ import { ApiProviderError, extractApiProviderErrorProperties, getErrorMessage } 
 import { applyOpenRouterMoonshotK3Profile } from "@roo-code/providers/api/providers/fetchers/openrouter"
 
 import { OpenRouterHandler } from "@roo-code/providers/api/providers/openrouter"
-import { checkContextWindowExceededError } from "../../../core/context/context-management/context-error-handling"
+import { checkContextWindowExceededError } from "@roo-code/agent/core/context/context-management/context-error-handling"
 import { Package } from "@roo-code/providers/shared/package"
 import { makeApiHandlerOptions } from "../../../test-utils/api"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
@@ -883,7 +883,7 @@ describe("OpenRouterHandler", () => {
 
 		it("yields tool_call_end events when finish_reason is tool_calls", async () => {
 			// Import NativeToolCallParser to set up state
-			const { NativeToolCallParser } = await import("../../../core/assistant-message/NativeToolCallParser")
+			const { NativeToolCallParser } = await import("@roo-code/agent/core/assistant-message/NativeToolCallParser")
 
 			const handler = new OpenRouterHandler(mockOptions)
 

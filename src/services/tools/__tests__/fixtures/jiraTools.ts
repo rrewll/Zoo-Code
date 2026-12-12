@@ -1,4 +1,4 @@
-import type { ToolDoc } from "../../types"
+import type { ToolDoc } from "@roo-code/agent/services/tools/types"
 
 // Descriptions copied from the mcplocker Jira server. Task 01a22a0e failed four mcp_load calls with this catalog.
 const descriptions: Record<string, string> = {

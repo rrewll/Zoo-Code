@@ -6,7 +6,7 @@ import path from "path"
 
 import type { ExtensionState } from "@roo-code/types"
 
-import { Task } from "../Task"
+import { Task } from "@roo-code/agent"
 import { setAbortLatch } from "../../../test-utils/run-state"
 
 // Doubles for the workspace. The shared vscode mock resolves every lookup
@@ -101,7 +101,7 @@ function buildTask(provider: ProviderStub, taskCwd: string) {
 }
 
 async function attachQueue(task: Task) {
-	const { MessageQueueService } = await import("../../message-queue/MessageQueueService")
+	const { MessageQueueService } = await import("@roo-code/agent/core/message-queue/MessageQueueService")
 	Object.defineProperty(task, "messageQueueService", { value: new MessageQueueService() })
 }
 

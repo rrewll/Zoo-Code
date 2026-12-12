@@ -14,7 +14,7 @@
 // file, and the second platform's tests would silently run against the first
 // one's `ignore`.
 
-type Matcher = typeof import("../filePatterns")
+type Matcher = typeof import("@roo-code/agent/core/auto-approval/filePatterns")
 
 /**
  * Report `platform` as the one in use for the whole surrounding spec file, and
@@ -32,7 +32,7 @@ export function matcherForPlatform(platform: "win32" | "linux"): () => Matcher {
 
 	beforeAll(async () => {
 		Object.defineProperty(process, "platform", { value: platform, configurable: true })
-		matcher = await import("../filePatterns")
+		matcher = await import("@roo-code/agent/core/auto-approval/filePatterns")
 	})
 
 	afterAll(() => {

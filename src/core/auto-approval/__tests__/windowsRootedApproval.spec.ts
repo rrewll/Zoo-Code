@@ -29,7 +29,7 @@ async function approval(
 	state: Partial<State>,
 	isProtected = false,
 ) {
-	const { checkAutoApproval } = await import("../index")
+	const { checkAutoApproval } = await import("@roo-code/agent/core/auto-approval")
 	const { text, fileTargets } = readFileAsk({ tool, path, isOutsideWorkspace: true }, cwd)
 	return checkAutoApproval({
 		state: { ...baseState, ...state },

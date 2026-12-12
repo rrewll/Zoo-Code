@@ -125,9 +125,9 @@ test("build cache input contract", async (context) => {
 		})
 
 		for (const path of [
-			"src/core/prompts/sections/custom-instructions.ts",
-			"src/services/roo-config/index.ts",
-			"src/services/destructive-command-guard/runner.ts",
+			"packages/agent/core/prompts/sections/custom-instructions.ts",
+			"packages/agent/services/roo-config/index.ts",
+			"packages/agent/services/destructive-command-guard/runner.ts",
 		]) {
 			await context.test(`webview build and typecheck hash shared imports outside src/shared: ${path}`, () => {
 				const before = hashesOnly()

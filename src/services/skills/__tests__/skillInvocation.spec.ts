@@ -1,6 +1,10 @@
-import { resolveSkillContentForMode, buildSkillApprovalMessage, buildSkillResult } from "../skillInvocation"
-import type { SkillLookup } from "../skillInvocation"
-import type { SkillContent } from "../../../shared/skills"
+import {
+	resolveSkillContentForMode,
+	buildSkillApprovalMessage,
+	buildSkillResult,
+} from "@roo-code/agent/services/skills/skillInvocation"
+import type { SkillLookup } from "@roo-code/agent/services/skills/skillInvocation"
+import type { SkillContent } from "@roo-code/agent/shared/skills"
 
 describe("skillInvocation", () => {
 	const mockSkillContent: SkillContent = {

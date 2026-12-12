@@ -1,5 +1,5 @@
 import { inspectTreeStructure, testParseSourceCodeDefinitions } from "./helpers"
-import { tomlQuery } from "../queries"
+import { tomlQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import { sampleToml } from "./fixtures/sample-toml"
 
 describe("inspectTOML", () => {

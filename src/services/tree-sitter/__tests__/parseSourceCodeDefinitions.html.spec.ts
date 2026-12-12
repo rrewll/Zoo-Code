@@ -1,5 +1,5 @@
 import { sampleHtmlContent } from "./fixtures/sample-html"
-import { htmlQuery } from "../queries"
+import { htmlQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import { testParseSourceCodeDefinitions } from "./helpers"
 
 describe("HTML Source Code Definition Tests", () => {

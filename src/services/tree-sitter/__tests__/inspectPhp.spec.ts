@@ -1,5 +1,5 @@
 import { inspectTreeStructure, testParseSourceCodeDefinitions } from "./helpers"
-import { phpQuery } from "../queries"
+import { phpQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import samplePhpContent from "./fixtures/sample-php"
 
 describe("inspectPhp", () => {

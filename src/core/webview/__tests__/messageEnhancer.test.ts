@@ -2,12 +2,12 @@ import { ProviderSettings, ClineMessage } from "@roo-code/types"
 import { TelemetryService } from "@roo-code/telemetry"
 
 import { MessageEnhancer } from "../messageEnhancer"
-import * as singleCompletionHandlerModule from "../../../utils/single-completion-handler"
-import { ProviderSettingsManager } from "../../config/ProviderSettingsManager"
+import * as singleCompletionHandlerModule from "@roo-code/agent/utils/single-completion-handler"
+import { ProviderSettingsManager } from "@roo-code/agent/core/config/ProviderSettingsManager"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
 
 // Mock dependencies
-vi.mock("../../../utils/single-completion-handler")
+vi.mock("@roo-code/agent/utils/single-completion-handler")
 vi.mock("@roo-code/telemetry")
 
 describe("MessageEnhancer", () => {

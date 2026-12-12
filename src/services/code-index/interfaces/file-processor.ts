@@ -1,5 +1,5 @@
 import * as vscode from "vscode"
-import { PointStruct } from "./vector-store"
+import { PointStruct } from "@roo-code/agent/services/code-index/interfaces/vector-store"
 
 /**
  * Interface for code file parser

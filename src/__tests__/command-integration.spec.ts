@@ -1,6 +1,6 @@
 import * as path from "path"
 
-import { getCommands, getCommand, getCommandNames } from "../services/command/commands"
+import { getCommands, getCommand, getCommandNames } from "@roo-code/agent/services/command/commands"
 
 describe("Command Integration Tests", () => {
 	const testWorkspaceDir = path.join(__dirname, "../../")

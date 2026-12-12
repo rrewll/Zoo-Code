@@ -10,10 +10,10 @@ import * as path from "path"
 
 import type { HistoryItem } from "@roo-code/types"
 
-import { TaskHistoryStore } from "../TaskHistoryStore"
+import { TaskHistoryStore } from "@roo-code/agent/core/task-persistence/TaskHistoryStore"
 import { withFileLock } from "@roo-code/providers/utils/fileLock"
-import { GlobalFileNames } from "../../../shared/globalFileNames"
-import { readFileWithMissingRetry } from "../readFileWithMissingRetry"
+import { GlobalFileNames } from "@roo-code/agent/shared/globalFileNames"
+import { readFileWithMissingRetry } from "@roo-code/agent/core/task-persistence/readFileWithMissingRetry"
 import { safeWriteJson } from "@roo-code/providers/utils/safeWriteJson"
 
 vi.mock("@roo-code/providers/utils/storage", () => ({

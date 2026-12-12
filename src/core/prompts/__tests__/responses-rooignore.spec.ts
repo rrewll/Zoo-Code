@@ -2,8 +2,8 @@
 
 import type { Mock } from "vitest"
 
-import { formatResponse } from "../responses"
-import { RooIgnoreController, LOCK_TEXT_SYMBOL } from "../../ignore/RooIgnoreController"
+import { formatResponse } from "@roo-code/agent/core/prompts/responses"
+import { RooIgnoreController, LOCK_TEXT_SYMBOL } from "@roo-code/agent/core/ignore/RooIgnoreController"
 import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 import * as fs from "fs/promises"
 import { toPosix } from "./utils"

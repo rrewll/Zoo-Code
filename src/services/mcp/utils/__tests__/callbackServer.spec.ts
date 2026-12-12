@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest"
-import { startCallbackServer, stopCallbackServer } from "../callbackServer"
+import { startCallbackServer, stopCallbackServer } from "@roo-code/agent/services/mcp/utils/callbackServer"
 import * as http from "http"
 
 vi.mock("http", () => ({

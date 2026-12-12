@@ -9,7 +9,7 @@ import {
 	isTrustedHttpsUrl,
 	resolveTrustedRedirect,
 	verifySha256Checksum,
-} from "../download"
+} from "@roo-code/agent/services/managed-binary/download"
 
 vi.mock("crypto", () => ({
 	createHash: vi.fn(() => ({

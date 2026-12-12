@@ -1,5 +1,5 @@
 import { inspectTreeStructure, testParseSourceCodeDefinitions } from "./helpers"
-import { tlaPlusQuery } from "../queries"
+import { tlaPlusQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import sampleTLAPlusContent from "./fixtures/sample-tlaplus"
 
 describe("inspectTLAPlus", () => {

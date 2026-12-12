@@ -7,10 +7,10 @@ import * as yaml from "yaml"
 import type { MarketplaceItem, MarketplaceItemType } from "@roo-code/types"
 import { TelemetryService } from "@roo-code/telemetry"
 
-import { GlobalFileNames } from "../../shared/globalFileNames"
-import { ensureSettingsDirectoryExists } from "../../utils/globalContext"
+import { GlobalFileNames } from "@roo-code/agent/shared/globalFileNames"
+import { ensureSettingsDirectoryExists } from "@roo-code/agent/utils/globalContext"
 import { t } from "@roo-code/providers/i18n"
-import type { CustomModesManager } from "../../core/config/CustomModesManager"
+import type { CustomModesManager } from "@roo-code/agent/core/config/CustomModesManager"
 
 import { ConfigLoader } from "./ConfigLoader"
 import { SimpleInstaller } from "./SimpleInstaller"

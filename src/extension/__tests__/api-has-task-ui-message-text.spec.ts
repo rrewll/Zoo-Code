@@ -3,14 +3,14 @@ import * as vscode from "vscode"
 
 import { API } from "../api"
 import { ClineProvider } from "../../core/webview/ClineProvider"
-import { readTaskMessages, TaskMessagesReadError } from "../../core/task-persistence/taskMessages"
+import { readTaskMessages, TaskMessagesReadError } from "@roo-code/agent/core/task-persistence/taskMessages"
 import { makeClineProviderFactory } from "../../test-utils/provider"
 import { setPersistenceTraceSink } from "@roo-code/providers/core/task-persistence/persistenceTrace"
 
 vi.mock("vscode")
 vi.mock("../../core/webview/ClineProvider")
-vi.mock("../../core/task-persistence/taskMessages", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../../core/task-persistence/taskMessages")>()),
+vi.mock("@roo-code/agent/core/task-persistence/taskMessages", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/agent/core/task-persistence/taskMessages")>()),
 	readTaskMessages: vi.fn(),
 }))
 

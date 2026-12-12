@@ -1,7 +1,12 @@
 import { TelemetryEventName } from "@roo-code/types"
 import { TelemetryService } from "@roo-code/telemetry"
 
-import { initialRunState, nextRunState, type RunEvent, type RunState } from "../runState"
+import {
+	initialRunState,
+	nextRunState,
+	type RunEvent,
+	type RunState,
+} from "@roo-code/agent/core/task/run-state/runState"
 import {
 	divergenceKey,
 	findDivergences,
@@ -9,8 +14,8 @@ import {
 	KNOWN_RACES,
 	reportDivergence,
 	type KnownRace,
-} from "../runStateDivergence"
-import type { RunStateFields } from "../runStateShadow"
+} from "@roo-code/agent/core/task/run-state/runStateDivergence"
+import type { RunStateFields } from "@roo-code/agent/core/task/run-state/runStateShadow"
 
 const idle: RunStateFields = {
 	abort: false,

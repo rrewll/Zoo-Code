@@ -3,10 +3,10 @@ import { providerIdentifiers, resolveMcpDynamicLoadSettings, type McpServer } fr
 import type { ClineProvider } from "../../webview/ClineProvider"
 import { makeExtensionContext, makeUri } from "../../../test-utils/vscode"
 import { TelemetryService } from "@roo-code/telemetry"
-import { Task } from "../Task"
-import { RooIgnoreController } from "../../ignore/RooIgnoreController"
-import { ToolRouter } from "../../../services/tools/ToolRouter"
-import { buildNativeToolsArrayWithRestrictions } from "../build-tools"
+import { Task } from "@roo-code/agent"
+import { RooIgnoreController } from "@roo-code/agent/core/ignore/RooIgnoreController"
+import { ToolRouter } from "@roo-code/agent/services/tools/ToolRouter"
+import { buildNativeToolsArrayWithRestrictions } from "@roo-code/agent/core/task/build-tools"
 import { withAgentEvents } from "../../../test-utils/agentEvents"
 
 vi.mock("vscode", async (importOriginal) => ({
@@ -19,7 +19,7 @@ vi.mock("vscode", async (importOriginal) => ({
 	},
 }))
 
-vi.mock("../../../host/codeIndex", () => ({
+vi.mock("@roo-code/agent/host/codeIndex", () => ({
 	codeIndexProvider: { getOrCreate: () => undefined },
 }))
 

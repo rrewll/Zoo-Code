@@ -2,7 +2,7 @@ import * as fs from "fs/promises"
 import * as path from "path"
 import { vi, describe, it, expect, beforeEach, afterEach } from "vitest"
 
-import { ReadCommandOutputTool } from "../ReadCommandOutputTool"
+import { ReadCommandOutputTool } from "@roo-code/agent/core/tools/ReadCommandOutputTool"
 
 // Mock filesystem operations
 vi.mock("fs/promises", () => ({

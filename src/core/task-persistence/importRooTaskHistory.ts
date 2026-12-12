@@ -7,13 +7,13 @@ import {
 	importRooTaskHistory as copyHistory,
 	type RooHistoryImportPaths,
 	type RooHistoryImportProgress,
-} from "./copyRooTaskHistory"
+} from "@roo-code/agent/core/task-persistence/importRooTaskHistory"
 export {
 	isConcurrentDestinationClaimError,
 	type RooHistoryImportPaths,
 	type RooHistoryImportProgress,
 	type RooHistoryImportResult,
-} from "./copyRooTaskHistory"
+} from "@roo-code/agent/core/task-persistence/importRooTaskHistory"
 
 const ROO_EXTENSION_DOMAIN = "RooVeterinaryInc.roo-cline"
 const ROO_STORAGE_DIRECTORY = ROO_EXTENSION_DOMAIN.toLowerCase()

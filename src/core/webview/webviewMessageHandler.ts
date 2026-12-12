@@ -3,7 +3,7 @@ import { safeWriteJson } from "@roo-code/providers/utils/safeWriteJson"
 import * as path from "path"
 import * as os from "os"
 import * as fs from "fs/promises"
-import { getRooDirectoriesForCwd } from "../../services/roo-config/index.js"
+import { getRooDirectoriesForCwd } from "@roo-code/agent/services/roo-config"
 import pWaitFor from "p-wait-for"
 import * as vscode from "vscode"
 
@@ -41,16 +41,16 @@ import { customToolRegistry } from "@roo-code/core"
 import { CloudService } from "@roo-code/cloud"
 import { TelemetryService } from "@roo-code/telemetry"
 
-import { type ApiMessage } from "../task-persistence/apiMessages"
-import { saveTaskMessages } from "../task-persistence"
-import { isInvalidDisplayValue } from "../config/displaySettings"
+import { type ApiMessage } from "@roo-code/agent/core/task-persistence/apiMessages"
+import { saveTaskMessages } from "@roo-code/agent/core/task-persistence"
+import { isInvalidDisplayValue } from "@roo-code/agent/core/config/displaySettings"
 import { importRooTaskHistory } from "../task-persistence/importRooTaskHistory"
 
 import { ClineProvider } from "./ClineProvider"
 import { getBedrockCatalog } from "@roo-code/providers/api/providers/fetchers/bedrock"
 import { findOriginalContent } from "./stripOriginalContent"
 import { handleCheckpointRestoreOperation } from "./checkpointRestoreHandler"
-import { assertRecordedCheckpoint } from "../checkpoints/recordedCheckpoint"
+import { assertRecordedCheckpoint } from "@roo-code/agent/core/checkpoints/recordedCheckpoint"
 import { generateErrorDiagnostics } from "./diagnosticsHandler"
 import {
 	handleRequestSkills,
@@ -81,7 +81,7 @@ import {
 	splitCommandListScopes,
 	workspaceLayerValue,
 	globalShadowEntries,
-} from "../auto-approval/commandScope"
+} from "@roo-code/agent/core/auto-approval/commandScope"
 import { type RouterName, toRouterName } from "@roo-code/providers/shared/api"
 import { MessageEnhancer } from "./messageEnhancer"
 
@@ -91,17 +91,17 @@ import {
 	getRouterRemovalMessage,
 	getRouterUnavailableSignInMessage,
 } from "@roo-code/providers/core/config/routerRemoval"
-import { experimentDefault } from "../../shared/experiments"
+import { experimentDefault } from "@roo-code/agent/shared/experiments"
 import { Terminal } from "../../integrations/terminal/Terminal"
 import { TerminalRegistry } from "../../integrations/terminal/TerminalRegistry"
 import { openFile } from "../../integrations/misc/open-file"
 import { openImage, saveImage } from "../../integrations/misc/image-handler"
 import { selectImages } from "../../integrations/misc/process-images"
 import { getTheme } from "../../integrations/theme/getTheme"
-import { searchWorkspaceFiles } from "../../services/search/file-search"
+import { searchWorkspaceFiles } from "@roo-code/agent/services/search/file-search"
 import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 import { playTts, setTtsEnabled, setTtsSpeed, stopTts } from "../../utils/tts"
-import { searchCommits } from "../../utils/git"
+import { searchCommits } from "@roo-code/agent/utils/git"
 import { withCommandListLock, exportSettings, importSettingsWithFeedback } from "../config/importExport"
 import { getOpenAiModels } from "@roo-code/providers/api/providers/openai"
 import { getVsCodeLmModels } from "../../api/providers/vscode-lm"
@@ -113,12 +113,16 @@ import {
 	openGitHubAccountManagement,
 } from "../../api/providers/github-copilot"
 import { openMention } from "./openMention"
-import { generatedSegments, normalizeSegments, userText } from "../../shared/mentionSegments"
-import { resolveImageMentions } from "../mentions/resolveImageMentions"
-import { RooIgnoreController } from "../ignore/RooIgnoreController"
-import { getWorkspacePath } from "../../utils/path"
-import { isPathOutsideWorkspace, decodeUntrustedPathToStable, isRealPathOutsideWorkspace } from "../../utils/pathUtils"
-import { Mode, defaultModeSlug } from "../../shared/modes"
+import { generatedSegments, normalizeSegments, userText } from "@roo-code/agent/shared/mentionSegments"
+import { resolveImageMentions } from "@roo-code/agent/core/mentions/resolveImageMentions"
+import { RooIgnoreController } from "@roo-code/agent/core/ignore/RooIgnoreController"
+import { getWorkspacePath } from "@roo-code/agent/utils/path"
+import {
+	isPathOutsideWorkspace,
+	decodeUntrustedPathToStable,
+	isRealPathOutsideWorkspace,
+} from "@roo-code/agent/utils/pathUtils"
+import { Mode, defaultModeSlug } from "@roo-code/agent/shared/modes"
 import { buildApiHandler, type ApiHandler } from "@roo-code/providers"
 import { getModels, flushModels } from "@roo-code/providers/api/providers/fetchers/modelCache"
 import { GetModelsOptions } from "@roo-code/providers/shared/api"
@@ -139,7 +143,7 @@ const ALLOWED_VSCODE_SETTINGS = new Set(["terminal.integrated.inheritEnv"])
 let telemetrySettingQueue: Promise<void> = Promise.resolve()
 
 import { MarketplaceManager, MarketplaceItemType } from "../../services/marketplace"
-import { setPendingTodoList } from "../tools/UpdateTodoListTool"
+import { setPendingTodoList } from "@roo-code/agent/core/tools/UpdateTodoListTool"
 import {
 	handleListWorktrees,
 	handleCreateWorktree,
@@ -208,7 +212,7 @@ export const webviewMessageHandler = async (
 	}
 
 	const getDiscoveredCommands = async (): Promise<SlashCommand[]> => {
-		const { getCommands } = await import("../../services/command/commands")
+		const { getCommands } = await import("@roo-code/agent/services/command/commands")
 		const commands = await getCommands(getCurrentCwd())
 
 		const commandList: SlashCommand[] = commands.map((command) => ({
@@ -810,7 +814,8 @@ export const webviewMessageHandler = async (
 			const applySettings = async (updatedSettings: RooCodeSettings) => {
 				if (updatedSettings.destructiveCommandGuardEnabled === true) {
 					try {
-						const { ensureDcgInstalled } = await import("../../services/destructive-command-guard")
+						const { ensureDcgInstalled } =
+							await import("@roo-code/agent/services/destructive-command-guard")
 						const binaryPath = await ensureDcgInstalled(provider.context.globalStorageUri.fsPath)
 						if (!binaryPath) {
 							updatedSettings.destructiveCommandGuardEnabled = false
@@ -4184,7 +4189,7 @@ export const webviewMessageHandler = async (
 		case "openCommandFile": {
 			try {
 				if (message.text) {
-					const { getCommand } = await import("../../services/command/commands")
+					const { getCommand } = await import("@roo-code/agent/services/command/commands")
 					const command = await getCommand(getCurrentCwd(), message.text)
 
 					if (command && command.filePath) {
@@ -4204,7 +4209,7 @@ export const webviewMessageHandler = async (
 		case "deleteCommand": {
 			try {
 				if (message.text && message.values?.source) {
-					const { getCommand } = await import("../../services/command/commands")
+					const { getCommand } = await import("@roo-code/agent/services/command/commands")
 					const command = await getCommand(getCurrentCwd(), message.text)
 
 					if (command && command.filePath) {
@@ -4321,7 +4326,7 @@ export const webviewMessageHandler = async (
 				await openFile(filePath)
 
 				// Refresh commands list
-				const { getCommands } = await import("../../services/command/commands")
+				const { getCommands } = await import("@roo-code/agent/services/command/commands")
 				const commands = await getCommands(getCurrentCwd() || "")
 				const commandList = commands.map((command) => ({
 					name: command.name,

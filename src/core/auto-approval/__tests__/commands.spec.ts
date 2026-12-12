@@ -1,10 +1,10 @@
-import { resolveEffectiveCommandLists } from "../commandScope"
+import { resolveEffectiveCommandLists } from "@roo-code/agent/core/auto-approval/commandScope"
 import {
 	containsDangerousSubstitution,
 	getCommandDecision,
 	getCommandDecisionDetailed,
 	isShadowedByAnyEntry,
-} from "../commands"
+} from "@roo-code/agent/core/auto-approval/commands"
 
 describe("containsDangerousSubstitution", () => {
 	describe("zsh array assignments (should NOT be flagged)", () => {

@@ -5,12 +5,12 @@ vi.mock("os-name", () => ({
 	default: vi.fn(),
 }))
 
-vi.mock("../../../../utils/shell", () => ({
+vi.mock("@roo-code/agent/utils/shell", () => ({
 	getShell: vi.fn(() => "/bin/bash"),
 }))
 
-import { getSystemInfoSection } from "../system-info"
-import { getShell } from "../../../../utils/shell"
+import { getSystemInfoSection } from "@roo-code/agent/core/prompts/sections/system-info"
+import { getShell } from "@roo-code/agent/utils/shell"
 import osName from "os-name"
 
 const mockOsName = vi.mocked(osName)

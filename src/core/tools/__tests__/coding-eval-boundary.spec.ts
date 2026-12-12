@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vitest"
 import type { AgentFixture } from "../../../../scripts/agent-evals/contract"
-import type { Task } from "../../task/Task"
-import { DispatchState } from "../../task/dispatchState"
-import { presentAssistantMessage } from "../../assistant-message/presentAssistantMessage"
-import { executeCommandTool } from "../ExecuteCommandTool"
-import { validateToolUse } from "../validateToolUse"
+import type { Task } from "@roo-code/agent"
+import { DispatchState } from "@roo-code/agent/core/task/dispatchState"
+import { presentAssistantMessage } from "@roo-code/agent/core/assistant-message/presentAssistantMessage"
+import { executeCommandTool } from "@roo-code/agent/core/tools/ExecuteCommandTool"
+import { validateToolUse } from "@roo-code/agent/core/tools/validateToolUse"
 
 describe("coding eval host command boundary", () => {
 	it.each(["clamp-range", "slugify-text", "parse-csv-line", "format-bytes", "deep-get"])(
@@ -29,7 +29,7 @@ describe("coding eval host command boundary", () => {
 	)
 })
 
-vi.mock("../ExecuteCommandTool", () => ({
+vi.mock("@roo-code/agent/core/tools/ExecuteCommandTool", () => ({
 	executeCommandTool: { handle: vi.fn().mockResolvedValue(undefined) },
 }))
 vi.mock("@roo-code/telemetry", () => ({

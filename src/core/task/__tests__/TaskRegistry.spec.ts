@@ -1,5 +1,5 @@
-import { TaskRegistry } from "../TaskRegistry"
-import { type Task } from "../Task"
+import { TaskRegistry } from "@roo-code/agent/core/task/TaskRegistry"
+import { type Task } from "@roo-code/agent"
 
 function makeTask(taskId: string, opts: { abort?: boolean; abandoned?: boolean } = {}): Task {
 	return { taskId, abort: opts.abort ?? false, abandoned: opts.abandoned ?? false } as unknown as Task

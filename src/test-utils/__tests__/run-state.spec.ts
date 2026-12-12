@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { initialRunState, type RunState } from "../../core/task/run-state/runState"
+import { initialRunState, type RunState } from "@roo-code/agent/core/task/run-state/runState"
 import { setAbortLatch } from "../run-state"
 
 const runningState = (abort = false): RunState =>

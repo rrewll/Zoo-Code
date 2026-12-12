@@ -17,7 +17,7 @@ describe("approval with a drive-relative Windows workspace", () => {
 	it.each(["readFile", "newFileCreated"] as const)(
 		"does not approve %s outside the actual workspace through relative grants",
 		async (tool) => {
-			const { checkAutoApproval } = await import("../index")
+			const { checkAutoApproval } = await import("@roo-code/agent/core/auto-approval")
 			const state = { ...baseState, allowedReadFiles: ["docs/**"], allowedWriteFiles: ["docs/**"] }
 			for (const path of ["C:/docs/private.md", "../docs/private.md"]) {
 				expect(

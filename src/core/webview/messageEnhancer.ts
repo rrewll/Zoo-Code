@@ -1,8 +1,8 @@
 import { ProviderSettings, ClineMessage, TelemetryEventName } from "@roo-code/types"
 import { TelemetryService } from "@roo-code/telemetry"
-import { supportPrompt } from "../../shared/support-prompt"
-import { singleCompletionHandler } from "../../utils/single-completion-handler"
-import { ProviderSettingsManager } from "../config/ProviderSettingsManager"
+import { supportPrompt } from "@roo-code/agent/shared/support-prompt"
+import { singleCompletionHandler } from "@roo-code/agent/utils/single-completion-handler"
+import { ProviderSettingsManager } from "@roo-code/agent/core/config/ProviderSettingsManager"
 
 export interface MessageEnhancerOptions {
 	text: string

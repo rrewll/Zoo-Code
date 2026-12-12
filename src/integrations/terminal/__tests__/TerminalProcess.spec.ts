@@ -3,7 +3,7 @@
 import type { Mock } from "vitest"
 import * as vscode from "vscode"
 
-import { mergePromise } from "../mergePromise"
+import { mergePromise } from "@roo-code/agent/integrations/terminal/mergePromise"
 import { TerminalProcess } from "../TerminalProcess"
 import { Terminal } from "../Terminal"
 import { TerminalRegistry } from "../TerminalRegistry"

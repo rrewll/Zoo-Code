@@ -1,5 +1,5 @@
 import type { HistoryItem } from "@roo-code/types"
-import { computeHistoryDelta, mergeHistoryDelta } from "../taskStoreConcurrency"
+import { computeHistoryDelta, mergeHistoryDelta } from "@roo-code/agent/core/task-persistence/taskStoreConcurrency"
 
 it("never removes a committed MCP name through any pair of delayed snapshots", () => {
 	// MCP attachment union in check-task-store-concurrency.ts: late successful writes retain

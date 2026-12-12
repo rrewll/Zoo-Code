@@ -3,7 +3,7 @@ import { Ignore } from "ignore"
 
 import { t } from "@roo-code/providers/i18n"
 
-import { RooIgnoreController } from "../../core/ignore/RooIgnoreController"
+import { RooIgnoreController } from "@roo-code/agent/core/ignore/RooIgnoreController"
 
 import { EmbedderFactory } from "./embedders/embedder-factory"
 import { EmbedderValidationManager } from "./embedders/embedder-validation-manager"

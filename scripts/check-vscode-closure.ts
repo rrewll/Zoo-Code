@@ -30,10 +30,10 @@ import { compareWithBaseline, computeVscodeClosure, loadCompilerOptions } from "
 const require = createRequire(import.meta.url)
 const REPO_ROOT = fileURLToPath(new URL("..", import.meta.url))
 const BASELINE_PATH = path.join(REPO_ROOT, "scripts", "vscode-closure-baseline.json")
-const TSCONFIG_PATH = path.join(REPO_ROOT, "src", "tsconfig.json")
+const TSCONFIG_PATH = path.join(REPO_ROOT, "packages", "agent", "tsconfig.json")
 
 // The agent entry files. Later phases add entries as more code moves into packages.
-const ENTRIES = ["src/core/task/Task.ts"]
+const ENTRIES = ["packages/agent/core/task/Task.ts"]
 
 interface Baseline {
 	entries: string[]

@@ -1,4 +1,9 @@
-import { initialRunState, nextRunState, type RunEvent, type RunState } from "../runState"
+import {
+	initialRunState,
+	nextRunState,
+	type RunEvent,
+	type RunState,
+} from "@roo-code/agent/core/task/run-state/runState"
 import {
 	applyRunEvent,
 	MAX_RUN_REJECTIONS,
@@ -6,7 +11,7 @@ import {
 	readRunStateFields,
 	type RunRejection,
 	type RunStateFields,
-} from "../runStateShadow"
+} from "@roo-code/agent/core/task/run-state/runStateShadow"
 
 const idle: RunStateFields = {
 	abort: false,

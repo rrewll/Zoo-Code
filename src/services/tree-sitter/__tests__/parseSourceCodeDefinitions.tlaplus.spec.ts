@@ -1,12 +1,12 @@
 import { initializeTreeSitter, testParseSourceCodeDefinitions } from "./helpers"
-import { tlaPlusQuery } from "../queries"
+import { tlaPlusQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import sampleTLAPlusContent from "./fixtures/sample-tlaplus"
 
 // Mock fs module
 vi.mock("fs/promises")
 
 // Mock languageParser module
-vi.mock("../languageParser", () => ({
+vi.mock("@roo-code/agent/services/tree-sitter/languageParser", () => ({
 	loadRequiredLanguageParsers: vi.fn(),
 }))
 

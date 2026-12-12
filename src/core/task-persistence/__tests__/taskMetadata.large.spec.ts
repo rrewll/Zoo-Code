@@ -1,8 +1,8 @@
 import type { ClineMessage } from "@roo-code/types"
-import { combineApiRequests } from "../../../shared/combineApiRequests"
-import { combineCommandSequences } from "../../../shared/combineCommandSequences"
-import { getApiMetrics } from "../../../shared/getApiMetrics"
-import { taskMetadata } from "../taskMetadata"
+import { combineApiRequests } from "@roo-code/agent/shared/combineApiRequests"
+import { combineCommandSequences } from "@roo-code/agent/shared/combineCommandSequences"
+import { getApiMetrics } from "@roo-code/agent/shared/getApiMetrics"
+import { taskMetadata } from "@roo-code/agent/core/task-persistence/taskMetadata"
 
 vi.mock("get-folder-size", () => ({ default: { loose: vi.fn().mockResolvedValue(0) } }))
 vi.mock("@roo-code/providers/utils/storage", () => ({

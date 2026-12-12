@@ -1,18 +1,18 @@
 import { describe, it, expect, vi, beforeEach } from "vitest"
-import { generateImageTool } from "../GenerateImageTool"
-import { ToolUse } from "../../../shared/tools"
-import { Task } from "../../task/Task"
+import { generateImageTool } from "@roo-code/agent/core/tools/GenerateImageTool"
+import { ToolUse } from "@roo-code/agent/shared/tools"
+import { Task } from "@roo-code/agent"
 import * as fs from "fs/promises"
-import * as pathUtils from "../../../utils/pathUtils"
+import * as pathUtils from "@roo-code/agent/utils/pathUtils"
 import * as fileUtils from "@roo-code/providers/utils/fs"
-import { formatResponse } from "../../prompts/responses"
+import { formatResponse } from "@roo-code/agent/core/prompts/responses"
 import { t } from "@roo-code/providers/i18n"
-import { EXPERIMENT_IDS } from "../../../shared/experiments"
+import { EXPERIMENT_IDS } from "@roo-code/agent/shared/experiments"
 import { OpenRouterHandler } from "@roo-code/providers/api/providers/openrouter"
 
 // Mock dependencies
 vi.mock("fs/promises")
-vi.mock("../../../utils/pathUtils")
+vi.mock("@roo-code/agent/utils/pathUtils")
 vi.mock("@roo-code/providers/utils/fs")
 vi.mock("@roo-code/providers/utils/safeWriteJson")
 vi.mock("@roo-code/providers/api/providers/openrouter")

@@ -3,7 +3,7 @@
 import * as vscode from "vscode"
 
 import { clearAllMocks } from "../../../test-utils/reset"
-import { ExitCodeDetails } from "../types"
+import { ExitCodeDetails } from "@roo-code/agent/integrations/terminal/types"
 import { TerminalProcess } from "../TerminalProcess"
 import { Terminal } from "../Terminal"
 import { TerminalRegistry } from "../TerminalRegistry"

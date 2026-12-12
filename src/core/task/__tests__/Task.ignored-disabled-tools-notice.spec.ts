@@ -3,9 +3,9 @@
 import type { ClineMessage, HistoryItem, ModelInfo, ProviderSettings } from "@roo-code/types"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
 
-import { Task } from "../Task"
+import { Task } from "@roo-code/agent"
 import { ClineProvider } from "../../webview/ClineProvider"
-import type { ApiMessage } from "../../task-persistence"
+import type { ApiMessage } from "@roo-code/agent/core/task-persistence"
 import { withAgentEvents } from "../../../test-utils/agentEvents"
 
 vi.mock("@roo-code/telemetry", () => ({
@@ -88,11 +88,11 @@ vi.mock("vscode", () => {
 	}
 })
 
-vi.mock("../../environment/getEnvironmentDetails", () => ({
+vi.mock("@roo-code/agent/core/environment/getEnvironmentDetails", () => ({
 	getEnvironmentDetails: vi.fn().mockResolvedValue(""),
 }))
 
-vi.mock("../../ignore/RooIgnoreController")
+vi.mock("@roo-code/agent/core/ignore/RooIgnoreController")
 
 vi.mock("p-wait-for", () => ({
 	default: vi.fn().mockImplementation(async () => Promise.resolve()),

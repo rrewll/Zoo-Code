@@ -1,6 +1,6 @@
-import { Task } from "../task/Task"
+import { Task } from "@roo-code/agent"
 import { ClineProvider } from "./ClineProvider"
-import { saveTaskMessages } from "../task-persistence"
+import { saveTaskMessages } from "@roo-code/agent/core/task-persistence"
 import * as vscode from "vscode"
 import pWaitFor from "p-wait-for"
 

@@ -1,4 +1,4 @@
-import { DIRS_TO_IGNORE } from "./constants"
+import { DIRS_TO_IGNORE } from "@roo-code/agent/services/glob/constants"
 
 /**
  * Checks if a file path should be ignored based on the DIRS_TO_IGNORE patterns.

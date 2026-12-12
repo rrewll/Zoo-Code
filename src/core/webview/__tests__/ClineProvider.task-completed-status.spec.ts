@@ -5,7 +5,7 @@ import * as vscode from "vscode"
 
 import { ClineProvider } from "../ClineProvider"
 import { McpServerManager } from "../../../services/mcp/McpServerManager"
-import { Task } from "../../task/Task"
+import { Task } from "@roo-code/agent"
 import { ContextProxy } from "../../config/ContextProxy"
 import type { ProviderSettings, HistoryItem } from "@roo-code/types"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
@@ -48,7 +48,7 @@ vi.mock("vscode", () => {
 	}
 })
 
-vi.mock("../../task/Task", () => ({
+vi.mock("@roo-code/agent", () => ({
 	Task: vi.fn().mockImplementation(function () {
 		return {
 			taskId: "mock-task-id",
@@ -77,7 +77,7 @@ vi.mock("../../../integrations/workspace/WorkspaceTracker", () => ({
 		}
 	}),
 }))
-vi.mock("../../../utils/path", () => ({
+vi.mock("@roo-code/agent/utils/path", () => ({
 	getWorkspacePath: vi.fn().mockReturnValue("/test/workspace"),
 }))
 
@@ -112,7 +112,7 @@ vi.mock("../../../shared/embeddingModels", () => ({
 	EMBEDDING_MODEL_PROFILES: [],
 }))
 
-vi.mock("../../../shared/modes", () => ({
+vi.mock("@roo-code/agent/shared/modes", () => ({
 	modes: [{ slug: "code", name: "Code Mode", roleDefinition: "You are a code assistant", groups: ["read", "edit"] }],
 	getModeBySlug: vi.fn().mockReturnValue({
 		slug: "code",
@@ -176,12 +176,12 @@ vi.mock("@roo-code/providers", () => ({
 	}),
 }))
 
-vi.mock("../../prompts/system", () => ({
+vi.mock("@roo-code/agent/core/prompts/system", () => ({
 	SYSTEM_PROMPT: vi.fn().mockImplementation(async () => "mocked system prompt"),
 	codeMode: "code",
 }))
 
-vi.mock("../../prompts/sections/custom-instructions")
+vi.mock("@roo-code/agent/core/prompts/sections/custom-instructions")
 
 vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModels: vi.fn().mockResolvedValue({}),
@@ -189,7 +189,7 @@ vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	getModelsFromCache: vi.fn().mockReturnValue(undefined),
 }))
 
-vi.mock("../../../integrations/misc/extract-text", () => ({
+vi.mock("@roo-code/agent/integrations/misc/extract-text", () => ({
 	extractTextFromFile: vi.fn().mockResolvedValue("file content"),
 }))
 
@@ -233,7 +233,7 @@ vi.mock("@modelcontextprotocol/sdk/client/stdio.js", () => ({
 	}),
 }))
 
-vi.mock("../../../services/skills/SkillsManager", () => ({
+vi.mock("@roo-code/agent/services/skills/SkillsManager", () => ({
 	SkillsManager: vi.fn().mockImplementation(function () {
 		return {
 			initialize: vi.fn().mockResolvedValue(undefined),
@@ -242,8 +242,8 @@ vi.mock("../../../services/skills/SkillsManager", () => ({
 	}),
 }))
 
-vi.mock("../../task-persistence", async (importOriginal) => {
-	const mod = await importOriginal<typeof import("../../task-persistence")>()
+vi.mock("@roo-code/agent/core/task-persistence", async (importOriginal) => {
+	const mod = await importOriginal<typeof import("@roo-code/agent/core/task-persistence")>()
 	return {
 		...mod,
 		TaskHistoryStore: vi.fn().mockImplementation(function () {

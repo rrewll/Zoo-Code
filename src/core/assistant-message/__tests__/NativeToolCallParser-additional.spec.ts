@@ -1,4 +1,4 @@
-import { NativeToolCallParser } from "../NativeToolCallParser"
+import { NativeToolCallParser } from "@roo-code/agent/core/assistant-message/NativeToolCallParser"
 
 describe("NativeToolCallParser - Additional Coverage", () => {
 	let scope: object

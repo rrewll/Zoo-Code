@@ -97,7 +97,7 @@ vi.mock("vscode", () => ({
 }))
 
 // Mock roo-config
-vi.mock("../../roo-config", () => ({
+vi.mock("@roo-code/agent/services/roo-config", () => ({
 	getGlobalRooDirectory: () => GLOBAL_ROO_DIR,
 	getGlobalAgentsDirectory: () => GLOBAL_AGENTS_DIR,
 	getProjectAgentsDirectoryForCwd: (cwd: string) => p(cwd, ".agents"),
@@ -123,7 +123,7 @@ vi.mock("@roo-code/providers/i18n", () => ({
 }))
 
 import * as vscode from "vscode"
-import { SkillsManager } from "../SkillsManager"
+import { SkillsManager } from "@roo-code/agent/services/skills/SkillsManager"
 import { ClineProvider } from "../../../core/webview/ClineProvider"
 
 describe("SkillsManager", () => {

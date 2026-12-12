@@ -1,4 +1,4 @@
-import { Task } from "../Task"
+import { Task } from "@roo-code/agent"
 import { setAbortLatch } from "../../../test-utils/run-state"
 
 // When the backend auto-resolves an interactive ask, isAnswered:true is stamped
@@ -31,7 +31,7 @@ function buildTask(provider: ProviderStub | undefined) {
 }
 
 async function attachQueue(task: Task) {
-	const { MessageQueueService } = await import("../../message-queue/MessageQueueService")
+	const { MessageQueueService } = await import("@roo-code/agent/core/message-queue/MessageQueueService")
 	;(task as any).messageQueueService = new MessageQueueService()
 }
 

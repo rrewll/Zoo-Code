@@ -1,8 +1,8 @@
 import { describe, it, expect, beforeEach } from "vitest"
 import { TelemetryService } from "@roo-code/telemetry"
-import { truncateConversation } from "../index"
-import { getEffectiveApiHistory, cleanupAfterTruncation } from "../../condense"
-import { ApiMessage } from "../../task-persistence/apiMessages"
+import { truncateConversation } from "@roo-code/agent/core/context-management"
+import { getEffectiveApiHistory, cleanupAfterTruncation } from "@roo-code/agent/core/condense"
+import { ApiMessage } from "@roo-code/agent/core/task-persistence/apiMessages"
 
 describe("Non-Destructive Sliding Window Truncation", () => {
 	let messages: ApiMessage[]

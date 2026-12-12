@@ -1,3 +1,1 @@
-import { consolidateCommands as combineCommandSequences, COMMAND_OUTPUT_STRING } from "@roo-code/core/browser"
-
-export { combineCommandSequences, COMMAND_OUTPUT_STRING }
+export * from "@roo-code/agent/shared/combineCommandSequences"

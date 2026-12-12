@@ -23,7 +23,7 @@ import {
 	sanitizeToolNameSurrogates,
 } from "../transform/vscode-lm-format"
 
-import { CONTEXT_WINDOW_EXCEEDED_STATUS } from "../../core/context/context-management/context-error-handling"
+import { CONTEXT_WINDOW_EXCEEDED_STATUS } from "@roo-code/agent/core/context/context-management/context-error-handling"
 
 import { BaseProvider } from "@roo-code/providers/api/providers/base-provider"
 import { getVsCodeLmModelInfo } from "./vscode-lm-capabilities"

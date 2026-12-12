@@ -13,15 +13,15 @@ import {
 } from "@roo-code/types"
 
 import { createDirectoriesForFile } from "@roo-code/providers/utils/fs"
-import { arePathsEqual } from "../../utils/path"
-import { formatResponse } from "../../core/prompts/responses"
+import { arePathsEqual } from "@roo-code/agent/utils/path"
+import { formatResponse } from "@roo-code/agent/core/prompts/responses"
 import { getHost, type ReadProblems } from "@roo-code/providers/host"
-import { Task } from "../../core/task/Task"
+import { Task } from "@roo-code/agent"
 
 import { DecorationController } from "./DecorationController"
 
 import { DIFF_VIEW_URI_SCHEME } from "../../host/diffScheme"
-import { EditorWriteResult } from "../../host/editor"
+import { EditorWriteResult } from "@roo-code/agent/host/editor"
 export { DIFF_VIEW_URI_SCHEME }
 export const DIFF_VIEW_LABEL_CHANGES = "Original ↔ Zoo's Changes"
 

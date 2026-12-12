@@ -1,5 +1,5 @@
-import { getObjectiveSection } from "../objective"
-import type { EffectiveToolPolicy } from "../../tools/effective-tool-policy"
+import { getObjectiveSection } from "@roo-code/agent/core/prompts/sections/objective"
+import type { EffectiveToolPolicy } from "@roo-code/agent/core/prompts/tools/effective-tool-policy"
 
 /** Build a policy advertising `tools` as logically available. */
 function policyFor(tools: string[]): EffectiveToolPolicy {

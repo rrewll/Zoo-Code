@@ -49,8 +49,8 @@ vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: vi.fn(),
 }))
 
-vi.mock("../../core/config/ProviderSettingsManager", async (importOriginal) => {
-	const originalModule = await importOriginal<typeof import("../../core/config/ProviderSettingsManager")>()
+vi.mock("@roo-code/agent/core/config/ProviderSettingsManager", async (importOriginal) => {
+	const originalModule = await importOriginal<typeof import("@roo-code/agent/core/config/ProviderSettingsManager")>()
 	return {
 		__esModule: true,
 		// We need to mock the class constructor and its methods,
@@ -71,7 +71,7 @@ vi.mock("../../core/config/ProviderSettingsManager", async (importOriginal) => {
 	}
 })
 vi.mock("../../core/config/ContextProxy")
-vi.mock("../../core/config/CustomModesManager")
+vi.mock("@roo-code/agent/core/config/CustomModesManager")
 
 import { autoImportSettings } from "../autoImportSettings"
 import * as vscode from "vscode"
@@ -79,9 +79,9 @@ import fsPromises from "fs/promises"
 import type { Mock } from "vitest"
 import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 import { providerIdentifiers, retiredProviderIdentifiers } from "@roo-code/types/provider-identifiers"
-import { ProviderSettingsManager } from "../../core/config/ProviderSettingsManager"
+import { ProviderSettingsManager } from "@roo-code/agent/core/config/ProviderSettingsManager"
 import { ContextProxy } from "../../core/config/ContextProxy"
-import { CustomModesManager } from "../../core/config/CustomModesManager"
+import { CustomModesManager } from "@roo-code/agent/core/config/CustomModesManager"
 import { makeWorkspaceConfiguration } from "../../test-utils/vscode"
 
 type MockedManager<T> = ReturnType<typeof vi.mocked<T>>

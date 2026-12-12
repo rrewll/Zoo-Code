@@ -34,11 +34,11 @@ vi.mock("../../../integrations/openai-codex/rate-limits", () => ({
 	fetchOpenAiCodexRateLimitInfo: vi.fn(),
 }))
 
-vi.mock("../../../services/command/commands", () => ({
+vi.mock("@roo-code/agent/services/command/commands", () => ({
 	getCommands: vi.fn(),
 }))
 
-vi.mock("../../../services/destructive-command-guard", () => ({
+vi.mock("@roo-code/agent/services/destructive-command-guard", () => ({
 	ensureDcgInstalled: vi.fn(),
 }))
 
@@ -97,17 +97,17 @@ import * as copilotProvider from "../../../api/providers/github-copilot"
 
 import { Package } from "@roo-code/providers/shared/package"
 import { importSettingsWithFeedback, withCommandListLock } from "../../config/importExport"
-import { readCommandListScopes } from "../../auto-approval/commandScope"
+import { readCommandListScopes } from "@roo-code/agent/core/auto-approval/commandScope"
 import { makeWorkspaceConfiguration } from "../../../test-utils/vscode"
 import { seedCommandList } from "../../../utils/seedAllowedCommands"
 import { webviewMessageHandler } from "../webviewMessageHandler"
 import { registerCopilotModelBroadcast } from "../../../services/language-models/copilotModelBroadcast"
 import type { ClineProvider } from "../ClineProvider"
-import { experimentDefault } from "../../../shared/experiments"
+import { experimentDefault } from "@roo-code/agent/shared/experiments"
 import { flushModels, getModels } from "@roo-code/providers/api/providers/fetchers/modelCache"
 import { getLMStudioModels } from "@roo-code/providers/api/providers/fetchers/lmstudio"
-import { getCommands } from "../../../services/command/commands"
-import { ensureDcgInstalled } from "../../../services/destructive-command-guard"
+import { getCommands } from "@roo-code/agent/services/command/commands"
+import { ensureDcgInstalled } from "@roo-code/agent/services/destructive-command-guard"
 import {
 	handleCreateRule,
 	handleDeleteRule,
@@ -879,23 +879,23 @@ import * as fs from "fs/promises"
 import * as os from "os"
 import * as path from "path"
 import * as fsUtils from "@roo-code/providers/utils/fs"
-import { getWorkspacePath } from "../../../utils/path"
-import { ensureSettingsDirectoryExists } from "../../../utils/globalContext"
+import { getWorkspacePath } from "@roo-code/agent/utils/path"
+import { ensureSettingsDirectoryExists } from "@roo-code/agent/utils/globalContext"
 import { generateErrorDiagnostics } from "../diagnosticsHandler"
 import type { ModeConfig } from "@roo-code/types"
 
 vi.mock("@roo-code/providers/utils/fs")
-vi.mock("../../../utils/path")
-vi.mock("../../../utils/globalContext")
+vi.mock("@roo-code/agent/utils/path")
+vi.mock("@roo-code/agent/utils/globalContext")
 
-vi.mock("../../mentions/resolveImageMentions", () => ({
+vi.mock("@roo-code/agent/core/mentions/resolveImageMentions", () => ({
 	resolveImageMentions: vi.fn(async ({ text, images }: { text: string; images?: string[] }) => ({
 		text,
 		images: [...(images ?? []), "data:image/png;base64,from-mention"],
 	})),
 }))
 
-import { resolveImageMentions } from "../../mentions/resolveImageMentions"
+import { resolveImageMentions } from "@roo-code/agent/core/mentions/resolveImageMentions"
 import { Terminal } from "../../../integrations/terminal/Terminal"
 import { TerminalRegistry } from "../../../integrations/terminal/TerminalRegistry"
 import { providerIdentifiers, retiredProviderIdentifiers } from "@roo-code/types/provider-identifiers"
@@ -2305,9 +2305,9 @@ describe("webviewMessageHandler - command list scope-aware persistence", () => {
 		// first, which is the interleaving this case rules out.
 		const { importSettingsFromPath, withCommandListLock: realCommandListLock } =
 			await vi.importActual<typeof import("../../config/importExport")>("../../config/importExport")
-		const { sanitizeCommandList } = await vi.importActual<typeof import("../../auto-approval/commandScope")>(
-			"../../auto-approval/commandScope",
-		)
+		const { sanitizeCommandList } = await vi.importActual<
+			typeof import("@roo-code/agent/core/auto-approval/commandScope")
+		>("@roo-code/agent/core/auto-approval/commandScope")
 
 		// The block's setup replaces the lock with a direct call, which would let the save
 		// and the import run concurrently. This case puts the module's own lock back, so

@@ -4,7 +4,7 @@ import {
 	validateAndFixToolResultIds,
 	ToolResultIdMismatchError,
 	MissingToolResultError,
-} from "../validateToolResultIds"
+} from "@roo-code/agent/core/task/validateToolResultIds"
 
 // Mock TelemetryService
 vi.mock("@roo-code/telemetry", () => ({

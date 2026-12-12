@@ -2,7 +2,7 @@ import * as fs from "fs/promises"
 import * as os from "os"
 import * as path from "path"
 
-import { readFileWithMissingRetry } from "../readFileWithMissingRetry"
+import { readFileWithMissingRetry } from "@roo-code/agent/core/task-persistence/readFileWithMissingRetry"
 
 describe("readFileWithMissingRetry", () => {
 	let dir: string

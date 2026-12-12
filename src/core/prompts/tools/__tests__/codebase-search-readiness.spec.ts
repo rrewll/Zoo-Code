@@ -1,9 +1,9 @@
 import type OpenAI from "openai"
 import { toolNamesSchema, type ModeConfig } from "@roo-code/types"
 import type { CodeIndexManager } from "../../../../services/code-index/manager"
-import { filterNativeToolsForMode } from "../filter-tools-for-mode"
-import { resolveEffectiveToolPolicy } from "../effective-tool-policy"
-import { getNativeTools } from "../native-tools"
+import { filterNativeToolsForMode } from "@roo-code/agent/core/prompts/tools/filter-tools-for-mode"
+import { resolveEffectiveToolPolicy } from "@roo-code/agent/core/prompts/tools/effective-tool-policy"
+import { getNativeTools } from "@roo-code/agent/core/prompts/tools/native-tools"
 
 const tools = toolNamesSchema.enum
 const ordinaryReadTools = [tools.read_file, tools.list_files, tools.search_files]

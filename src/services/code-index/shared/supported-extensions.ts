@@ -1,5 +1,5 @@
-import { extensions as allExtensions } from "../../tree-sitter"
-import { fallbackExtensions, isFallbackExtension } from "../../shared/fallback-extensions"
+import { extensions as allExtensions } from "@roo-code/agent/services/tree-sitter"
+import { fallbackExtensions, isFallbackExtension } from "@roo-code/agent/services/shared/fallback-extensions"
 
 export { fallbackExtensions }
 

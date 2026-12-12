@@ -11,9 +11,9 @@ import type { ApiHandler } from "@roo-code/providers"
 import { convertToOpenAiMessages } from "@roo-code/providers/api/transform/openai-format"
 import { convertAnthropicMessageToGemini } from "@roo-code/providers/api/transform/gemini-format"
 import { convertToVsCodeLmMessages } from "../../../api/transform/vscode-lm-format"
-import { manageContext } from "../../context-management"
-import { readApiMessages, saveApiMessages, type ApiMessage } from "../../task-persistence/apiMessages"
-import { getEffectiveApiHistory, STARTUP_READING_NOTE, summarizeConversation } from "../index"
+import { manageContext } from "@roo-code/agent/core/context-management"
+import { readApiMessages, saveApiMessages, type ApiMessage } from "@roo-code/agent/core/task-persistence/apiMessages"
+import { getEffectiveApiHistory, STARTUP_READING_NOTE, summarizeConversation } from "@roo-code/agent/core/condense"
 
 vi.mock("fs/promises", async (importOriginal) => {
 	const actual = await importOriginal<typeof import("fs/promises")>()

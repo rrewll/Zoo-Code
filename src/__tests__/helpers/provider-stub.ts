@@ -1,6 +1,6 @@
 import { ClineProvider } from "../../core/webview/ClineProvider"
-import { TaskRegistry } from "../../core/task/TaskRegistry"
-import { type Task } from "../../core/task/Task"
+import { TaskRegistry } from "@roo-code/agent/core/task/TaskRegistry"
+import { type Task } from "@roo-code/agent"
 
 type ProviderStubFields = {
 	cancelledDelegationChildIds?: Set<string>

@@ -5,13 +5,13 @@ import path from "path"
 
 import type { ClineSayTool } from "@roo-code/types"
 
-import type { ToolUse } from "../../../shared/tools"
-import { isPathOutsideWorkspace } from "../../../utils/pathUtils"
-import { checkAutoApproval } from "../../auto-approval"
+import type { ToolUse } from "@roo-code/agent/shared/tools"
+import { isPathOutsideWorkspace } from "@roo-code/agent/utils/pathUtils"
+import { checkAutoApproval } from "@roo-code/agent/core/auto-approval"
 import { baseState } from "../../auto-approval/__tests__/fixtures"
-import type { Task } from "../../task/Task"
-import type { ToolCallbacks } from "../BaseTool"
-import { applyDiffTool } from "../ApplyDiffTool"
+import type { Task } from "@roo-code/agent"
+import type { ToolCallbacks } from "@roo-code/agent/core/tools/BaseTool"
+import { applyDiffTool } from "@roo-code/agent/core/tools/ApplyDiffTool"
 
 vi.mock("@roo-code/telemetry", () => ({
 	TelemetryService: { instance: { captureDiffApplicationError: vi.fn() } },
@@ -33,15 +33,15 @@ vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: vi.fn().mockResolvedValue(true),
 }))
 
-vi.mock("../../../utils/path", () => ({
+vi.mock("@roo-code/agent/utils/path", () => ({
 	getReadablePath: vi.fn((_cwd: string, relPath?: string) => relPath ?? ""),
 }))
 
-vi.mock("../../../utils/pathUtils", () => ({
+vi.mock("@roo-code/agent/utils/pathUtils", () => ({
 	isPathOutsideWorkspace: vi.fn(),
 }))
 
-vi.mock("../../prompts/responses", () => ({
+vi.mock("@roo-code/agent/core/prompts/responses", () => ({
 	formatResponse: {
 		toolError: vi.fn((message: string) => `Error: ${message}`),
 		rooIgnoreError: vi.fn((filePath: string) => `Access denied: ${filePath}`),
@@ -49,7 +49,7 @@ vi.mock("../../prompts/responses", () => ({
 	},
 }))
 
-vi.mock("../../diff/stats", () => ({
+vi.mock("@roo-code/agent/core/diff/stats", () => ({
 	sanitizeUnifiedDiff: vi.fn((diff: string) => diff),
 	computeDiffStats: vi.fn(() => ({ additions: 1, deletions: 1 })),
 }))
@@ -195,7 +195,9 @@ describe("ApplyDiffTool isOutsideWorkspace", () => {
 			},
 			{ name: "a path inside", relPath: "src/index.ts", isOutside: false, expected: "approve" },
 		])("marks $name the workspace and returns $expected", async ({ relPath, isOutside, expected }) => {
-			const actual = await vi.importActual<typeof import("../../../utils/pathUtils")>("../../../utils/pathUtils")
+			const actual = await vi.importActual<typeof import("@roo-code/agent/utils/pathUtils")>(
+				"@roo-code/agent/utils/pathUtils",
+			)
 			vi.mocked(isPathOutsideWorkspace).mockImplementation(actual.isPathOutsideWorkspace)
 
 			await applyDiffTool.execute({ path: relPath, diff: DIFF }, createTask(), {

@@ -4,21 +4,21 @@ import pWaitFor from "p-wait-for"
 import delay from "delay"
 import type { Mock } from "vitest"
 
-import { getEnvironmentDetails } from "../getEnvironmentDetails"
-import { getFullModeDetails } from "../getFullModeDetails"
-import { isToolAllowedForMode } from "../../tools/validateToolUse"
-import { getApiMetrics } from "../../../shared/getApiMetrics"
-import { listFiles } from "../../../services/glob/list-files"
+import { getEnvironmentDetails } from "@roo-code/agent/core/environment/getEnvironmentDetails"
+import { getFullModeDetails } from "@roo-code/agent/core/environment/getFullModeDetails"
+import { isToolAllowedForMode } from "@roo-code/agent/core/tools/validateToolUse"
+import { getApiMetrics } from "@roo-code/agent/shared/getApiMetrics"
+import { listFiles } from "@roo-code/agent/services/glob/list-files"
 import { TerminalRegistry } from "../../../integrations/terminal/TerminalRegistry"
 import { Terminal } from "../../../integrations/terminal/Terminal"
-import { arePathsEqual } from "../../../utils/path"
-import { FileContextTracker } from "../../context-tracking/FileContextTracker"
+import { arePathsEqual } from "@roo-code/agent/utils/path"
+import { FileContextTracker } from "@roo-code/agent/core/context-tracking/FileContextTracker"
 import { ApiHandler } from "@roo-code/providers"
 import { ClineProvider } from "../../webview/ClineProvider"
-import { RooIgnoreController } from "../../ignore/RooIgnoreController"
-import { formatResponse } from "../../prompts/responses"
-import { getGitStatus } from "../../../utils/git"
-import { Task } from "../../task/Task"
+import { RooIgnoreController } from "@roo-code/agent/core/ignore/RooIgnoreController"
+import { formatResponse } from "@roo-code/agent/core/prompts/responses"
+import { getGitStatus } from "@roo-code/agent/utils/git"
+import { Task } from "@roo-code/agent"
 
 vi.mock("vscode", () => ({
 	window: {
@@ -42,17 +42,17 @@ vi.mock("execa", () => ({
 	execa: vi.fn(),
 }))
 
-vi.mock("../getFullModeDetails")
-vi.mock("../../../shared/getApiMetrics")
-vi.mock("../../../services/glob/list-files")
+vi.mock("@roo-code/agent/core/environment/getFullModeDetails")
+vi.mock("@roo-code/agent/shared/getApiMetrics")
+vi.mock("@roo-code/agent/services/glob/list-files")
 vi.mock("../../../integrations/terminal/TerminalRegistry")
 vi.mock("../../../integrations/terminal/Terminal")
-vi.mock("../../../utils/path")
-vi.mock("../../../utils/git")
-vi.mock("../../prompts/responses")
-vi.mock("../../tools/validateToolUse")
+vi.mock("@roo-code/agent/utils/path")
+vi.mock("@roo-code/agent/utils/git")
+vi.mock("@roo-code/agent/core/prompts/responses")
+vi.mock("@roo-code/agent/core/tools/validateToolUse")
 
-import { setTerminalFactory } from "../../../host/terminals"
+import { setTerminalFactory } from "@roo-code/agent/host/terminals"
 import { vscodeTerminals } from "../../../host/vscodeTerminals"
 
 beforeEach(() => setTerminalFactory(vscodeTerminals))

@@ -5,10 +5,10 @@ import * as path from "path"
 
 import type { GlobalState, ProviderSettings } from "@roo-code/types"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
-import { findLast } from "../../../shared/array"
+import { findLast } from "@roo-code/agent/shared/array"
 import { TelemetryService } from "@roo-code/telemetry"
 
-import { Task } from "../Task"
+import { Task } from "@roo-code/agent"
 import { ClineProvider } from "../../webview/ClineProvider"
 import { withAgentEvents } from "../../../test-utils/agentEvents"
 
@@ -22,8 +22,8 @@ vi.mock("delay", () => ({ __esModule: true, default: vi.fn().mockResolvedValue(u
 vi.mock("execa", () => ({ execa: vi.fn() }))
 vi.mock("p-wait-for", () => ({ default: vi.fn().mockResolvedValue(undefined) }))
 
-vi.mock("../../task-persistence", async (importOriginal) => {
-	const mod = await importOriginal<typeof import("../../task-persistence")>()
+vi.mock("@roo-code/agent/core/task-persistence", async (importOriginal) => {
+	const mod = await importOriginal<typeof import("@roo-code/agent/core/task-persistence")>()
 	return {
 		...mod,
 		saveApiMessages: mockSaveApiMessages,
@@ -44,7 +44,7 @@ vi.mock("../../task-persistence", async (importOriginal) => {
 	}
 })
 
-vi.mock("../../mentions", () => ({
+vi.mock("@roo-code/agent/core/mentions", () => ({
 	parseMentions: vi
 		.fn()
 		.mockImplementation((text) =>
@@ -54,15 +54,15 @@ vi.mock("../../mentions", () => ({
 	getLatestTerminalOutput: vi.fn(),
 }))
 
-vi.mock("../../../integrations/misc/extract-text", () => ({
+vi.mock("@roo-code/agent/integrations/misc/extract-text", () => ({
 	extractTextFromFile: vi.fn().mockResolvedValue(""),
 }))
 
-vi.mock("../../environment/getEnvironmentDetails", () => ({
+vi.mock("@roo-code/agent/core/environment/getEnvironmentDetails", () => ({
 	getEnvironmentDetails: vi.fn().mockResolvedValue(""),
 }))
 
-vi.mock("../../ignore/RooIgnoreController")
+vi.mock("@roo-code/agent/core/ignore/RooIgnoreController")
 
 vi.mock("@roo-code/providers/utils/storage", () => ({
 	getTaskDirectoryPath: vi

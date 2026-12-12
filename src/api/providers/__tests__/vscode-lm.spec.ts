@@ -122,7 +122,7 @@ import {
 	estimateMessagesChars,
 	truncateToolResultsToFitWindow,
 } from "../vscode-lm"
-import { checkContextWindowExceededError } from "../../../core/context/context-management/context-error-handling"
+import { checkContextWindowExceededError } from "@roo-code/agent/core/context/context-management/context-error-handling"
 import type { ApiHandlerOptions } from "@roo-code/providers/shared/api"
 import type { ApiStreamChunk } from "@roo-code/providers/api/transform/stream"
 import type { Anthropic } from "@anthropic-ai/sdk"
@@ -130,8 +130,8 @@ import { openAiModelInfoSaneDefaults, vscodeLlmDefaultModelId, vscodeLlmModels }
 
 import { makeCreateMessageMetadata } from "../../../test-utils/api"
 import { normalizeToolSchema } from "@roo-code/providers/utils/json-schema"
-import { getMcpServerTools } from "../../../core/prompts/tools/native-tools/mcp_server"
-import type { McpHub } from "../../../services/mcp/McpHub"
+import { getMcpServerTools } from "@roo-code/agent/core/prompts/tools/native-tools/mcp_server"
+import type { McpHub } from "@roo-code/agent/services/mcp/McpHub"
 import { clearAllMocks } from "../../../test-utils/reset"
 import { asyncStreamFrom, collectStream } from "../../../test-utils/stream"
 

@@ -67,7 +67,7 @@ vi.mock("vscode", () => {
 })
 
 // Mock only the essential dependencies
-vi.mock("../../../utils/path", () => {
+vi.mock("@roo-code/agent/utils/path", () => {
 	const testPath = require("path")
 	const testWorkspacePath = testPath.join(testPath.sep, "test", "workspace")
 	return {

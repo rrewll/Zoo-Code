@@ -4,7 +4,7 @@ import path from "path"
 import * as binaryFile from "isbinaryfile"
 import ExcelJS from "exceljs"
 import mammoth from "mammoth"
-import { DEFAULT_LINE_LIMIT } from "../../../core/prompts/tools/native-tools/read_file"
+import { DEFAULT_LINE_LIMIT } from "@roo-code/agent/core/prompts/tools/native-tools/read_file"
 import {
 	addLineNumbers,
 	extractTextFromBuffer,
@@ -17,7 +17,7 @@ import {
 	applyRunLengthEncoding,
 	processCarriageReturns,
 	processBackspaces,
-} from "../extract-text"
+} from "@roo-code/agent/integrations/misc/extract-text"
 
 const { parsePdf } = vi.hoisted(() => ({
 	parsePdf: vi.fn<(source: Uint8Array) => Promise<{ text: string }>>(),

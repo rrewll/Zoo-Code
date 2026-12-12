@@ -1,5 +1,5 @@
 import { inspectTreeStructure, testParseSourceCodeDefinitions } from "./helpers"
-import { csharpQuery } from "../queries"
+import { csharpQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import sampleCSharpContent from "./fixtures/sample-c-sharp"
 
 describe("inspectCSharp", () => {

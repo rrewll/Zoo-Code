@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest"
 
 import { RooCodeEventName, type TaskEvents, type TaskProviderEvents } from "@roo-code/types"
 
-import type { Task } from "../../core/task/Task"
+import type { Task } from "@roo-code/agent"
 import type { ClineProvider } from "../../core/webview/ClineProvider"
 import { makeClineProviderFactory } from "../../test-utils/provider"
 import { API } from "../api"

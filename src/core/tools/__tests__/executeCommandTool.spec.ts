@@ -7,14 +7,14 @@ import * as os from "os"
 import * as path from "path"
 import * as vscode from "vscode"
 
-import { Task } from "../../task/Task"
-import * as autoApprovalModule from "../../auto-approval"
-import { formatResponse } from "../../prompts/responses"
-import { ToolUse, AskApproval, HandleError, PushToolResult } from "../../../shared/tools"
-import { unescapeHtmlEntities } from "../../../utils/text-normalization"
+import { Task } from "@roo-code/agent"
+import * as autoApprovalModule from "@roo-code/agent/core/auto-approval"
+import { formatResponse } from "@roo-code/agent/core/prompts/responses"
+import { ToolUse, AskApproval, HandleError, PushToolResult } from "@roo-code/agent/shared/tools"
+import { unescapeHtmlEntities } from "@roo-code/agent/utils/text-normalization"
 import { Terminal } from "../../../integrations/terminal/Terminal"
 import { TerminalRegistry } from "../../../integrations/terminal/TerminalRegistry"
-import type { RooTerminalCallbacks, RooTerminalProcess } from "../../../integrations/terminal/types"
+import type { RooTerminalCallbacks, RooTerminalProcess } from "@roo-code/agent/integrations/terminal/types"
 
 // Mock dependencies
 vitest.mock("execa", () => ({
@@ -60,22 +60,22 @@ vitest.mock("../../../integrations/terminal/TerminalRegistry", () => ({
 // The handler calls `isBlanketDenyEngaged` and reads
 // `BLANKET_DENY_AUTO_DENY_KINDS` from the Task module, so the blanket-policy
 // helpers must stay real while the Task class itself stays a stub.
-vitest.mock("../../task/Task", async (importOriginal) => {
-	const actual = await importOriginal<typeof import("../../task/Task")>()
+vitest.mock("@roo-code/agent", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@roo-code/agent")>()
 	return { ...actual, Task: vitest.fn() }
 })
-vitest.mock("../../prompts/responses")
+vitest.mock("@roo-code/agent/core/prompts/responses")
 
 const mockRunDcg = vitest.fn()
 const mockEnsureDcgInstalled = vitest.fn()
 
-vitest.mock("../../../services/destructive-command-guard", () => ({
+vitest.mock("@roo-code/agent/services/destructive-command-guard", () => ({
 	runDcg: mockRunDcg,
 	ensureDcgInstalled: mockEnsureDcgInstalled,
 }))
 
 // Import the module
-import * as executeCommandModule from "../ExecuteCommandTool"
+import * as executeCommandModule from "@roo-code/agent/core/tools/ExecuteCommandTool"
 import { withAgentEvents } from "../../../test-utils/agentEvents"
 const { executeCommandTool } = executeCommandModule
 
@@ -110,7 +110,7 @@ function canCreateDirectoryLink(): boolean {
 }
 const directoryLinksAvailable = canCreateDirectoryLink()
 
-import { setTerminalFactory } from "../../../host/terminals"
+import { setTerminalFactory } from "@roo-code/agent/host/terminals"
 import { vscodeTerminals } from "../../../host/vscodeTerminals"
 
 beforeEach(() => setTerminalFactory(vscodeTerminals))

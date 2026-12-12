@@ -1,5 +1,5 @@
 import { debugLog, inspectTreeStructure, testParseSourceCodeDefinitions } from "./helpers"
-import { solidityQuery } from "../queries"
+import { solidityQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import { sampleSolidity } from "./fixtures/sample-solidity"
 
 describe("inspectSolidity", () => {

@@ -20,8 +20,8 @@
 import type { ToolName } from "@roo-code/types"
 import { normalizeToolRepetitionSoftLimit } from "@roo-code/types"
 
-import type { ToolUse } from "../../../shared/tools"
-import { ToolRepetitionDetector } from "../ToolRepetitionDetector"
+import type { ToolUse } from "@roo-code/agent/shared/tools"
+import { ToolRepetitionDetector } from "@roo-code/agent/core/tools/ToolRepetitionDetector"
 
 vitest.mock("@roo-code/providers/i18n", () => ({ t: (key: string) => key }))
 

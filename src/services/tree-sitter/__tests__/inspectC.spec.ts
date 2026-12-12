@@ -1,5 +1,5 @@
 import { inspectTreeStructure, testParseSourceCodeDefinitions } from "./helpers"
-import { cQuery } from "../queries"
+import { cQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import sampleCContent from "./fixtures/sample-c"
 
 describe("inspectC", () => {

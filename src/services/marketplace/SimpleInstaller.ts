@@ -3,9 +3,9 @@ import * as path from "path"
 import * as fs from "fs/promises"
 import * as yaml from "yaml"
 import type { MarketplaceItem, InstallMarketplaceItemOptions, McpParameter } from "@roo-code/types"
-import { GlobalFileNames } from "../../shared/globalFileNames"
-import { ensureSettingsDirectoryExists } from "../../utils/globalContext"
-import type { CustomModesManager } from "../../core/config/CustomModesManager"
+import { GlobalFileNames } from "@roo-code/agent/shared/globalFileNames"
+import { ensureSettingsDirectoryExists } from "@roo-code/agent/utils/globalContext"
+import type { CustomModesManager } from "@roo-code/agent/core/config/CustomModesManager"
 
 export interface InstallOptions extends InstallMarketplaceItemOptions {
 	target: "project" | "global"

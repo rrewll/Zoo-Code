@@ -1,12 +1,12 @@
 // npx vitest src/core/assistant-message/__tests__/presentAssistantMessage.spec.ts
 
 import { describe, it, expect, beforeEach, vi, type Mock } from "vitest"
-import { presentAssistantMessage } from "../presentAssistantMessage"
-import { DispatchState, transitionDispatch } from "../../task/dispatchState"
-import type { Task } from "../../task/Task"
-import type { RequestPolicySnapshot } from "../../prompts/tools/effective-tool-policy"
+import { presentAssistantMessage } from "@roo-code/agent/core/assistant-message/presentAssistantMessage"
+import { DispatchState, transitionDispatch } from "@roo-code/agent/core/task/dispatchState"
+import type { Task } from "@roo-code/agent"
+import type { RequestPolicySnapshot } from "@roo-code/agent/core/prompts/tools/effective-tool-policy"
 
-vi.mock("../../task/Task")
+vi.mock("@roo-code/agent")
 vi.mock("@roo-code/telemetry", () => ({
 	TelemetryService: {
 		instance: {

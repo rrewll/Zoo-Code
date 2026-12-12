@@ -1,5 +1,5 @@
 import { inspectTreeStructure, testParseSourceCodeDefinitions } from "./helpers"
-import { rubyQuery } from "../queries"
+import { rubyQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import sampleRubyContent from "./fixtures/sample-ruby"
 
 describe("inspectRuby", () => {

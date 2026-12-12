@@ -5,11 +5,11 @@ import * as path from "path"
 import * as fs from "fs/promises"
 import type { Stats } from "fs"
 
-import { ExecuteCommandOptions } from "../ExecuteCommandTool"
+import { ExecuteCommandOptions } from "@roo-code/agent/core/tools/ExecuteCommandTool"
 import { TerminalRegistry } from "../../../integrations/terminal/TerminalRegistry"
 import { Terminal } from "../../../integrations/terminal/Terminal"
-import { ExecaTerminal } from "../../../integrations/terminal/ExecaTerminal"
-import type { RooTerminalCallbacks } from "../../../integrations/terminal/types"
+import { ExecaTerminal } from "@roo-code/agent/integrations/terminal/ExecaTerminal"
+import type { RooTerminalCallbacks } from "@roo-code/agent/integrations/terminal/types"
 const filesystemMocks = vitest.hoisted(() => ({
 	access: vitest.fn(),
 	stat: vitest.fn(),
@@ -23,14 +23,14 @@ vitest.mock("../../../integrations/terminal/TerminalRegistry")
 
 // Mock Terminal and ExecaTerminal classes
 vitest.mock("../../../integrations/terminal/Terminal")
-vitest.mock("../../../integrations/terminal/ExecaTerminal")
+vitest.mock("@roo-code/agent/integrations/terminal/ExecaTerminal")
 
 // Import the actual executeCommand function (not mocked)
-import { executeCommandInTerminal } from "../ExecuteCommandTool"
+import { executeCommandInTerminal } from "@roo-code/agent/core/tools/ExecuteCommandTool"
 import { withAgentEvents } from "../../../test-utils/agentEvents"
 
 // Tests for the executeCommand function
-import { setTerminalFactory } from "../../../host/terminals"
+import { setTerminalFactory } from "@roo-code/agent/host/terminals"
 import { vscodeTerminals } from "../../../host/vscodeTerminals"
 
 beforeEach(() => setTerminalFactory(vscodeTerminals))

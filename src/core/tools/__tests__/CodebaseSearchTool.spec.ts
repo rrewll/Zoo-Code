@@ -1,21 +1,21 @@
 import * as vscode from "vscode"
 import { toolNamesSchema } from "@roo-code/types"
 
-import type { Task } from "../../task/Task"
+import type { Task } from "@roo-code/agent"
 import type { ClineProvider } from "../../webview/ClineProvider"
 import type { CodeIndexManager } from "../../../services/code-index/manager"
 import type { VectorStoreSearchResult } from "../../../services/code-index/interfaces"
-import type { ToolUse } from "../../../shared/tools"
-import { codeIndexProvider } from "../../../host/codeIndex"
+import type { ToolUse } from "@roo-code/agent/shared/tools"
+import { codeIndexProvider } from "@roo-code/agent/host/codeIndex"
 import { makeExtensionContext } from "../../../test-utils/vscode"
-import { getWorkspacePath } from "../../../utils/path"
-import { formatResponse } from "../../prompts/responses"
-import type { ToolCallbacks } from "../BaseTool"
-import { CodebaseSearchTool, codebaseSearchTool } from "../CodebaseSearchTool"
+import { getWorkspacePath } from "@roo-code/agent/utils/path"
+import { formatResponse } from "@roo-code/agent/core/prompts/responses"
+import type { ToolCallbacks } from "@roo-code/agent/core/tools/BaseTool"
+import { CodebaseSearchTool, codebaseSearchTool } from "@roo-code/agent/core/tools/CodebaseSearchTool"
 
 vi.mock("vscode", () => ({ workspace: { asRelativePath: vi.fn() } }))
-vi.mock("../../../utils/path", () => ({ getWorkspacePath: vi.fn() }))
-vi.mock("../../../host/codeIndex", () => ({
+vi.mock("@roo-code/agent/utils/path", () => ({ getWorkspacePath: vi.fn() }))
+vi.mock("@roo-code/agent/host/codeIndex", () => ({
 	codeIndexProvider: { getOrCreate: vi.fn() },
 }))
 

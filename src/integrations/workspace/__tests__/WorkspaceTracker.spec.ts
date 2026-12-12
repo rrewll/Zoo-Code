@@ -2,8 +2,8 @@ import type { Mock } from "vitest"
 import * as vscode from "vscode"
 import WorkspaceTracker from "../WorkspaceTracker"
 import { ClineProvider } from "../../../core/webview/ClineProvider"
-import { listFiles } from "../../../services/glob/list-files"
-import { getWorkspacePath } from "../../../utils/path"
+import { listFiles } from "@roo-code/agent/services/glob/list-files"
+import { getWorkspacePath } from "@roo-code/agent/utils/path"
 
 // Mock functions - must be defined before vitest.mock calls
 const mockOnDidCreate = vitest.fn()
@@ -14,7 +14,7 @@ const mockDispose = vitest.fn()
 let registeredTabChangeCallback: (() => Promise<void>) | null = null
 
 // Mock workspace path
-vitest.mock("../../../utils/path", () => ({
+vitest.mock("@roo-code/agent/utils/path", () => ({
 	getWorkspacePath: vitest.fn().mockReturnValue("/test/workspace"),
 	toRelativePath: vitest.fn(function (path, cwd) {
 		// Handle both Windows and POSIX paths by using path.relative
@@ -65,7 +65,7 @@ vitest.mock("vscode", () => ({
 	FileType: { File: 1, Directory: 2 },
 }))
 
-vitest.mock("../../../services/glob/list-files", () => ({
+vitest.mock("@roo-code/agent/services/glob/list-files", () => ({
 	listFiles: vitest.fn(),
 }))
 

@@ -6,21 +6,21 @@ import { TelemetryService } from "@roo-code/telemetry"
 import { BaseProvider } from "@roo-code/providers/api/providers/base-provider"
 
 // Mock the tree-sitter module
-vi.mock("../../../services/tree-sitter", () => ({
+vi.mock("@roo-code/agent/services/tree-sitter", () => ({
 	parseSourceCodeDefinitionsForFile: vi.fn(),
 }))
 
 // Mock generateFoldedFileContext for summarizeConversation tests
-vi.mock("../foldedFileContext", async (importOriginal) => {
-	const actual = await importOriginal<typeof import("../foldedFileContext")>()
+vi.mock("@roo-code/agent/core/condense/foldedFileContext", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@roo-code/agent/core/condense/foldedFileContext")>()
 	return {
 		...actual,
 		generateFoldedFileContext: vi.fn().mockImplementation(actual.generateFoldedFileContext),
 	}
 })
 
-import { generateFoldedFileContext } from "../foldedFileContext"
-import { parseSourceCodeDefinitionsForFile } from "../../../services/tree-sitter"
+import { generateFoldedFileContext } from "@roo-code/agent/core/condense/foldedFileContext"
+import { parseSourceCodeDefinitionsForFile } from "@roo-code/agent/services/tree-sitter"
 
 const mockedGenerateFoldedFileContext = vi.mocked(generateFoldedFileContext)
 
@@ -257,7 +257,7 @@ describe("foldedFileContext", () => {
 		}
 
 		it("should include folded file context with each file as a separate content block", async () => {
-			const { summarizeConversation } = await import("../index")
+			const { summarizeConversation } = await import("@roo-code/agent/core/condense")
 
 			const mockApiHandler = new MockApiHandler()
 			const taskId = "test-task-id"
@@ -344,7 +344,7 @@ describe("foldedFileContext", () => {
 		})
 
 		it("should not include file context section when filesReadByRoo is empty", async () => {
-			const { summarizeConversation } = await import("../index")
+			const { summarizeConversation } = await import("@roo-code/agent/core/condense")
 
 			const mockApiHandler = new MockApiHandler()
 			const taskId = "test-task-id-2"

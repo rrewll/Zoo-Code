@@ -1,7 +1,7 @@
 import { type HostStorage } from "@roo-code/providers/host"
-import { McpHub } from "./McpHub"
-import { SecretStorageService } from "./SecretStorageService"
-import type { McpHubHost } from "./McpHubHost"
+import { McpHub } from "@roo-code/agent/services/mcp/McpHub"
+import { SecretStorageService } from "@roo-code/agent/services/mcp/SecretStorageService"
+import type { McpHubHost } from "@roo-code/agent/services/mcp/McpHubHost"
 
 /**
  * Singleton manager for MCP server instances.

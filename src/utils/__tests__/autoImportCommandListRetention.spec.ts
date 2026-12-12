@@ -35,8 +35,8 @@ vi.mock("@roo-code/providers", () => ({
 
 vi.mock("@roo-code/providers/api/providers/fetchers/modelCache")
 vi.mock("@roo-code/providers/api/providers/fetchers/lmstudio", () => ({ getLMStudioModels: vi.fn() }))
-vi.mock("../../services/command/commands", () => ({ getCommands: vi.fn() }))
-vi.mock("../../services/destructive-command-guard", () => ({ ensureDcgInstalled: vi.fn() }))
+vi.mock("@roo-code/agent/services/command/commands", () => ({ getCommands: vi.fn() }))
+vi.mock("@roo-code/agent/services/destructive-command-guard", () => ({ ensureDcgInstalled: vi.fn() }))
 vi.mock("../../integrations/theme/getTheme", () => ({ getTheme: vi.fn().mockResolvedValue({}) }))
 vi.mock("@roo-code/providers/integrations/openai-codex/oauth", () => ({
 	openAiCodexOAuthManager: { getAccessToken: vi.fn(), getAccountId: vi.fn() },
@@ -79,8 +79,8 @@ vi.mock("os", async (importOriginal) => {
 
 vi.mock("@roo-code/providers/utils/fs", () => ({ fileExistsAtPath: vi.fn() }))
 
-vi.mock("../../core/config/ProviderSettingsManager", async (importOriginal) => {
-	const originalModule = await importOriginal<typeof import("../../core/config/ProviderSettingsManager")>()
+vi.mock("@roo-code/agent/core/config/ProviderSettingsManager", async (importOriginal) => {
+	const originalModule = await importOriginal<typeof import("@roo-code/agent/core/config/ProviderSettingsManager")>()
 	return {
 		__esModule: true,
 		// The import needs the real schemas and a manager whose storage writes stay local.
@@ -100,7 +100,7 @@ vi.mock("../../core/config/ProviderSettingsManager", async (importOriginal) => {
 })
 
 vi.mock("../../core/config/ContextProxy")
-vi.mock("../../core/config/CustomModesManager")
+vi.mock("@roo-code/agent/core/config/CustomModesManager")
 
 import * as vscode from "vscode"
 import type { Mock } from "vitest"
@@ -108,8 +108,8 @@ import fsPromises from "fs/promises"
 
 import type { ClineProvider } from "../../core/webview/ClineProvider"
 import type { ContextProxy } from "../../core/config/ContextProxy"
-import type { CustomModesManager } from "../../core/config/CustomModesManager"
-import type { ProviderSettingsManager } from "../../core/config/ProviderSettingsManager"
+import type { CustomModesManager } from "@roo-code/agent/core/config/CustomModesManager"
+import type { ProviderSettingsManager } from "@roo-code/agent/core/config/ProviderSettingsManager"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
 
 import { Package } from "@roo-code/providers/shared/package"

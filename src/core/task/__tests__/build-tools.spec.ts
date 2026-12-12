@@ -13,13 +13,13 @@ import type * as vscode from "vscode"
 import type { McpServer, ModeConfig, ModelInfo } from "@roo-code/types"
 
 import type { ClineProvider } from "../../webview/ClineProvider"
-import type { McpHub } from "../../../services/mcp/McpHub"
+import type { McpHub } from "@roo-code/agent/services/mcp/McpHub"
 
 // build-tools resolves the per-cwd CodeIndexManager through the registry; left
 // real, getOrCreate would construct a live manager from the stubbed context.
 // The all-false flags keep codebase_search out of every filter result, matching
 // the disabled-index baseline the assertions below assume.
-vi.mock("../../../host/codeIndex", () => ({
+vi.mock("@roo-code/agent/host/codeIndex", () => ({
 	codeIndexProvider: {
 		getOrCreate: () => ({ isFeatureEnabled: false, isFeatureConfigured: false, isInitialized: false }),
 	},
@@ -35,7 +35,7 @@ vi.mock("@roo-code/core", () => ({
 	formatNative: vi.fn(),
 }))
 
-import { buildNativeToolsArrayWithRestrictions } from "../build-tools"
+import { buildNativeToolsArrayWithRestrictions } from "@roo-code/agent/core/task/build-tools"
 
 /**
  * ClineProvider is a heavy class; build-tools only reads `context` and

@@ -62,7 +62,7 @@ describe("Windows Unicode workspace-root identity", () => {
 	it.each(DISTINCT_ROOT_NAMES)(
 		"asks before reading the distinct sibling $sibling of workspace $root",
 		async ({ root, sibling }) => {
-			const { checkAutoApproval } = await import("../index")
+			const { checkAutoApproval } = await import("@roo-code/agent/core/auto-approval")
 			const cwd = `C:/aliases/${root}`
 			const approve = (path: string) =>
 				checkAutoApproval({
@@ -92,7 +92,7 @@ describe("Windows Unicode workspace-root identity", () => {
 	})
 
 	it("keeps canonical exclusions effective for a sigma spelling through read approval", async () => {
-		const { checkAutoApproval } = await import("../index")
+		const { checkAutoApproval } = await import("@roo-code/agent/core/auto-approval")
 		const cwd = "C:/aliases/\u03a3"
 		const path = "C:/aliases/\u03c2/Docs/private.md"
 		const approve = (allowedReadFiles: string[]) =>

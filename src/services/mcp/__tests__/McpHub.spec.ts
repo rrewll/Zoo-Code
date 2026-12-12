@@ -7,12 +7,17 @@ import type { Client } from "@modelcontextprotocol/sdk/client/index.js"
 import type { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js"
 
 import type { ClineProvider } from "../../../core/webview/ClineProvider"
-import type { SecretStorageService } from "../SecretStorageService"
+import type { SecretStorageService } from "@roo-code/agent/services/mcp/SecretStorageService"
 
-import type { McpHub as McpHubType, McpConnection, ConnectedMcpConnection, DisconnectedMcpConnection } from "../McpHub"
-import { ServerConfigSchema, McpHub } from "../McpHub"
-import { McpOAuthClientProvider } from "../McpOAuthClientProvider"
-import { OAUTH_FLOW_TIMEOUT_MS } from "../constants"
+import type {
+	McpHub as McpHubType,
+	McpConnection,
+	ConnectedMcpConnection,
+	DisconnectedMcpConnection,
+} from "@roo-code/agent/services/mcp/McpHub"
+import { ServerConfigSchema, McpHub } from "@roo-code/agent/services/mcp/McpHub"
+import { McpOAuthClientProvider } from "@roo-code/agent/services/mcp/McpOAuthClientProvider"
+import { OAUTH_FLOW_TIMEOUT_MS } from "@roo-code/agent/services/mcp/constants"
 import { t } from "@roo-code/providers/i18n"
 
 type McpHubPrivate = {
@@ -136,7 +141,7 @@ vi.mock("@modelcontextprotocol/sdk/client/streamableHttp.js", () => ({
 	StreamableHTTPClientTransport: vi.fn(),
 }))
 
-vi.mock("../McpOAuthClientProvider", () => ({
+vi.mock("@roo-code/agent/services/mcp/McpOAuthClientProvider", () => ({
 	McpOAuthClientProvider: {
 		create: vi.fn(),
 		isKnownNonOAuth: vi.fn().mockReturnValue(false),

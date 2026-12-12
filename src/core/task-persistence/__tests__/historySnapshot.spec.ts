@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest"
-import { snapshotHistory } from "../historySnapshot"
+import { snapshotHistory } from "@roo-code/agent/core/task-persistence/historySnapshot"
 
 describe("snapshotHistory", () => {
 	it("copies nested JSON containers without native string-copy serialization", () => {

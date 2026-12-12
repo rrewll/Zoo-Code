@@ -8,8 +8,8 @@ import { TelemetryService } from "@roo-code/telemetry"
 import { getModelId, RooCodeEventName } from "@roo-code/types"
 
 import { ContextProxy } from "../../config/ContextProxy"
-import type { Mode } from "../../../shared/modes"
-import { Task, TaskOptions } from "../../task/Task"
+import type { Mode } from "@roo-code/agent/shared/modes"
+import { Task, TaskOptions } from "@roo-code/agent"
 import { ClineProvider } from "../ClineProvider"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
 
@@ -103,7 +103,7 @@ vi.mock("../../../integrations/workspace/WorkspaceTracker", () => {
 	}
 })
 
-vi.mock("../../task/Task", () => ({
+vi.mock("@roo-code/agent", () => ({
 	Task: vi.fn().mockImplementation(function (options) {
 		const mockTask = {
 			api: undefined,

@@ -16,16 +16,20 @@ import os from "os"
 import path from "path"
 import * as vscode from "vscode"
 
-import type { ToolUse } from "../../../shared/tools"
-import type { Task, ToolExecutionContext } from "../../task/Task"
+import type { ToolUse } from "@roo-code/agent/shared/tools"
+import type { Task, ToolExecutionContext } from "@roo-code/agent"
 
 import { isBinaryFile } from "isbinaryfile"
 
-import { readFileTool } from "../ReadFileTool"
-import { formatResponse } from "../../prompts/responses"
-import { validateImageForProcessing, processImageFile, isSupportedImageFormat } from "../helpers/imageHelpers"
-import { extractTextFromFile, getSupportedBinaryFormats } from "../../../integrations/misc/extract-text"
-import { readWithIndentation, readWithSlice } from "../../../integrations/misc/indentation-reader"
+import { readFileTool } from "@roo-code/agent/core/tools/ReadFileTool"
+import { formatResponse } from "@roo-code/agent/core/prompts/responses"
+import {
+	validateImageForProcessing,
+	processImageFile,
+	isSupportedImageFormat,
+} from "@roo-code/agent/core/tools/helpers/imageHelpers"
+import { extractTextFromFile, getSupportedBinaryFormats } from "@roo-code/agent/integrations/misc/extract-text"
+import { readWithIndentation, readWithSlice } from "@roo-code/agent/integrations/misc/indentation-reader"
 
 // ─── Mocks ────────────────────────────────────────────────────────────────────
 
@@ -47,7 +51,7 @@ vi.mock("fs/promises", () => ({
 
 vi.mock("isbinaryfile")
 
-vi.mock("../../../integrations/misc/extract-text", () => ({
+vi.mock("@roo-code/agent/integrations/misc/extract-text", () => ({
 	extractTextFromFile: vi.fn(),
 	addLineNumbers: vi.fn().mockImplementation((text: string, startLine = 1) => {
 		if (!text) return ""
@@ -57,12 +61,12 @@ vi.mock("../../../integrations/misc/extract-text", () => ({
 	getSupportedBinaryFormats: vi.fn(() => [".pdf", ".docx", ".ipynb"]),
 }))
 
-vi.mock("../../../integrations/misc/indentation-reader", () => ({
+vi.mock("@roo-code/agent/integrations/misc/indentation-reader", () => ({
 	readWithIndentation: vi.fn(),
 	readWithSlice: vi.fn(),
 }))
 
-vi.mock("../helpers/imageHelpers", () => ({
+vi.mock("@roo-code/agent/core/tools/helpers/imageHelpers", () => ({
 	DEFAULT_MAX_IMAGE_FILE_SIZE_MB: 5,
 	DEFAULT_MAX_TOTAL_IMAGE_SIZE_MB: 20,
 	isSupportedImageFormat: vi.fn(),
@@ -76,7 +80,7 @@ vi.mock("../helpers/imageHelpers", () => ({
 	}),
 }))
 
-vi.mock("../../prompts/responses", () => ({
+vi.mock("@roo-code/agent/core/prompts/responses", () => ({
 	formatResponse: {
 		toolDenied: vi.fn(() => "The user denied this operation."),
 		toolDeniedWithFeedback: vi.fn(
@@ -638,11 +642,11 @@ describe("ReadFileTool", () => {
 			vi.doUnmock("fs/promises")
 			vi.doUnmock("path")
 			vi.doUnmock("isbinaryfile")
-			vi.doUnmock("../../../integrations/misc/indentation-reader")
+			vi.doUnmock("@roo-code/agent/integrations/misc/indentation-reader")
 			vi.resetModules()
 
 			try {
-				const { ReadFileTool } = await import("../ReadFileTool")
+				const { ReadFileTool } = await import("@roo-code/agent/core/tools/ReadFileTool")
 				const mockTask = { ...createMockTask(), cwd: tempDir }
 				const callbacks = createMockCallbacks()
 

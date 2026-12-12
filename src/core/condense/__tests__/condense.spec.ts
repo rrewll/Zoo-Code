@@ -5,14 +5,14 @@ import type { ModelInfo } from "@roo-code/types"
 import { TelemetryService } from "@roo-code/telemetry"
 
 import { BaseProvider } from "@roo-code/providers/api/providers/base-provider"
-import { ApiMessage } from "../../task-persistence/apiMessages"
+import { ApiMessage } from "@roo-code/agent/core/task-persistence/apiMessages"
 import {
 	summarizeConversation,
 	getMessagesSinceLastSummary,
 	getEffectiveApiHistory,
 	extractCommandBlocks,
 	STARTUP_READING_NOTE,
-} from "../index"
+} from "@roo-code/agent/core/condense"
 
 // Create a mock ApiHandler for testing
 class MockApiHandler extends BaseProvider {

@@ -4,10 +4,10 @@ import fs from "fs/promises"
 import type { MockedFunction } from "vitest"
 
 import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
-import { isPathOutsideWorkspace } from "../../../utils/pathUtils"
-import { getReadablePath } from "../../../utils/path"
-import { ToolUse, ToolResponse, AskApproval, HandleError, PushToolResult } from "../../../shared/tools"
-import { editFileTool } from "../EditFileTool"
+import { isPathOutsideWorkspace } from "@roo-code/agent/utils/pathUtils"
+import { getReadablePath } from "@roo-code/agent/utils/path"
+import { ToolUse, ToolResponse, AskApproval, HandleError, PushToolResult } from "@roo-code/agent/shared/tools"
+import { editFileTool } from "@roo-code/agent/core/tools/EditFileTool"
 
 vi.mock("fs/promises", () => ({
 	default: {
@@ -38,7 +38,7 @@ vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: vi.fn().mockResolvedValue(true),
 }))
 
-vi.mock("../../prompts/responses", () => ({
+vi.mock("@roo-code/agent/core/prompts/responses", () => ({
 	formatResponse: {
 		toolError: vi.fn((msg) => `Error: ${msg}`),
 		rooIgnoreError: vi.fn((path) => `Access denied: ${path}`),
@@ -46,15 +46,15 @@ vi.mock("../../prompts/responses", () => ({
 	},
 }))
 
-vi.mock("../../../utils/pathUtils", () => ({
+vi.mock("@roo-code/agent/utils/pathUtils", () => ({
 	isPathOutsideWorkspace: vi.fn().mockReturnValue(false),
 }))
 
-vi.mock("../../../utils/path", () => ({
+vi.mock("@roo-code/agent/utils/path", () => ({
 	getReadablePath: vi.fn().mockReturnValue("test/path.txt"),
 }))
 
-vi.mock("../../diff/stats", () => ({
+vi.mock("@roo-code/agent/core/diff/stats", () => ({
 	sanitizeUnifiedDiff: vi.fn((diff) => diff),
 	computeDiffStats: vi.fn(() => ({ additions: 1, deletions: 1 })),
 }))

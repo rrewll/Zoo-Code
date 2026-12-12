@@ -6,10 +6,10 @@ import * as os from "os"
 import * as path from "path"
 
 import { safeWriteJson } from "@roo-code/providers/utils/safeWriteJson"
-import { readFileWithMissingRetry } from "../../core/task-persistence/readFileWithMissingRetry"
-import { TaskHistoryStore } from "../../core/task-persistence/TaskHistoryStore"
-import { readTaskMessages } from "../../core/task-persistence/taskMessages"
-import { readApiMessages } from "../../core/task-persistence/apiMessages"
+import { readFileWithMissingRetry } from "@roo-code/agent/core/task-persistence/readFileWithMissingRetry"
+import { TaskHistoryStore } from "@roo-code/agent/core/task-persistence/TaskHistoryStore"
+import { readTaskMessages } from "@roo-code/agent/core/task-persistence/taskMessages"
+import { readApiMessages } from "@roo-code/agent/core/task-persistence/apiMessages"
 
 vi.mock("@roo-code/providers/utils/storage", () => ({
 	getStorageBasePath: (defaultPath: string) => defaultPath,

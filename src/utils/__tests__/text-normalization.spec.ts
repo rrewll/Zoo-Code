@@ -1,4 +1,4 @@
-import { normalizeString, unescapeHtmlEntities } from "../text-normalization"
+import { normalizeString, unescapeHtmlEntities } from "@roo-code/agent/utils/text-normalization"
 
 describe("Text normalization utilities", () => {
 	describe("normalizeString", () => {

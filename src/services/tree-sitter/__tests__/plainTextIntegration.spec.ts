@@ -8,13 +8,13 @@ vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: vi.fn().mockResolvedValue(true),
 }))
 
-vi.mock("../languageParser", () => ({
+vi.mock("@roo-code/agent/services/tree-sitter/languageParser", () => ({
 	loadRequiredLanguageParsers: vi.fn(),
 }))
 
 import * as fs from "fs/promises"
-import { loadRequiredLanguageParsers } from "../languageParser"
-import { parseSourceCodeDefinitionsForFile } from "../index"
+import { loadRequiredLanguageParsers } from "@roo-code/agent/services/tree-sitter/languageParser"
+import { parseSourceCodeDefinitionsForFile } from "@roo-code/agent/services/tree-sitter"
 
 describe("Non-structural Extension Integration Tests", () => {
 	beforeEach(() => {

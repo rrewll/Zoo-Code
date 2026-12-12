@@ -7,8 +7,10 @@
 			"inputs": [
 				"$TURBO_DEFAULT$",
 				"$TURBO_ROOT$/src/shared/**",
-				"$TURBO_ROOT$/src/core/**",
-				"$TURBO_ROOT$/src/services/**",
+				"$TURBO_ROOT$/packages/agent/shared/**",
+				"$TURBO_ROOT$/packages/providers/shared/**",
+				"$TURBO_ROOT$/packages/agent/core/**",
+				"$TURBO_ROOT$/packages/agent/services/**",
 				"$TURBO_ROOT$/src/package.json"
 			],
 			"env": ["PKG_RELEASE_CHANNEL", "VSCODE_TEXTMATE_DEBUG"]
@@ -18,8 +20,10 @@
 			"inputs": [
 				"$TURBO_DEFAULT$",
 				"$TURBO_ROOT$/src/shared/**",
-				"$TURBO_ROOT$/src/core/**",
-				"$TURBO_ROOT$/src/services/**",
+				"$TURBO_ROOT$/packages/agent/shared/**",
+				"$TURBO_ROOT$/packages/providers/shared/**",
+				"$TURBO_ROOT$/packages/agent/core/**",
+				"$TURBO_ROOT$/packages/agent/services/**",
 				"$TURBO_ROOT$/src/package.json"
 			]
 		}

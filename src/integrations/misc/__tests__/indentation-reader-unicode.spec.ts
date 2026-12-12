@@ -1,5 +1,10 @@
-import { MAX_LINE_LENGTH } from "../../../core/prompts/tools/native-tools/read_file"
-import { formatWithLineNumbers, parseLines, readWithIndentation, readWithSlice } from "../indentation-reader"
+import { MAX_LINE_LENGTH } from "@roo-code/agent/core/prompts/tools/native-tools/read_file"
+import {
+	formatWithLineNumbers,
+	parseLines,
+	readWithIndentation,
+	readWithSlice,
+} from "@roo-code/agent/integrations/misc/indentation-reader"
 
 describe("line formatting Unicode boundaries", () => {
 	it("does not leave a dangling surrogate when clipping a long line", () => {

@@ -1,4 +1,4 @@
-import { dartQuery } from "../queries"
+import { dartQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import { testParseSourceCodeDefinitions } from "./helpers"
 import sampleDartContent from "./fixtures/sample-dart"
 

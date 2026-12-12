@@ -1,8 +1,12 @@
 import { describe, it, expect, vi } from "vitest"
-import { parseMarkdownChecklist, setPendingTodoList, updateTodoListTool } from "../UpdateTodoListTool"
+import {
+	parseMarkdownChecklist,
+	setPendingTodoList,
+	updateTodoListTool,
+} from "@roo-code/agent/core/tools/UpdateTodoListTool"
 import { TodoItem } from "@roo-code/types"
-import type { Task } from "../../task/Task"
-import type { ToolCallbacks } from "../BaseTool"
+import type { Task } from "@roo-code/agent"
+import type { ToolCallbacks } from "@roo-code/agent/core/tools/BaseTool"
 
 describe("UpdateTodoListTool", () => {
 	it("persists the edited todo list even if the say notification fails", async () => {

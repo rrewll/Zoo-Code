@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 
 import { OpenAiCodexHandler } from "@roo-code/providers/api/providers/openai-codex"
 import type { ApiHandlerOptions } from "@roo-code/providers/shared/api"
-import { NativeToolCallParser } from "../../../core/assistant-message/NativeToolCallParser"
+import { NativeToolCallParser } from "@roo-code/agent/core/assistant-message/NativeToolCallParser"
 import { openAiCodexOAuthManager } from "@roo-code/providers/integrations/openai-codex/oauth"
 import { Package } from "@roo-code/providers/shared/package"
 import type { ApiStreamChunk } from "@roo-code/providers/api/transform/stream"

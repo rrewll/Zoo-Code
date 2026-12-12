@@ -1,5 +1,8 @@
 import type { ApiStreamChunk } from "@roo-code/providers/api/transform/stream"
-import { NativeToolCallParser, type ToolCallStreamEvent } from "../core/assistant-message/NativeToolCallParser"
+import {
+	NativeToolCallParser,
+	type ToolCallStreamEvent,
+} from "@roo-code/agent/core/assistant-message/NativeToolCallParser"
 
 export async function collectStreamAndParseToolCalls(stream: AsyncIterable<ApiStreamChunk>): Promise<{
 	chunks: ApiStreamChunk[]

@@ -2,10 +2,10 @@ import path from "node:path"
 
 import { type ProviderSettings, RooCodeEventName } from "@roo-code/types"
 
-import { Task } from "../Task"
-import { ObservationRegistry } from "../observationRegistry"
+import { Task } from "@roo-code/agent"
+import { ObservationRegistry } from "@roo-code/agent/core/task/observationRegistry"
 import { ClineProvider } from "../../webview/ClineProvider"
-import { OutputInterceptor } from "../../../integrations/terminal/OutputInterceptor"
+import { OutputInterceptor } from "@roo-code/agent/integrations/terminal/OutputInterceptor"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
 import { getTaskDirectoryPath } from "@roo-code/providers/utils/storage"
 import { withAgentEvents } from "../../../test-utils/agentEvents"
@@ -21,16 +21,16 @@ vi.mock("../../../integrations/terminal/TerminalRegistry", () => ({
 vi.mock("@roo-code/providers/utils/storage", () => ({
 	getTaskDirectoryPath: vi.fn().mockResolvedValue("/test/path/tasks/test-task"),
 }))
-vi.mock("../../../integrations/terminal/OutputInterceptor", () => ({
+vi.mock("@roo-code/agent/integrations/terminal/OutputInterceptor", () => ({
 	OutputInterceptor: {
 		cleanup: vi.fn().mockResolvedValue(undefined),
 	},
 }))
-vi.mock("../../ignore/RooIgnoreController")
-vi.mock("../../protect/RooProtectedController")
-vi.mock("../../context-tracking/FileContextTracker")
+vi.mock("@roo-code/agent/core/ignore/RooIgnoreController")
+vi.mock("@roo-code/agent/core/protect/RooProtectedController")
+vi.mock("@roo-code/agent/core/context-tracking/FileContextTracker")
 vi.mock("../../../integrations/editor/DiffViewProvider")
-vi.mock("../../tools/ToolRepetitionDetector")
+vi.mock("@roo-code/agent/core/tools/ToolRepetitionDetector")
 vi.mock("@roo-code/providers", () => ({
 	buildApiHandler: vi.fn(() => ({
 		getModel: () => ({ info: {}, id: "test-model" }),

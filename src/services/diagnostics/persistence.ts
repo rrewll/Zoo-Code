@@ -3,7 +3,7 @@ import * as path from "path"
 
 import type { HistoryItem } from "@roo-code/types"
 
-import { GlobalFileNames } from "../../shared/globalFileNames"
+import { GlobalFileNames } from "@roo-code/agent/shared/globalFileNames"
 import type { DiagnosticsFileInspection, DiagnosticsPersistenceReport } from "./types"
 
 const MAX_TASKS = 10

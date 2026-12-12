@@ -1,7 +1,12 @@
 import assert from "node:assert/strict"
 
-import { MessageQueueService } from "../src/core/message-queue/MessageQueueService"
-import { initialRunState, nextRunState, type RunEvent, type RunState } from "../src/core/task/run-state/runState"
+import { MessageQueueService } from "../packages/agent/core/message-queue/MessageQueueService"
+import {
+	initialRunState,
+	nextRunState,
+	type RunEvent,
+	type RunState,
+} from "../packages/agent/core/task/run-state/runState"
 
 // Bounded model of where a queued message lands after the queue hands it to the task (#2421, finding V2).
 // Real code: MessageQueueService (drain, beginEdit, commitEdit, claimNextMessage, the "drained" event) and

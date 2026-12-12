@@ -1,6 +1,6 @@
 import { inspectTreeStructure, testParseSourceCodeDefinitions } from "./helpers"
 import { samplePythonContent } from "./fixtures/sample-python"
-import { pythonQuery } from "../queries"
+import { pythonQuery } from "@roo-code/agent/services/tree-sitter/queries"
 
 // Python test options
 const pythonOptions = {

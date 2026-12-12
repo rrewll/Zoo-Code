@@ -6,7 +6,7 @@ import {
 	MCP_OAUTH_GRANT_TYPES,
 	REFRESH_TOKEN_GRANT_TYPE,
 	selectMcpOAuthGrantTypes,
-} from "../src/services/mcp/oauthMetadata"
+} from "../packages/agent/services/mcp/oauthMetadata"
 
 const advertisedGrantTypes = [
 	AUTHORIZATION_CODE_GRANT_TYPE,

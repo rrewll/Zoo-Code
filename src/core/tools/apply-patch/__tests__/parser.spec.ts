@@ -1,4 +1,4 @@
-import { parsePatch, ParseError } from "../parser"
+import { parsePatch, ParseError } from "@roo-code/agent/core/tools/apply-patch/parser"
 
 describe("apply_patch parser", () => {
 	describe("parsePatch", () => {

@@ -37,7 +37,7 @@ Executable cross-model composition should be added only when a correctness claim
 The models use small explicit-state explorers rather than adding Quint, TLA+/TLC, or Alloy. This is deliberate:
 
 - Zoo's current risks are finite safety properties over a small persisted state machine, not yet temporal liveness or fairness properties.
-- The delegation and shared-store explorers call production transition functions from `src/core/task-persistence`. `ClineProvider` uses those same functions inside serialized and atomic store operations, reducing specification drift for those protocols.
+- The delegation and shared-store explorers call production transition functions from `packages/agent/core/task-persistence`. `ClineProvider` uses those same functions inside serialized and atomic store operations, reducing specification drift for those protocols.
 - Breadth-first exploration gives a deterministic, shortest-by-event counterexample with no Java or separate specification toolchain.
 - Bounds and budget exhaustion are explicit. CI never reports a truncated exploration as a pass.
 
@@ -295,7 +295,7 @@ Add E2E coverage only when a lifecycle change crosses one of those runtime bound
 
 ## Run-state kernel submodel
 
-`scripts/check-run-state-kernel.ts` explores the pure `nextRunState` in `src/core/task/run-state/runState.ts`. It is an independent submodel. It does not use `taskLifecycle.ts` and does not share state with the persisted graph.
+`scripts/check-run-state-kernel.ts` explores the pure `nextRunState` in `packages/agent/core/task/run-state/runState.ts`. It is an independent submodel. It does not use `taskLifecycle.ts` and does not share state with the persisted graph.
 
 The checker applies every event except the seven turn events in every reachable state, within the generation and ask-timestamp caps. The budget is 20,000 states and the depth bound is 20. The stream generation and the ask timestamp are each at most 3. At each step it checks:
 

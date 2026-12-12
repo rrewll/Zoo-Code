@@ -1,4 +1,4 @@
-import { isEmpty } from "../object"
+import { isEmpty } from "@roo-code/agent/utils/object"
 
 describe("isEmpty", () => {
 	describe("should return true for empty values", () => {

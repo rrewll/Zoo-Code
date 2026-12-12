@@ -1,5 +1,5 @@
 import { testParseSourceCodeDefinitions } from "./helpers"
-import { ocamlQuery } from "../queries"
+import { ocamlQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import { sampleOCaml } from "./fixtures/sample-ocaml"
 
 describe("parseSourceCodeDefinitions (OCaml)", () => {

@@ -1,6 +1,6 @@
-import { formatResponse } from "../responses"
-import { IMAGE_MIME_TYPES } from "../../tools/helpers/imageHelpers"
-import { getImageMimeType, isSupportedImageMimeType } from "../../../utils/imageMime"
+import { formatResponse } from "@roo-code/agent/core/prompts/responses"
+import { IMAGE_MIME_TYPES } from "@roo-code/agent/core/tools/helpers/imageHelpers"
+import { getImageMimeType, isSupportedImageMimeType } from "@roo-code/agent/utils/imageMime"
 
 const supportedMimeTypes = ["image/jpeg", "image/png", "image/gif", "image/webp"] as const
 const supportedMimeTypeSet = new Set<string>(supportedMimeTypes)

@@ -7,8 +7,8 @@ import * as recovery from "@roo-code/providers/utils/jsonFileRecovery"
 
 import type { HistoryItem } from "@roo-code/types"
 
-import { GlobalFileNames } from "../../../shared/globalFileNames"
-import { TaskHistoryStore, assertValidTransition } from "../TaskHistoryStore"
+import { GlobalFileNames } from "@roo-code/agent/shared/globalFileNames"
+import { TaskHistoryStore, assertValidTransition } from "@roo-code/agent/core/task-persistence/TaskHistoryStore"
 
 vi.mock("@roo-code/providers/utils/storage", () => ({
 	getStorageBasePath: vi.fn().mockImplementation((defaultPath: string) => defaultPath),

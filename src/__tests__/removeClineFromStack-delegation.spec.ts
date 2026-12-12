@@ -2,8 +2,8 @@
 
 import { describe, it, expect, vi } from "vitest"
 import { ClineProvider } from "../core/webview/ClineProvider"
-import { TaskRegistry } from "../core/task/TaskRegistry"
-import { PendingActionSettlementError, type Task } from "../core/task/Task"
+import { TaskRegistry } from "@roo-code/agent/core/task/TaskRegistry"
+import { PendingActionSettlementError, type Task } from "@roo-code/agent"
 import { makeProviderStub } from "./helpers/provider-stub"
 
 type PrivateClineProviderMethods = {

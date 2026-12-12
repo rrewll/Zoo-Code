@@ -1,4 +1,4 @@
-import { elixirQuery } from "../queries"
+import { elixirQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import { testParseSourceCodeDefinitions, debugLog } from "./helpers"
 import sampleElixirContent from "./fixtures/sample-elixir"
 
@@ -14,7 +14,7 @@ const elixirOptions = {
 vi.mock("fs/promises")
 
 // Mock loadRequiredLanguageParsers
-vi.mock("../languageParser", () => ({
+vi.mock("@roo-code/agent/services/tree-sitter/languageParser", () => ({
 	loadRequiredLanguageParsers: vi.fn(),
 }))
 

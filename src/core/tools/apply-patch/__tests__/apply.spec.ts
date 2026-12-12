@@ -1,5 +1,5 @@
-import { applyChunksToContent, ApplyPatchError } from "../apply"
-import type { UpdateFileChunk } from "../parser"
+import { applyChunksToContent, ApplyPatchError } from "@roo-code/agent/core/tools/apply-patch/apply"
+import type { UpdateFileChunk } from "@roo-code/agent/core/tools/apply-patch/parser"
 
 describe("apply-patch apply", () => {
 	describe("applyChunksToContent", () => {

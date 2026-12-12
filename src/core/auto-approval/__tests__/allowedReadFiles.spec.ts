@@ -1,6 +1,6 @@
 // npx vitest run core/auto-approval/__tests__/allowedReadFiles.spec.ts
 
-import { checkAutoApproval } from ".."
+import { checkAutoApproval } from "@roo-code/agent/core/auto-approval"
 import { CWD, baseState, type State } from "./fixtures"
 
 const askToRead = async ({

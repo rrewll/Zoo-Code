@@ -1,9 +1,9 @@
 import { RooCodeEventName, TodoItem } from "@roo-code/types"
 
-import { ToolUse } from "../../../shared/tools"
+import { ToolUse } from "@roo-code/agent/shared/tools"
 
 // Mock the formatResponse module before importing the tool
-vi.mock("../../prompts/responses", () => ({
+vi.mock("@roo-code/agent/core/prompts/responses", () => ({
 	formatResponse: {
 		toolError: vi.fn((msg: string) => `Error: ${msg}`),
 		toolResult: vi.fn((msg: string) => `Result: ${msg}`),
@@ -27,9 +27,9 @@ vi.mock("@roo-code/providers/shared/package", () => ({
 	},
 }))
 
-import { attemptCompletionTool, AttemptCompletionCallbacks } from "../AttemptCompletionTool"
-import { Task } from "../../task/Task"
-import { AskApproval, HandleError, PushToolResult } from "../../../shared/tools"
+import { attemptCompletionTool, AttemptCompletionCallbacks } from "@roo-code/agent/core/tools/AttemptCompletionTool"
+import { Task } from "@roo-code/agent"
+import { AskApproval, HandleError, PushToolResult } from "@roo-code/agent/shared/tools"
 import * as vscode from "vscode"
 
 describe("attemptCompletionTool", () => {

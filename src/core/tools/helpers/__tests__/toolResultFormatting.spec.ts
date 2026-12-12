@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { formatToolInvocation } from "../toolResultFormatting"
+import { formatToolInvocation } from "@roo-code/agent/core/tools/helpers/toolResultFormatting"
 
 describe("toolResultFormatting", () => {
 	describe("formatToolInvocation", () => {

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest"
-import { FileContextTracker } from "../FileContextTracker"
+import { FileContextTracker } from "@roo-code/agent/core/context-tracking/FileContextTracker"
 
 vi.mock("vscode", () => ({
 	workspace: {

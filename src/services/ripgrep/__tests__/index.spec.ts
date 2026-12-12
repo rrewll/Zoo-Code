@@ -3,7 +3,7 @@
 import path from "path"
 import { vi, describe, it, expect, beforeEach } from "vitest"
 
-import { truncateLine, getBinPath } from "../index"
+import { truncateLine, getBinPath } from "@roo-code/agent/services/ripgrep"
 import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
 
 vi.mock("@roo-code/providers/utils/fs", () => ({

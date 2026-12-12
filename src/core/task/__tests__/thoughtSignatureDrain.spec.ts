@@ -1,4 +1,4 @@
-import { waitForThoughtSignatureDrain } from "../thoughtSignatureDrain"
+import { waitForThoughtSignatureDrain } from "@roo-code/agent/core/task/thoughtSignatureDrain"
 
 describe("waitForThoughtSignatureDrain", () => {
 	beforeEach(() => vi.useFakeTimers())

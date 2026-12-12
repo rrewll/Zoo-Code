@@ -1,6 +1,6 @@
 import type { RooCodeSettings } from "@roo-code/types"
 
-import { isInvalidDisplayValue, withoutInvalidDisplaySettings } from "../displaySettings"
+import { isInvalidDisplayValue, withoutInvalidDisplaySettings } from "@roo-code/agent/core/config/displaySettings"
 
 describe("isInvalidDisplayValue", () => {
 	it.each([

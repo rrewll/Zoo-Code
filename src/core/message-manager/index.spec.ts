@@ -1,5 +1,5 @@
-import { MessageManager } from "./index"
-import * as condenseModule from "../condense"
+import { MessageManager } from "@roo-code/agent/core/message-manager"
+import * as condenseModule from "@roo-code/agent/core/condense"
 
 describe("MessageManager", () => {
 	let mockTask: any

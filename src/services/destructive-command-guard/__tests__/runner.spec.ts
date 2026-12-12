@@ -3,8 +3,8 @@ import { PassThrough } from "stream"
 
 import { spawn } from "child_process"
 
-import { DCG_MAX_OUTPUT_BYTES } from "../constants"
-import { runDcg } from "../runner"
+import { DCG_MAX_OUTPUT_BYTES } from "@roo-code/agent/services/destructive-command-guard/constants"
+import { runDcg } from "@roo-code/agent/services/destructive-command-guard/runner"
 
 vi.mock("child_process", () => ({ spawn: vi.fn() }))
 

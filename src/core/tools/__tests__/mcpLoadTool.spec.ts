@@ -1,8 +1,8 @@
-import { mcpLoadTool } from "../McpLoadTool"
-import type { Task } from "../../task/Task"
-import type { McpToolMatch } from "../../task/mcpToolSelection"
-import type { ToolUse } from "../../../shared/tools"
-import type { ToolCallbacks } from "../BaseTool"
+import { mcpLoadTool } from "@roo-code/agent/core/tools/McpLoadTool"
+import type { Task } from "@roo-code/agent"
+import type { McpToolMatch } from "@roo-code/agent/core/task/mcpToolSelection"
+import type { ToolUse } from "@roo-code/agent/shared/tools"
+import type { ToolCallbacks } from "@roo-code/agent/core/tools/BaseTool"
 
 function setup(matches: McpToolMatch[] | undefined) {
 	const double = {

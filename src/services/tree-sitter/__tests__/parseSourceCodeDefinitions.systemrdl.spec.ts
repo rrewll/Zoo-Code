@@ -1,12 +1,12 @@
 import { initializeTreeSitter, testParseSourceCodeDefinitions } from "./helpers"
-import systemrdlQuery from "../queries/systemrdl"
+import systemrdlQuery from "@roo-code/agent/services/tree-sitter/queries/systemrdl"
 import sampleSystemRDLContent from "./fixtures/sample-systemrdl"
 
 // Mock fs module
 vi.mock("fs/promises")
 
 // Mock languageParser module
-vi.mock("../languageParser", () => ({
+vi.mock("@roo-code/agent/services/tree-sitter/languageParser", () => ({
 	loadRequiredLanguageParsers: vi.fn(),
 }))
 

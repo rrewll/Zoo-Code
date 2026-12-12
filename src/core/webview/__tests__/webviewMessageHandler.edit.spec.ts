@@ -21,8 +21,8 @@ vi.mock("vscode", () => ({
 	},
 }))
 
-vi.mock("../../task-persistence", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../../task-persistence")>()),
+vi.mock("@roo-code/agent/core/task-persistence", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/agent/core/task-persistence")>()),
 	saveTaskMessages: vi.fn(),
 }))
 
@@ -40,8 +40,8 @@ vi.mock("../checkpointRestoreHandler", () => ({
 import { webviewMessageHandler } from "../webviewMessageHandler"
 import type { ClineProvider } from "../ClineProvider"
 import type { ClineMessage } from "@roo-code/types"
-import type { ApiMessage } from "../../task-persistence/apiMessages"
-import { MessageManager } from "../../message-manager"
+import type { ApiMessage } from "@roo-code/agent/core/task-persistence/apiMessages"
+import { MessageManager } from "@roo-code/agent/core/message-manager"
 
 describe("webviewMessageHandler - Edit Message with Timestamp Fallback", () => {
 	let mockClineProvider: ClineProvider

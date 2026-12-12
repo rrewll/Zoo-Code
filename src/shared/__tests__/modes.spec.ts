@@ -5,8 +5,8 @@ import type { ModeConfig, PromptComponent } from "@roo-code/types"
 // Mock setup must come before imports
 vi.mock("vscode")
 
-import { FileRestrictionError, modes, getModeSelection } from "../modes"
-import { isToolAllowedForMode } from "../../core/tools/validateToolUse"
+import { FileRestrictionError, modes, getModeSelection } from "@roo-code/agent/shared/modes"
+import { isToolAllowedForMode } from "@roo-code/agent/core/tools/validateToolUse"
 
 describe("isToolAllowedForMode", () => {
 	const customModes: ModeConfig[] = [

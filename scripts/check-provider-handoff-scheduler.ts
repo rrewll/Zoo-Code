@@ -2,8 +2,8 @@ import assert from "node:assert/strict"
 
 import type { HistoryItem, ProviderSettings } from "@roo-code/types"
 
-import { selectHandoffExecutionContext } from "../src/core/task/providerHandoff"
-import { completeDelegatedChild, delegateTaskToChild } from "../src/core/task-persistence/taskLifecycle"
+import { selectHandoffExecutionContext } from "../packages/agent/core/task/providerHandoff"
+import { completeDelegatedChild, delegateTaskToChild } from "../packages/agent/core/task-persistence/taskLifecycle"
 
 const PROVIDERS = ["a", "b"] as const
 type Provider = (typeof PROVIDERS)[number]

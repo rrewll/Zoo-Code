@@ -1,7 +1,7 @@
 import * as path from "path"
 import { VectorStoreSearchResult } from "./interfaces"
 import { IEmbedder } from "./interfaces/embedder"
-import { IVectorStore } from "./interfaces/vector-store"
+import { IVectorStore } from "@roo-code/agent/services/code-index/interfaces/vector-store"
 import { CodeIndexConfigManager } from "./config-manager"
 import { CodeIndexStateManager } from "./state-manager"
 import { TelemetryService } from "@roo-code/telemetry"

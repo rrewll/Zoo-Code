@@ -3,7 +3,7 @@
 import fs from "fs"
 import fsPromises from "fs/promises"
 import * as path from "path"
-import { TaskRegistry } from "../../task/TaskRegistry"
+import { TaskRegistry } from "@roo-code/agent/core/task/TaskRegistry"
 
 import Anthropic from "@anthropic-ai/sdk"
 import * as vscode from "vscode"
@@ -28,24 +28,24 @@ import {
 } from "@roo-code/types"
 import { TelemetryService } from "@roo-code/telemetry"
 
-import { defaultModeSlug } from "../../../shared/modes"
-import { joinSegments } from "../../../shared/mentionSegments"
+import { defaultModeSlug } from "@roo-code/agent/shared/modes"
+import { joinSegments } from "@roo-code/agent/shared/mentionSegments"
 import type { MentionSegment } from "@roo-code/types"
-import { experimentDefault } from "../../../shared/experiments"
+import { experimentDefault } from "@roo-code/agent/shared/experiments"
 import { setTtsEnabled } from "../../../utils/tts"
 import { makeUri, makeWorkspaceConfiguration } from "../../../test-utils/vscode"
 import { ContextProxy } from "../../config/ContextProxy"
-import { ProviderSettingsManager } from "../../config/ProviderSettingsManager"
+import { ProviderSettingsManager } from "@roo-code/agent/core/config/ProviderSettingsManager"
 import { importSettingsFromPath } from "../../config/importExport"
 import { WorkspaceIndexingEnablementManager } from "../../../services/code-index/workspace-indexing-enablement-manager"
-import { Task, TaskOptions } from "../../task/Task"
+import { Task, TaskOptions } from "@roo-code/agent"
 import { safeWriteJson } from "@roo-code/providers/utils/safeWriteJson"
 
-import { checkAutoApproval } from "../../auto-approval"
+import { checkAutoApproval } from "@roo-code/agent/core/auto-approval"
 import { ClineProvider } from "../ClineProvider"
 import { webviewMessageHandler } from "../webviewMessageHandler"
 import { Terminal } from "../../../integrations/terminal/Terminal"
-import { MessageManager } from "../../message-manager"
+import { MessageManager } from "@roo-code/agent/core/message-manager"
 import { forceFullModelDetailsLoad, hasLoadedFullDetails } from "@roo-code/providers/api/providers/fetchers/lmstudio"
 import { makeCompositeDisposable, makeEventEmitter } from "../../../test-utils/vscode"
 import { WebviewFocusTracker } from "../WebviewFocusTracker"
@@ -53,7 +53,7 @@ import { resolveChatProvider } from "../../../activate/resolveChatProvider"
 import { t } from "@roo-code/providers/i18n"
 
 // Mock setup must come before imports.
-vi.mock("../../prompts/sections/custom-instructions")
+vi.mock("@roo-code/agent/core/prompts/sections/custom-instructions")
 
 vi.mock("p-wait-for", () => ({
 	__esModule: true,
@@ -92,8 +92,8 @@ vi.mock("axios", async (importOriginal) => ({
 
 vi.mock("@roo-code/providers/utils/safeWriteJson")
 
-vi.mock("../../../utils/path", async (importOriginal) => {
-	const actual = await importOriginal<typeof import("../../../utils/path")>()
+vi.mock("@roo-code/agent/utils/path", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@roo-code/agent/utils/path")>()
 	return {
 		...actual,
 		getWorkspacePath: vi.fn().mockReturnValue(""),
@@ -134,7 +134,7 @@ vi.mock("@modelcontextprotocol/sdk/types.js", () => ({
 
 const mockAddCustomInstructions = vi.fn().mockResolvedValue("Combined instructions")
 
-;(vi.mocked(await import("../../prompts/sections/custom-instructions")) as any).addCustomInstructions =
+;(vi.mocked(await import("@roo-code/agent/core/prompts/sections/custom-instructions")) as any).addCustomInstructions =
 	mockAddCustomInstructions
 
 vi.mock("delay", () => {
@@ -271,7 +271,7 @@ vi.mock("@roo-code/providers", () => ({
 	buildApiHandler: vi.fn(),
 }))
 
-vi.mock("../../prompts/system", () => ({
+vi.mock("@roo-code/agent/core/prompts/system", () => ({
 	SYSTEM_PROMPT: vi.fn().mockImplementation(async () => "mocked system prompt"),
 	codeMode: "code",
 }))
@@ -287,7 +287,7 @@ vi.mock("../../../integrations/workspace/WorkspaceTracker", () => {
 	}
 })
 
-vi.mock("../../task/Task", () => ({
+vi.mock("@roo-code/agent", () => ({
 	Task: vi.fn().mockImplementation(function (options: TaskOptions) {
 		return {
 			api: undefined,
@@ -308,7 +308,7 @@ vi.mock("../../task/Task", () => ({
 	}),
 }))
 
-vi.mock("../../../integrations/misc/extract-text", () => ({
+vi.mock("@roo-code/agent/integrations/misc/extract-text", () => ({
 	extractTextFromFile: vi.fn().mockImplementation(async (_filePath: string) => {
 		const content = "const x = 1;\nconst y = 2;\nconst z = 3;"
 		const lines = content.split("\n")
@@ -335,7 +335,7 @@ vi.mock("@roo-code/providers/services/zoo-code-auth", () => ({
 	disconnectZooCode: vi.fn(),
 }))
 
-vi.mock("../../../shared/modes", () => ({
+vi.mock("@roo-code/agent/shared/modes", () => ({
 	modes: [
 		{
 			slug: "code",
@@ -378,7 +378,7 @@ vi.mock("../../../shared/modes", () => ({
 	defaultModeSlug: "code",
 }))
 
-vi.mock("../../prompts/system", () => ({
+vi.mock("@roo-code/agent/core/prompts/system", () => ({
 	SYSTEM_PROMPT: vi.fn().mockResolvedValue("mocked system prompt"),
 	codeMode: "code",
 }))
@@ -391,7 +391,7 @@ vi.mock("@roo-code/providers", () => ({
 	}),
 }))
 
-vi.mock("../../../integrations/misc/extract-text", () => ({
+vi.mock("@roo-code/agent/integrations/misc/extract-text", () => ({
 	extractTextFromFile: vi.fn().mockImplementation(async (_filePath: string) => {
 		const content = "const x = 1;\nconst y = 2;\nconst z = 3;"
 		const lines = content.split("\n")
@@ -5988,7 +5988,7 @@ describe("ClineProvider", () => {
 	})
 
 	test("file content includes line numbers", async () => {
-		const { extractTextFromFile } = await import("../../../integrations/misc/extract-text")
+		const { extractTextFromFile } = await import("@roo-code/agent/integrations/misc/extract-text")
 		const result = await extractTextFromFile("test.js")
 		expect(result).toBe("1 | const x = 1;\n2 | const y = 2;\n3 | const z = 3;")
 	})
@@ -6234,7 +6234,7 @@ describe("ClineProvider", () => {
 
 		test("handles errors gracefully", async () => {
 			// Mock SYSTEM_PROMPT to throw an error
-			const { SYSTEM_PROMPT } = await import("../../prompts/system")
+			const { SYSTEM_PROMPT } = await import("@roo-code/agent/core/prompts/system")
 			vi.mocked(SYSTEM_PROMPT).mockRejectedValueOnce(new Error("Test error"))
 
 			const messageHandler = (mockWebviewView.webview.onDidReceiveMessage as any).mock.calls[0][0]
@@ -6392,7 +6392,7 @@ describe("ClineProvider", () => {
 			;(provider as any).customModesManager = mockCustomModesManager
 
 			// Mock getModeBySlug to return undefined for non-existent mode
-			const { getModeBySlug } = await import("../../../shared/modes")
+			const { getModeBySlug } = await import("@roo-code/agent/shared/modes")
 			vi.mocked(getModeBySlug)
 				.mockReturnValueOnce(undefined) // First call returns undefined (mode doesn't exist)
 				.mockReturnValue({
@@ -6459,7 +6459,7 @@ describe("ClineProvider", () => {
 			;(provider as any).customModesManager = mockCustomModesManager
 
 			// Mock getModeBySlug to return the custom mode
-			const { getModeBySlug } = await import("../../../shared/modes")
+			const { getModeBySlug } = await import("@roo-code/agent/shared/modes")
 			vi.mocked(getModeBySlug).mockReturnValue({
 				slug: "custom-mode",
 				name: "Custom Mode",
@@ -6523,7 +6523,7 @@ describe("ClineProvider", () => {
 			;(provider as any).customModesManager = mockCustomModesManager
 
 			// Mock getModeBySlug to return built-in architect mode
-			const { getModeBySlug } = await import("../../../shared/modes")
+			const { getModeBySlug } = await import("@roo-code/agent/shared/modes")
 			vi.mocked(getModeBySlug).mockReturnValue({
 				slug: "architect",
 				name: "Architect Mode",
@@ -6599,7 +6599,7 @@ describe("ClineProvider", () => {
 			;(provider as any).customModesManager = mockCustomModesManager
 
 			// Mock getModeBySlug to return built-in mode
-			const { getModeBySlug } = await import("../../../shared/modes")
+			const { getModeBySlug } = await import("@roo-code/agent/shared/modes")
 			vi.mocked(getModeBySlug).mockReturnValue({
 				slug: "code",
 				name: "Code Mode",
@@ -7379,7 +7379,7 @@ describe("Project MCP Settings", () => {
 
 	beforeEach(async () => {
 		vi.clearAllMocks()
-		const pathUtils = await import("../../../utils/path")
+		const pathUtils = await import("@roo-code/agent/utils/path")
 		vi.mocked(pathUtils.getWorkspacePath).mockReturnValue("")
 
 		mockContext = {
@@ -7443,7 +7443,7 @@ describe("Project MCP Settings", () => {
 	test("handles openProjectMcpSettings message", async () => {
 		// Mock workspace folders first
 		;(vscode.workspace as any).workspaceFolders = [{ uri: { fsPath: "/test/workspace" } }]
-		const pathUtils = await import("../../../utils/path")
+		const pathUtils = await import("@roo-code/agent/utils/path")
 		vi.mocked(pathUtils.getWorkspacePath).mockReturnValue("/test/workspace")
 
 		// Mock fs functions
@@ -7509,7 +7509,7 @@ describe("Project MCP Settings", () => {
 
 		// Mock workspace folders
 		;(vscode.workspace as any).workspaceFolders = [{ uri: { fsPath: "/test/workspace" } }]
-		const pathUtils = await import("../../../utils/path")
+		const pathUtils = await import("@roo-code/agent/utils/path")
 		vi.mocked(pathUtils.getWorkspacePath).mockReturnValue("/test/workspace")
 
 		// Mock fs functions to fail

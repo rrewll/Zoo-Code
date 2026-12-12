@@ -1,5 +1,5 @@
 import { inspectTreeStructure, testParseSourceCodeDefinitions } from "./helpers"
-import { elixirQuery } from "../queries"
+import { elixirQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import sampleElixirContent from "./fixtures/sample-elixir"
 
 describe("inspectElixir", () => {

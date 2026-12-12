@@ -6,7 +6,7 @@ import {
 	readWithSlice,
 	computeEffectiveIndents,
 	type LineRecord,
-} from "../indentation-reader"
+} from "@roo-code/agent/integrations/misc/indentation-reader"
 
 // ─── Test Fixtures ────────────────────────────────────────────────────────────
 

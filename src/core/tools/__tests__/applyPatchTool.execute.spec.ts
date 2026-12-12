@@ -3,9 +3,9 @@
 import type { MockedFunction } from "vitest"
 
 import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
-import { isPathOutsideWorkspace } from "../../../utils/pathUtils"
-import type { Task } from "../../task/Task"
-import { ApplyPatchTool } from "../ApplyPatchTool"
+import { isPathOutsideWorkspace } from "@roo-code/agent/utils/pathUtils"
+import type { Task } from "@roo-code/agent"
+import { ApplyPatchTool } from "@roo-code/agent/core/tools/ApplyPatchTool"
 
 vi.mock("fs/promises", () => ({
 	default: {
@@ -18,7 +18,7 @@ vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: vi.fn().mockResolvedValue(true),
 }))
 
-vi.mock("../../../utils/pathUtils", () => ({
+vi.mock("@roo-code/agent/utils/pathUtils", () => ({
 	isPathOutsideWorkspace: vi.fn().mockReturnValue(false),
 }))
 

@@ -4,7 +4,7 @@ import type { MockInstance } from "vitest"
 import * as vscode from "vscode"
 
 import { restoreGlobals } from "../../../test-utils/reset"
-import { ExecaTerminal } from "../ExecaTerminal"
+import { ExecaTerminal } from "@roo-code/agent/integrations/terminal/ExecaTerminal"
 import { ShellIntegrationManager } from "../ShellIntegrationManager"
 import { Terminal } from "../Terminal"
 import { TerminalProcess } from "../TerminalProcess"

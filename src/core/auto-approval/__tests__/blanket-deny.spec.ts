@@ -1,4 +1,4 @@
-import { checkAutoApproval } from ".."
+import { checkAutoApproval } from "@roo-code/agent/core/auto-approval"
 import { baseState as sharedBaseState, type State } from "./fixtures"
 
 // Matrix over the blanket auto-deny feature (`alwaysDenyUnapprovedCommands`):

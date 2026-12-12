@@ -3,7 +3,7 @@
 import { join } from "path"
 import fs from "fs/promises"
 import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
-import { getExcludePatterns } from "../excludes"
+import { getExcludePatterns } from "@roo-code/agent/services/checkpoints/excludes"
 
 // Mock fs/promises
 vi.mock("fs/promises", () => ({

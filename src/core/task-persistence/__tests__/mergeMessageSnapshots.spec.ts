@@ -2,7 +2,7 @@ import {
 	ensureMessageIdentifiers,
 	mergeApiMessageSnapshots,
 	mergeClineMessageSnapshots,
-} from "../mergeMessageSnapshots"
+} from "@roo-code/agent/core/task-persistence/mergeMessageSnapshots"
 
 describe("ensureMessageIdentifiers", () => {
 	it("assigns the same upgrade identifiers to equivalent legacy snapshots", () => {

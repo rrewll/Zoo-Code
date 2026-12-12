@@ -37,10 +37,10 @@ vi.mock("fs/promises", () => {
 })
 
 vi.mock("@roo-code/providers/utils/fs")
-vi.mock("../../../utils/path")
-vi.mock("../../../utils/globalContext")
+vi.mock("@roo-code/agent/utils/path")
+vi.mock("@roo-code/agent/utils/globalContext")
 
-vi.mock("../../../utils/pathUtils", () => ({
+vi.mock("@roo-code/agent/utils/pathUtils", () => ({
 	isPathOutsideWorkspace: vi.fn((filePath: string) => {
 		const nodePath = require("path")
 		const normalized = nodePath.resolve(filePath)
@@ -52,7 +52,7 @@ vi.mock("../../../utils/pathUtils", () => ({
 	}),
 }))
 
-vi.mock("../../mentions/resolveImageMentions", () => ({
+vi.mock("@roo-code/agent/core/mentions/resolveImageMentions", () => ({
 	resolveImageMentions: vi.fn(async ({ text, images }: { text: string; images?: string[] }) => ({
 		text,
 		images: [...(images ?? [])],

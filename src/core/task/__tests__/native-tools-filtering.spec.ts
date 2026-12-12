@@ -21,8 +21,8 @@ describe("Native Tools Filtering by Mode", () => {
 			}
 
 			// Import the functions we need to test
-			const { isToolAllowedForMode } = await import("../../tools/validateToolUse")
-			const { TOOL_GROUPS, ALWAYS_AVAILABLE_TOOLS } = await import("../../../shared/tools")
+			const { isToolAllowedForMode } = await import("@roo-code/agent/core/tools/validateToolUse")
+			const { TOOL_GROUPS, ALWAYS_AVAILABLE_TOOLS } = await import("@roo-code/agent/shared/tools")
 
 			// Test architect mode - should NOT have edit tools
 			const architectAllowedTools = new Set<string>()
@@ -93,7 +93,7 @@ describe("Native Tools Filtering by Mode", () => {
 				groups: ["read"] as const,
 			}
 
-			const { isToolAllowedForMode } = await import("../../tools/validateToolUse")
+			const { isToolAllowedForMode } = await import("@roo-code/agent/core/tools/validateToolUse")
 
 			// Mode with MCP group should allow use_mcp_tool
 			expect(isToolAllowedForMode("use_mcp_tool", "test-mode-with-mcp", [modeWithMcp])).toBe(true)
@@ -110,8 +110,8 @@ describe("Native Tools Filtering by Mode", () => {
 				groups: [] as const, // No groups at all
 			}
 
-			const { isToolAllowedForMode } = await import("../../tools/validateToolUse")
-			const { ALWAYS_AVAILABLE_TOOLS } = await import("../../../shared/tools")
+			const { isToolAllowedForMode } = await import("@roo-code/agent/core/tools/validateToolUse")
+			const { ALWAYS_AVAILABLE_TOOLS } = await import("@roo-code/agent/shared/tools")
 
 			// Always-available tools should work even with no groups
 			ALWAYS_AVAILABLE_TOOLS.forEach((tool) => {

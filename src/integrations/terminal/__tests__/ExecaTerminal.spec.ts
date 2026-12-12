@@ -1,8 +1,8 @@
 // npx vitest run src/integrations/terminal/__tests__/ExecaTerminal.spec.ts
 
-import { RooTerminalCallbacks } from "../types"
-import { ExecaTerminal } from "../ExecaTerminal"
-import { ExecaTerminalProcess } from "../ExecaTerminalProcess"
+import { RooTerminalCallbacks } from "@roo-code/agent/integrations/terminal/types"
+import { ExecaTerminal } from "@roo-code/agent/integrations/terminal/ExecaTerminal"
+import { ExecaTerminalProcess } from "@roo-code/agent/integrations/terminal/ExecaTerminalProcess"
 
 describe("ExecaTerminal", () => {
 	it("rejects the command promise when process startup rejects", async () => {

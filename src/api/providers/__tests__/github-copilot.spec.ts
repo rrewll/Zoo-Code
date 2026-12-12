@@ -100,7 +100,7 @@ import {
 import { getVsCodeLmModelInfo } from "../vscode-lm-capabilities"
 import type { ApiHandlerOptions } from "@roo-code/providers/shared/api"
 import { clearAllMocks } from "../../../test-utils/reset"
-import { checkContextWindowExceededError } from "../../../core/context/context-management/context-error-handling"
+import { checkContextWindowExceededError } from "@roo-code/agent/core/context/context-management/context-error-handling"
 import { collectStream } from "../../../test-utils/stream"
 import { flushMacrotasks } from "../../../test-utils/timers"
 

@@ -6,8 +6,8 @@ import * as lockfile from "proper-lockfile"
 
 import type { ClineProvider } from "../../../core/webview/ClineProvider"
 
-import { GlobalFileNames } from "../../../shared/globalFileNames"
-import { McpHub } from "../McpHub"
+import { GlobalFileNames } from "@roo-code/agent/shared/globalFileNames"
+import { McpHub } from "@roo-code/agent/services/mcp/McpHub"
 
 // McpHub loads the vscode module at import time. Watcher setup is skipped
 // because Vitest runs with NODE_ENV=test; the stub only keeps the module

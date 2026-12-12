@@ -1,10 +1,10 @@
 import { DEFAULT_MCP_DYNAMIC_LOAD_SEARCH_TURNS } from "@roo-code/types"
-import { McpToolSelection } from "../mcpToolSelection"
-import { ToolRouter } from "../../../services/tools/ToolRouter"
+import { McpToolSelection } from "@roo-code/agent/core/task/mcpToolSelection"
+import { ToolRouter } from "@roo-code/agent/services/tools/ToolRouter"
 import { buildMcpToolName } from "@roo-code/providers/utils/mcp-name"
-import type { ToolDoc } from "../../../services/tools/types"
+import type { ToolDoc } from "@roo-code/agent/services/tools/types"
 import type { Anthropic } from "@anthropic-ai/sdk"
-import type { ApiMessage } from "../../task-persistence/apiMessages"
+import type { ApiMessage } from "@roo-code/agent/core/task-persistence/apiMessages"
 
 const limits = (initialK: number) => ({ initialK, searchTurns: DEFAULT_MCP_DYNAMIC_LOAD_SEARCH_TURNS })
 

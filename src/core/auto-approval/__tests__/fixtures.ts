@@ -9,8 +9,8 @@ import path from "path"
 
 import type { ClineSayTool, ExtensionState } from "@roo-code/types"
 
-import type { ApprovalFileTarget } from "../../../shared/tools"
-import type { AutoApprovalState, AutoApprovalStateOptions } from ".."
+import type { ApprovalFileTarget } from "@roo-code/agent/shared/tools"
+import type { AutoApprovalState, AutoApprovalStateOptions } from "@roo-code/agent/core/auto-approval"
 
 export type State = Pick<ExtensionState, AutoApprovalState | AutoApprovalStateOptions>
 

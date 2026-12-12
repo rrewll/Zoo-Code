@@ -5,12 +5,12 @@ import {
 	completeDelegatedChild,
 	delegateTaskToChild,
 	interruptDelegatedChild,
-} from "../src/core/task-persistence/taskLifecycle"
+} from "../packages/agent/core/task-persistence/taskLifecycle"
 import {
 	computeHistoryDelta,
 	DeltaRejectedError,
 	mergeHistoryDelta,
-} from "../src/core/task-persistence/taskStoreConcurrency"
+} from "../packages/agent/core/task-persistence/taskStoreConcurrency"
 
 const hosts = ["A", "B"] as const
 type Host = (typeof hosts)[number]

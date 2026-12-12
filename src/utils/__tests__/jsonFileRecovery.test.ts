@@ -9,7 +9,7 @@ import {
 	deleteJsonFile,
 	recoverMissingJsonFile,
 } from "@roo-code/providers/utils/jsonFileRecovery"
-import { readFileWithMissingRetry } from "../../core/task-persistence/readFileWithMissingRetry"
+import { readFileWithMissingRetry } from "@roo-code/agent/core/task-persistence/readFileWithMissingRetry"
 
 vi.mock("fs/promises", async () => {
 	const actual = await vi.importActual<typeof import("fs/promises")>("fs/promises")

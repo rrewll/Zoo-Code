@@ -1,6 +1,10 @@
 import type { ExtensionState } from "@roo-code/types"
-import { checkAutoApproval, type AutoApprovalState, type AutoApprovalStateOptions } from ".."
-import { getCommandDecisionDetailed } from "../commands"
+import {
+	checkAutoApproval,
+	type AutoApprovalState,
+	type AutoApprovalStateOptions,
+} from "@roo-code/agent/core/auto-approval"
+import { getCommandDecisionDetailed } from "@roo-code/agent/core/auto-approval/commands"
 
 type State = Pick<ExtensionState, AutoApprovalState | AutoApprovalStateOptions>
 

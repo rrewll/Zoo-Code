@@ -1,4 +1,4 @@
-import { getSharedToolUseSection } from "../tool-use"
+import { getSharedToolUseSection } from "@roo-code/agent/core/prompts/sections/tool-use"
 
 describe("getSharedToolUseSection", () => {
 	it("should include native tool-calling instructions", () => {

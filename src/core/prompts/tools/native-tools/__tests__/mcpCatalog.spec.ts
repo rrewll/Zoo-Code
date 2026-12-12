@@ -1,6 +1,10 @@
 import type { McpServer } from "@roo-code/types"
-import { getMcpServerTools, getMcpToolCatalog, resolveMcpToolFromCatalog } from "../mcp_server"
-import { McpHub } from "../../../../../services/mcp/McpHub"
+import {
+	getMcpServerTools,
+	getMcpToolCatalog,
+	resolveMcpToolFromCatalog,
+} from "@roo-code/agent/core/prompts/tools/native-tools/mcp_server"
+import { McpHub } from "@roo-code/agent/services/mcp/McpHub"
 import { buildMcpToolName } from "@roo-code/providers/utils/mcp-name"
 
 function server(name: string, toolNames: string[], options: Partial<McpServer> = {}): McpServer {

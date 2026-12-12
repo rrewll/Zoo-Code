@@ -2,7 +2,7 @@ import * as vscode from "vscode"
 import * as path from "path"
 import * as fs from "fs/promises"
 import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
-import { GlobalFileNames } from "../shared/globalFileNames"
+import { GlobalFileNames } from "@roo-code/agent/shared/globalFileNames"
 import { migrateSettings } from "../utils/migrateSettings"
 
 // Mock dependencies

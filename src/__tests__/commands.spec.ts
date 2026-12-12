@@ -4,7 +4,7 @@ import {
 	getCommandNames,
 	getCommandNameFromFile,
 	isMarkdownFile,
-} from "../services/command/commands"
+} from "@roo-code/agent/services/command/commands"
 
 describe("Command Utilities", () => {
 	const testCwd = "/test/project"

@@ -1,11 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from "vitest"
 
-import type { Task } from "../../task/Task"
-import type { ToolUse } from "../../../shared/tools"
-import type { ToolCallbacks } from "../BaseTool"
-import { AskFollowupQuestionTool, askFollowupQuestionTool } from "../AskFollowupQuestionTool"
-import { formatResponse } from "../../prompts/responses"
-import { NativeToolCallParser } from "../../assistant-message/NativeToolCallParser"
+import type { Task } from "@roo-code/agent"
+import type { ToolUse } from "@roo-code/agent/shared/tools"
+import type { ToolCallbacks } from "@roo-code/agent/core/tools/BaseTool"
+import { AskFollowupQuestionTool, askFollowupQuestionTool } from "@roo-code/agent/core/tools/AskFollowupQuestionTool"
+import { formatResponse } from "@roo-code/agent/core/prompts/responses"
+import { NativeToolCallParser } from "@roo-code/agent/core/assistant-message/NativeToolCallParser"
 
 describe("AskFollowupQuestionTool", () => {
 	let tool: AskFollowupQuestionTool

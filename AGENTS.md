@@ -10,6 +10,12 @@ This file provides guidance to agents when working with code in this repository.
 
 The repository does not track `.roo/` or `.roomodes`. The shared modes, commands, rules, and skills live as templates under `contrib/roo/`. Run `./contrib/roo/setup.sh` to install them. The script never overwrites existing files. See `contrib/roo/README.md`.
 
+## Agent and provider packages
+
+- Use `packages/agent` for the task runtime and `packages/providers` for API handlers. Keep the VS Code adapters in `src`. Import the packages through their workspace exports.
+- The extension tests in `src` exercise the packages. Run each package's type and lint checks from its own directory. Each package tracks its own ESLint suppressions.
+- Run `pnpm vscode-closure:check` after changing the runtime dependencies. The task import closure must contain no VS Code imports.
+
 ## Code and Styling Rules
 
 - Write JSON files with `safeWriteJson` from `packages/providers/utils/safeWriteJson.ts` instead of `JSON.stringify` plus a manual file write. It writes atomically with locking, streams the write, and creates parent directories. Do not call `mkdir` before it. Test files are exempt.
@@ -78,8 +84,8 @@ Prefer the narrowest test layer that proves the behavior. This follows standard 
 ## Task Lifecycle Changes
 
 - Read `docs/architecture/task-lifecycle-model.md` before changing task status, delegation, interruption, completion, abandonment, persistence ownership, or scheduler fan-out behavior.
-- Keep lifecycle mutations in the shared reducers under `src/core/task-persistence/taskLifecycle.ts`. Update model actions, invariants, or named semantic landmarks for every new transition or concurrency bug class representable in the lifecycle model, then run `pnpm lifecycle:model-check`.
-- The in-memory run-state submodel lives in `src/core/task/run-state/runState.ts`. It is a pure `nextRunState(state, event)` kernel, separate from the persisted reducers. Read `docs/architecture/task-lifecycle-target-architecture.md` before changing it.
+- Keep lifecycle mutations in the shared reducers under `packages/agent/core/task-persistence/taskLifecycle.ts`. Update model actions, invariants, or named semantic landmarks for every new transition or concurrency bug class representable in the lifecycle model, then run `pnpm lifecycle:model-check`.
+- The in-memory run-state submodel lives in `packages/agent/core/task/run-state/runState.ts`. It is a pure `nextRunState(state, event)` kernel, separate from the persisted reducers. Read `docs/architecture/task-lifecycle-target-architecture.md` before changing it.
 - Add extension-host E2E coverage only for a boundary the reducer model cannot prove, such as restart visibility, real persistence/rehydration, delayed provider streams, scheduler permits, or webview task scoping. Do not duplicate reducer interleavings in E2E.
 - Run the focused lifecycle tests and `pnpm test` before completing a Zoo Code lifecycle change.
 

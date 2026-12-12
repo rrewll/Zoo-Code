@@ -8,7 +8,7 @@ import {
 	trimSegments,
 	userSegments,
 	userText,
-} from "../mentionSegments"
+} from "@roo-code/agent/shared/mentionSegments"
 
 const user = (text: string): MentionSegment => ({ text, source: "user" })
 const gen = (text: string): MentionSegment => ({ text, source: "generated" })

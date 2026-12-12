@@ -6,12 +6,12 @@ import { TelemetryEventName } from "@roo-code/types"
 import { TelemetryService } from "@roo-code/telemetry"
 
 import { makeExtensionContext, makeUri } from "../../../test-utils/vscode"
-import { Task } from "../Task"
+import { Task } from "@roo-code/agent"
 import { ClineProvider } from "../../webview/ClineProvider"
-import { initialRunState } from "../run-state/runState"
+import { initialRunState } from "@roo-code/agent/core/task/run-state/runState"
 
 vi.mock("@roo-code/providers/i18n", () => ({ t: (key: string) => key }))
-vi.mock("../../ignore/RooIgnoreController")
+vi.mock("@roo-code/agent/core/ignore/RooIgnoreController")
 
 function makeTask(extensionMode = vscode.ExtensionMode.Production): Task {
 	const provider = {

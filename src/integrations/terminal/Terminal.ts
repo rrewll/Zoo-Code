@@ -3,11 +3,11 @@ import * as path from "path"
 
 import * as vscode from "vscode"
 
-import type { RooTerminalCallbacks, RooTerminalProcessResultPromise } from "./types"
-import { BaseTerminal } from "./BaseTerminal"
+import type { RooTerminalCallbacks, RooTerminalProcessResultPromise } from "@roo-code/agent/integrations/terminal/types"
+import { BaseTerminal } from "@roo-code/agent/integrations/terminal/BaseTerminal"
 import { TerminalProcess } from "./TerminalProcess"
 import { ShellIntegrationManager } from "./ShellIntegrationManager"
-import { mergePromise } from "./mergePromise"
+import { mergePromise } from "@roo-code/agent/integrations/terminal/mergePromise"
 
 export class Terminal extends BaseTerminal {
 	public terminal: vscode.Terminal

@@ -1,4 +1,4 @@
-import { parseFrontmatter } from "../safeFrontmatter"
+import { parseFrontmatter } from "@roo-code/agent/utils/safeFrontmatter"
 
 describe("parseFrontmatter", () => {
 	it.each(["", "yaml", "yml", "json", "YAML", "YML"])("accepts data-only %s metadata", (language) => {

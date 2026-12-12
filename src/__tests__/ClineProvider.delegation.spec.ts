@@ -8,8 +8,8 @@ import { describe, it, expect, vi } from "vitest"
 import type { HistoryItem } from "@roo-code/types"
 import { providerIdentifiers, RooCodeEventName } from "@roo-code/types"
 import { ClineProvider } from "../core/webview/ClineProvider"
-import { TaskScheduler } from "../core/task/TaskScheduler"
-import { LifecycleTransitionError } from "../core/task-persistence"
+import { TaskScheduler } from "@roo-code/agent/core/task/TaskScheduler"
+import { LifecycleTransitionError } from "@roo-code/agent/core/task-persistence"
 
 const parentHistoryItem: HistoryItem = {
 	id: "parent-1",

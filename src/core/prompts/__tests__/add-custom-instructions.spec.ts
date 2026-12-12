@@ -41,19 +41,19 @@ vi.mock("fs/promises")
 
 import * as vscode from "vscode"
 
-import { SYSTEM_PROMPT } from "../system"
-import { McpHub } from "../../../services/mcp/McpHub"
-import { defaultModeSlug, modes } from "../../../shared/modes"
-import "../../../utils/path"
-import { addCustomInstructions } from "../sections/custom-instructions"
+import { SYSTEM_PROMPT } from "@roo-code/agent/core/prompts/system"
+import { McpHub } from "@roo-code/agent/services/mcp/McpHub"
+import { defaultModeSlug, modes } from "@roo-code/agent/shared/modes"
+import "@roo-code/agent/utils/path"
+import { addCustomInstructions } from "@roo-code/agent/core/prompts/sections/custom-instructions"
 
 // Mock the sections
-vi.mock("../sections/modes", () => ({
+vi.mock("@roo-code/agent/core/prompts/sections/modes", () => ({
 	getModesSection: vi.fn().mockImplementation(async () => `====\n\nMODES\n\n- Test modes section`),
 }))
 
 // Mock the custom instructions
-vi.mock("../sections/custom-instructions", () => {
+vi.mock("@roo-code/agent/core/prompts/sections/custom-instructions", () => {
 	const addCustomInstructions = vi.fn()
 	return {
 		addCustomInstructions,
@@ -64,7 +64,7 @@ vi.mock("../sections/custom-instructions", () => {
 })
 
 // Set up default mock implementation
-const customInstructionsMock = vi.mocked(await import("../sections/custom-instructions"))
+const customInstructionsMock = vi.mocked(await import("@roo-code/agent/core/prompts/sections/custom-instructions"))
 const { __setMockImplementation } = customInstructionsMock as any
 __setMockImplementation(
 	async (
@@ -132,7 +132,7 @@ vi.mock("vscode", () => ({
 	}),
 }))
 
-vi.mock("../../../utils/shell", () => ({
+vi.mock("@roo-code/agent/utils/shell", () => ({
 	getShell: () => "/bin/zsh",
 }))
 

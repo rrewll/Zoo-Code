@@ -1,16 +1,16 @@
 // npx vitest run core/task/__tests__/ToolExecutionContext.spec.ts
 
-import { DispatchState } from "../dispatchState"
+import { DispatchState } from "@roo-code/agent/core/task/dispatchState"
 import type { Anthropic } from "@anthropic-ai/sdk"
 import { describe, it, expect, beforeEach, vi } from "vitest"
-import { presentAssistantMessage } from "../../assistant-message/presentAssistantMessage"
-import { validateToolUse } from "../../tools/validateToolUse"
-import type { Task, ToolExecutionContext } from "../Task"
-import type { RequestPolicySnapshot } from "../../prompts/tools/effective-tool-policy"
+import { presentAssistantMessage } from "@roo-code/agent/core/assistant-message/presentAssistantMessage"
+import { validateToolUse } from "@roo-code/agent/core/tools/validateToolUse"
+import type { Task, ToolExecutionContext } from "@roo-code/agent"
+import type { RequestPolicySnapshot } from "@roo-code/agent/core/prompts/tools/effective-tool-policy"
 
-vi.mock("../Task")
-vi.mock("../../tools/validateToolUse", async (importOriginal) => {
-	const actual = await importOriginal<typeof import("../../tools/validateToolUse")>()
+vi.mock("@roo-code/agent")
+vi.mock("@roo-code/agent/core/tools/validateToolUse", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@roo-code/agent/core/tools/validateToolUse")>()
 	return { ...actual, validateToolUse: vi.fn() }
 })
 
@@ -31,7 +31,7 @@ vi.mock("@roo-code/telemetry", () => ({
 
 const { listFilesHandle } = vi.hoisted(() => ({ listFilesHandle: vi.fn() }))
 
-vi.mock("../../tools/ListFilesTool", () => ({
+vi.mock("@roo-code/agent/core/tools/ListFilesTool", () => ({
 	listFilesTool: { handle: listFilesHandle },
 }))
 

@@ -21,9 +21,9 @@ import {
 	splitCommandListScopes,
 	workspaceCommandListsEnabled,
 	workspaceLayerValue,
-} from "../commandScope"
-import { getSingleCommandDecision } from "../commands"
-import { checkAutoApproval } from "../index"
+} from "@roo-code/agent/core/auto-approval/commandScope"
+import { getSingleCommandDecision } from "@roo-code/agent/core/auto-approval/commands"
+import { checkAutoApproval } from "@roo-code/agent/core/auto-approval"
 import { baseState, type State } from "./fixtures"
 
 // Double for `vscode.workspace.workspaceFolders`. The module mock reads

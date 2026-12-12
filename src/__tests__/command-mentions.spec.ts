@@ -1,8 +1,8 @@
-import { parseMentions } from "../core/mentions"
-import { getCommand } from "../services/command/commands"
+import { parseMentions } from "@roo-code/agent/core/mentions"
+import { getCommand } from "@roo-code/agent/services/command/commands"
 
 // Mock the dependencies
-vi.mock("../services/command/commands")
+vi.mock("@roo-code/agent/services/command/commands")
 
 const mockGetCommand = vi.mocked(getCommand)
 

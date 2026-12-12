@@ -1,3 +1,1 @@
-import { consolidateApiRequests as combineApiRequests } from "@roo-code/core/browser"
-
-export { combineApiRequests }
+export * from "@roo-code/agent/shared/combineApiRequests"

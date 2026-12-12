@@ -1,5 +1,5 @@
 import { inspectTreeStructure, testParseSourceCodeDefinitions } from "./helpers"
-import { htmlQuery } from "../queries"
+import { htmlQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import { sampleHtmlContent } from "./fixtures/sample-html"
 
 describe("inspectHtml", () => {

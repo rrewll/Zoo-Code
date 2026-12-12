@@ -3,11 +3,11 @@
 import { toolNamesSchema, type ModeConfig } from "@roo-code/types"
 import type { ModelInfo } from "@roo-code/types"
 
-import { modes } from "../../../shared/modes"
-import { TOOL_GROUPS } from "../../../shared/tools"
+import { modes } from "@roo-code/agent/shared/modes"
+import { TOOL_GROUPS } from "@roo-code/agent/shared/tools"
 
-import { buildToolRequirements } from "../../prompts/tools/effective-tool-policy"
-import { validateToolUse, isToolAllowedForMode } from "../validateToolUse"
+import { buildToolRequirements } from "@roo-code/agent/core/prompts/tools/effective-tool-policy"
+import { validateToolUse, isToolAllowedForMode } from "@roo-code/agent/core/tools/validateToolUse"
 
 const codeMode = modes.find((m) => m.slug === "code")?.slug || "code"
 const architectMode = modes.find((m) => m.slug === "architect")?.slug || "architect"

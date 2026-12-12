@@ -5,8 +5,8 @@ import * as vscode from "vscode"
 import { providerIdentifiers, RooCodeEventName } from "@roo-code/types"
 import type { ClineMessage, HistoryItem } from "@roo-code/types"
 
-import type { ApiMessage } from "../core/task-persistence"
-import type { Task } from "../core/task/Task"
+import type { ApiMessage } from "@roo-code/agent/core/task-persistence"
+import type { Task } from "@roo-code/agent"
 
 /* vscode mock for Task/Provider imports */
 vi.mock("vscode", () => {
@@ -40,11 +40,11 @@ vi.mock("@roo-code/telemetry", () => ({
 }))
 
 // Mock persistence BEFORE importing provider
-vi.mock("../core/task-persistence/taskMessages", () => ({
+vi.mock("@roo-code/agent/core/task-persistence/taskMessages", () => ({
 	readTaskMessages: vi.fn().mockResolvedValue([]),
 }))
-vi.mock("../core/task-persistence", async (importOriginal) => {
-	const real = await importOriginal<typeof import("../core/task-persistence")>()
+vi.mock("@roo-code/agent/core/task-persistence", async (importOriginal) => {
+	const real = await importOriginal<typeof import("@roo-code/agent/core/task-persistence")>()
 	return {
 		...real,
 		readApiMessages: vi.fn().mockResolvedValue([]),
@@ -54,11 +54,11 @@ vi.mock("../core/task-persistence", async (importOriginal) => {
 })
 
 import { ClineProvider } from "../core/webview/ClineProvider"
-import { readTaskMessages } from "../core/task-persistence/taskMessages"
-import { readApiMessages, saveApiMessages, saveTaskMessages } from "../core/task-persistence"
+import { readTaskMessages } from "@roo-code/agent/core/task-persistence/taskMessages"
+import { readApiMessages, saveApiMessages, saveTaskMessages } from "@roo-code/agent/core/task-persistence"
 import { makeProviderStub } from "./helpers/provider-stub"
-import type { ToolUse } from "../shared/tools"
-import type { AttemptCompletionCallbacks } from "../core/tools/AttemptCompletionTool"
+import type { ToolUse } from "@roo-code/agent/shared/tools"
+import type { AttemptCompletionCallbacks } from "@roo-code/agent/core/tools/AttemptCompletionTool"
 
 function firstContentBlock(message: ApiMessage) {
 	if (!Array.isArray(message.content) || message.content.length === 0) {
@@ -2055,7 +2055,7 @@ describe("History resume delegation - parent metadata transitions", () => {
 			vi.mocked(readApiMessages).mockResolvedValue([])
 
 			// Step 3: the resumed subtask finishes its work and calls attempt_completion.
-			const { attemptCompletionTool } = await import("../core/tools/AttemptCompletionTool")
+			const { attemptCompletionTool } = await import("@roo-code/agent/core/tools/AttemptCompletionTool")
 			const resumedChildTask = {
 				taskId: "child-566",
 				parentTask: undefined, // live parent reference is gone after resume; only parentTaskId survives
@@ -2073,7 +2073,7 @@ describe("History resume delegation - parent metadata transitions", () => {
 				emitFinalTokenUsageUpdate: vi.fn(),
 				flushTelemetryInstallment: vi.fn(),
 				waitForCurrentAssistantMessagePersistence: vi.fn().mockResolvedValue(true),
-			} as unknown as import("../core/task/Task").Task
+			} as unknown as import("@roo-code/agent").Task
 
 			const block: ToolUse<"attempt_completion"> = {
 				type: "tool_use",

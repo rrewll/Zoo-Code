@@ -1,5 +1,5 @@
-import { TaskScheduler } from "../TaskScheduler"
-import { type Task } from "../Task"
+import { TaskScheduler } from "@roo-code/agent/core/task/TaskScheduler"
+import { type Task } from "@roo-code/agent"
 
 const stubTask = () => ({}) as unknown as Task
 

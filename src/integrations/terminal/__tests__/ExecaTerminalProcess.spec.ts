@@ -24,10 +24,10 @@ vitest.mock("ps-tree", () => ({
 }))
 
 import { execa } from "execa"
-import { ExecaTerminalProcess } from "../ExecaTerminalProcess"
-import * as shellUtils from "../../../utils/shell"
-import { BaseTerminal } from "../BaseTerminal"
-import type { RooTerminal } from "../types"
+import { ExecaTerminalProcess } from "@roo-code/agent/integrations/terminal/ExecaTerminalProcess"
+import * as shellUtils from "@roo-code/agent/utils/shell"
+import { BaseTerminal } from "@roo-code/agent/integrations/terminal/BaseTerminal"
+import type { RooTerminal } from "@roo-code/agent/integrations/terminal/types"
 
 import { clearAllMocks } from "../../../test-utils/reset"
 

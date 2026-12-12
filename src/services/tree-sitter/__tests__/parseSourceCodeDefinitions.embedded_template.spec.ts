@@ -1,5 +1,5 @@
 import { debugLog, testParseSourceCodeDefinitions } from "./helpers"
-import { embeddedTemplateQuery } from "../queries"
+import { embeddedTemplateQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import sampleEmbeddedTemplateContent from "./fixtures/sample-embedded_template"
 
 describe("parseSourceCodeDefinitions (Embedded Template)", () => {

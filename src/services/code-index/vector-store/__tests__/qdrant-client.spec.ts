@@ -2,7 +2,7 @@ import { QdrantClient } from "@qdrant/js-client-rest"
 import { createHash } from "crypto"
 
 import { QdrantVectorStore } from "../qdrant-client"
-import { getWorkspacePath } from "../../../../utils/path"
+import { getWorkspacePath } from "@roo-code/agent/utils/path"
 import { DEFAULT_MAX_SEARCH_RESULTS, DEFAULT_SEARCH_MIN_SCORE } from "../../constants"
 
 import { clearAllMocks } from "../../../../test-utils/reset"
@@ -10,7 +10,7 @@ import { clearAllMocks } from "../../../../test-utils/reset"
 // Mocks
 vitest.mock("@qdrant/js-client-rest")
 vitest.mock("crypto")
-vitest.mock("../../../../utils/path")
+vitest.mock("@roo-code/agent/utils/path")
 vitest.mock("@roo-code/providers/i18n", () => ({
 	t: (key: string, params?: any) => {
 		// Mock translation function that includes parameters for testing

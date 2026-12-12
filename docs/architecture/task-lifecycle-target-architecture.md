@@ -19,7 +19,7 @@ This document is the design target. It does not restate the gap report, the reme
 
 Zoo Code runs agent tasks inside a VS Code extension. A task can delegate to a child task. The extension host owns task state. A webview renders the task to the user.
 
-Two classes carry most task state today. `src/core/task/Task.ts` is about 5,400 lines. `src/core/webview/ClineProvider.ts` is about 4,600 lines. Task run state is a set of separate boolean flags. Some tool state is process-global. This shape allows illegal flag combinations and interleaving races between await points. Issue #325 is one observed flag-combination defect.
+Two classes carry most task state today. `packages/agent/core/task/Task.ts` is about 5,400 lines. `src/core/webview/ClineProvider.ts` is about 4,600 lines. Task run state is a set of separate boolean flags. Some tool state is process-global. This shape allows illegal flag combinations and interleaving races between await points. Issue #325 is one observed flag-combination defect.
 
 ```
 System context
@@ -54,7 +54,7 @@ Out of scope:
 
 The system has two layers.
 
-1. The persisted lifecycle layer is checked. `src/core/task-persistence/taskLifecycle.ts` holds pure transition reducers. `VALID_TASK_STATUS_TRANSITIONS` declares the legal moves. A bounded model-check suite runs in CI and calls the production reducers.
+1. The persisted lifecycle layer is checked. `packages/agent/core/task-persistence/taskLifecycle.ts` holds pure transition reducers. `VALID_TASK_STATUS_TRANSITIONS` declares the legal moves. A bounded model-check suite runs in CI and calls the production reducers.
 2. The runtime layer is not checked. `Task` holds run state as separate booleans. Some tool handlers hold state in process-global singletons.
 
 The bugs come from the runtime layer and from state that escapes the checked reducers.
@@ -384,7 +384,7 @@ Counts are Task-owned references in `src` at the audited commit. Tests and comme
 | `presentAssistantMessageHasPendingUpdates` | 3      | 1     | `DispatchState`          |
 | `isPaused`                                 | 0      | 1     | remove                   |
 
-The set is 11 run fields, 2 dispatch locks, and 1 dead field. Most turn-field writes are in `src/core/tools`.
+The set is 11 run fields, 2 dispatch locks, and 1 dead field. Most turn-field writes are in `packages/agent/core/tools`.
 
 #### State vocabularies
 

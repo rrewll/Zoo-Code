@@ -1,5 +1,5 @@
 import { inspectTreeStructure, testParseSourceCodeDefinitions, debugLog } from "./helpers"
-import systemrdlQuery from "../queries/systemrdl"
+import systemrdlQuery from "@roo-code/agent/services/tree-sitter/queries/systemrdl"
 import sampleSystemRDLContent from "./fixtures/sample-systemrdl"
 
 describe("inspectSystemRDL", () => {

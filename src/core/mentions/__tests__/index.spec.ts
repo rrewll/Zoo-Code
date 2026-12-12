@@ -1,6 +1,6 @@
 // npx vitest core/mentions/__tests__/index.spec.ts
 
-import { parseMentions } from "../index"
+import { parseMentions } from "@roo-code/agent/core/mentions"
 
 // Mock vscode
 vi.mock("vscode", () => ({

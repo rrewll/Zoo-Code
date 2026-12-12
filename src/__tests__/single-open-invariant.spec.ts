@@ -3,9 +3,9 @@
 import { describe, it, expect, vi, beforeEach } from "vitest"
 import { type OutputChannel } from "vscode"
 import { ClineProvider } from "../core/webview/ClineProvider"
-import { TaskRegistry } from "../core/task/TaskRegistry"
-import { TaskScheduler } from "../core/task/TaskScheduler"
-import { type Task } from "../core/task/Task"
+import { TaskRegistry } from "@roo-code/agent/core/task/TaskRegistry"
+import { TaskScheduler } from "@roo-code/agent/core/task/TaskScheduler"
+import { type Task } from "@roo-code/agent"
 import { API } from "../extension/api"
 import * as ProfileValidatorMod from "../shared/ProfileValidator"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
@@ -29,7 +29,7 @@ type PrivateClineProviderMethods = {
 const privateClineProvider = ClineProvider.prototype as unknown as PrivateClineProviderMethods
 
 // Mock Task class used by ClineProvider to avoid heavy startup
-vi.mock("../core/task/Task", () => {
+vi.mock("@roo-code/agent", () => {
 	class TaskStub {
 		public taskId: string
 		public instanceId = "inst"

@@ -1,4 +1,4 @@
-import { MessageQueueService } from "../MessageQueueService"
+import { MessageQueueService } from "@roo-code/agent/core/message-queue/MessageQueueService"
 
 describe("MessageQueueService claims", () => {
 	it("keeps claimed messages unavailable while later messages remain consumable", () => {

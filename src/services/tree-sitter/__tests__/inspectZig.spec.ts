@@ -1,6 +1,6 @@
 import { testParseSourceCodeDefinitions, inspectTreeStructure } from "./helpers"
 import { sampleZig } from "./fixtures/sample-zig"
-import { zigQuery } from "../queries"
+import { zigQuery } from "@roo-code/agent/services/tree-sitter/queries"
 
 describe("Zig Tree-sitter Parser", () => {
 	it("should inspect tree structure", async () => {

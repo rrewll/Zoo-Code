@@ -1,20 +1,20 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import { clineMessageSchema, type ClineMessage, type HistoryItem } from "@roo-code/types"
 
-vi.mock("../core/task-persistence/taskMessages", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../core/task-persistence/taskMessages")>()),
+vi.mock("@roo-code/agent/core/task-persistence/taskMessages", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/agent/core/task-persistence/taskMessages")>()),
 	readTaskMessages: vi.fn(),
 }))
-vi.mock("../core/task-persistence", async (importOriginal) => ({
-	...(await importOriginal<typeof import("../core/task-persistence")>()),
+vi.mock("@roo-code/agent/core/task-persistence", async (importOriginal) => ({
+	...(await importOriginal<typeof import("@roo-code/agent/core/task-persistence")>()),
 	readApiMessages: vi.fn().mockResolvedValue([]),
 	saveApiMessages: vi.fn(async ({ messages }: { messages: unknown[] }) => messages),
 	saveTaskMessages: vi.fn(async ({ messages }: { messages: ClineMessage[] }) => messages),
 }))
 
 import { ClineProvider } from "../core/webview/ClineProvider"
-import { readTaskMessages } from "../core/task-persistence/taskMessages"
-import { saveTaskMessages } from "../core/task-persistence"
+import { readTaskMessages } from "@roo-code/agent/core/task-persistence/taskMessages"
+import { saveTaskMessages } from "@roo-code/agent/core/task-persistence"
 import { makeProviderStub } from "./helpers/provider-stub"
 
 function newTask(ts: number, childTaskId?: string, content = "Do work"): ClineMessage {

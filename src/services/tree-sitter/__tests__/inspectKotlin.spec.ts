@@ -1,5 +1,5 @@
 import { inspectTreeStructure, testParseSourceCodeDefinitions } from "./helpers"
-import { kotlinQuery } from "../queries"
+import { kotlinQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import sampleKotlinContent from "./fixtures/sample-kotlin"
 
 describe("inspectKotlin", () => {

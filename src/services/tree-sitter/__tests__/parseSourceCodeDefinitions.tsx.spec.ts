@@ -38,7 +38,7 @@ import sampleTsxContent from "./fixtures/sample-tsx"
 vi.mock("fs/promises")
 
 // Mock languageParser module
-vi.mock("../languageParser", () => ({
+vi.mock("@roo-code/agent/services/tree-sitter/languageParser", () => ({
 	loadRequiredLanguageParsers: vi.fn(),
 }))
 

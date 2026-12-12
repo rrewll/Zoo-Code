@@ -78,27 +78,27 @@ import {
 	modelIdKeys,
 	providerIdentifiers,
 } from "@roo-code/types"
-import { RateLimitClock, createRateLimitClock } from "../task/RateLimitClock"
-import { TaskRegistry } from "../task/TaskRegistry"
-import { TaskScheduler } from "../task/TaskScheduler"
+import { RateLimitClock, createRateLimitClock } from "@roo-code/agent/core/task/RateLimitClock"
+import { TaskRegistry } from "@roo-code/agent/core/task/TaskRegistry"
+import { TaskScheduler } from "@roo-code/agent/core/task/TaskScheduler"
 import {
 	getEffectiveTaskApiConfiguration,
 	selectHandoffExecutionContext,
 	type TaskExecutionContext,
-} from "../task/providerHandoff"
+} from "@roo-code/agent/core/task/providerHandoff"
 import { aggregateTaskCostsRecursive, type AggregatedCosts } from "./aggregateTaskCosts"
 import { TelemetryService, hashDistinctId } from "@roo-code/telemetry"
 import { CloudService, getRooCodeApiUrl } from "@roo-code/cloud"
 
 import { Package } from "@roo-code/providers/shared/package"
-import { findLast } from "../../shared/array"
-import { supportPrompt } from "../../shared/support-prompt"
-import { generatedSegments, joinSegments } from "../../shared/mentionSegments"
-import { GlobalFileNames } from "../../shared/globalFileNames"
-import { Mode, defaultModeSlug, getModeBySlug } from "../../shared/modes"
-import { experimentDefault } from "../../shared/experiments"
-import { formatLanguage } from "../../shared/language"
-import { WebviewMessage } from "../../shared/WebviewMessage"
+import { findLast } from "@roo-code/agent/shared/array"
+import { supportPrompt } from "@roo-code/agent/shared/support-prompt"
+import { generatedSegments, joinSegments } from "@roo-code/agent/shared/mentionSegments"
+import { GlobalFileNames } from "@roo-code/agent/shared/globalFileNames"
+import { Mode, defaultModeSlug, getModeBySlug } from "@roo-code/agent/shared/modes"
+import { experimentDefault } from "@roo-code/agent/shared/experiments"
+import { formatLanguage } from "@roo-code/agent/shared/language"
+import { WebviewMessage } from "@roo-code/agent/shared/WebviewMessage"
 import { EMBEDDING_MODEL_PROFILES } from "../../shared/embeddingModels"
 import { ProfileValidator } from "../../shared/ProfileValidator"
 
@@ -108,20 +108,20 @@ import { resolveDefaultSaveUri, saveLastExportPath } from "../../utils/export"
 import { getTheme } from "../../integrations/theme/getTheme"
 import WorkspaceTracker from "../../integrations/workspace/WorkspaceTracker"
 
-import { McpHub } from "../../services/mcp/McpHub"
+import { McpHub } from "@roo-code/agent/services/mcp/McpHub"
 import { McpServerManager } from "../../services/mcp/McpServerManager"
 import { getHost } from "@roo-code/providers/host"
 import type { AgentEvent } from "@roo-code/host"
-import type { TaskHost, TaskHostState } from "../task/TaskHost"
+import type { TaskHost, TaskHostState } from "@roo-code/agent/core/task/TaskHost"
 import { deliverAgentEvent } from "./agentEventAdapter"
-import type { McpHubHost } from "../../services/mcp/McpHubHost"
-import type { SkillsManagerHost } from "../../services/skills/SkillsManagerHost"
+import type { McpHubHost } from "@roo-code/agent/services/mcp/McpHubHost"
+import type { SkillsManagerHost } from "@roo-code/agent/services/skills/SkillsManagerHost"
 import { MarketplaceManager } from "../../services/marketplace"
-import { ShadowCheckpointService } from "../../services/checkpoints/ShadowCheckpointService"
+import { ShadowCheckpointService } from "@roo-code/agent/services/checkpoints/ShadowCheckpointService"
 import { CodeIndexManagerRegistry } from "../../services/code-index/code-index-manager-registry"
 import type { CodeIndexWorkspaceScope } from "../../services/code-index/code-index-workspace-scope"
 import { MdmService } from "../../services/mdm/MdmService"
-import { SkillsManager } from "../../services/skills/SkillsManager"
+import { SkillsManager } from "@roo-code/agent/services/skills/SkillsManager"
 import {
 	DiagnosticsRecorder,
 	DiagnosticsRequestBroker,
@@ -129,8 +129,8 @@ import {
 } from "../../services/diagnostics"
 
 import { setTtsEnabled, setTtsSpeed } from "../../utils/tts"
-import { getWorkspaceGitInfo } from "../../utils/git"
-import { getWorkspacePath } from "../../utils/path"
+import { getWorkspaceGitInfo } from "@roo-code/agent/utils/git"
+import { getWorkspacePath } from "@roo-code/agent/utils/path"
 import { OrganizationAllowListViolationError } from "../../utils/errors"
 
 import { getPanel, setPanel } from "../../activate/registerCommands"
@@ -141,16 +141,16 @@ import { buildApiHandler } from "@roo-code/providers"
 import { forceFullModelDetailsLoad, hasLoadedFullDetails } from "@roo-code/providers/api/providers/fetchers/lmstudio"
 
 import { ContextProxy } from "../config/ContextProxy"
-import { withoutInvalidDisplaySettings } from "../config/displaySettings"
-import { ProviderSettingsManager } from "../config/ProviderSettingsManager"
-import { CustomModesManager } from "../config/CustomModesManager"
+import { withoutInvalidDisplaySettings } from "@roo-code/agent/core/config/displaySettings"
+import { ProviderSettingsManager } from "@roo-code/agent/core/config/ProviderSettingsManager"
+import { CustomModesManager } from "@roo-code/agent/core/config/CustomModesManager"
 import {
 	readCommandListScopes,
 	readLiveGlobalCommandList,
 	resolveEffectiveCommandLists,
 	workspaceCommandListsEnabled,
-} from "../auto-approval/commandScope"
-import { PendingActionSettlementError, Task } from "../task/Task"
+} from "@roo-code/agent/core/auto-approval/commandScope"
+import { PendingActionSettlementError, Task } from "@roo-code/agent"
 
 import { webviewMessageHandler } from "./webviewMessageHandler"
 import type { WebviewFocusTracker } from "./WebviewFocusTracker"
@@ -168,15 +168,15 @@ import {
 	LifecycleTransitionError,
 	parentAwaitsChild,
 	parentStillAwaitsChild,
-} from "../task-persistence"
-import { readTaskMessages } from "../task-persistence/taskMessages"
-import { readFileWithMissingRetry } from "../task-persistence/readFileWithMissingRetry"
-import { TaskTitleService } from "../task-title/TaskTitleService"
+} from "@roo-code/agent/core/task-persistence"
+import { readTaskMessages } from "@roo-code/agent/core/task-persistence/taskMessages"
+import { readFileWithMissingRetry } from "@roo-code/agent/core/task-persistence/readFileWithMissingRetry"
+import { TaskTitleService } from "@roo-code/agent/core/task-title/TaskTitleService"
 import { getNonce } from "./getNonce"
 import { getUri } from "./getUri"
 import { omitOriginalContentFromExtensionMessage } from "./stripOriginalContent"
 import { REQUESTY_BASE_URL } from "@roo-code/providers/shared/utils/requesty"
-import { validateAndFixToolResultIds } from "../task/validateToolResultIds"
+import { validateAndFixToolResultIds } from "@roo-code/agent/core/task/validateToolResultIds"
 import { PendingEditOperationStore, type PendingEditOperationInput } from "./PendingEditOperationStore"
 
 /**

@@ -1,13 +1,13 @@
 // npx vitest run core/assistant-message/__tests__/presentAssistantMessage-auto-deny.spec.ts
 
-import { DispatchState, type PendingWork } from "../../task/dispatchState"
+import { DispatchState, type PendingWork } from "@roo-code/agent/core/task/dispatchState"
 import type { Anthropic } from "@anthropic-ai/sdk"
 import { describe, it, expect, beforeEach, vi } from "vitest"
-import { presentAssistantMessage } from "../presentAssistantMessage"
-import { validateToolUse } from "../../tools/validateToolUse"
-import type { RequestPolicySnapshot } from "../../prompts/tools/effective-tool-policy"
-import type { Task } from "../../task/Task"
-import type { AskApproval } from "../../../shared/tools"
+import { presentAssistantMessage } from "@roo-code/agent/core/assistant-message/presentAssistantMessage"
+import { validateToolUse } from "@roo-code/agent/core/tools/validateToolUse"
+import type { RequestPolicySnapshot } from "@roo-code/agent/core/prompts/tools/effective-tool-policy"
+import type { Task } from "@roo-code/agent"
+import type { AskApproval } from "@roo-code/agent/shared/tools"
 
 // The presenter validates against this frozen request snapshot; the mocked
 // validateToolUse never reads policy fields, and the provider-state double in
@@ -18,9 +18,9 @@ const baseSnapshot: RequestPolicySnapshot = {
 	experiments: {},
 }
 
-vi.mock("../../task/Task")
-vi.mock("../../tools/validateToolUse", async (importOriginal) => {
-	const actual = await importOriginal<typeof import("../../tools/validateToolUse")>()
+vi.mock("@roo-code/agent")
+vi.mock("@roo-code/agent/core/tools/validateToolUse", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("@roo-code/agent/core/tools/validateToolUse")>()
 	return {
 		...actual,
 		validateToolUse: vi.fn(),
@@ -54,15 +54,15 @@ const { executeCommandHandle, listFilesHandle, useMcpToolHandle } = vi.hoisted((
 	useMcpToolHandle: vi.fn(),
 }))
 
-vi.mock("../../tools/ExecuteCommandTool", () => ({
+vi.mock("@roo-code/agent/core/tools/ExecuteCommandTool", () => ({
 	executeCommandTool: { handle: executeCommandHandle },
 }))
 
-vi.mock("../../tools/ListFilesTool", () => ({
+vi.mock("@roo-code/agent/core/tools/ListFilesTool", () => ({
 	listFilesTool: { handle: listFilesHandle },
 }))
 
-vi.mock("../../tools/UseMcpToolTool", () => ({
+vi.mock("@roo-code/agent/core/tools/UseMcpToolTool", () => ({
 	useMcpToolTool: { handle: useMcpToolHandle },
 }))
 

@@ -1,11 +1,15 @@
 import fs from "fs/promises"
 import path from "path"
-import { addCustomInstructions, loadRuleFiles, type InstructionFailureCollector } from "../custom-instructions"
+import {
+	addCustomInstructions,
+	loadRuleFiles,
+	type InstructionFailureCollector,
+} from "@roo-code/agent/core/prompts/sections/custom-instructions"
 
 vi.mock("fs/promises", () => ({
 	default: { stat: vi.fn(), lstat: vi.fn(), readFile: vi.fn(), readdir: vi.fn(), readlink: vi.fn() },
 }))
-vi.mock("../../../../services/roo-config", () => ({
+vi.mock("@roo-code/agent/services/roo-config", () => ({
 	getRooDirectoriesForCwd: (cwd: string) => [path.join(cwd, ".roo")],
 	getAllRooDirectoriesForCwd: async (cwd: string) => [path.join(cwd, ".roo"), path.join(cwd, "child", ".roo")],
 	getAgentsDirectoriesForCwd: async (cwd: string) => [cwd, path.join(cwd, "child")],

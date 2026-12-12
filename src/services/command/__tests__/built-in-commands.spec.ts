@@ -1,4 +1,8 @@
-import { getBuiltInCommands, getBuiltInCommand, getBuiltInCommandNames } from "../built-in-commands"
+import {
+	getBuiltInCommands,
+	getBuiltInCommand,
+	getBuiltInCommandNames,
+} from "@roo-code/agent/services/command/built-in-commands"
 
 describe("Built-in Commands", () => {
 	describe("getBuiltInCommands", () => {

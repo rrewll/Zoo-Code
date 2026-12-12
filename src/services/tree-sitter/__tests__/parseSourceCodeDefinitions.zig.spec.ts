@@ -1,6 +1,6 @@
 import { testParseSourceCodeDefinitions } from "./helpers"
 import { sampleZig } from "./fixtures/sample-zig"
-import { zigQuery } from "../queries"
+import { zigQuery } from "@roo-code/agent/services/tree-sitter/queries"
 
 describe("Zig Source Code Definition Tests", () => {
 	let parseResult: string

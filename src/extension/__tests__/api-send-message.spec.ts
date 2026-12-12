@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest"
 import * as vscode from "vscode"
 
 import { API } from "../api"
-import { userSegments } from "../../shared/mentionSegments"
+import { userSegments } from "@roo-code/agent/shared/mentionSegments"
 import { ClineProvider } from "../../core/webview/ClineProvider"
 import { makeClineProviderFactory } from "../../test-utils/provider"
 

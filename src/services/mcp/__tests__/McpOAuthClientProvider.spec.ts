@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterAll } from "vitest"
 import type { Server } from "http"
 import type { OAuthClientInformationFull } from "@modelcontextprotocol/sdk/shared/auth.js"
-import type { CallbackResult } from "../utils/callbackServer"
+import type { CallbackResult } from "@roo-code/agent/services/mcp/utils/callbackServer"
 
 // Mock vscode
 vi.mock("vscode", () => ({
@@ -17,7 +17,7 @@ vi.mock("vscode", () => ({
 }))
 
 // Mock callbackServer
-vi.mock("../utils/callbackServer", () => ({
+vi.mock("@roo-code/agent/services/mcp/utils/callbackServer", () => ({
 	startCallbackServer: vi.fn(),
 	stopCallbackServer: vi.fn().mockResolvedValue(undefined),
 }))
@@ -50,9 +50,9 @@ mockFetch.mockResolvedValue({
 		}),
 })
 
-import { McpOAuthClientProvider } from "../McpOAuthClientProvider"
-import { SecretStorageService, StoredMcpOAuthData } from "../SecretStorageService"
-import { startCallbackServer, stopCallbackServer } from "../utils/callbackServer"
+import { McpOAuthClientProvider } from "@roo-code/agent/services/mcp/McpOAuthClientProvider"
+import { SecretStorageService, StoredMcpOAuthData } from "@roo-code/agent/services/mcp/SecretStorageService"
+import { startCallbackServer, stopCallbackServer } from "@roo-code/agent/services/mcp/utils/callbackServer"
 import { discoverOAuthProtectedResourceMetadata } from "@modelcontextprotocol/sdk/client/auth.js"
 import * as vscode from "vscode"
 

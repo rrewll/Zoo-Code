@@ -155,7 +155,7 @@ vi.mock("@roo-code/providers/shared/package", () => ({
 	},
 }))
 
-vi.mock("../shared/language", () => ({
+vi.mock("@roo-code/agent/shared/language", () => ({
 	formatLanguage: vi.fn().mockReturnValue("en"),
 }))
 

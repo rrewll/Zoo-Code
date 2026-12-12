@@ -1,4 +1,8 @@
-import { processCarriageReturns, applyRunLengthEncoding, truncateOutput } from "../../extract-text"
+import {
+	processCarriageReturns,
+	applyRunLengthEncoding,
+	truncateOutput,
+} from "@roo-code/agent/integrations/misc/extract-text"
 
 /**
  * Enhanced Benchmark test for terminal output processing functions

@@ -2,9 +2,9 @@ import type OpenAI from "openai"
 
 import type { McpServer, McpTool } from "@roo-code/types"
 
-import type { McpHub } from "../../../../../services/mcp/McpHub"
+import type { McpHub } from "@roo-code/agent/services/mcp/McpHub"
 
-import { getMcpServerTools } from "../mcp_server"
+import { getMcpServerTools } from "@roo-code/agent/core/prompts/tools/native-tools/mcp_server"
 
 // Helper type to access function tools
 type FunctionTool = OpenAI.Chat.ChatCompletionTool & { type: "function" }

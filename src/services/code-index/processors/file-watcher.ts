@@ -6,7 +6,7 @@ import {
 	INITIAL_RETRY_DELAY_MS,
 	CIRCUIT_BREAKER_BATCH_THRESHOLD,
 } from "../constants"
-import { RooIgnoreController } from "../../../core/ignore/RooIgnoreController"
+import { RooIgnoreController } from "@roo-code/agent/core/ignore/RooIgnoreController"
 import { Ignore } from "ignore"
 import { scannerExtensions } from "../shared/supported-extensions"
 import {

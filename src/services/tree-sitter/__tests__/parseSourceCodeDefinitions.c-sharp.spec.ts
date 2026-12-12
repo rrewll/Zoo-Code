@@ -9,7 +9,7 @@ TODO: The following structures can be parsed by tree-sitter but lack query suppo
 vi.mock("fs/promises")
 
 // Mock loadRequiredLanguageParsers
-vi.mock("../languageParser", () => ({
+vi.mock("@roo-code/agent/services/tree-sitter/languageParser", () => ({
 	loadRequiredLanguageParsers: vi.fn(),
 }))
 
@@ -20,7 +20,7 @@ vi.mock("@roo-code/providers/utils/fs", () => ({
 	}),
 }))
 
-import { csharpQuery } from "../queries"
+import { csharpQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import { testParseSourceCodeDefinitions } from "./helpers"
 import sampleCSharpContent from "./fixtures/sample-c-sharp"
 

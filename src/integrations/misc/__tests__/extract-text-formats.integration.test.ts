@@ -1,7 +1,7 @@
 import fs from "fs/promises"
 import path from "path"
 import { createHash } from "node:crypto"
-import { extractTextFromBuffer } from "../extract-text"
+import { extractTextFromBuffer } from "@roo-code/agent/integrations/misc/extract-text"
 
 // Keep real parser fixtures separate from the mocked parser unit suite.
 describe("real document buffer decoding", () => {

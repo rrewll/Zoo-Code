@@ -1,6 +1,6 @@
 // npx vitest run core/prompts/__tests__/responses-tool-auto-denied.spec.ts
 
-import { formatResponse } from "../responses"
+import { formatResponse } from "@roo-code/agent/core/prompts/responses"
 
 // `note`/`suggestion` are hardcoded model-facing copy: the payload must never
 // advise asking the user, and wording edits must be deliberate, so they are

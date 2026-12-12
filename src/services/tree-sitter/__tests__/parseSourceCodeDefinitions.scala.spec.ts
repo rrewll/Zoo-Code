@@ -1,4 +1,4 @@
-import { scalaQuery } from "../queries"
+import { scalaQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import { initializeTreeSitter, testParseSourceCodeDefinitions } from "./helpers"
 import { sampleScala as sampleScalaContent } from "./fixtures/sample-scala"
 
@@ -14,7 +14,7 @@ const scalaOptions = {
 vi.mock("fs/promises")
 
 // Mock loadRequiredLanguageParsers
-vi.mock("../languageParser", () => ({
+vi.mock("@roo-code/agent/services/tree-sitter/languageParser", () => ({
 	loadRequiredLanguageParsers: vi.fn(),
 }))
 

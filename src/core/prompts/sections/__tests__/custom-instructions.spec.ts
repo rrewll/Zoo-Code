@@ -10,7 +10,7 @@ vi.mock("os", async () => ({
 }))
 
 // Mock roo-config to avoid environment-dependent global directory paths in tests
-vi.mock("../../../../services/roo-config", () => ({
+vi.mock("@roo-code/agent/services/roo-config", () => ({
 	getRooDirectoriesForCwd: vi.fn().mockImplementation((cwd: string) => {
 		return [`${cwd}/.roo`]
 	}),
@@ -76,7 +76,7 @@ vi.mock("path", async () => ({
 import fs from "fs/promises"
 import type { PathLike } from "fs"
 
-import { loadRuleFiles, addCustomInstructions } from "../custom-instructions"
+import { loadRuleFiles, addCustomInstructions } from "@roo-code/agent/core/prompts/sections/custom-instructions"
 
 // Create mock functions
 const readFileMock = vi.fn()

@@ -2,8 +2,8 @@ import * as fs from "fs/promises"
 
 import type { ClineSayTool } from "@roo-code/types"
 
-import type { ApprovalFileTarget } from "../../../shared/tools"
-import { checkAutoApproval } from "../index"
+import type { ApprovalFileTarget } from "@roo-code/agent/shared/tools"
+import { checkAutoApproval } from "@roo-code/agent/core/auto-approval"
 import { baseState, CWD, type State } from "./fixtures"
 
 vi.mock("fs/promises", async (importOriginal) => {

@@ -1,4 +1,4 @@
-import { TaskSemaphore } from "../TaskSemaphore"
+import { TaskSemaphore } from "@roo-code/agent/utils/TaskSemaphore"
 
 describe("TaskSemaphore", () => {
 	it("acquire() resolves immediately when permits are available", async () => {

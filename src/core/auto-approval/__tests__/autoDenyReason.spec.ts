@@ -1,4 +1,4 @@
-import { buildAutoDenyReason } from "../autoDenyReason"
+import { buildAutoDenyReason } from "@roo-code/agent/core/auto-approval/autoDenyReason"
 
 // Strings are asserted against buildAutoDenyReason's own templates: these are
 // model-facing payloads, so exact wording (backticks, placeholders, rule

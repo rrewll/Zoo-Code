@@ -2,9 +2,9 @@ import * as fs from "fs/promises"
 import os from "os"
 import path from "path"
 import type { ClineSayTool } from "@roo-code/types"
-import type { ApprovalFileTarget } from "../../../shared/tools"
-import { getReadablePath } from "../../../utils/path"
-import { checkAutoApproval } from "../index"
+import type { ApprovalFileTarget } from "@roo-code/agent/shared/tools"
+import { getReadablePath } from "@roo-code/agent/utils/path"
+import { checkAutoApproval } from "@roo-code/agent/core/auto-approval"
 import { baseState } from "./fixtures"
 
 const SETTINGS = ["allowedReadFiles", "allowedWriteFiles"] as const

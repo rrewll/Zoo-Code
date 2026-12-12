@@ -1,6 +1,9 @@
 import { providerIdentifiers, type ProviderSettings } from "@roo-code/types"
 
-import { getEffectiveTaskApiConfiguration, selectHandoffExecutionContext } from "../providerHandoff"
+import {
+	getEffectiveTaskApiConfiguration,
+	selectHandoffExecutionContext,
+} from "@roo-code/agent/core/task/providerHandoff"
 
 const parentConfiguration: ProviderSettings = {
 	apiProvider: providerIdentifiers.anthropic,

@@ -1,6 +1,6 @@
-import { Bm25Ranker } from "../Bm25Ranker"
-import { ToolRouter } from "../ToolRouter"
-import type { ToolDoc } from "../types"
+import { Bm25Ranker } from "@roo-code/agent/services/tools/Bm25Ranker"
+import { ToolRouter } from "@roo-code/agent/services/tools/ToolRouter"
+import type { ToolDoc } from "@roo-code/agent/services/tools/types"
 
 const tools: ToolDoc[] = [
 	{ serverName: "github", toolName: "issues", description: "search tickets" },

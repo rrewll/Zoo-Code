@@ -3,13 +3,13 @@
 import type { Mock } from "vitest"
 
 // Mock dependencies - must come before imports
-vi.mock("../../../services/search/file-search")
-vi.mock("../../ignore/RooIgnoreController")
+vi.mock("@roo-code/agent/services/search/file-search")
+vi.mock("@roo-code/agent/core/ignore/RooIgnoreController")
 
 import { webviewMessageHandler } from "../webviewMessageHandler"
 import type { ClineProvider } from "../ClineProvider"
-import { searchWorkspaceFiles } from "../../../services/search/file-search"
-import { RooIgnoreController } from "../../ignore/RooIgnoreController"
+import { searchWorkspaceFiles } from "@roo-code/agent/services/search/file-search"
+import { RooIgnoreController } from "@roo-code/agent/core/ignore/RooIgnoreController"
 
 const mockSearchWorkspaceFiles = searchWorkspaceFiles as Mock<typeof searchWorkspaceFiles>
 

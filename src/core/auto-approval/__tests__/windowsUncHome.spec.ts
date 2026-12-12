@@ -94,7 +94,7 @@ describe("Windows UNC home patterns", () => {
 
 	describe.each(approvalRoutes)("$name", ({ tool, setting }) => {
 		it.each(orderedPatterns)("honors the $name through auto-approval", async ({ patterns, allowed }) => {
-			const { checkAutoApproval } = await import("../index")
+			const { checkAutoApproval } = await import("@roo-code/agent/core/auto-approval")
 			expect(
 				await checkAutoApproval({
 					state: { ...baseState, [setting]: [...patterns] },

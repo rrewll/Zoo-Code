@@ -9,7 +9,7 @@ import {
 	TASK_TITLE_MAX_CHARS,
 	TASK_TITLE_MAX_INPUT_CHARS,
 	type CompleteFn,
-} from "../generateTaskTitle"
+} from "@roo-code/agent/core/task-title/generateTaskTitle"
 
 const PROMPT = "Please refactor the authentication module so that it supports refresh tokens"
 const profile: ProviderSettings = { apiProvider: providerIdentifiers.anthropic }

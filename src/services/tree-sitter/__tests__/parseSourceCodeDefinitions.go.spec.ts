@@ -19,7 +19,7 @@ TODO: The following structures can be parsed by tree-sitter but lack query suppo
 
 import sampleGoContent from "./fixtures/sample-go"
 import { testParseSourceCodeDefinitions } from "./helpers"
-import goQuery from "../queries/go"
+import goQuery from "@roo-code/agent/services/tree-sitter/queries/go"
 
 describe("Go Source Code Definition Tests", () => {
 	let parseResult: string

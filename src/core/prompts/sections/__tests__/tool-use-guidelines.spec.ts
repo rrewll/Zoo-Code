@@ -1,5 +1,5 @@
-import { getToolUseGuidelinesSection } from "../tool-use-guidelines"
-import type { EffectiveToolPolicy } from "../../tools/effective-tool-policy"
+import { getToolUseGuidelinesSection } from "@roo-code/agent/core/prompts/sections/tool-use-guidelines"
+import type { EffectiveToolPolicy } from "@roo-code/agent/core/prompts/tools/effective-tool-policy"
 
 /** Build a policy advertising `tools` as logically available. */
 function policyFor(tools: string[]): EffectiveToolPolicy {

@@ -18,9 +18,9 @@ import {
 	exportSettings,
 	withCommandListLock,
 } from "../importExport"
-import { ProviderSettingsManager } from "../ProviderSettingsManager"
+import { ProviderSettingsManager } from "@roo-code/agent/core/config/ProviderSettingsManager"
 import { ContextProxy } from "../ContextProxy"
-import { CustomModesManager } from "../CustomModesManager"
+import { CustomModesManager } from "@roo-code/agent/core/config/CustomModesManager"
 import { Package } from "@roo-code/providers/shared/package"
 import { flushMacrotasks } from "../../../test-utils/timers"
 import { makeWorkspaceConfiguration } from "../../../test-utils/vscode"

@@ -11,7 +11,7 @@ import {
 	extractTarXzArchive,
 	extractZipArchive,
 	runProcess,
-} from "../archive"
+} from "@roo-code/agent/services/managed-binary/archive"
 
 vi.mock("child_process", () => ({ spawn: vi.fn() }))
 

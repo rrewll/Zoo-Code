@@ -1,4 +1,4 @@
-import { createRateLimitClock } from "../RateLimitClock"
+import { createRateLimitClock } from "@roo-code/agent/core/task/RateLimitClock"
 
 describe("RateLimitClock", () => {
 	it("returns undefined when no request has been recorded", () => {

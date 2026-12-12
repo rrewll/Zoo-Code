@@ -1,12 +1,12 @@
 import { GlobalState, ClineMessage } from "@roo-code/types"
 
-import { AutoApprovalHandler } from "../AutoApprovalHandler"
+import { AutoApprovalHandler } from "@roo-code/agent/core/auto-approval/AutoApprovalHandler"
 
-vi.mock("../../../shared/getApiMetrics", () => ({
+vi.mock("@roo-code/agent/shared/getApiMetrics", () => ({
 	getApiMetrics: vi.fn(),
 }))
 
-import { getApiMetrics } from "../../../shared/getApiMetrics"
+import { getApiMetrics } from "@roo-code/agent/shared/getApiMetrics"
 
 describe("AutoApprovalHandler", () => {
 	let handler: AutoApprovalHandler

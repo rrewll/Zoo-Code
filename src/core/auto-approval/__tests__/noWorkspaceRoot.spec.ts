@@ -1,6 +1,6 @@
 // npx vitest run core/auto-approval/__tests__/noWorkspaceRoot.spec.ts
 
-import { isFileMatchedByPatterns, toMatcherPattern } from "../filePatterns"
+import { isFileMatchedByPatterns, toMatcherPattern } from "@roo-code/agent/core/auto-approval/filePatterns"
 
 const matchesWithoutWorkspace = (filePath: string, patterns: string[]) =>
 	isFileMatchedByPatterns({ filePath, cwd: undefined, patterns })

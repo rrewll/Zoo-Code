@@ -11,12 +11,12 @@ import * as vscode from "vscode"
 import type { ModeConfig } from "@roo-code/types"
 
 import { fileExistsAtPath } from "@roo-code/providers/utils/fs"
-import { getWorkspacePath, arePathsEqual } from "../../../utils/path"
-import { GlobalFileNames } from "../../../shared/globalFileNames"
+import { getWorkspacePath, arePathsEqual } from "@roo-code/agent/utils/path"
+import { GlobalFileNames } from "@roo-code/agent/shared/globalFileNames"
 import { clearAllMocks } from "../../../test-utils/reset"
 import { makeExtensionContext, makeUri } from "../../../test-utils/vscode"
 
-import { CustomModesManager } from "../CustomModesManager"
+import { CustomModesManager } from "@roo-code/agent/core/config/CustomModesManager"
 
 vi.mock("vscode", () => ({
 	workspace: {
@@ -39,7 +39,7 @@ vi.mock("fs/promises", () => ({
 }))
 
 vi.mock("@roo-code/providers/utils/fs")
-vi.mock("../../../utils/path")
+vi.mock("@roo-code/agent/utils/path")
 
 describe("CustomModesManager", () => {
 	let manager: CustomModesManager

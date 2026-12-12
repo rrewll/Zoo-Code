@@ -1,11 +1,11 @@
 import * as vscode from "vscode"
 
-import { arePathsEqual } from "../../utils/path"
+import { arePathsEqual } from "@roo-code/agent/utils/path"
 
-import { RooTerminal, RooTerminalProvider } from "./types"
+import { RooTerminal, RooTerminalProvider } from "@roo-code/agent/integrations/terminal/types"
 import { TerminalProcess } from "./TerminalProcess"
 import { Terminal } from "./Terminal"
-import { ExecaTerminal } from "./ExecaTerminal"
+import { ExecaTerminal } from "@roo-code/agent/integrations/terminal/ExecaTerminal"
 import { ShellIntegrationManager } from "./ShellIntegrationManager"
 
 // Although vscode.window.terminals provides a list of all open terminals,

@@ -5,7 +5,7 @@ import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
 
 import { LiteLLMHandler } from "@roo-code/providers/api/providers/lite-llm"
 import { getModels } from "@roo-code/providers/api/providers/fetchers/modelCache"
-import { prepareApiConversationMessage } from "../../../core/task/apiConversationHistory"
+import { prepareApiConversationMessage } from "@roo-code/agent/core/task/apiConversationHistory"
 import { sanitizeToolUseId } from "@roo-code/providers/utils/tool-id"
 import {
 	SANITIZED_LITELLM_TOOL_CALL_ID,

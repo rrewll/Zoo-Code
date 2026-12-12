@@ -10,13 +10,13 @@ TODO: The following structures can be parsed by tree-sitter but lack query suppo
 
 import { initializeTreeSitter, testParseSourceCodeDefinitions } from "./helpers"
 import { sampleVue } from "./fixtures/sample-vue"
-import { vueQuery } from "../queries/vue"
+import { vueQuery } from "@roo-code/agent/services/tree-sitter/queries/vue"
 
 // Mock fs module
 vi.mock("fs/promises")
 
 // Mock languageParser module
-vi.mock("../languageParser", () => ({
+vi.mock("@roo-code/agent/services/tree-sitter/languageParser", () => ({
 	loadRequiredLanguageParsers: vi.fn(),
 }))
 

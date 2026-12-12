@@ -4,7 +4,7 @@ import {
 	selectWorkspaceCommandListLayer,
 	type CommandListInspection,
 	type CommandListConfigKey,
-} from "../core/auto-approval/commandScope"
+} from "@roo-code/agent/core/auto-approval/commandScope"
 
 /**
  * The configuration for every command-list read and write. It is scoped to

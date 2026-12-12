@@ -17,18 +17,21 @@ import {
 import { TelemetryService } from "@roo-code/telemetry"
 import type { Anthropic } from "@anthropic-ai/sdk"
 
-import { PendingActionSettlementError, Task } from "../Task"
-import { parseMentions } from "../../mentions"
+import { PendingActionSettlementError, Task } from "@roo-code/agent"
+import { parseMentions } from "@roo-code/agent/core/mentions"
 import { ClineProvider } from "../../webview/ClineProvider"
 import { ContextProxy } from "../../config/ContextProxy"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
-import { attemptCompletionTool, type AttemptCompletionCallbacks } from "../../tools/AttemptCompletionTool"
-import type { ToolUse } from "../../../shared/tools"
+import {
+	attemptCompletionTool,
+	type AttemptCompletionCallbacks,
+} from "@roo-code/agent/core/tools/AttemptCompletionTool"
+import type { ToolUse } from "@roo-code/agent/shared/tools"
 import { setAbortLatch } from "../../../test-utils/run-state"
-import { ToolRouter } from "../../../services/tools/ToolRouter"
-import { summarizeConversation } from "../../condense"
-import type { ApiMessage } from "../../task-persistence/apiMessages"
-import { computeHistoryDelta, mergeHistoryDelta } from "../../task-persistence/taskStoreConcurrency"
+import { ToolRouter } from "@roo-code/agent/services/tools/ToolRouter"
+import { summarizeConversation } from "@roo-code/agent/core/condense"
+import type { ApiMessage } from "@roo-code/agent/core/task-persistence/apiMessages"
+import { computeHistoryDelta, mergeHistoryDelta } from "@roo-code/agent/core/task-persistence/taskStoreConcurrency"
 
 const limits = (initialK: number) => ({ initialK, searchTurns: DEFAULT_MCP_DYNAMIC_LOAD_SEARCH_TURNS })
 
@@ -131,8 +134,8 @@ vi.mock("p-wait-for", () => ({
 	default: mockPWaitFor,
 }))
 
-vi.mock("../../task-persistence", async (importOriginal) => {
-	const mod = await importOriginal<typeof import("../../task-persistence")>()
+vi.mock("@roo-code/agent/core/task-persistence", async (importOriginal) => {
+	const mod = await importOriginal<typeof import("@roo-code/agent/core/task-persistence")>()
 	return {
 		...mod,
 		saveApiMessages: mockSaveApiMessages,
@@ -214,7 +217,7 @@ vi.mock("vscode", () => {
 	}
 })
 
-vi.mock("../../mentions", () => ({
+vi.mock("@roo-code/agent/core/mentions", () => ({
 	parseMentions: vi.fn().mockImplementation((text) => {
 		return Promise.resolve({ text: `processed: ${text}`, mode: undefined, contentBlocks: [] })
 	}),
@@ -222,17 +225,17 @@ vi.mock("../../mentions", () => ({
 	getLatestTerminalOutput: vi.fn(),
 }))
 
-vi.mock("../../../integrations/misc/extract-text", () => ({
+vi.mock("@roo-code/agent/integrations/misc/extract-text", () => ({
 	extractTextFromFile: vi.fn().mockResolvedValue("Mock file content"),
 }))
 
-vi.mock("../../environment/getEnvironmentDetails", () => ({
+vi.mock("@roo-code/agent/core/environment/getEnvironmentDetails", () => ({
 	getEnvironmentDetails: vi.fn().mockResolvedValue(""),
 }))
 
-vi.mock("../../ignore/RooIgnoreController")
+vi.mock("@roo-code/agent/core/ignore/RooIgnoreController")
 
-vi.mock("../../condense", async (importOriginal) => {
+vi.mock("@roo-code/agent/core/condense", async (importOriginal) => {
 	const actual = (await importOriginal()) as Record<string, unknown>
 	return {
 		...actual,
@@ -245,7 +248,7 @@ vi.mock("../../condense", async (importOriginal) => {
 	}
 })
 
-vi.mock("../../../host/codeIndex", () => ({
+vi.mock("@roo-code/agent/host/codeIndex", () => ({
 	codeIndexProvider: { getOrCreate: vi.fn().mockReturnValue(undefined) },
 }))
 

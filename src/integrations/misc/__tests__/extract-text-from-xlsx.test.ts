@@ -1,6 +1,6 @@
 import ExcelJS from "exceljs"
-import { extractTextFromXLSX, formatWorkbook } from "../extract-text-from-xlsx"
-import { extractTextFromFile } from "../extract-text"
+import { extractTextFromXLSX, formatWorkbook } from "@roo-code/agent/integrations/misc/extract-text-from-xlsx"
+import { extractTextFromFile } from "@roo-code/agent/integrations/misc/extract-text"
 
 describe("XLSX buffer decoding", () => {
 	it("preserves empty columns in a populated row from real XLSX bytes", async () => {

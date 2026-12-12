@@ -1,6 +1,6 @@
 import { testParseSourceCodeDefinitions } from "./helpers"
 import sampleLuaContent from "./fixtures/sample-lua"
-import { luaQuery } from "../queries"
+import { luaQuery } from "@roo-code/agent/services/tree-sitter/queries"
 
 const luaOptions = {
 	language: "lua",

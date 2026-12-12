@@ -19,16 +19,16 @@ import type OpenAI from "openai"
 import { providerIdentifiers, type GlobalState, type ModelInfo, type ProviderSettings } from "@roo-code/types"
 import { TelemetryService } from "@roo-code/telemetry"
 
-import { Task } from "../Task"
+import { Task } from "@roo-code/agent"
 import { ClineProvider } from "../../webview/ClineProvider"
 import { ContextProxy } from "../../config/ContextProxy"
-import { readApiMessages, type ApiMessage } from "../../task-persistence"
-import { getEffectiveApiHistory } from "../../condense"
-import { mergeConsecutiveApiMessages } from "../mergeConsecutiveApiMessages"
+import { readApiMessages, type ApiMessage } from "@roo-code/agent/core/task-persistence"
+import { getEffectiveApiHistory } from "@roo-code/agent/core/condense"
+import { mergeConsecutiveApiMessages } from "@roo-code/agent/core/task/mergeConsecutiveApiMessages"
 import { convertToOpenAiMessages } from "@roo-code/providers/api/transform/openai-format"
 import { setAbortLatch } from "../../../test-utils/run-state"
 import { asyncStreamFrom } from "../../../test-utils/stream"
-import { getEnvironmentDetails } from "../../environment/getEnvironmentDetails"
+import { getEnvironmentDetails } from "@roo-code/agent/core/environment/getEnvironmentDetails"
 import type { ApiStreamChunk } from "@roo-code/providers/api/transform/stream"
 import * as safeWriteJsonModule from "@roo-code/providers/utils/safeWriteJson"
 
@@ -42,7 +42,7 @@ vi.mock("execa", () => ({
 }))
 
 // Task tests do not exercise indexing; keep workspace resolution and its cache out of this suite.
-vi.mock("../../../host/codeIndex", () => ({
+vi.mock("@roo-code/agent/host/codeIndex", () => ({
 	codeIndexProvider: {
 		getOrCreate: vi.fn().mockReturnValue(undefined),
 		getAllInstances: vi.fn().mockReturnValue([]),
@@ -108,7 +108,7 @@ vi.mock("vscode", () => {
 	}
 })
 
-vi.mock("../../mentions", () => ({
+vi.mock("@roo-code/agent/core/mentions", () => ({
 	parseMentions: vi.fn().mockImplementation((text: string) => {
 		return Promise.resolve({ text: `processed: ${text}`, mode: undefined, contentBlocks: [] })
 	}),
@@ -116,15 +116,15 @@ vi.mock("../../mentions", () => ({
 	getLatestTerminalOutput: vi.fn(),
 }))
 
-vi.mock("../../../integrations/misc/extract-text", () => ({
+vi.mock("@roo-code/agent/integrations/misc/extract-text", () => ({
 	extractTextFromFile: vi.fn().mockResolvedValue("Mock file content"),
 }))
 
-vi.mock("../../environment/getEnvironmentDetails", () => ({
+vi.mock("@roo-code/agent/core/environment/getEnvironmentDetails", () => ({
 	getEnvironmentDetails: vi.fn().mockResolvedValue(""),
 }))
 
-vi.mock("../../ignore/RooIgnoreController")
+vi.mock("@roo-code/agent/core/ignore/RooIgnoreController")
 
 type TaskRetryProbe = {
 	addToApiConversationHistory: (message: Anthropic.MessageParam, reasoning?: string) => Promise<void>

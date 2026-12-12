@@ -1,7 +1,7 @@
-import { parseSourceCodeDefinitionsForFile, setMinComponentLines } from ".."
+import { parseSourceCodeDefinitionsForFile, setMinComponentLines } from "@roo-code/agent/services/tree-sitter"
 import * as fs from "fs/promises"
 import * as path from "path"
-import tsxQuery from "../queries/tsx"
+import tsxQuery from "@roo-code/agent/services/tree-sitter/queries/tsx"
 import { Parser, Language } from "web-tree-sitter"
 
 import { loadTestGrammar } from "./wasm"
@@ -13,7 +13,7 @@ vi.mock("@roo-code/providers/utils/fs", () => ({
 	fileExistsAtPath: vi.fn().mockImplementation(() => Promise.resolve(true)),
 }))
 
-vi.mock("../languageParser", () => ({
+vi.mock("@roo-code/agent/services/tree-sitter/languageParser", () => ({
 	loadRequiredLanguageParsers: vi.fn(),
 }))
 
@@ -67,7 +67,7 @@ export async function testParseSourceCodeDefinitions(
 	;(fs.readFile as any).mockResolvedValue(content)
 
 	// Get the mock function
-	const { loadRequiredLanguageParsers } = await import("../languageParser")
+	const { loadRequiredLanguageParsers } = await import("@roo-code/agent/services/tree-sitter/languageParser")
 	const mockedLoadRequiredLanguageParsers = loadRequiredLanguageParsers as any
 
 	// Initialize TreeSitter and create a real parser

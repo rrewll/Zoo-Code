@@ -1,5 +1,5 @@
 import { IndexingState } from "../interfaces/manager"
-import { VectorStoreSearchResult } from "../interfaces/vector-store"
+import { VectorStoreSearchResult } from "@roo-code/agent/services/code-index/interfaces/vector-store"
 
 /**
  * Content types supported by semble for indexing.

@@ -51,13 +51,13 @@ import * as vscode from "vscode"
 import type { ModelInfo } from "@roo-code/types"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
 
-import { SYSTEM_PROMPT } from "../../prompts/system"
-import { getCapabilitiesSection } from "../../prompts/sections/capabilities"
-import { getRulesSection } from "../../prompts/sections/rules"
-import type { EffectiveToolPolicy } from "../../prompts/tools/effective-tool-policy"
+import { SYSTEM_PROMPT } from "@roo-code/agent/core/prompts/system"
+import { getCapabilitiesSection } from "@roo-code/agent/core/prompts/sections/capabilities"
+import { getRulesSection } from "@roo-code/agent/core/prompts/sections/rules"
+import type { EffectiveToolPolicy } from "@roo-code/agent/core/prompts/tools/effective-tool-policy"
 import { generateSystemPrompt } from "../generateSystemPrompt"
 import type { ClineProvider } from "../ClineProvider"
-import "../../../utils/path"
+import "@roo-code/agent/utils/path"
 
 // Mock vscode — generateSystemPrompt reads env.language and workspace config.
 vi.mock("vscode", () => ({
@@ -88,17 +88,17 @@ vi.mock("vscode", () => ({
 // initialized before the hoisted module-factory mock evaluates it.
 const shellMock = vi.hoisted(() => ({ shell: "/bin/zsh" }))
 
-vi.mock("../../../utils/shell", () => ({
+vi.mock("@roo-code/agent/utils/shell", () => ({
 	getShell: () => shellMock.shell,
 }))
 
 // Mock the section builders that touch the filesystem / extension context so the
 // parity comparison is stable and independent of workspace state.
-vi.mock("../../prompts/sections/modes", () => ({
+vi.mock("@roo-code/agent/core/prompts/sections/modes", () => ({
 	getModesSection: vi.fn().mockImplementation(async () => `====\n\nMODES\n\n- Test modes section`),
 }))
 
-vi.mock("../../prompts/sections/custom-instructions", () => ({
+vi.mock("@roo-code/agent/core/prompts/sections/custom-instructions", () => ({
 	addCustomInstructions: vi.fn().mockImplementation(async () => ""),
 }))
 

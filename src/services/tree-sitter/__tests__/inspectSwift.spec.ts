@@ -1,7 +1,7 @@
 // npx vitest services/tree-sitter/__tests__/inspectSwift.spec.ts
 
 import { inspectTreeStructure, testParseSourceCodeDefinitions, debugLog } from "./helpers"
-import { swiftQuery } from "../queries"
+import { swiftQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import sampleSwiftContent from "./fixtures/sample-swift"
 
 // This is insanely slow for some reason.

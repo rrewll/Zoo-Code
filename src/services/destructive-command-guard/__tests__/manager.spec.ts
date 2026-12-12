@@ -9,7 +9,7 @@ import { spawn } from "child_process"
 import { get } from "https"
 import type { IncomingMessage, RequestOptions } from "http"
 
-import { DCG_ARCHIVES, DCG_VERSION } from "../constants"
+import { DCG_ARCHIVES, DCG_VERSION } from "@roo-code/agent/services/destructive-command-guard/constants"
 import {
 	downloadFile,
 	extractSingleBinary,
@@ -20,7 +20,7 @@ import {
 	resolveTrustedRedirect,
 	ensureDcgInstalled,
 	verifyChecksum,
-} from "../manager"
+} from "@roo-code/agent/services/destructive-command-guard/manager"
 
 vi.mock("child_process", () => ({ spawn: vi.fn() }))
 vi.mock("https", () => ({ get: vi.fn() }))

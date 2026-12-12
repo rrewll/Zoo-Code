@@ -8,19 +8,19 @@ import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
 
 import { makeExtensionContext, makeUri } from "../../../test-utils/vscode"
 import { ContextProxy } from "../../config/ContextProxy"
-import { presentAssistantMessage } from "../../assistant-message/presentAssistantMessage"
-import { Task } from "../../task/Task"
+import { presentAssistantMessage } from "@roo-code/agent/core/assistant-message/presentAssistantMessage"
+import { Task } from "@roo-code/agent"
 import {
 	TaskHistoryStore,
 	readApiMessages,
 	readTaskMessages,
 	saveApiMessages,
 	saveTaskMessages,
-} from "../../task-persistence"
-import * as taskMessages from "../../task-persistence/taskMessages"
+} from "@roo-code/agent/core/task-persistence"
+import * as taskMessages from "@roo-code/agent/core/task-persistence/taskMessages"
 import { ClineProvider } from "../ClineProvider"
 import { WebviewFocusTracker } from "../WebviewFocusTracker"
-import { GlobalFileNames } from "../../../shared/globalFileNames"
+import { GlobalFileNames } from "@roo-code/agent/shared/globalFileNames"
 
 // Editor services and telemetry are external to the return protocol.
 vi.mock("vscode", async (importOriginal) => ({
@@ -43,7 +43,7 @@ vi.mock("../../../services/mcp/McpServerManager", () => ({
 		unregisterProvider: vi.fn(),
 	},
 }))
-vi.mock("../../../services/skills/SkillsManager", () => ({
+vi.mock("@roo-code/agent/services/skills/SkillsManager", () => ({
 	SkillsManager: class {
 		async initialize() {}
 		async dispose() {}

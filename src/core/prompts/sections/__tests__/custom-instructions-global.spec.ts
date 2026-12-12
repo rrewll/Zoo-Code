@@ -42,14 +42,14 @@ vi.mock("fs/promises", () => ({
 }))
 
 // Mock the roo-config service
-vi.mock("../../../../services/roo-config", () => ({
+vi.mock("@roo-code/agent/services/roo-config", () => ({
 	getRooDirectoriesForCwd: mockGetRooDirectoriesForCwd,
 	getAllRooDirectoriesForCwd: mockGetAllRooDirectoriesForCwd,
 	getAgentsDirectoriesForCwd: mockGetAgentsDirectoriesForCwd,
 	getGlobalRooDirectory: mockGetGlobalRooDirectory,
 }))
 
-import { loadRuleFiles, addCustomInstructions } from "../custom-instructions"
+import { loadRuleFiles, addCustomInstructions } from "@roo-code/agent/core/prompts/sections/custom-instructions"
 
 describe("custom-instructions global .roo support", () => {
 	const mockCwd = "/mock/project"

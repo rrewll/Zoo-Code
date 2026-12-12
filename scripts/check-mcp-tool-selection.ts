@@ -1,8 +1,8 @@
 import assert from "node:assert/strict"
 import { setImmediate } from "node:timers/promises"
 import { DEFAULT_MCP_DYNAMIC_LOAD_SEARCH_TURNS } from "@roo-code/types"
-import { McpToolSelection } from "../src/core/task/mcpToolSelection"
-import type { ToolDoc } from "../src/services/tools/types"
+import { McpToolSelection } from "../packages/agent/core/task/mcpToolSelection"
+import type { ToolDoc } from "../packages/agent/services/tools/types"
 import { buildMcpToolName } from "../packages/providers/utils/mcp-name"
 
 // Replays every bounded schedule against the production async selection class.

@@ -1,4 +1,4 @@
-import { parseMarkdown, formatMarkdownCaptures } from "../markdownParser"
+import { parseMarkdown, formatMarkdownCaptures } from "@roo-code/agent/services/tree-sitter/markdownParser"
 
 describe("markdownParser", () => {
 	it("should parse ATX headers (# style) and return captures", () => {

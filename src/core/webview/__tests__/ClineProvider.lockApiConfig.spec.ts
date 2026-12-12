@@ -58,7 +58,7 @@ vi.mock("vscode", () => ({
 	version: "1.85.0",
 }))
 
-vi.mock("../../task/Task", () => ({
+vi.mock("@roo-code/agent", () => ({
 	Task: vi.fn().mockImplementation(function (options) {
 		return {
 			taskId: options.taskId || "test-task-id",
@@ -83,7 +83,7 @@ vi.mock("../../task/Task", () => ({
 	}),
 }))
 
-vi.mock("../../prompts/sections/custom-instructions")
+vi.mock("@roo-code/agent/core/prompts/sections/custom-instructions")
 
 vi.mock("@roo-code/providers/utils/safeWriteJson")
 
@@ -104,7 +104,7 @@ vi.mock("../../../integrations/workspace/WorkspaceTracker", () => ({
 	}),
 }))
 
-vi.mock("../../diff/strategies/multi-search-replace", () => ({
+vi.mock("@roo-code/agent/core/diff/strategies/multi-search-replace", () => ({
 	MultiSearchReplaceDiffStrategy: vi.fn().mockImplementation(function () {
 		return {
 			getName: () => "test-strategy",
@@ -125,7 +125,7 @@ vi.mock("@roo-code/cloud", () => ({
 	getRooCodeApiUrl: vi.fn().mockReturnValue("https://app.roocode.com"),
 }))
 
-vi.mock("../../../shared/modes", () => {
+vi.mock("@roo-code/agent/shared/modes", () => {
 	const mockModes = [
 		{
 			slug: "code",
@@ -186,7 +186,7 @@ vi.mock("../../../shared/modes", () => {
 	}
 })
 
-vi.mock("../../prompts/system", () => ({
+vi.mock("@roo-code/agent/core/prompts/system", () => ({
 	SYSTEM_PROMPT: vi.fn().mockResolvedValue("mocked system prompt"),
 	codeMode: "code",
 }))
@@ -196,7 +196,7 @@ vi.mock("@roo-code/providers/api/providers/fetchers/modelCache", () => ({
 	flushModels: vi.fn(),
 }))
 
-vi.mock("../../../integrations/misc/extract-text", () => ({
+vi.mock("@roo-code/agent/integrations/misc/extract-text", () => ({
 	extractTextFromFile: vi.fn().mockResolvedValue("Mock file content"),
 }))
 

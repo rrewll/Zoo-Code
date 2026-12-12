@@ -4,7 +4,7 @@ import { RooCodeEventName } from "@roo-code/types"
 import { API } from "../api"
 import { ClineProvider } from "../../core/webview/ClineProvider"
 import type { ClineProviderFactory } from "../../core/webview/ClineProviderFactory"
-import type { Task } from "../../core/task/Task"
+import type { Task } from "@roo-code/agent"
 import { Package } from "@roo-code/providers/shared/package"
 import { makeClineProviderFactory } from "../../test-utils/provider"
 

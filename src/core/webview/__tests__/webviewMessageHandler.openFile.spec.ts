@@ -7,9 +7,9 @@ import type { PathLike, Stats } from "fs"
 import * as vscode from "vscode"
 import { openFile } from "../../../integrations/misc/open-file"
 import { webviewMessageHandler } from "../webviewMessageHandler"
-import { decodeUntrustedPathToStable, isRealPathOutsideWorkspace } from "../../../utils/pathUtils"
+import { decodeUntrustedPathToStable, isRealPathOutsideWorkspace } from "@roo-code/agent/utils/pathUtils"
 import type { ClineProvider } from "../ClineProvider"
-import type { Task } from "../../task/Task"
+import type { Task } from "@roo-code/agent"
 
 vi.mock("@roo-code/providers/api/providers/fetchers/modelCache")
 
@@ -57,14 +57,14 @@ vi.mock("@roo-code/providers/i18n", () => ({
 }))
 
 vi.mock("@roo-code/providers/utils/fs")
-vi.mock("../../../utils/path")
-vi.mock("../../../utils/globalContext")
+vi.mock("@roo-code/agent/utils/path")
+vi.mock("@roo-code/agent/utils/globalContext")
 
 // The real utils/pathUtils runs unmocked on purpose: the handler's
 // containment must be exercised through the production predicate (lexical
 // and realpath-based), not a hand-rolled copy.
 
-vi.mock("../../mentions/resolveImageMentions", () => ({
+vi.mock("@roo-code/agent/core/mentions/resolveImageMentions", () => ({
 	resolveImageMentions: vi.fn(async ({ text, images }: { text: string; images?: string[] }) => ({
 		text,
 		images: [...(images ?? [])],

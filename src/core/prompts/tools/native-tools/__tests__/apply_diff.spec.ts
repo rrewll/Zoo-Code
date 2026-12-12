@@ -1,5 +1,5 @@
 import type OpenAI from "openai"
-import { apply_diff } from "../apply_diff"
+import { apply_diff } from "@roo-code/agent/core/prompts/tools/native-tools/apply_diff"
 
 // Helper type to access function tools
 type FunctionTool = OpenAI.Chat.ChatCompletionTool & { type: "function" }

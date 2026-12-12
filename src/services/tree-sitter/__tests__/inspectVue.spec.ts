@@ -1,5 +1,5 @@
 import { inspectTreeStructure, testParseSourceCodeDefinitions, debugLog } from "./helpers"
-import { vueQuery } from "../queries/vue"
+import { vueQuery } from "@roo-code/agent/services/tree-sitter/queries/vue"
 import { sampleVue } from "./fixtures/sample-vue"
 
 describe("Vue Parser", () => {

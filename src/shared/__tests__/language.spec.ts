@@ -1,6 +1,6 @@
 // npx vitest run src/shared/__tests__/language.spec.ts
 
-import { formatLanguage } from "../language"
+import { formatLanguage } from "@roo-code/agent/shared/language"
 
 describe("formatLanguage", () => {
 	it("should uppercase region code in locale string", () => {

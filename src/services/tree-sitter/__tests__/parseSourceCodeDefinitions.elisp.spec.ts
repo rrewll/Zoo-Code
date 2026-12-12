@@ -9,7 +9,7 @@ TODO: The following structures can be parsed by tree-sitter but lack query suppo
 */
 
 import { testParseSourceCodeDefinitions } from "./helpers"
-import { elispQuery } from "../queries/elisp"
+import { elispQuery } from "@roo-code/agent/services/tree-sitter/queries/elisp"
 import sampleElispContent from "./fixtures/sample-elisp"
 
 describe("parseSourceCodeDefinitions.elisp", () => {

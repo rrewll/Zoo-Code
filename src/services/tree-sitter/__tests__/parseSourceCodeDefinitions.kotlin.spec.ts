@@ -1,4 +1,4 @@
-import { kotlinQuery } from "../queries"
+import { kotlinQuery } from "@roo-code/agent/services/tree-sitter/queries"
 import { testParseSourceCodeDefinitions, inspectTreeStructure, debugLog } from "./helpers"
 import sampleKotlinContent from "./fixtures/sample-kotlin"
 
