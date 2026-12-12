@@ -38,7 +38,7 @@ import type {
 
 import { t } from "../../i18n"
 
-import { ClineProvider } from "../../core/webview/ClineProvider"
+import type { McpHubHost } from "./McpHubHost"
 
 import { GlobalFileNames } from "../../shared/globalFileNames"
 import { UnauthorizedError } from "@modelcontextprotocol/sdk/client/auth.js"
@@ -193,7 +193,7 @@ export class McpHub {
 		}
 	}
 
-	private providerRef: WeakRef<ClineProvider>
+	private providerRef: WeakRef<McpHubHost>
 	private disposables: Disposable[] = []
 	private settingsWatcher?: FileWatcher
 	private fileWatchers: Map<string, FSWatcher[]> = new Map()
@@ -211,7 +211,7 @@ export class McpHub {
 	private reauthPromises: Map<string, Promise<void>> = new Map()
 	private _oauthWatchers: Map<string, { unsubscribe: () => void; abortHandle: NodeJS.Timeout }> = new Map()
 
-	constructor(provider: ClineProvider, secretStorage?: SecretStorageService) {
+	constructor(provider: McpHubHost, secretStorage?: SecretStorageService) {
 		this.providerRef = new WeakRef(provider)
 		this.disposables.push(ToolRouter.getInstance().registerHub(this))
 		if (secretStorage) {
@@ -1943,7 +1943,7 @@ export class McpHub {
 		})
 
 		// Send sorted servers to webview
-		const targetProvider: ClineProvider | undefined = this.providerRef.deref()
+		const targetProvider: McpHubHost | undefined = this.providerRef.deref()
 
 		if (targetProvider) {
 			const serversToSend = sortedConnections.map((connection) => connection.server)

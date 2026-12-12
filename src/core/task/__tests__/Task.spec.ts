@@ -119,6 +119,7 @@ vi.mock("delay", () => ({
 import delay from "delay"
 import pWaitFor from "p-wait-for"
 import { setAbortLatch } from "../../../test-utils/run-state"
+import { withAgentEvents } from "../../../test-utils/agentEvents"
 
 vi.mock("uuid", async (importOriginal) => {
 	const actual = await importOriginal<typeof import("uuid")>()
@@ -2961,6 +2962,42 @@ describe("Cline", () => {
 			expect(settings).toMatchObject({ todoListEnabled: true })
 		})
 
+		it("gets the MCP hub from the task host when MCP is enabled", async () => {
+			const task = new Task({
+				provider: mockProvider,
+				apiConfiguration: mockApiConfig,
+				task: "test task",
+				startTask: false,
+			})
+			await task.getTaskMode()
+			// The task reads only isConnecting before it gives the hub to the prompt.
+			const mcpHub = { isConnecting: false } as unknown as McpHub
+			const ensureMcpHub = vi.spyOn(mockProvider, "ensureMcpHub").mockResolvedValue(mcpHub)
+			vi.mocked(SYSTEM_PROMPT).mockResolvedValueOnce("mock system prompt")
+
+			await getTaskTestAccess(task).getSystemPrompt(providerStateWith({ mcpEnabled: true }))
+
+			expect(ensureMcpHub).toHaveBeenCalledTimes(1)
+			const systemPromptCall = requireDefined(vi.mocked(SYSTEM_PROMPT).mock.calls.at(-1))
+			// Argument index 3 is the MCP hub.
+			expect(systemPromptCall[3]).toBe(mcpHub)
+		})
+
+		it("fails when the task host gives no MCP hub", async () => {
+			const task = new Task({
+				provider: mockProvider,
+				apiConfiguration: mockApiConfig,
+				task: "test task",
+				startTask: false,
+			})
+			await task.getTaskMode()
+			vi.spyOn(mockProvider, "ensureMcpHub").mockResolvedValue(undefined)
+
+			await expect(
+				getTaskTestAccess(task).getSystemPrompt(providerStateWith({ mcpEnabled: true })),
+			).rejects.toThrow("Failed to get MCP hub from server manager")
+		})
+
 		it("passes undefined disabledTools when the threaded snapshot carries none", async () => {
 			const task = new Task({
 				provider: mockProvider,
@@ -4990,7 +5027,7 @@ describe("Cline", () => {
 					rateLimitSeconds: 5,
 				}
 
-				mockProvider = {
+				mockProvider = withAgentEvents({
 					context: {
 						globalStorageUri: { fsPath: "/test/storage" },
 						globalState: {
@@ -5013,7 +5050,7 @@ describe("Cline", () => {
 					postMessageToWebview: vi.fn().mockResolvedValue(undefined),
 					updateTaskHistory: vi.fn().mockResolvedValue(undefined),
 					// Task receives a full ClineProvider at runtime; this focused unit test only exercises these methods.
-				} as unknown as MockedClineProvider
+				}) as unknown as MockedClineProvider
 
 				// Get the mocked delay function
 				mockDelay = delay as ReturnType<typeof vi.fn>

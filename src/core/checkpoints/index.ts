@@ -22,9 +22,10 @@ import { assertRecordedCheckpoint } from "./recordedCheckpoint"
 const WARNING_THRESHOLD_MS = 5000
 
 function sendCheckpointInitWarn(task: Task, type?: "WAIT_TIMEOUT" | "INIT_TIMEOUT", timeout?: number) {
-	task.providerRef.deref()?.postMessageToWebview({
-		type: "checkpointInitWarning",
-		checkpointWarning: type && timeout ? { type, timeout } : undefined,
+	void task.providerRef.deref()?.emitAgentEvent({
+		type: "checkpoint.warning",
+		taskId: task.taskId,
+		warning: type && timeout ? { type, timeout } : undefined,
 	})
 }
 
@@ -169,9 +170,10 @@ async function checkGitInstallation(
 			try {
 				sendCheckpointInitWarn(task)
 				// Always update the current checkpoint hash in the webview, including the suppress flag
-				provider?.postMessageToWebview({
-					type: "currentCheckpointUpdated",
-					text: to,
+				void provider?.emitAgentEvent({
+					type: "checkpoint.current",
+					taskId: task.taskId,
+					hash: to,
 					suppressMessage: !!suppressMessage,
 				})
 
@@ -260,7 +262,7 @@ export async function checkpointRestore(
 	try {
 		await service.restoreCheckpoint(commitHash)
 		TelemetryService.instance.captureCheckpointRestored(task.taskId)
-		await provider?.postMessageToWebview({ type: "currentCheckpointUpdated", text: commitHash })
+		await provider?.emitAgentEvent({ type: "checkpoint.current", taskId: task.taskId, hash: commitHash })
 
 		if (mode === "restore") {
 			// Calculate metrics from messages that will be deleted (must be done before rewind)

@@ -76,6 +76,7 @@ vitest.mock("../../../services/destructive-command-guard", () => ({
 
 // Import the module
 import * as executeCommandModule from "../ExecuteCommandTool"
+import { withAgentEvents } from "../../../test-utils/agentEvents"
 const { executeCommandTool } = executeCommandModule
 
 // Spies installed on the auto-approval module are not restored between tests,
@@ -142,17 +143,19 @@ describe("executeCommandTool", () => {
 			terminalProcesses: new Map(),
 			recordBlanketCommandDenial: vitest.fn(),
 			providerRef: {
-				deref: vitest.fn().mockResolvedValue({
-					contextProxy: {
-						getValue: vitest.fn().mockReturnValue(false),
-					},
-					getState: vitest.fn().mockResolvedValue({
-						terminalOutputLineLimit: 500,
-						terminalOutputCharacterLimit: 100000,
-						terminalShellIntegrationDisabled: true,
+				deref: vitest.fn().mockResolvedValue(
+					withAgentEvents({
+						contextProxy: {
+							getValue: vitest.fn().mockReturnValue(false),
+						},
+						getState: vitest.fn().mockResolvedValue({
+							terminalOutputLineLimit: 500,
+							terminalOutputCharacterLimit: 100000,
+							terminalShellIntegrationDisabled: true,
+						}),
+						postMessageToWebview: vitest.fn().mockResolvedValue(undefined),
 					}),
-					postMessageToWebview: vitest.fn().mockResolvedValue(undefined),
-				}),
+				),
 			},
 			lastMessageTs: Date.now(),
 			cwd: "/test/workspace",
@@ -1411,11 +1414,13 @@ describe("executeCommandTool", () => {
 
 		it("waits for shell-integrated terminal completion after output", async () => {
 			vitest.useFakeTimers()
-			mockCline.providerRef.deref.mockResolvedValue({
-				contextProxy: { getValue: vitest.fn().mockReturnValue(false) },
-				getState: vitest.fn().mockResolvedValue({ terminalShellIntegrationDisabled: false }),
-				postMessageToWebview: vitest.fn().mockResolvedValue(undefined),
-			})
+			mockCline.providerRef.deref.mockResolvedValue(
+				withAgentEvents({
+					contextProxy: { getValue: vitest.fn().mockReturnValue(false) },
+					getState: vitest.fn().mockResolvedValue({ terminalShellIntegrationDisabled: false }),
+					postMessageToWebview: vitest.fn().mockResolvedValue(undefined),
+				}),
+			)
 			vitest.spyOn(Terminal, "isActiveShellCmdExe").mockReturnValue(false)
 			const terminal = await setupControllableTerminal()
 

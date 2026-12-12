@@ -156,6 +156,7 @@ vi.mock("../../../utils/fs", () => ({
 // Import Task AFTER all vi.mock() calls - Vitest hoists mocks so this works
 import { Task } from "../Task"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
+import { withAgentEvents } from "../../../test-utils/agentEvents"
 
 describe("Task grounding sources handling", () => {
 	let mockProvider: Partial<ClineProvider>
@@ -163,7 +164,7 @@ describe("Task grounding sources handling", () => {
 
 	beforeEach(() => {
 		// Mock provider with necessary methods
-		mockProvider = {
+		mockProvider = withAgentEvents({
 			postStateToWebview: vi.fn().mockResolvedValue(undefined),
 			postStateToWebviewWithoutTaskHistory: vi.fn().mockResolvedValue(undefined),
 			getState: vi.fn().mockResolvedValue({
@@ -177,7 +178,7 @@ describe("Task grounding sources handling", () => {
 			log: vi.fn(),
 			updateTaskHistory: vi.fn().mockResolvedValue(undefined),
 			postMessageToWebview: vi.fn().mockResolvedValue(undefined),
-		}
+		})
 
 		mockApiConfiguration = {
 			apiProvider: providerIdentifiers.gemini,

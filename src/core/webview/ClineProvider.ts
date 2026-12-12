@@ -60,7 +60,6 @@ import {
 	requestyDefaultModelId,
 	openRouterDefaultModelId,
 	resolveMcpDynamicLoadSettings,
-	type McpDynamicLoadSettings,
 	DEFAULT_WRITE_DELAY_MS,
 	DEFAULT_DIFF_FUZZY_THRESHOLD,
 	DEFAULT_DESTRUCTIVE_COMMAND_GUARD_ENABLED,
@@ -111,6 +110,11 @@ import WorkspaceTracker from "../../integrations/workspace/WorkspaceTracker"
 
 import { McpHub } from "../../services/mcp/McpHub"
 import { McpServerManager } from "../../services/mcp/McpServerManager"
+import type { AgentEvent } from "@roo-code/host"
+import type { TaskHost, TaskHostState } from "../task/TaskHost"
+import { deliverAgentEvent } from "./agentEventAdapter"
+import type { McpHubHost } from "../../services/mcp/McpHubHost"
+import type { SkillsManagerHost } from "../../services/skills/SkillsManagerHost"
 import { MarketplaceManager } from "../../services/marketplace"
 import { ShadowCheckpointService } from "../../services/checkpoints/ShadowCheckpointService"
 import { CodeIndexManagerRegistry } from "../../services/code-index/code-index-manager-registry"
@@ -254,7 +258,13 @@ function removeTaskEventListeners(listeners: WeakMap<Task, Array<() => void>>, t
 
 export class ClineProvider
 	extends EventEmitter<TaskProviderEvents>
-	implements vscode.WebviewViewProvider, TelemetryPropertiesProvider, TaskProviderLike
+	implements
+		vscode.WebviewViewProvider,
+		TelemetryPropertiesProvider,
+		TaskProviderLike,
+		TaskHost,
+		McpHubHost,
+		SkillsManagerHost
 {
 	// Used in package.json as the view's id. This value cannot be changed due
 	// to how VSCode caches views based on their id, and updating the id would
@@ -3547,13 +3557,7 @@ export class ClineProvider
 	 * https://www.eliostruyf.com/devhack-code-extension-storage-options/
 	 */
 
-	async getState({ includeTaskHistory = true }: GetStateOptions = {}): Promise<
-		Omit<
-			ExtensionState,
-			"clineMessages" | "renderContext" | "hasOpenedModeSelector" | "version" | "shouldShowAnnouncement"
-		> &
-			McpDynamicLoadSettings
-	> {
+	async getState({ includeTaskHistory = true }: GetStateOptions = {}): Promise<TaskHostState> {
 		const stateValues = this.contextProxy.getValues()
 		const customModes = await this.customModesManager.getCustomModes()
 
@@ -3954,6 +3958,15 @@ export class ClineProvider
 
 	public getMcpHub(): McpHub | undefined {
 		return this.mcpHub
+	}
+
+	/** Delivers a task event to the webview (TaskHost). The webview protocol does not change. */
+	public emitAgentEvent(event: AgentEvent): Promise<void> {
+		return deliverAgentEvent(this, event)
+	}
+
+	public async ensureMcpHub(): Promise<McpHub | undefined> {
+		return McpServerManager.getInstance(this.context, this)
 	}
 
 	public getSkillsManager(): SkillsManager | undefined {

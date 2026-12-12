@@ -9,8 +9,12 @@
 		"check-types": "tsc --noEmit",
 		"clean": "rimraf .turbo"
 	},
+	"dependencies": {
+		"@roo-code/types": "workspace:^"
+	},
 	"devDependencies": {
 		"@roo-code/config-eslint": "workspace:^",
-		"@roo-code/config-typescript": "workspace:^"
+		"@roo-code/config-typescript": "workspace:^",
+		"@types/node": "catalog:"
 	}
 }

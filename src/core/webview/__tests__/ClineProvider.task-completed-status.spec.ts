@@ -4,6 +4,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import * as vscode from "vscode"
 
 import { ClineProvider } from "../ClineProvider"
+import { McpServerManager } from "../../../services/mcp/McpServerManager"
 import { Task } from "../../task/Task"
 import { ContextProxy } from "../../config/ContextProxy"
 import type { ProviderSettings, HistoryItem } from "@roo-code/types"
@@ -389,6 +390,24 @@ describe("ClineProvider TaskCompleted status write", () => {
 	// test via getVisibleInstance().
 	afterEach(async () => {
 		await provider.dispose()
+	})
+
+	it("gives the MCP hub of McpServerManager to its tasks (TaskHost.ensureMcpHub)", async () => {
+		const hub = await provider.ensureMcpHub()
+
+		expect(McpServerManager.getInstance).toHaveBeenCalledWith(mockContext, provider)
+		expect(hub).toBe(await vi.mocked(McpServerManager.getInstance).mock.results.at(-1)?.value)
+	})
+
+	it("sends the agent events of its tasks to the webview (TaskHost.emitAgentEvent)", async () => {
+		const post = vi.spyOn(provider, "postMessageToWebview").mockResolvedValue(undefined)
+		const flush = vi.spyOn(provider, "flushPostStateToWebviewThrottled").mockResolvedValue(undefined)
+
+		await provider.emitAgentEvent({ type: "condense.started", taskId: "task-1" })
+		await provider.emitAgentEvent({ type: "task.aborting", taskId: "task-1" })
+
+		expect(post).toHaveBeenCalledWith({ type: "condenseTaskContextStarted", text: "task-1" })
+		expect(flush).toHaveBeenCalledOnce()
 	})
 
 	it("does not record a still-awaited child completed when its completion is accepted", async () => {

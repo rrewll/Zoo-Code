@@ -8,6 +8,7 @@ import { ClineProvider } from "../../webview/ClineProvider"
 import { OutputInterceptor } from "../../../integrations/terminal/OutputInterceptor"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
 import { getTaskDirectoryPath } from "../../../utils/storage"
+import { withAgentEvents } from "../../../test-utils/agentEvents"
 
 // Mock dependencies
 vi.mock("../../webview/ClineProvider")
@@ -63,14 +64,14 @@ describe("Task dispose method", () => {
 		skipCleanup = false
 
 		// Mock provider
-		mockProvider = {
+		mockProvider = withAgentEvents({
 			context: {
 				globalStorageUri: { fsPath: "/test/path" },
 			},
 			getState: vi.fn().mockResolvedValue({ mode: "code" }),
 			log: vi.fn(),
 			flushPostStateToWebviewThrottled: vi.fn().mockResolvedValue(undefined),
-		}
+		})
 
 		// Mock API configuration
 		mockApiConfiguration = {

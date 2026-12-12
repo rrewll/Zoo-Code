@@ -289,11 +289,8 @@ export class UseMcpToolTool extends BaseTool<"use_mcp_tool"> {
 
 	private async sendExecutionStatus(task: Task, status: McpExecutionStatus): Promise<void> {
 		const clineProvider = await task.providerRef.deref()
-		// Fire-and-forget: postMessageToWebview swallows its own errors, so void is enough.
-		void clineProvider?.postMessageToWebview({
-			type: "mcpExecutionStatus",
-			text: JSON.stringify(status),
-		})
+		// Fire-and-forget: the webview adapter swallows its own errors, so void is enough.
+		void clineProvider?.emitAgentEvent({ type: "mcp.status", taskId: task.taskId, status })
 	}
 
 	private processToolContent(toolResult: any): { text: string; images: string[] } {

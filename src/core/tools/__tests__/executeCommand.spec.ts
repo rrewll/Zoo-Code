@@ -27,6 +27,7 @@ vitest.mock("../../../integrations/terminal/ExecaTerminal")
 
 // Import the actual executeCommand function (not mocked)
 import { executeCommandInTerminal } from "../ExecuteCommandTool"
+import { withAgentEvents } from "../../../test-utils/agentEvents"
 
 // Tests for the executeCommand function
 describe("executeCommand", () => {
@@ -43,12 +44,12 @@ describe("executeCommand", () => {
 		vitest.mocked(fs.stat).mockResolvedValue({ isDirectory: () => true } as Stats)
 
 		// Create mock provider
-		mockProvider = {
+		mockProvider = withAgentEvents({
 			postMessageToWebview: vitest.fn().mockResolvedValue(undefined),
 			getState: vitest.fn().mockResolvedValue({
 				terminalShellIntegrationDisabled: false,
 			}),
-		}
+		})
 
 		// Create mock task
 		mockTask = {

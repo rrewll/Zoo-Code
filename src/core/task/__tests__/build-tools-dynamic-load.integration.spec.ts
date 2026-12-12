@@ -7,6 +7,7 @@ import { Task } from "../Task"
 import { RooIgnoreController } from "../../ignore/RooIgnoreController"
 import { ToolRouter } from "../../../services/tools/ToolRouter"
 import { buildNativeToolsArrayWithRestrictions } from "../build-tools"
+import { withAgentEvents } from "../../../test-utils/agentEvents"
 
 vi.mock("vscode", async (importOriginal) => ({
 	...(await importOriginal<typeof import("vscode")>()),
@@ -53,13 +54,13 @@ function setup(count: number, savedNames?: string[], state: Record<string, unkno
 	// Task construction reads context, state, log, and the hub. The builder uses
 	// the same hub. This partial double cannot implement the full provider, which
 	// owns unrelated webview and task services; cast once at construction.
-	const provider = {
+	const provider = withAgentEvents({
 		context: makeExtensionContext({ globalStorageUri: makeUri("/test-storage") }),
 		getMcpHub: () => ({ getServers: () => servers }),
 		getState: async () => ({ mode: "code", currentApiConfigName: "default", ...state }),
 		log: vi.fn(),
 		postStateToWebviewWithoutClineMessages: vi.fn().mockResolvedValue(undefined),
-	} as unknown as ClineProvider
+	}) as unknown as ClineProvider
 	const task = new Task({
 		provider,
 		apiConfiguration: { apiProvider: providerIdentifiers.anthropic, apiKey: "test-key" },

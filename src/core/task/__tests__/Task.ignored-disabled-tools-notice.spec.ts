@@ -6,6 +6,7 @@ import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
 import { Task } from "../Task"
 import { ClineProvider } from "../../webview/ClineProvider"
 import type { ApiMessage } from "../../task-persistence"
+import { withAgentEvents } from "../../../test-utils/agentEvents"
 
 vi.mock("@roo-code/telemetry", () => ({
 	TelemetryService: {
@@ -123,7 +124,7 @@ type ProviderStateShaped = Partial<Awaited<ReturnType<ClineProvider["getState"]>
 
 function createMockProvider(disabledTools: string[] | undefined): ClineProvider {
 	const providerState = { disabledTools } as ProviderStateShaped
-	return {
+	return withAgentEvents({
 		context: {
 			globalStorageUri: { fsPath: "/test/storage" },
 		},
@@ -136,7 +137,7 @@ function createMockProvider(disabledTools: string[] | undefined): ClineProvider 
 		postStateToWebviewWithoutTaskHistory: vi.fn().mockResolvedValue(undefined),
 		updateTaskHistory: vi.fn().mockResolvedValue(undefined),
 		// ClineProvider's surface is too broad to type this fixture fully; double assertion is the last resort (AGENTS.md) — only task-scoped fields are read.
-	} as unknown as ClineProvider
+	}) as unknown as ClineProvider
 }
 
 async function startTaskWithDisabledTools(disabledTools: string[] | undefined, profileExcludedTools?: string[]) {

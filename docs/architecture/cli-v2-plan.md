@@ -331,6 +331,24 @@ Work:
 
 Exit: `Task.ts` does not refer to the `ClineProvider` type. The webview protocol is the same.
 
+Progress:
+
+- `TaskHost` is in `src/core/task/TaskHost.ts`. It is in the agent code, not in `@roo-code/host`, because its types (`Task`, `McpHub`, `SkillsManager`, `TaskHistoryStore`) are agent types. It moves to `@roo-code/agent` with them.
+- `TaskHost` has the members that `Task.ts`, the tools, `build-tools.ts`, `FileContextTracker.ts`, `presentAssistantMessage.ts`, `getEnvironmentDetails.ts`, the checkpoints, and `DiffViewProvider.ts` use: settings (`getState`, `contextProxy.getValue`), services (`getMcpHub`, `ensureMcpHub`, `getSkillsManager`), task history, mode and profile changes, delegation. It has no webview methods. `convertToWebviewUri` stays until Phase 3 adds `EditorBridge`.
+- `ensureMcpHub` is new. It replaces the `McpServerManager.getInstance(provider.context, provider)` call in `Task.ts`.
+- `contextProxy` has only `getValue` and `globalStorageUri`. `ExecuteCommandTool.ts` reads the stored `destructiveCommandGuardEnabled` value without the `getState()` default, so the tool keeps this read.
+- `ClineProvider` implements `TaskHost`, so the compiler checks the contract. `getState()` returns `TaskHostState`.
+- `Task.ts`, `build-tools.ts`, `ExecuteCommandTool.ts`, and `FileContextTracker.ts` use `TaskHost` and do not import `ClineProvider`. Item 1 and item 2 are done. The `(provider as any)` cast for `delegateParentAndOpenChild` is removed.
+- `McpHub.ts` and `McpServerManager.ts` use `McpHubHost` (`services/mcp/McpHubHost.ts`). `SkillsManager.ts` uses `SkillsManagerHost` (`services/skills/SkillsManagerHost.ts`). `workspace-indexing-enablement-manager.ts` uses `IndexingEnablementHost`. `ClineProvider` implements `McpHubHost` and `SkillsManagerHost`.
+- No import path goes from `Task.ts` to `ClineProvider.ts` now. The agent closure went from 638 to 556 files. The files that import `vscode` went from 64 to 34. The webview layer, `activate/`, the cloud package, and the UI files that Phase 1 did not change (`importExport.ts`, `image-handler.ts`, `MarketplaceManager.ts`, `WorkspaceTracker.ts`, the diagnostics commands) are not in the closure now. `ClineProvider.ts` imports `vscode`, so the closure check fails if an agent file imports it again.
+- The agent event types are in `packages/host/src/events.ts`: `AgentEvent` and `AgentEventSink`. Each event has the task ID. `@roo-code/host` now depends on `@roo-code/types` for `ClineMessage` and the execution status types.
+- `TaskHost` extends `AgentEventSink`. `Task.ts`, `ExecuteCommandTool.ts`, `UseMcpToolTool.ts`, and the checkpoints call `emitAgentEvent`. They do not call `postMessageToWebview` or `postStateToWebview*`. Item 3 and item 4 are done.
+- `deliverAgentEvent` in `src/core/webview/agentEventAdapter.ts` changes each event into the webview call that the task made before. `ClineProvider.emitAgentEvent` calls it. The adapter starts the webview call before it returns, so the order and the timing of the updates do not change. The webview protocol does not change. The adapter spec examines the message for each event type.
+- `task.aborting` is the event for the state flush in `abortTask`. `ask.pending` is the event for the flush after an unanswered ask. Both events flush the throttled state post.
+- Tests give a provider double the `emitAgentEvent` method with `withAgentEvents` (`src/test-utils/agentEvents.ts`). The method sends the events through the real adapter, so the old assertions on webview calls stay.
+- `McpHubHost` and `IndexingEnablementHost` still have `postMessageToWebview`. A later phase changes them to events when CLI v2 needs their messages.
+- The closure has 557 files. `events.ts` is the new file. The files that import `vscode` stay at 34.
+
 ### Phase 3: Editor, terminal, diagnostics, providers
 
 Work:

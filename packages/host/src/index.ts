@@ -6,6 +6,8 @@
  * types. It must not import "vscode" or any Node API.
  */
 
+export type { AgentEvent, AgentEventSink, AgentEventType } from "./events.js"
+
 /**
  * Reads user settings.
  *

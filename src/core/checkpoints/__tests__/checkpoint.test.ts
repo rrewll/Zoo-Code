@@ -3,6 +3,7 @@ import { checkpointSave, checkpointRestore, checkpointDiff, getCheckpointService
 import { MessageManager } from "../../message-manager"
 import { RepoPerTaskCheckpointService } from "../../../services/checkpoints"
 import * as vscode from "vscode"
+import { withAgentEvents } from "../../../test-utils/agentEvents"
 
 const RESTORE_HASH = "a".repeat(40)
 const HASH_1 = "1".repeat(40)
@@ -72,7 +73,7 @@ describe("Checkpoint functionality", () => {
 		}
 
 		// Create mock provider
-		mockProvider = {
+		mockProvider = withAgentEvents({
 			context: {
 				globalStorageUri: { fsPath: "/test/storage" },
 			},
@@ -80,7 +81,7 @@ describe("Checkpoint functionality", () => {
 			postMessageToWebview: vi.fn(),
 			postStateToWebview: vi.fn(),
 			cancelTask: vi.fn(),
-		}
+		})
 
 		// Create mock task
 		mockTask = {

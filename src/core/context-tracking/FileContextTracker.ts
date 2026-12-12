@@ -5,9 +5,8 @@ import { getTaskDirectoryPath } from "../../utils/storage"
 import { GlobalFileNames } from "../../shared/globalFileNames"
 import { fileExistsAtPath } from "../../utils/fs"
 import fs from "fs/promises"
-import { ContextProxy } from "../config/ContextProxy"
 import type { FileMetadataEntry, RecordSource, TaskMetadata } from "./FileContextTrackerTypes"
-import { ClineProvider } from "../webview/ClineProvider"
+import type { TaskHost, TaskHostSettings } from "../task/TaskHost"
 
 // This class is responsible for tracking file operations that may result in stale context.
 // If a user modifies a file outside of Roo, the context may become stale and need to be updated.
@@ -22,7 +21,7 @@ import { ClineProvider } from "../webview/ClineProvider"
 // If a file is modified outside of Roo, we detect and track this change to prevent stale context.
 export class FileContextTracker {
 	readonly taskId: string
-	private providerRef: WeakRef<ClineProvider>
+	private providerRef: WeakRef<TaskHost>
 
 	// File tracking and watching
 	private fileWatchers = new Map<string, FileWatcher>()
@@ -30,7 +29,7 @@ export class FileContextTracker {
 	private recentlyEditedByRoo = new Set<string>()
 	private checkpointPossibleFiles = new Set<string>()
 
-	constructor(provider: ClineProvider, taskId: string) {
+	constructor(provider: TaskHost, taskId: string) {
 		this.providerRef = new WeakRef(provider)
 		this.taskId = taskId
 	}
@@ -97,10 +96,10 @@ export class FileContextTracker {
 		}
 	}
 
-	public getContextProxy(): ContextProxy | undefined {
+	public getContextProxy(): TaskHostSettings | undefined {
 		const provider = this.providerRef.deref()
 		if (!provider) {
-			console.error("ClineProvider reference is no longer valid")
+			console.error("Task host reference is no longer valid")
 			return undefined
 		}
 		const context = provider.contextProxy

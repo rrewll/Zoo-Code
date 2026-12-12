@@ -81,7 +81,6 @@ import { getModelMaxOutputTokens } from "../../shared/api"
 
 // services
 import { McpHub } from "../../services/mcp/McpHub"
-import { McpServerManager } from "../../services/mcp/McpServerManager"
 import { RepoPerTaskCheckpointService } from "../../services/checkpoints"
 
 // integrations
@@ -118,7 +117,7 @@ import { DispatchState, type PendingWork } from "./dispatchState"
 import { type RequestPolicySnapshot } from "../prompts/tools/effective-tool-policy"
 import { NativeToolCallParser } from "../assistant-message/NativeToolCallParser"
 import { type ContextManagementResult, manageContext, willManageContext } from "../context-management"
-import { ClineProvider } from "../webview/ClineProvider"
+import type { TaskHost, TaskHostState } from "./TaskHost"
 import { MultiSearchReplaceDiffStrategy } from "../diff/strategies/multi-search-replace"
 import {
 	type ApiMessage,
@@ -257,7 +256,7 @@ export interface ToolExecutionContext {
 }
 
 export interface TaskOptions extends CreateTaskOptions {
-	provider: ClineProvider
+	provider: TaskHost
 	apiConfiguration: ProviderSettings
 	enableCheckpoints?: boolean
 	checkpointTimeout?: number
@@ -310,7 +309,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 	readonly mcpToolStatus = new McpToolStatusTracker(() => {
 		this.providerRef
 			.deref()
-			?.postStateToWebviewWithoutClineMessages()
+			?.emitAgentEvent({ type: "mcpTools.changed", taskId: this.taskId })
 			.catch((error) => console.error("Failed to post the MCP tool status:", error))
 	})
 
@@ -416,7 +415,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 	 */
 	private taskApiConfigReady: Promise<void>
 
-	providerRef: WeakRef<ClineProvider>
+	providerRef: WeakRef<TaskHost>
 	private readonly globalStoragePath: string
 	// Monotonic cancellation counter. `requestAbort()` and `requestDispose()` advance
 	// this fence, and the guarded-write path compares the value it captured when the
@@ -878,7 +877,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 			this.emit(RooCodeEventName.QueuedMessagesUpdated, this.taskId, this.messageQueueService.messages)
 			void this.providerRef
 				.deref()
-				?.postStateToWebviewThrottled()
+				?.emitAgentEvent({ type: "messageQueue.changed", taskId: this.taskId })
 				.catch((error) => {
 					console.error("[Task#messageQueueStateChangedHandler] postStateToWebviewThrottled failed:", error)
 				})
@@ -959,10 +958,10 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 	 * All errors result in fallback to `defaultModeSlug` to ensure task can proceed.
 	 *
 	 * @private
-	 * @param provider - The ClineProvider instance to fetch state from
+	 * @param provider - The task host to fetch state from
 	 * @returns Promise that resolves when initialization is complete
 	 */
-	private async initializeTaskMode(provider: ClineProvider): Promise<void> {
+	private async initializeTaskMode(provider: TaskHost): Promise<void> {
 		try {
 			const state = await provider.getState()
 			this._taskMode = state?.mode || defaultModeSlug
@@ -993,10 +992,10 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 	 * All errors result in fallback to "default" to ensure task can proceed.
 	 *
 	 * @private
-	 * @param provider - The ClineProvider instance to fetch state from
+	 * @param provider - The task host to fetch state from
 	 * @returns Promise that resolves when initialization is complete
 	 */
-	private async initializeTaskApiConfigName(provider: ClineProvider): Promise<void> {
+	private async initializeTaskApiConfigName(provider: TaskHost): Promise<void> {
 		try {
 			const state = await provider.getState()
 
@@ -1759,13 +1758,13 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 		// `isAnswered`, so they keep the ordering guarantee that unanswered asks depend on.
 		const requiresImmediateState = message.type === "ask" && message.isAnswered !== true
 		try {
-			await provider?.postStateToWebviewThrottled()
+			await provider?.emitAgentEvent({ type: "message.added", taskId: this.taskId, message })
 		} catch (error) {
 			console.error("[Task#addToClineMessages] postStateToWebviewThrottled failed:", error)
 		}
 		if (requiresImmediateState) {
 			try {
-				await provider?.flushPostStateToWebviewThrottled()
+				await provider?.emitAgentEvent({ type: "ask.pending", taskId: this.taskId, message })
 			} catch (error) {
 				console.error("[Task#addToClineMessages] flushPostStateToWebviewThrottled failed:", error)
 			}
@@ -1863,7 +1862,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 
 	private async updateClineMessage(message: ClineMessage) {
 		const provider = this.providerRef.deref()
-		await provider?.postMessageToWebview({ type: "messageUpdated", clineMessage: message })
+		await provider?.emitAgentEvent({ type: "message.updated", taskId: this.taskId, message })
 		this.emit(RooCodeEventName.Message, { action: "updated", message })
 	}
 
@@ -2244,9 +2243,11 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 							this.interactiveAsk = message
 							this.emit(RooCodeEventName.TaskInteractive, this.taskId)
 							/* v8 ignore next 3 -- fires inside 2s timer after ask() resolves; not reachable in unit tests */
-							void provider?.postMessageToWebview({ type: "interactionRequired" }).catch((error) => {
-								console.error("[Task#ask] postMessageToWebview interactionRequired failed:", error)
-							})
+							void provider
+								?.emitAgentEvent({ type: "ask.interactionRequired", taskId: this.taskId })
+								.catch((error) => {
+									console.error("[Task#ask] postMessageToWebview interactionRequired failed:", error)
+								})
 						}
 					}, statusMutationTimeout),
 				)
@@ -3172,7 +3173,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 			// The todo list is already set in the constructor if initialTodos were provided
 			// No need to add any messages - the todoList property is already set
 
-			await this.providerRef.deref()?.postStateToWebviewWithoutTaskHistory()
+			await this.providerRef.deref()?.emitAgentEvent({ type: "task.updated", taskId: this.taskId })
 
 			await this.say("text", task, images)
 
@@ -3715,7 +3716,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 		this.emitFinalTokenUsageUpdate()
 
 		try {
-			await this.providerRef.deref()?.flushPostStateToWebviewThrottled()
+			await this.providerRef.deref()?.emitAgentEvent({ type: "task.aborting", taskId: this.taskId })
 		} catch (error) {
 			console.error(
 				`[Task#abortTask] flushPostStateToWebviewThrottled failed for ${this.taskId}.${this.instanceId}:`,
@@ -3885,7 +3886,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 			throw new Error("Provider not available")
 		}
 
-		const child = await (provider as any).delegateParentAndOpenChild({
+		const child = await provider.delegateParentAndOpenChild({
 			parentTaskId: this.taskId,
 			message,
 			initialTodos,
@@ -4178,7 +4179,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 			} satisfies ClineApiReqInfo)
 
 			await this.saveClineMessages()
-			await this.providerRef.deref()?.postStateToWebviewWithoutTaskHistory()
+			await this.providerRef.deref()?.emitAgentEvent({ type: "task.updated", taskId: this.taskId })
 
 			try {
 				let cacheWriteTokens = 0
@@ -5090,7 +5091,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 				}
 
 				await this.saveClineMessages()
-				await this.providerRef.deref()?.postStateToWebviewWithoutTaskHistory()
+				await this.providerRef.deref()?.emitAgentEvent({ type: "task.updated", taskId: this.taskId })
 
 				// No legacy text-stream tool parser state to reset.
 
@@ -5429,7 +5430,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 	 * snapshot.
 	 */
 	private async getSystemPrompt(
-		requestState: Awaited<ReturnType<ClineProvider["getState"]>> | undefined,
+		requestState: TaskHostState | undefined,
 		requestModelInfo?: ModelInfo,
 		failures?: InstructionFailureCollector,
 	): Promise<string> {
@@ -5442,8 +5443,8 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 				throw new Error("Provider reference lost during view transition")
 			}
 
-			// Wait for MCP hub initialization through McpServerManager
-			mcpHub = await McpServerManager.getInstance(provider.context, provider)
+			// Wait for MCP hub initialization through the host
+			mcpHub = await provider.ensureMcpHub()
 
 			if (!mcpHub) {
 				throw new Error("Failed to get MCP hub from server manager")
@@ -5660,7 +5661,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 				`Forcing truncation to ${FORCED_CONTEXT_REDUCTION_PERCENT}% of current context.`,
 		)
 		// Send condenseTaskContextStarted to show in-progress indicator
-		await this.providerRef.deref()?.postMessageToWebview({ type: "condenseTaskContextStarted", text: this.taskId })
+		await this.providerRef.deref()?.emitAgentEvent({ type: "condense.started", taskId: this.taskId })
 
 		try {
 			// Build tools for condensing metadata (same tools used for normal API calls)
@@ -5749,9 +5750,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 		} finally {
 			// Notify webview that context management is complete (removes in-progress spinner)
 			// IMPORTANT: Must always be sent to dismiss the spinner, even on error
-			await this.providerRef
-				.deref()
-				?.postMessageToWebview({ type: "condenseTaskContextResponse", text: this.taskId })
+			await this.providerRef.deref()?.emitAgentEvent({ type: "condense.finished", taskId: this.taskId })
 		}
 	}
 
@@ -5927,9 +5926,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 			// This notification must be sent here (not earlier) because the early check uses stale token count
 			// (before user message is added to history), which could incorrectly skip showing the indicator
 			if (contextManagementWillRun && autoCondenseContext) {
-				await this.providerRef
-					.deref()
-					?.postMessageToWebview({ type: "condenseTaskContextStarted", text: this.taskId })
+				await this.providerRef.deref()?.emitAgentEvent({ type: "condense.started", taskId: this.taskId })
 			}
 
 			try {
@@ -6032,9 +6029,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 				// This removes the in-progress spinner and allows the completed result to show
 				// IMPORTANT: Must always be sent to dismiss the spinner, even on error
 				if (contextManagementWillRun && autoCondenseContext) {
-					await this.providerRef
-						.deref()
-						?.postMessageToWebview({ type: "condenseTaskContextResponse", text: this.taskId })
+					await this.providerRef.deref()?.emitAgentEvent({ type: "condense.finished", taskId: this.taskId })
 				}
 			}
 		}

@@ -3,6 +3,7 @@
 import { useMcpToolTool } from "../UseMcpToolTool"
 import { Task } from "../../task/Task"
 import { ToolUse, AskApproval, HandleError, PushToolResult } from "../../../shared/tools"
+import { withAgentEvents } from "../../../test-utils/agentEvents"
 
 // Mock dependencies
 vi.mock("../../prompts/responses", () => ({
@@ -54,13 +55,15 @@ describe("useMcpToolTool", () => {
 		mockPushToolResult = vi.fn<PushToolResult>()
 
 		mockProviderRef = {
-			deref: vi.fn().mockReturnValue({
-				getMcpHub: vi.fn().mockReturnValue({
-					callTool: vi.fn(),
-					getAllServers: vi.fn().mockReturnValue([]),
+			deref: vi.fn().mockReturnValue(
+				withAgentEvents({
+					getMcpHub: vi.fn().mockReturnValue({
+						callTool: vi.fn(),
+						getAllServers: vi.fn().mockReturnValue([]),
+					}),
+					postMessageToWebview: vi.fn(),
 				}),
-				postMessageToWebview: vi.fn(),
-			}),
+			),
 		}
 
 		mockTask = {
@@ -163,13 +166,15 @@ describe("useMcpToolTool", () => {
 				},
 			]
 
-			mockProviderRef.deref.mockReturnValue({
-				getMcpHub: () => ({
-					getAllServers: vi.fn().mockReturnValue(mockServers),
-					callTool: vi.fn(),
+			mockProviderRef.deref.mockReturnValue(
+				withAgentEvents({
+					getMcpHub: () => ({
+						getAllServers: vi.fn().mockReturnValue(mockServers),
+						callTool: vi.fn(),
+					}),
+					postMessageToWebview: vi.fn(),
 				}),
-				postMessageToWebview: vi.fn(),
-			})
+			)
 
 			await useMcpToolTool.handle(mockTask as Task, block as any, {
 				askApproval: mockAskApproval,
@@ -236,12 +241,14 @@ describe("useMcpToolTool", () => {
 				isError: false,
 			}
 
-			mockProviderRef.deref.mockReturnValue({
-				getMcpHub: () => ({
-					callTool: vi.fn().mockResolvedValue(mockToolResult),
+			mockProviderRef.deref.mockReturnValue(
+				withAgentEvents({
+					getMcpHub: () => ({
+						callTool: vi.fn().mockResolvedValue(mockToolResult),
+					}),
+					postMessageToWebview: vi.fn(),
 				}),
-				postMessageToWebview: vi.fn(),
-			})
+			)
 
 			await useMcpToolTool.handle(mockTask as Task, block as any, {
 				askApproval: mockAskApproval,
@@ -263,17 +270,19 @@ describe("useMcpToolTool", () => {
 				isError: false,
 			})
 
-			mockProviderRef.deref.mockReturnValue({
-				getMcpHub: () => ({
-					callTool: callToolMock,
-					getAllServers: vi
-						.fn()
-						.mockReturnValue([
-							{ name: "test_server", tools: [{ name: "test_tool", description: "Test Tool" }] },
-						]),
+			mockProviderRef.deref.mockReturnValue(
+				withAgentEvents({
+					getMcpHub: () => ({
+						callTool: callToolMock,
+						getAllServers: vi
+							.fn()
+							.mockReturnValue([
+								{ name: "test_server", tools: [{ name: "test_tool", description: "Test Tool" }] },
+							]),
+					}),
+					postMessageToWebview: vi.fn(),
 				}),
-				postMessageToWebview: vi.fn(),
-			})
+			)
 
 			const block: ToolUse = {
 				type: "tool_use",
@@ -408,13 +417,15 @@ describe("useMcpToolTool", () => {
 				},
 			]
 
-			mockProviderRef.deref.mockReturnValue({
-				getMcpHub: () => ({
-					getAllServers: vi.fn().mockReturnValue(mockServers),
-					callTool: vi.fn(),
+			mockProviderRef.deref.mockReturnValue(
+				withAgentEvents({
+					getMcpHub: () => ({
+						getAllServers: vi.fn().mockReturnValue(mockServers),
+						callTool: vi.fn(),
+					}),
+					postMessageToWebview: vi.fn(),
 				}),
-				postMessageToWebview: vi.fn(),
-			})
+			)
 
 			const block: ToolUse = {
 				type: "tool_use",
@@ -458,13 +469,15 @@ describe("useMcpToolTool", () => {
 				},
 			]
 
-			mockProviderRef.deref.mockReturnValue({
-				getMcpHub: () => ({
-					getAllServers: vi.fn().mockReturnValue(mockServers),
-					callTool: vi.fn(),
+			mockProviderRef.deref.mockReturnValue(
+				withAgentEvents({
+					getMcpHub: () => ({
+						getAllServers: vi.fn().mockReturnValue(mockServers),
+						callTool: vi.fn(),
+					}),
+					postMessageToWebview: vi.fn(),
 				}),
-				postMessageToWebview: vi.fn(),
-			})
+			)
 
 			const block: ToolUse = {
 				type: "tool_use",
@@ -510,13 +523,15 @@ describe("useMcpToolTool", () => {
 				content: [{ type: "text", text: "Tool executed successfully" }],
 			}
 
-			mockProviderRef.deref.mockReturnValue({
-				getMcpHub: () => ({
-					getAllServers: vi.fn().mockReturnValue(mockServers),
-					callTool: vi.fn().mockResolvedValue(mockToolResult),
+			mockProviderRef.deref.mockReturnValue(
+				withAgentEvents({
+					getMcpHub: () => ({
+						getAllServers: vi.fn().mockReturnValue(mockServers),
+						callTool: vi.fn().mockResolvedValue(mockToolResult),
+					}),
+					postMessageToWebview: vi.fn(),
 				}),
-				postMessageToWebview: vi.fn(),
-			})
+			)
 
 			const block: ToolUse = {
 				type: "tool_use",
@@ -556,13 +571,15 @@ describe("useMcpToolTool", () => {
 			const mockServers = [{ name: "s1", tools: [] }]
 			const callToolMock = vi.fn()
 
-			mockProviderRef.deref.mockReturnValue({
-				getMcpHub: () => ({
-					getAllServers: vi.fn().mockReturnValue(mockServers),
-					callTool: callToolMock,
+			mockProviderRef.deref.mockReturnValue(
+				withAgentEvents({
+					getMcpHub: () => ({
+						getAllServers: vi.fn().mockReturnValue(mockServers),
+						callTool: callToolMock,
+					}),
+					postMessageToWebview: vi.fn(),
 				}),
-				postMessageToWebview: vi.fn(),
-			})
+			)
 
 			const block: ToolUse = {
 				type: "tool_use",
@@ -602,13 +619,15 @@ describe("useMcpToolTool", () => {
 			mockTask.consecutiveMistakeCount = 0
 
 			const callToolMock = vi.fn()
-			mockProviderRef.deref.mockReturnValue({
-				getMcpHub: () => ({
-					getAllServers: vi.fn().mockReturnValue([]),
-					callTool: callToolMock,
+			mockProviderRef.deref.mockReturnValue(
+				withAgentEvents({
+					getMcpHub: () => ({
+						getAllServers: vi.fn().mockReturnValue([]),
+						callTool: callToolMock,
+					}),
+					postMessageToWebview: vi.fn(),
 				}),
-				postMessageToWebview: vi.fn(),
-			})
+			)
 
 			const block: ToolUse = {
 				type: "tool_use",
@@ -659,13 +678,15 @@ describe("useMcpToolTool", () => {
 				},
 			]
 
-			mockProviderRef.deref.mockReturnValue({
-				getMcpHub: () => ({
-					getAllServers: vi.fn().mockReturnValue(mockServers),
-					callTool: callToolMock,
+			mockProviderRef.deref.mockReturnValue(
+				withAgentEvents({
+					getMcpHub: () => ({
+						getAllServers: vi.fn().mockReturnValue(mockServers),
+						callTool: callToolMock,
+					}),
+					postMessageToWebview: vi.fn(),
 				}),
-				postMessageToWebview: vi.fn(),
-			})
+			)
 
 			// Model sends the mangled version with underscores
 			const block: ToolUse = {
@@ -734,18 +755,20 @@ describe("useMcpToolTool", () => {
 				isError: false,
 			}
 
-			mockProviderRef.deref.mockReturnValue({
-				getMcpHub: () => ({
-					callTool: vi.fn().mockResolvedValue(mockToolResult),
-					getAllServers: vi.fn().mockReturnValue([
-						{
-							name: "figma-server",
-							tools: [{ name: "get_screenshot", description: "Get screenshot" }],
-						},
-					]),
+			mockProviderRef.deref.mockReturnValue(
+				withAgentEvents({
+					getMcpHub: () => ({
+						callTool: vi.fn().mockResolvedValue(mockToolResult),
+						getAllServers: vi.fn().mockReturnValue([
+							{
+								name: "figma-server",
+								tools: [{ name: "get_screenshot", description: "Get screenshot" }],
+							},
+						]),
+					}),
+					postMessageToWebview: vi.fn(),
 				}),
-				postMessageToWebview: vi.fn(),
-			})
+			)
 
 			await useMcpToolTool.handle(mockTask as Task, block as any, {
 				askApproval: mockAskApproval,
@@ -792,17 +815,20 @@ describe("useMcpToolTool", () => {
 				isError: false,
 			}
 
-			mockProviderRef.deref.mockReturnValue({
-				getMcpHub: () => ({
-					callTool: vi.fn().mockResolvedValue(mockToolResult),
-					getAllServers: vi
-						.fn()
-						.mockReturnValue([
-							{ name: "figma-server", tools: [{ name: "get_node_info", description: "Get node info" }] },
+			mockProviderRef.deref.mockReturnValue(
+				withAgentEvents({
+					getMcpHub: () => ({
+						callTool: vi.fn().mockResolvedValue(mockToolResult),
+						getAllServers: vi.fn().mockReturnValue([
+							{
+								name: "figma-server",
+								tools: [{ name: "get_node_info", description: "Get node info" }],
+							},
 						]),
+					}),
+					postMessageToWebview: vi.fn(),
 				}),
-				postMessageToWebview: vi.fn(),
-			})
+			)
 
 			await useMcpToolTool.handle(mockTask as Task, block as any, {
 				askApproval: mockAskApproval,
@@ -848,18 +874,20 @@ describe("useMcpToolTool", () => {
 				isError: false,
 			}
 
-			mockProviderRef.deref.mockReturnValue({
-				getMcpHub: () => ({
-					callTool: vi.fn().mockResolvedValue(mockToolResult),
-					getAllServers: vi.fn().mockReturnValue([
-						{
-							name: "figma-server",
-							tools: [{ name: "get_screenshot", description: "Get screenshot" }],
-						},
-					]),
+			mockProviderRef.deref.mockReturnValue(
+				withAgentEvents({
+					getMcpHub: () => ({
+						callTool: vi.fn().mockResolvedValue(mockToolResult),
+						getAllServers: vi.fn().mockReturnValue([
+							{
+								name: "figma-server",
+								tools: [{ name: "get_screenshot", description: "Get screenshot" }],
+							},
+						]),
+					}),
+					postMessageToWebview: vi.fn(),
 				}),
-				postMessageToWebview: vi.fn(),
-			})
+			)
 
 			await useMcpToolTool.handle(mockTask as Task, block as any, {
 				askApproval: mockAskApproval,
@@ -909,18 +937,20 @@ describe("useMcpToolTool", () => {
 				isError: false,
 			}
 
-			mockProviderRef.deref.mockReturnValue({
-				getMcpHub: () => ({
-					callTool: vi.fn().mockResolvedValue(mockToolResult),
-					getAllServers: vi.fn().mockReturnValue([
-						{
-							name: "figma-server",
-							tools: [{ name: "get_screenshots", description: "Get screenshots" }],
-						},
-					]),
+			mockProviderRef.deref.mockReturnValue(
+				withAgentEvents({
+					getMcpHub: () => ({
+						callTool: vi.fn().mockResolvedValue(mockToolResult),
+						getAllServers: vi.fn().mockReturnValue([
+							{
+								name: "figma-server",
+								tools: [{ name: "get_screenshots", description: "Get screenshots" }],
+							},
+						]),
+					}),
+					postMessageToWebview: vi.fn(),
 				}),
-				postMessageToWebview: vi.fn(),
-			})
+			)
 
 			await useMcpToolTool.handle(mockTask as Task, block as any, {
 				askApproval: mockAskApproval,

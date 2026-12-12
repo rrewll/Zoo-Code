@@ -10,6 +10,7 @@ import { TelemetryService } from "@roo-code/telemetry"
 
 import { Task } from "../Task"
 import { ClineProvider } from "../../webview/ClineProvider"
+import { withAgentEvents } from "../../../test-utils/agentEvents"
 
 const { mockSaveTaskMessages, mockSaveApiMessages } = vi.hoisted(() => ({
 	mockSaveTaskMessages: vi.fn().mockResolvedValue(undefined),
@@ -79,7 +80,7 @@ vi.mock("../../../i18n", () => ({
 }))
 
 function makeMockProvider() {
-	return {
+	return withAgentEvents({
 		log: vi.fn(),
 		taskHistoryStore: { get: () => undefined },
 		updateTaskHistory: vi.fn().mockResolvedValue([]),
@@ -110,7 +111,7 @@ function makeMockProvider() {
 			extensionUri: { fsPath: "/mock/extension" },
 			extension: { packageJSON: { version: "1.0.0" } },
 		},
-	}
+	})
 }
 
 describe("Task abort-reason race", () => {

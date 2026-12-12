@@ -11,7 +11,7 @@ import { TelemetryService } from "@roo-code/telemetry"
 
 import { buildAutoDenyReason, checkAutoApproval } from "../auto-approval"
 import { BLANKET_DENY_AUTO_DENY_KINDS, isBlanketDenyEngaged, Task } from "../task/Task"
-import type { ClineProvider } from "../webview/ClineProvider"
+import type { TaskHost } from "../task/TaskHost"
 
 import type { DcgDecision } from "../../services/destructive-command-guard"
 import { ToolUse, ToolResponse } from "../../shared/tools"
@@ -105,9 +105,13 @@ async function commandWorkingDirectoryError(workingDirectory: string): Promise<s
 }
 
 // Fire-and-forget: some call sites are synchronous terminal callbacks that cannot await,
-// and postMessageToWebview swallows its own errors, so void is enough.
-function postCommandExecutionStatus(provider: ClineProvider | undefined, status: CommandExecutionStatus): void {
-	void provider?.postMessageToWebview({ type: "commandExecutionStatus", text: JSON.stringify(status) })
+// and the webview adapter swallows its own errors, so void is enough.
+function postCommandExecutionStatus(
+	provider: TaskHost | undefined,
+	taskId: string,
+	status: CommandExecutionStatus,
+): void {
+	void provider?.emitAgentEvent({ type: "command.status", taskId, status })
 }
 
 export class ExecuteCommandTool extends BaseTool<"execute_command"> {
@@ -150,7 +154,7 @@ export class ExecuteCommandTool extends BaseTool<"execute_command"> {
 					status: "error",
 					message: parseError.message,
 				}
-				postCommandExecutionStatus(provider, errorStatus)
+				postCommandExecutionStatus(provider, task.taskId, errorStatus)
 				task.didToolFailInCurrentTurn = true
 				pushToolResult(formatResponse.toolError(parseError.message))
 				return
@@ -383,7 +387,7 @@ export class ExecuteCommandTool extends BaseTool<"execute_command"> {
 				if (canRetryShellIntegrationError(error)) {
 					// Silent retry via execa — shell startup race, command was not submitted.
 					const status: CommandExecutionStatus = { executionId, status: "fallback" }
-					postCommandExecutionStatus(provider, status)
+					postCommandExecutionStatus(provider, task.taskId, status)
 
 					const [rejected, result] = await executeCommandInTerminal(task, {
 						...options,
@@ -484,7 +488,7 @@ export async function executeCommandInTerminal(
 	// panel immediately (same effect as the retry-fallback path).
 	if (isCmdExeFallback) {
 		const status: CommandExecutionStatus = { executionId, status: "fallback" }
-		postCommandExecutionStatus(provider, status)
+		postCommandExecutionStatus(provider, task.taskId, status)
 	}
 
 	// Get global storage path for persisted output artifacts
@@ -584,7 +588,7 @@ export async function executeCommandInTerminal(
 			const compressedOutput = Terminal.compressTerminalOutput(accumulatedOutput)
 			latestCompressedOutput = compressedOutput
 			const status: CommandExecutionStatus = { executionId, status: "output", output: compressedOutput }
-			postCommandExecutionStatus(provider, status)
+			postCommandExecutionStatus(provider, task.taskId, status)
 			schedulePartialCommandOutputUpdate()
 		},
 		onCompleted: async (output: string | undefined) => {
@@ -623,11 +627,11 @@ export async function executeCommandInTerminal(
 		},
 		onShellExecutionStarted: (pid: number | undefined) => {
 			const status: CommandExecutionStatus = { executionId, status: "started", pid, command }
-			postCommandExecutionStatus(provider, status)
+			postCommandExecutionStatus(provider, task.taskId, status)
 		},
 		onShellExecutionComplete: (details: ExitCodeDetails) => {
 			const status: CommandExecutionStatus = { executionId, status: "exited", exitCode: details.exitCode }
-			postCommandExecutionStatus(provider, status)
+			postCommandExecutionStatus(provider, task.taskId, status)
 			exitDetails = details
 		},
 	}
@@ -696,7 +700,7 @@ export async function executeCommandInTerminal(
 	} catch (error) {
 		if (isUserTimedOut) {
 			const status: CommandExecutionStatus = { executionId, status: "timeout" }
-			postCommandExecutionStatus(provider, status)
+			postCommandExecutionStatus(provider, task.taskId, status)
 			await task.say("error", t("common:errors:command_timeout", { seconds: commandExecutionTimeoutSeconds }))
 			task.didToolFailInCurrentTurn = true
 			return [

@@ -4,7 +4,7 @@ import { getHost, type Disposable } from "../../host"
 import matter from "gray-matter"
 import { parseFrontmatter } from "../../utils/safeFrontmatter"
 
-import type { ClineProvider } from "../../core/webview/ClineProvider"
+import type { SkillsManagerHost } from "./SkillsManagerHost"
 import { getGlobalRooDirectory, getGlobalAgentsDirectory, getProjectAgentsDirectoryForCwd } from "../roo-config"
 import { directoryExists, fileExists } from "../roo-config"
 import { SkillMetadata, SkillContent } from "../../shared/skills"
@@ -67,7 +67,7 @@ export class SkillsManager {
 	// Skills root -> the real path it last resolved to, so a root that later fails to
 	// resolve still covers the skills found under its target
 	private rootRealPaths: Map<string, string> = new Map()
-	private providerRef: WeakRef<ClineProvider>
+	private providerRef: WeakRef<SkillsManagerHost>
 	private disposables: Disposable[] = []
 	// Keyed by container real path. VS Code watchers don't follow symlinks.
 	private containerWatchers: Map<string, Disposable> = new Map()
@@ -75,7 +75,7 @@ export class SkillsManager {
 	private discoveryQueue: Promise<void> = Promise.resolve()
 	private isDisposed = false
 
-	constructor(provider: ClineProvider) {
+	constructor(provider: SkillsManagerHost) {
 		this.providerRef = new WeakRef(provider)
 	}
 

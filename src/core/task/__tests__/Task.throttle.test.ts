@@ -4,6 +4,7 @@ import { Task } from "../Task"
 import { ClineProvider } from "../../webview/ClineProvider"
 import { hasToolUsageChanged, hasTokenUsageChanged } from "../../../shared/getApiMetrics"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
+import { withAgentEvents } from "../../../test-utils/agentEvents"
 
 // Mock dependencies
 vi.mock("../../webview/ClineProvider")
@@ -72,7 +73,7 @@ describe("Task token usage throttling", () => {
 		vi.useFakeTimers()
 
 		// Mock provider
-		mockProvider = {
+		mockProvider = withAgentEvents({
 			context: {
 				globalStorageUri: { fsPath: "/test/path" },
 			},
@@ -83,7 +84,7 @@ describe("Task token usage throttling", () => {
 			postStateToWebviewThrottled: vi.fn().mockResolvedValue(undefined),
 			flushPostStateToWebviewThrottled: vi.fn().mockResolvedValue(undefined),
 			updateTaskHistory: vi.fn().mockResolvedValue(undefined),
-		}
+		})
 
 		// Mock API configuration
 		mockApiConfiguration = {

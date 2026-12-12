@@ -157,6 +157,7 @@ vi.mock("../../../utils/fs", () => ({
 import { Task } from "../Task"
 import { LiteLLMHandler } from "../../../api/providers/lite-llm"
 import { providerIdentifiers } from "@roo-code/types/provider-identifiers"
+import { withAgentEvents } from "../../../test-utils/agentEvents"
 
 describe("Task reasoning preservation", () => {
 	let mockProvider: Partial<ClineProvider>
@@ -164,7 +165,7 @@ describe("Task reasoning preservation", () => {
 
 	beforeEach(() => {
 		// Mock provider with necessary methods
-		mockProvider = {
+		mockProvider = withAgentEvents({
 			postStateToWebview: vi.fn().mockResolvedValue(undefined),
 			postStateToWebviewWithoutTaskHistory: vi.fn().mockResolvedValue(undefined),
 			getState: vi.fn().mockResolvedValue({
@@ -178,7 +179,7 @@ describe("Task reasoning preservation", () => {
 			log: vi.fn(),
 			updateTaskHistory: vi.fn().mockResolvedValue(undefined),
 			postMessageToWebview: vi.fn().mockResolvedValue(undefined),
-		}
+		})
 
 		mockApiConfiguration = {
 			apiProvider: providerIdentifiers.anthropic,

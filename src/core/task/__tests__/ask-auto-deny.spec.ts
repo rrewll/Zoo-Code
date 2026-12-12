@@ -6,6 +6,7 @@ import * as autoApprovalModule from "../../auto-approval"
 import { createRateLimitClock } from "../RateLimitClock"
 import { Task } from "../Task"
 import { setAbortLatch } from "../../../test-utils/run-state"
+import { withAgentEvents } from "../../../test-utils/agentEvents"
 
 // The streaming-loop drive below never asserts on environment details; the
 // real collector reaches into the VS Code window API, which this file's
@@ -133,13 +134,13 @@ describe("Task.ask resolves blanket command denials with structured detail", () 
 			deniedCommands: [],
 			destructiveCommandGuardEnabled: false,
 		}
-		provider = {
+		provider = withAgentEvents({
 			postMessageToWebview: vi.fn().mockResolvedValue(undefined),
 			postStateToWebviewWithoutTaskHistory: vi.fn().mockResolvedValue(undefined),
 			getSkillsManager: () => undefined,
 			cwd: TASK_CWD,
 			getState: async () => state,
-		}
+		})
 	})
 
 	it("auto-denies an unallowlisted command and stamps the deny chip on the chat row", async () => {
@@ -271,13 +272,13 @@ describe("Task.ask queue path cannot bypass blanket deny", () => {
 			deniedCommands: [],
 			destructiveCommandGuardEnabled: false,
 		}
-		provider = {
+		provider = withAgentEvents({
 			postMessageToWebview: vi.fn().mockResolvedValue(undefined),
 			postStateToWebviewWithoutTaskHistory: vi.fn().mockResolvedValue(undefined),
 			getSkillsManager: () => undefined,
 			cwd: TASK_CWD,
 			getState: async () => state,
-		}
+		})
 	})
 
 	it("denies a blanket-denied command ask even when a queued message would auto-approve it", async () => {
@@ -1025,13 +1026,13 @@ describe("Task.ask queue path cannot bypass blanket deny", () => {
 
 describe("Task.ask forwards file targets to the policy", () => {
 	it("decides a file ask on the tool's targets rather than its display path", async () => {
-		const provider: ProviderStub = {
+		const provider: ProviderStub = withAgentEvents({
 			postMessageToWebview: vi.fn().mockResolvedValue(undefined),
 			postStateToWebviewWithoutTaskHistory: vi.fn().mockResolvedValue(undefined),
 			getSkillsManager: () => undefined,
 			cwd: TASK_CWD,
 			getState: async () => ({ autoApprovalEnabled: true, allowedReadFiles: ["docs/**"] }),
-		}
+		})
 		const task = buildTask(provider, TASK_CWD)
 		await attachQueue(task)
 		const fileTargets = [{ absolutePath: `${TASK_CWD}/docs/notes.md`, isOutsideWorkspace: false }]
