@@ -1,0 +1,412 @@
+# CLI v2 plan
+
+## Status
+
+- Status: Draft (proposed).
+- Authors: @rrewll.
+- Reviewers: unassigned. Fill before circulating.
+- Last updated: 2026-12-12.
+- Code references: counts and line numbers are at commit `9f8e48366` (`main`). Symbol names stay valid after later edits. Line numbers and counts can drift.
+- Summary: Build a new CLI that does not load the VS Code extension bundle. Move the agent out of the extension into shared packages behind host interfaces. The VS Code extension and CLI v2 both use these packages. Add an Agent Client Protocol (ACP) mode. Keep CLI v1 and the extension behavior unchanged during the migration.
+
+## Context
+
+### CLI v1
+
+CLI v1 is in `apps/cli` (package `@roo-code/cli`, binary `roo`). Roo Code added it after Roo Code forked from Cline. Zoo Code inherited it.
+
+CLI v1 does not contain an agent. It loads the built extension bundle (`src/dist/extension.js`) in Node:
+
+1. `@roo-code/vscode-shim` creates a mock of the `vscode` API.
+2. `ExtensionHost` patches `Module._resolveFilename` so that `require("vscode")` returns the mock.
+3. The shim forwards webview `postMessage` calls to the CLI.
+4. The CLI finds the agent state from the `ask` and `say` messages in the `ClineMessage` stream.
+
+This design has these problems:
+
+- The shim must implement each `vscode` API that the extension uses. A missing API fails only at run time.
+- The agent state comes from message inference, not from an event contract.
+- The extension has CLI-specific branches (`ROO_CLI_RUNTIME` in `ExecuteCommandTool.ts` and `ClineProvider.ts`).
+- Only 5 providers read an API key from an environment variable.
+- A session ends when the process ends.
+
+### Cline reference design
+
+Cline replaced the same kind of design with an SDK. The SDK has four layers: `@cline/shared`, `@cline/llms`, `@cline/agents`, and `@cline/core`. The CLI, the VS Code extension, and a desktop app are hosts of `@cline/core`. A `RuntimeHost` runs the agent in process, in a hub daemon, or in a cloud sandbox. Cline still keeps an older standalone host path for JetBrains.
+
+Zoo Code does not merge code from Cline. The two code bases split before the Cline SDK existed. This plan uses the Cline layering as a reference only.
+
+### Measured coupling
+
+The numbers below come from a static analysis of the import closure of `src/core/task/Task.ts`. The analysis counts the files that import `vscode`. The runtime closure comes from an esbuild bundle. A bundle drops type-only imports. The full closure comes from the TypeScript module resolver. It follows type-only imports and workspace packages. A type-only `vscode` import also blocks a move into a package without VS Code.
+
+| Scope                                   | Files | Files that import `vscode` |
+| --------------------------------------- | ----- | -------------------------- |
+| `src/core`, without tests               | 162   | 29                         |
+| `Task.ts` runtime closure (esbuild)     | 421   | 60                         |
+| `Task.ts` full closure (TypeScript API) | 633   | 101                        |
+
+The full closure includes `ClineProvider` and `src/activate`, because `Task.ts` imports the `ClineProvider` type. It also includes `packages/cloud` and `packages/telemetry`, which import `vscode`. Phase 2 removes the `ClineProvider` edge.
+
+The `vscode` uses in the closure fall into eight groups:
+
+| Group                     | Main APIs                                                                                           | Main files                                                                                                                    | Effort                                  |
+| ------------------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| Configuration             | `workspace.getConfiguration`, `onDidChangeConfiguration`                                            | `ExecuteCommandTool.ts`, `NewTaskTool.ts`, `AttemptCompletionTool.ts`, `Task.ts`, `timeout-config.ts`, `networkProxy.ts`      | Low                                     |
+| Workspace and file system | `workspaceFolders`, `workspace.fs`, `createFileSystemWatcher`, `RelativePattern`                    | `FileContextTracker.ts`, `RooIgnoreController.ts`, `CustomModesManager.ts`, `utils/path.ts`, `McpHub.ts`, code index          | Low to medium                           |
+| Environment               | `env.appRoot` (ripgrep path), `env.language`, `clipboard`, `openExternal`, `uriScheme`, `machineId` | `services/ripgrep`, `glob/list-files.ts`, `search/file-search.ts`, `prompts/system.ts`                                        | Low                                     |
+| Notifications and dialogs | `showErrorMessage` and related, `showInputBox`, `withProgress`, file dialogs                        | `McpHub.ts`, `ShadowCheckpointService.ts`, `utils/storage.ts`, webview handlers                                               | Low                                     |
+| Editor                    | diff view, `TextEditor`, `WorkspaceEdit`, `tabGroups`, `languages.getDiagnostics`                   | `DiffViewProvider.ts`, `DecorationController.ts`, `integrations/diagnostics`, `mentions/index.ts`, `getEnvironmentDetails.ts` | High                                    |
+| Terminal                  | `createTerminal`, shell integration events                                                          | `Terminal.ts`, `TerminalProcess.ts`, `TerminalRegistry.ts`                                                                    | Medium. `ExecaTerminal` already exists. |
+| VS Code providers         | `vscode.lm`, `authentication.getSession`, `extensions.getExtension`                                 | `vscode-lm.ts`, `github-copilot.ts`                                                                                           | These stay in the extension.            |
+| Extension storage         | `ExtensionContext`, `SecretStorage`                                                                 | `ContextProxy.ts`, `SecretStorageService.ts`, `zoo-code-auth.ts`, code index                                                  | Medium                                  |
+
+The largest seam is not a `vscode` import. `Task.ts` calls its provider 37 times. The provider is `ClineProvider`, the webview view provider. The calls are:
+
+| Call                                                                                                                                                                                             | Count       |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
+| `getState()`                                                                                                                                                                                     | 16          |
+| `context`                                                                                                                                                                                        | 5           |
+| `taskHistoryStore`                                                                                                                                                                               | 5           |
+| `postMessageToWebview`, `postStateToWebview*`, `flushPostStateToWebviewThrottled`                                                                                                                | 9           |
+| `getSkillsManager`, `log`, `setMode`, `setProviderProfile`, `handleModeSwitch`, `updateTaskHistory`, `delegateParentAndOpenChild`, `reopenParentFromDelegation`, `clearPendingTaskAction`, `cwd` | 1 or 2 each |
+
+## Goals
+
+1. Run the Zoo Code agent from a terminal without the extension bundle and without `@roo-code/vscode-shim`.
+2. Give CLI v2 the features of the VS Code extension that do not need an editor UI. The feature scope section lists them.
+3. Add an ACP mode, so that ACP clients (for example, Zed) can use Zoo Code as an agent.
+4. Move the shared agent code into packages that the extension and CLI v2 both use.
+5. Keep the behavior of the VS Code extension the same at each step.
+6. Keep CLI v1 working until maintainers decide to remove it.
+
+## Non-goals
+
+- A hub daemon, background sessions, or multi-client sessions. A later phase can add them. The design in this plan keeps that option open.
+- Schedules, chat connectors, `doctor`, and an MCP install wizard.
+- OpenTUI in the first CLI v2 release. See "TUI alternatives".
+- A change to the webview message protocol.
+- A change to the persisted task history format.
+- A rename of the `@roo-code/` package scope.
+
+## Decisions
+
+| Decision             | Choice                       | Reason                                                                                                                                                                        |
+| -------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Runtime and TUI      | Node and Ink                 | Same toolchain as the monorepo. CLI v2 can reuse Ink components and test patterns from CLI v1. OpenTUI needs `bun:ffi`. The Node FFI is experimental. See "TUI alternatives". |
+| Hub daemon           | Later phase                  | Large scope and a new security surface. A `RuntimeHost` interface keeps the option open.                                                                                      |
+| Extra Cline features | None in v2                   | Focus on parity with the extension and on ACP.                                                                                                                                |
+| CLI v1               | Keep as is                   | CLI v2 is in progress. Users and harnesses use CLI v1 now.                                                                                                                    |
+| Migration style      | Step by step, in place first | Each step keeps the extension working. A big-bang rewrite is not safe for a 6,659-line `Task.ts`.                                                                             |
+
+## Target architecture
+
+```
+@roo-code/types        schemas, settings, message types, agent event types
+       ^
+@roo-code/core         existing utilities: message-utils, task-history, worktree, custom-tools, debug-log
+       ^
+@roo-code/host         host interfaces only (no implementations, no vscode)
+       ^
+@roo-code/providers    API providers from src/api, without vscode-lm and github-copilot
+       ^
+@roo-code/agent        Task, tools, prompts, modes, rules, skills, MCP, checkpoints,
+       ^               condense, context management, mentions, code index, persistence
+       |
+  +----+----------------------+-----------------------------+
+  |                           |                             |
+src (VS Code extension)    apps/cli-v2                   apps/cli (v1, unchanged)
+  VS Code host impls         Node host impls               vscode-shim + extension bundle
+  ClineProvider, webview     (@roo-code/host-node)
+  DiffViewProvider           Ink TUI, print, stdin stream
+  vscode-lm, github-copilot  ACP server
+  code and terminal actions
+```
+
+Rules:
+
+1. A package can import only from packages below it.
+2. No file in `packages/*` imports `vscode`. The only exception is `packages/vscode-shim`.
+3. `@roo-code/agent` gets all host capabilities through `@roo-code/host` interfaces.
+4. Each host gives its own implementations when it creates the agent.
+
+### New packages
+
+| Package                                      | Contents                                           | Source                                                                                                                              |
+| -------------------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/host` (`@roo-code/host`)           | Host interfaces and the agent event types          | New                                                                                                                                 |
+| `packages/host-node` (`@roo-code/host-node`) | Node implementations of the host interfaces        | New. Some parts come from `ExecaTerminal` and the v1 storage code.                                                                  |
+| `packages/providers` (`@roo-code/providers`) | API handlers, transforms, and the provider factory | `src/api`                                                                                                                           |
+| `packages/agent` (`@roo-code/agent`)         | The agent runtime                                  | `src/core` (without `webview`), and the `src/services`, `src/integrations`, `src/utils`, and `src/shared` files that the agent uses |
+| `apps/cli-v2` (`@roo-code/cli-v2`)           | The new CLI                                        | New                                                                                                                                 |
+
+`src/core/webview` stays in the extension. `ClineProvider` becomes the VS Code host of `@roo-code/agent`.
+
+### Host interfaces
+
+| Interface                      | Replaces                                                      | VS Code implementation                  | Node implementation                                            | ACP implementation                                                                                |
+| ------------------------------ | ------------------------------------------------------------- | --------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `ConfigReader`                 | `workspace.getConfiguration` reads in the agent               | VS Code settings                        | Settings file, environment variables, and flags                | Same as Node                                                                                      |
+| `HostEnvironment`              | `env.appRoot`, `env.language`, `machineId`, `appName`         | `vscode.env`                            | Process values. The ripgrep path comes from `@vscode/ripgrep`. | Same as Node                                                                                      |
+| `Notifier`                     | `show*Message`, `showInputBox`, `withProgress`                | VS Code notifications                   | Agent events that the TUI or the printer shows                 | Agent events                                                                                      |
+| `WorkspaceAccess`              | `workspaceFolders`, `asRelativePath`, `workspace.fs`          | VS Code workspace                       | `cwd` and Node `fs`                                            | Client `fs/read_text_file` and `fs/write_text_file` when the client supports them, else Node `fs` |
+| `FileWatcherFactory`           | `createFileSystemWatcher`                                     | VS Code watchers                        | A Node file watcher                                            | Same as Node                                                                                      |
+| `StateStore` and `SecretStore` | `ExtensionContext.globalState`, `secrets`, `globalStorageUri` | `ExtensionContext`                      | Files in the CLI data directory                                | Same as Node                                                                                      |
+| `EditorBridge`                 | `DiffViewProvider`, `open-file.ts`, decorations               | The current diff view                   | Direct save (the `saveDirectly` path)                          | Client file writes                                                                                |
+| `DiagnosticsProvider`          | `languages.getDiagnostics`                                    | VS Code diagnostics                     | None. It returns no diagnostics.                               | None                                                                                              |
+| `TerminalFactory`              | `TerminalRegistry`, `Terminal`                                | VS Code terminal with shell integration | `ExecaTerminal`                                                | Client `terminal/*` when the client supports it, else `ExecaTerminal`                             |
+| `UrlOpener`                    | `env.openExternal`, OAuth callbacks through `uriScheme`       | VS Code URI handler                     | System browser and a loopback HTTP callback                    | Same as Node                                                                                      |
+| `ProviderRegistry` hook        | Direct imports of `vscode-lm` and `github-copilot`            | Registers the two VS Code providers     | Registers nothing extra                                        | Same as Node                                                                                      |
+
+### `TaskHost` and agent events
+
+`TaskHost` replaces the 37 provider calls in `Task.ts`. It has these parts:
+
+1. Settings access. This replaces `getState()`.
+2. Task history access. This replaces `taskHistoryStore` and `updateTaskHistory`.
+3. Mode and profile changes. This replaces `setMode`, `setProviderProfile`, and `handleModeSwitch`.
+4. Delegation. This replaces `delegateParentAndOpenChild`, `reopenParentFromDelegation`, and `clearPendingTaskAction`.
+5. An event sink. This replaces `postMessageToWebview` and the `postStateToWebview*` calls.
+
+The agent emits typed events to the event sink. Examples: `task.started`, `message.added`, `message.updated`, `ask.pending`, `ask.resolved`, `tool.started`, `tool.finished`, `usage.updated`, `task.completed`, `task.aborted`, and `error`. `message.added` and `message.updated` carry the existing `ClineMessage`, so the persisted history format does not change.
+
+In the extension, an adapter in `ClineProvider` changes these events into the current webview messages. The webview protocol does not change.
+
+`TaskHost` must agree with the run-state target design in [task-lifecycle-target-architecture.md](./task-lifecycle-target-architecture.md). The persisted lifecycle reducers in `src/core/task-persistence/taskLifecycle.ts` do not change in this work.
+
+## Feature scope
+
+### Included in CLI v2
+
+| Area         | Features                                                                                                                                                                                                                                                                                                                                                                                   |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Tools        | `read_file`, `write_to_file`, `apply_diff`, `apply_patch`, `edit`, `edit_file`, `search_replace`, `list_files`, `search_files`, `codebase_search`, `execute_command`, `read_command_output`, `ask_followup_question`, `attempt_completion`, `new_task`, `switch_mode`, `update_todo_list`, `skill`, `run_slash_command`, `use_mcp_tool`, `access_mcp_resource`, MCP load, `generate_image` |
+| Modes        | Built-in modes, custom modes (global and project), mode switch                                                                                                                                                                                                                                                                                                                             |
+| Instructions | Rules directories, `AGENTS.md`, custom instructions, skills, slash commands                                                                                                                                                                                                                                                                                                                |
+| MCP          | Global and project servers, stdio and remote transports, OAuth                                                                                                                                                                                                                                                                                                                             |
+| Task control | Subtasks and delegation, message queue, todo list, checkpoints and restore, context condense, consecutive mistake limit, task history and resume                                                                                                                                                                                                                                           |
+| Safety       | Auto-approval settings, `.rooignore`, protected files, destructive command guard                                                                                                                                                                                                                                                                                                           |
+| Mentions     | File, folder, URL, git changes, git commit, command                                                                                                                                                                                                                                                                                                                                        |
+| Providers    | All providers in `@roo-code/providers`, provider profiles, OAuth providers through `UrlOpener`                                                                                                                                                                                                                                                                                             |
+| Other        | Codebase index, worktrees, image input, organization policy (MDM)                                                                                                                                                                                                                                                                                                                          |
+
+### Excluded, because they need the VS Code editor UI
+
+| Feature                                                                 | Reason                                                                                       |
+| ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Explain code, fix code, improve code, add to context (code actions)     | Need an editor selection                                                                     |
+| Terminal add to context, terminal fix command, terminal explain command | Need the VS Code terminal panel                                                              |
+| Diff view editor                                                        | CLI v2 shows a text diff and saves directly                                                  |
+| Open tabs and visible editors in the environment details                | No editor                                                                                    |
+| `@problems` and `@terminal` mentions                                    | No diagnostics source and no shared terminal. A later phase can add them through LSP or ACP. |
+| VS Code Language Model and GitHub Copilot providers                     | Need the `vscode.lm` and `vscode.authentication` APIs                                        |
+| Pop out, open in new tab, focus input, webview recovery                 | Webview features                                                                             |
+
+### Deferred
+
+- Marketplace install of modes and MCP servers.
+- A hub daemon and background runs.
+
+## CLI v2 design
+
+### Shape
+
+- Package `@roo-code/cli-v2` in `apps/cli-v2`. The binary name is an open question.
+- `commander` for arguments, Ink for the TUI.
+- A `RuntimeHost` interface with one implementation, `LocalRuntimeHost`. It creates the agent in process. A hub implementation can come later without a change to the CLI commands.
+
+### Run modes
+
+| Mode                    | Behavior                                                                                                                                             |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TUI (default)           | Interactive session. The UI renders agent events.                                                                                                    |
+| `--print`               | One run. `--output-format text`, `json`, or `stream-json`.                                                                                           |
+| `--stdin-prompt-stream` | The same NDJSON protocol as CLI v1 (`start`, `message`, `cancel`, `ping`, `shutdown`). Harnesses can change from v1 to v2 without a protocol change. |
+| `--acp`                 | ACP agent over stdio.                                                                                                                                |
+
+The commands `list commands`, `list modes`, `list models`, and `list sessions` keep the CLI v1 shape.
+
+### ACP mapping
+
+| ACP                          | Zoo Code                                                                                            |
+| ---------------------------- | --------------------------------------------------------------------------------------------------- |
+| `initialize`                 | Reads the client capabilities. Selects the ACP or Node host implementations.                        |
+| `session/new`                | Creates a task with the client `cwd` and MCP servers.                                               |
+| `session/load`               | Resumes a task from history.                                                                        |
+| `session/prompt`             | Starts a task or sends a message to the active task.                                                |
+| `session/cancel`             | Aborts the active turn.                                                                             |
+| `session/request_permission` | Comes from tool, command, and MCP asks.                                                             |
+| `session/update`             | Comes from agent events: message chunks, reasoning chunks, tool calls, and the todo list as a plan. |
+| `session/set_mode`           | Switches the Zoo Code mode.                                                                         |
+| Available commands update    | Comes from slash commands.                                                                          |
+
+### Storage
+
+CLI v1 uses `~/.roo`. The extension uses VS Code global storage and the OS secret store. CLI v2 needs its own data directory. The location, and whether CLI v2 reads extension history, are open questions.
+
+### Packaging
+
+CLI v2 is a Node package with a bundled build, as CLI v1 is. A separate release tag keeps it apart from CLI v1 releases. Self-contained binaries are a later option.
+
+## TUI alternatives
+
+CLI v2 uses Ink. OpenTUI is a possible later frontend. OpenTUI calls a native Zig library through `bun:ffi`. Node 26 has an experimental FFI option.
+
+Problems with OpenTUI on Node today:
+
+1. OpenTUI uses the `bun:ffi` API. The Node FFI API is different. We must keep an adapter or a fork of OpenTUI. OpenTUI is at version 0.x and changes often.
+2. Users must start Node with `--experimental-ffi`. A shebang with `env -S` does not work on all systems. Windows does not use shebangs. We must ship a launcher.
+3. An experimental API can change in a minor Node release.
+4. The repository uses Node 22. CLI v1 needs Node 20 or later. OpenTUI on Node needs Node 26 or later.
+5. We must ship the native library for each platform and architecture.
+6. The renderer calls JavaScript from native code often. A new FFI can be slow or unstable for this use.
+
+How we keep the option open:
+
+- The TUI renders agent events only. It does not call the agent directly.
+- Keep the TUI layer thin. A second frontend must not need changes in `@roo-code/agent` or `@roo-code/host`.
+
+Decision point: after Phase 2, when the agent event contract exists, do a time-boxed spike. The spike runs OpenTUI on Node 26 with `--experimental-ffi` on macOS, Linux, and Windows. Use OpenTUI only if the spike passes and the Node FFI is stable. Another option is a separate Bun-compiled OpenTUI binary.
+
+## Phases
+
+Each phase is a set of small pull requests. Each pull request keeps the extension behavior the same.
+
+### Phase 0: Guards
+
+Work:
+
+1. Add a script that computes the `Task.ts` import closure and lists the files that import `vscode`. Record the list in a baseline file. CI fails when a new file imports `vscode`. CI also fails when a baseline file no longer imports `vscode`, so the baseline only gets smaller.
+2. Add an ESLint `no-restricted-imports` rule for `vscode` in the agent folders. Record the current violations in `src/eslint-suppressions.json`. The counts must not increase.
+3. Record a baseline of the extension E2E smoke tests and the CLI v1 integration cases.
+4. Get maintainer approval for this plan.
+
+Exit: CI runs the closure check and the lint rule.
+
+### Phase 1: Simple host services
+
+Work:
+
+1. Create `packages/host` with `ConfigReader`, `HostEnvironment`, `Notifier`, `WorkspaceAccess`, `FileWatcherFactory`, `StateStore`, and `SecretStore`.
+2. Add the VS Code implementations in the extension.
+3. Change the agent files to use the interfaces. Some leaf utilities (for example, `getWorkspacePath`) have many callers. For these, use a host registry that activation sets. Remove the registry in a later step.
+
+Exit: The closure count goes down. Extension unit tests and E2E smoke tests pass without changes to expected behavior.
+
+### Phase 2: `TaskHost` and agent events
+
+Work:
+
+1. Define `TaskHost` from the 37 call sites.
+2. Make `ClineProvider` implement `TaskHost`.
+3. Define the agent event types in `@roo-code/host`.
+4. Change `Task` to emit events. Add the adapter that changes events into webview messages.
+5. Run `pnpm lifecycle:model-check` and `pnpm test`.
+
+Exit: `Task.ts` does not refer to the `ClineProvider` type. The webview protocol is the same.
+
+### Phase 3: Editor, terminal, diagnostics, providers
+
+Work:
+
+1. Add `EditorBridge`. The VS Code implementation uses `DiffViewProvider`. The headless implementation uses direct save.
+2. Add `DiagnosticsProvider`. The headless implementation returns no diagnostics.
+3. Add `TerminalFactory`. Move `TerminalRegistry` behind it.
+4. Add the `ProviderRegistry` hook. Register `vscode-lm` and `github-copilot` from the extension.
+5. Add `UrlOpener` for OAuth in `zoo-gateway.ts` and `McpOAuthClientProvider.ts`.
+6. Remove the `ROO_CLI_RUNTIME` branches when a host setting can replace them. Keep CLI v1 behavior.
+
+Exit: The closure check finds no `vscode` import outside the VS Code host folders.
+
+### Phase 4: Package extraction
+
+Work:
+
+1. Move `src/api` to `packages/providers`.
+2. Move the agent folders to `packages/agent` in batches, one folder group in each pull request. Use `git mv` to keep history.
+3. Update the extension build, the lifecycle model-check scripts, the documents that name moved paths, `AGENTS.md`, and the path keys in `src/eslint-suppressions.json`.
+4. Build the VSIX and run a smoke test after each batch.
+
+Exit: The extension builds from the packages. All tests pass. A maintainer reviews the bundle size change.
+
+Risk: Large moves cause conflicts in open pull requests. Plan the batches with the maintainers.
+
+### Phase 5: CLI v2
+
+Work:
+
+1. Create `apps/cli-v2` and `packages/host-node`.
+2. Add `LocalRuntimeHost`.
+3. Add the TUI, `--print`, and `--stdin-prompt-stream` modes.
+4. Add session resume, continue, and list.
+5. Add provider settings for all providers, with environment variables and flags.
+
+The TUI work can start after Phase 2. It can use a fake agent event stream until Phase 4 is complete.
+
+Exit: The CLI v1 integration cases pass against CLI v2 in stdin stream mode.
+
+### Phase 6: ACP
+
+Work:
+
+1. Add `--acp` with `@agentclientprotocol/sdk`.
+2. Add the ACP implementations of `WorkspaceAccess`, `EditorBridge`, and `TerminalFactory`.
+3. Map asks to permission requests, and agent events to session updates.
+
+Exit: An ACP client can create a session, send prompts, approve tools, cancel, and load a session.
+
+### Phase 7: Parity and release
+
+Work:
+
+1. Check each row of the included features table. Record the result.
+2. Write user documentation.
+3. Publish a preview release with its own tag.
+
+Exit: Maintainers approve the parity checklist.
+
+### Later
+
+- A hub daemon behind `RuntimeHost`.
+- `@problems` through LSP, and terminal content through ACP.
+- Marketplace in the CLI.
+- A CLI v1 removal plan.
+- An OpenTUI frontend, after the spike in "TUI alternatives".
+
+## Test strategy
+
+Follow the test placement rules in `AGENTS.md`:
+
+- Host interfaces and adapters: package unit tests.
+- The event adapter in `ClineProvider`: unit tests that compare the webview messages before and after the change.
+- `Task` with a fake `TaskHost`: integration tests in `packages/agent`.
+- CLI v2 output, stdin stream, and ACP: package tests with a fake runtime host, and a small set of process-level integration cases.
+- Extension behavior: the current extension E2E smoke tests. Add an E2E test only when a lower layer cannot show the failure.
+
+## CLI v1 compatibility
+
+- CLI v1 stays in `apps/cli`. It keeps the `vscode-shim` package and loads the extension bundle.
+- Phases 1 to 4 change the inside of the extension. CI runs the CLI v1 integration cases in each phase.
+- CLI v1 gets bug fixes only. New features go to CLI v2.
+- Maintainers decide when to deprecate CLI v1. A suggested condition is CLI v2 parity and one release cycle without major defects.
+
+## Risks
+
+| Risk                                                                   | Mitigation                                                                                                    |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Extension behavior changes during the extraction                       | Small pull requests, the closure check, E2E smoke tests, and an event adapter that keeps the webview protocol |
+| Conflicts with the task lifecycle and run-state work                   | Agree on `TaskHost` with the owners of the lifecycle documents before Phase 2                                 |
+| Large file moves break open pull requests                              | Move in batches at agreed times                                                                               |
+| Configuration has two sources of truth                                 | `ConfigReader` reads from one source in each host. Document the key names.                                    |
+| Headless file edits skip the diff review that the user sees in VS Code | Show text diffs in the TUI and send diffs in ACP tool call updates                                            |
+| CLI v1 breaks because of extension changes                             | Run the CLI v1 integration cases in CI in each phase                                                          |
+
+## Open questions
+
+1. What is the CLI v2 binary name (for example, `zoo`)? Does the package name stay in the `@roo-code/` scope?
+2. Where does CLI v2 keep its data (for example, `~/.zoo`)? Does it read or import the extension task history and settings?
+3. Where does CLI v2 keep secrets: in a file with restricted permissions, or in the OS secret store?
+4. What are the default approval rules for CLI v2: auto-approve, as in CLI v1, or the extension auto-approval settings?
+5. Do maintainers want ADRs for the package layout and the `TaskHost` contract?
+6. Which ACP protocol version is the minimum?
+7. Do we want a second TUI frontend (OpenTUI)? If yes, does it run on Node FFI or as a Bun binary?
