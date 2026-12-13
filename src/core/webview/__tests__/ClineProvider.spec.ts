@@ -7858,6 +7858,7 @@ describe("ClineProvider - Router Models", () => {
 				deepseek: {},
 				moonshot: {},
 				"opencode-go": mockModels,
+				"command-code": mockModels,
 				kenari: mockModels,
 				nanogpt: mockModels,
 				"kimi-code": {},
@@ -7894,6 +7895,7 @@ describe("ClineProvider - Router Models", () => {
 			.mockResolvedValueOnce(mockModels) // zoo-gateway success
 			.mockRejectedValueOnce(new Error("LiteLLM connection failed")) // litellm fail
 			.mockResolvedValueOnce(mockModels) // opencode-go (public endpoint)
+			.mockResolvedValueOnce(mockModels) // command-code (public endpoint)
 			.mockResolvedValueOnce(mockModels) // kenari (public endpoint)
 			.mockResolvedValueOnce(mockModels) // nanogpt (public endpoint)
 			.mockResolvedValueOnce(mockModels) // friendli (public endpoint)
@@ -7916,6 +7918,7 @@ describe("ClineProvider - Router Models", () => {
 				deepseek: {},
 				moonshot: {},
 				"opencode-go": mockModels,
+				"command-code": mockModels,
 				kenari: mockModels,
 				nanogpt: mockModels,
 				"kimi-code": {},
@@ -8022,6 +8025,7 @@ describe("ClineProvider - Router Models", () => {
 				deepseek: {},
 				moonshot: {},
 				"opencode-go": mockModels,
+				"command-code": mockModels,
 				kenari: mockModels,
 				nanogpt: mockModels,
 				"kimi-code": {},
