@@ -68,6 +68,7 @@ import ProfileViolationWarning from "./ProfileViolationWarning"
 import { CheckpointWarning } from "./CheckpointWarning"
 import { DynamicToolsStatus } from "./DynamicToolsStatus"
 import { QueuedMessages } from "./QueuedMessages"
+import { ProjectSelector } from "./ProjectSelector"
 import { WorktreeSelector } from "./WorktreeSelector"
 import FileChangesPanel from "./FileChangesPanel"
 import { useScrollLifecycle } from "@src/hooks/useScrollLifecycle"
@@ -102,7 +103,6 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 	})
 
 	const { t } = useAppTranslation()
-	const modeShortcutText = `${isMac ? "⌘" : "Ctrl"} + . ${t("chat:forNextMode")}, ${isMac ? "⌘" : "Ctrl"} + Shift + . ${t("chat:forPreviousMode")}`
 
 	const {
 		clineMessages: messages,
@@ -119,7 +119,6 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		soundEnabled,
 		soundVolume,
 		messageQueue = [],
-		showWorktreesInHomeScreen,
 		telemetrySetting,
 	} = useExtensionState()
 
@@ -956,6 +955,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		clearApprovalButtons()
 	})
 
+	const modeShortcutText = `${isMac ? "⌘" : "Ctrl"} + . ${t("chat:forNextMode")}, ${isMac ? "⌘" : "Ctrl"} + Shift + . ${t("chat:forPreviousMode")}`
 	const { info: model } = useSelectedModel(apiConfiguration)
 
 	const selectImages = useCallback(() => vscode.postMessage({ type: "selectImages" }), [])
@@ -1786,7 +1786,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 				</div>
 			)}
 
-			{!task && showWorktreesInHomeScreen && <WorktreeSelector />}
+			{/* Bottom-aligned compact bar above composer */}
 
 			{task && (
 				<>
@@ -1941,6 +1941,10 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 					/>
 				</div>
 			)}
+			<div className="flex min-w-0 items-center gap-1 px-3 pb-1">
+				<ProjectSelector />
+				<WorktreeSelector compact />
+			</div>
 			<ChatTextArea
 				ref={textAreaRef}
 				inputValue={inputValue}
@@ -1962,8 +1966,8 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 						scrollToBottomAuto()
 					}
 				}}
-				mode={mode}
 				setMode={setMode}
+				mode={mode}
 				modeShortcutText={modeShortcutText}
 				isStreaming={isStreaming}
 				onStop={handleStopTask}
