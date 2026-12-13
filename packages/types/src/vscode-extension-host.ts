@@ -507,6 +507,11 @@ export type ExtensionState = Pick<
 	profileThresholds: Record<string, number>
 	hasOpenedModeSelector: boolean
 	openRouterImageApiKey?: string
+	webSearchProvider?: "duckduckgo" | "tavily" | "brave"
+	webSearchApiKey?: string
+	subagentApiConfigName?: string
+	autoMemoryEnabled?: boolean
+	lifecycleHooksJson?: string
 	messageQueue?: QueuedMessage[]
 	lastShownAnnouncementId?: string
 	apiModelId?: string
@@ -816,6 +821,7 @@ export interface WebviewMessage {
 		| "rejectAllPendingChanges"
 		| "requestPendingChanges"
 		| "revertToMessage"
+		| "subagentWorktreeAction"
 	text?: string
 	taskId?: string
 	editedMessageContent?: string
@@ -967,6 +973,10 @@ export interface WebviewMessage {
 	worktreeCreateNewBranch?: boolean
 	worktreeForce?: boolean
 	worktreeNewWindow?: boolean
+	worktreeIncludeContent?: string
+	// Subagent worktree resolution properties
+	subagentId?: string
+	subagentWorktreeAction?: "merge" | "discard"
 }
 
 export interface WebviewThemeFixture {
@@ -1038,6 +1048,27 @@ export interface LanguageModelChatSelector {
 	id?: string
 }
 
+export type SubagentAccessMode = "read_only" | "write"
+export type SubagentWorkspaceMode = "worktree" | "inherit"
+export type SubagentRunStatus = "queued" | "running" | "completed" | "failed" | "cancelled"
+
+export interface SubagentItemState {
+	id: string
+	role: string
+	access: SubagentAccessMode
+	workspace: SubagentWorkspaceMode
+	status: SubagentRunStatus
+	turns: number
+	maxTurns: number
+	currentTool?: string
+	worktreePath?: string
+	branch?: string
+	worktreeResolution?: "merged" | "discarded"
+	changedFiles?: string[]
+	summary?: string
+	error?: string
+}
+
 export interface ClineSayTool {
 	tool:
 		| "editedExistingFile"
@@ -1052,6 +1083,19 @@ export interface ClineSayTool {
 		| "switchMode"
 		| "newTask"
 		| "finishTask"
+		| "runSubagents"
+		| "messageSubagent"
+		| "manageSubagentWorktree"
+		| "fetchUrl"
+		| "webSearch"
+		| "getDiagnostics"
+		| "codeNavigation"
+		| "presentPlan"
+		| "renderWidget"
+		| "memorySave"
+		| "startBackgroundCommand"
+		| "readBackgroundOutput"
+		| "stopBackgroundCommand"
 		| "generateImage"
 		| "imageGenerated"
 		| "runSlashCommand"
@@ -1112,6 +1156,8 @@ export interface ClineSayTool {
 		isOutsideWorkspace?: boolean
 		key: string
 	}>
+	/** Status entries for parallel background subagents (`run_subagents`). */
+	subagents?: SubagentItemState[]
 	question?: string
 	imageData?: string // Base64 encoded image data for generated images
 	// Properties for runSlashCommand tool
@@ -1127,6 +1173,14 @@ export interface ClineSayTool {
 	coordinate?: string
 	text?: string
 	logs?: string
+	subagentId?: string
+	severity?: string
+	symbol?: string
+	planTitle?: string
+	targetMode?: string
+	memoryCategory?: string
+	processId?: string
+	widgetHeight?: number
 }
 
 export interface ClineAskUseMcpServer {
