@@ -2712,8 +2712,10 @@ export const webviewMessageHandler = async (
 		}
 
 		case "toggleApiConfigPin":
+		case "toggleModelPin":
 			if (message.text) {
-				const currentPinned = getGlobalState("pinnedApiConfigs") ?? {}
+				const stateKey = message.type === "toggleModelPin" ? "pinnedModels" : "pinnedApiConfigs"
+				const currentPinned = getGlobalState(stateKey) ?? {}
 				const updatedPinned: Record<string, boolean> = { ...currentPinned }
 
 				if (currentPinned[message.text]) {
@@ -2722,7 +2724,7 @@ export const webviewMessageHandler = async (
 					updatedPinned[message.text] = true
 				}
 
-				await updateGlobalState("pinnedApiConfigs", updatedPinned)
+				await updateGlobalState(stateKey, updatedPinned)
 				await provider.postStateToWebview()
 			}
 			break
