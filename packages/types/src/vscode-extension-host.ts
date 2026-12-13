@@ -23,6 +23,15 @@ import type { RuleMetadata } from "./rules.js"
 import type { TelemetrySetting } from "./telemetry.js"
 import type { WorktreeIncludeStatus } from "./worktree.js"
 
+export interface PendingFileChangeSummary {
+	path: string
+	absolutePath: string
+	added: number
+	removed: number
+	isNewFile: boolean
+	hunkCount: number
+}
+
 /** Provider lookups the extension host runs for the webview, keeping provider origins out of the CSP. */
 export type ProviderInfoKind = keyof ProviderInfoResultMap
 
@@ -81,6 +90,7 @@ export interface ExtensionMessage {
 		| "taskHistoryUpdated"
 		| "taskHistoryItemUpdated"
 		| "selectedImages"
+		| "selectedFiles"
 		| "theme"
 		| "workspaceUpdated"
 		| "invoke"
@@ -158,6 +168,7 @@ export interface ExtensionMessage {
 		| "rules"
 		| "fileContent"
 		| "originalContent"
+		| "pendingChanges"
 		| "rooHistoryImportProgress"
 		| "themeFixtureProbeRequest"
 		| "diagnosticsRequest"
@@ -254,6 +265,7 @@ export interface ExtensionMessage {
 	list?: string[] // For dismissedUpsells
 	skills?: SkillMetadata[] // For skills response
 	rules?: RuleMetadata[] // For rules response
+	pendingChanges?: PendingFileChangeSummary[] // Pending unreviewed AI edits per file
 	modes?: { slug: string; name: string }[] // For modes response
 	rooHistoryImportProgress?: {
 		status: "starting" | "copying" | "finished" | "failed"
@@ -349,6 +361,11 @@ export type ExtensionState = Pick<
 	| "alwaysAllowSubtasks"
 	| "alwaysAllowFollowupQuestions"
 	| "alwaysAllowExecute"
+	| "alwaysAllowBrowser"
+	| "browserToolEnabled"
+	| "browserHeadless"
+	| "browserUseSystemChrome"
+	| "browserViewportSize"
 	| "destructiveCommandGuardEnabled"
 	| "alwaysDenyUnapprovedCommands"
 	| "followupAutoApproveTimeoutMs"
@@ -618,6 +635,7 @@ export interface WebviewMessage {
 		| "clearTask"
 		| "didShowAnnouncement"
 		| "selectImages"
+		| "selectFiles"
 		| "exportCurrentTask"
 		| "shareCurrentTask"
 		| "showTaskWithId"
@@ -745,6 +763,7 @@ export interface WebviewMessage {
 		| "queueMessage"
 		| "removeQueuedMessage"
 		| "editQueuedMessage"
+		| "sendQueuedMessageNow"
 		| "dismissUpsell"
 		| "getDismissedUpsells"
 		| "openMarkdownPreview"
@@ -791,6 +810,12 @@ export interface WebviewMessage {
 		| "openRulesDirectory"
 		| "themeFixtureProbeResponse"
 		| "diagnosticsResponse"
+		| "acceptPendingChange"
+		| "rejectPendingChange"
+		| "acceptAllPendingChanges"
+		| "rejectAllPendingChanges"
+		| "requestPendingChanges"
+		| "revertToMessage"
 	text?: string
 	taskId?: string
 	editedMessageContent?: string
@@ -1032,6 +1057,7 @@ export interface ClineSayTool {
 		| "runSlashCommand"
 		| "updateTodoList"
 		| "skill"
+		| "browserAction"
 	path?: string
 	// For readCommandOutput
 	readStart?: number
@@ -1095,6 +1121,12 @@ export interface ClineSayTool {
 	description?: string
 	// Properties for skill tool
 	skill?: string
+	// Properties for browserAction tool
+	action?: string
+	url?: string
+	coordinate?: string
+	text?: string
+	logs?: string
 }
 
 export interface ClineAskUseMcpServer {

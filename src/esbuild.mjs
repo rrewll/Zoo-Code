@@ -5,7 +5,11 @@ import { fileURLToPath } from "url"
 import process from "node:process"
 import * as console from "node:console"
 
+import { createRequire } from "module"
 import { copyPaths, copyWasms, copyLocales, setupLocaleWatcher } from "@roo-code/build"
+
+const require = createRequire(import.meta.url)
+const playwrightCoreDir = path.dirname(require.resolve("playwright-core/package.json"))
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -78,6 +82,7 @@ async function main() {
 							["node_modules/vscode-material-icons/generated", "assets/vscode-material-icons"],
 							["../webview-ui/audio", "webview-ui/audio"],
 							["assets/marketplace", "dist/assets/marketplace"],
+							[path.relative(srcDir, playwrightCoreDir), "dist/node_modules/playwright-core"],
 						],
 						srcDir,
 						buildDir,
@@ -123,7 +128,10 @@ async function main() {
 		plugins,
 		entryPoints: ["extension.ts"],
 		outfile: "dist/extension.js",
-		external: ["vscode", "esbuild", "@vscode/ripgrep"],
+		// global-agent must be external because it dynamically patches Node.js http/https modules
+		// which breaks when bundled. It needs access to the actual Node.js module instances.
+		// undici must be bundled because our VSIX is packaged with `--no-dependencies`.
+		external: ["vscode", "esbuild", "global-agent", "@vscode/ripgrep", "playwright-core"],
 	}
 
 	/**
