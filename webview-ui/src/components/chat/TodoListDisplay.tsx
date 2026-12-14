@@ -56,7 +56,7 @@ export function TodoListDisplay({ todos }: { todos: any[] }) {
 	const progressPct = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0
 
 	return (
-		<div data-todo-list className="mt-1 -mx-2.5 border-t border-vscode-sideBar-background overflow-hidden">
+		<div data-todo-list className="mt-1 -mx-2.5 border-t border-vscode-panel-border/60 overflow-hidden">
 			<div
 				className={cn(
 					"flex items-center gap-2 pt-2 px-2.5 cursor-pointer select-none text-xs",

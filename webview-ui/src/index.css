@@ -84,12 +84,14 @@
 	--color-vscode-editor-background: var(--vscode-editor-background);
 
 	--color-vscode-editorGroup-border: var(--vscode-editorGroup-border);
+	--color-vscode-editor-lineHighlightBorder: var(--vscode-editor-lineHighlightBorder);
 
 	--color-vscode-editorWarning-foreground: var(--vscode-editorWarning-foreground);
 	--color-vscode-editorWarning-background: var(--vscode-editorWarning-background);
 
 	--color-vscode-button-foreground: var(--vscode-button-foreground);
 	--color-vscode-button-background: var(--vscode-button-background);
+	--color-vscode-button-border: var(--vscode-button-border, var(--vscode-contrastBorder, transparent));
 	--color-vscode-button-secondaryForeground: var(--vscode-button-secondaryForeground);
 	--color-vscode-button-secondaryBackground: var(--vscode-button-secondaryBackground);
 	--color-vscode-button-hoverBackground: var(--vscode-button-hoverBackground);
@@ -120,6 +122,7 @@
 		var(--vscode-errorForeground) 65%,
 		var(--vscode-editor-foreground)
 	);
+	--color-vscode-inputValidation-errorBorder: var(--vscode-inputValidation-errorBorder);
 
 	--color-vscode-list-hoverForeground: var(--vscode-list-hoverForeground);
 	--color-vscode-list-hoverBackground: var(--vscode-list-hoverBackground);
@@ -130,7 +133,11 @@
 	--color-vscode-toolbar-hoverBackground: var(--vscode-toolbar-hoverBackground);
 	--color-vscode-toolbar-hoverOutline: var(--vscode-toolbar-hoverOutline);
 
-	--color-vscode-panel-border: var(--vscode-panel-border);
+	--color-vscode-panel-border: var(
+		--vscode-contrastBorder,
+		color-mix(in srgb, var(--vscode-foreground) 14%, transparent)
+	);
+	--color-vscode-settings-headerBorder: var(--vscode-settings-headerBorder);
 
 	--color-vscode-sideBar-foreground: var(--vscode-sideBar-foreground);
 	--color-vscode-sideBar-background: var(--vscode-sideBar-background);

@@ -53,7 +53,7 @@ const TaskGroupItem = ({
 		<div
 			data-testid={`task-group-${parent.id}`}
 			className={cn(
-				"bg-vscode-editor-background rounded-xl border border-transparent overflow-hidden",
+				"bg-vscode-editor-background rounded-xl border border-vscode-panel-border overflow-hidden",
 				className,
 			)}>
 			{/* Parent task */}
