@@ -1,6 +1,6 @@
 import React from "react"
 import { Fzf } from "fzf"
-import { Cpu, Network, Pin, Terminal, X } from "lucide-react"
+import { Check, Cpu, Network, Pin, Terminal, X } from "lucide-react"
 import { RiGrokAiFill, RiOpenaiFill, RiZhipuAiFill } from "react-icons/ri"
 import {
 	SiAnthropic,
@@ -193,7 +193,7 @@ interface ModelSelectorContentProps {
 
 /** Model list shared by the standalone selector and the ModelControl subpage. */
 export const ModelSelectorContent = ({ apiConfiguration, onClose, onBack }: ModelSelectorContentProps) => {
-	const [compactView, setCompactView] = React.useState(false)
+	const [compactView, setCompactView] = React.useState(true)
 	const [searchValue, setSearchValue] = React.useState("")
 	const searchInputRef = React.useRef<HTMLInputElement>(null)
 	const { t } = useAppTranslation()
@@ -346,37 +346,39 @@ export const ModelSelectorContent = ({ apiConfiguration, onClose, onBack }: Mode
 					onClick={() => handleSelect(modelId)}
 					aria-current={isSelected ? "true" : undefined}
 					className={cn(
-						"flex-1 min-w-0 px-3 text-sm text-left cursor-pointer flex items-center gap-2.5 bg-transparent border-0 text-inherit focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-focusBorder",
+						"flex-1 min-w-0 px-3 text-sm text-left cursor-pointer flex flex-col gap-0.5 bg-transparent border-0 text-inherit focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-focusBorder",
 						compactView ? "py-1.5" : "py-2",
 					)}
 					data-testid="model-selector-item">
-					<ModelIcon modelId={modelId} displayName={modelInfo?.displayName} provider={provider} />
-					<div className="flex-1 min-w-0 flex flex-col gap-0.5">
-						<div className="flex items-center justify-between gap-2 min-w-0">
-							<span data-testid="model-selector-name" className="min-w-0 truncate">
-								{modelInfo?.displayName ?? modelId}
-							</span>
-							{!compactView && modelInfo && (
-								<StandardTooltip
-									side="top"
-									delay={200}
-									maxWidth={280}
-									className={chatTriggerTooltipClassName}
-									content={<ModelCapabilityTooltipContent modelId={modelId} modelInfo={modelInfo} />}>
-									<span
-										data-testid="model-selector-caps-trigger"
-										className="inline-flex shrink-0 items-center">
-										<ModelCapabilityIcons modelInfo={modelInfo} showFallbackInfo />
-									</span>
-								</StandardTooltip>
-							)}
-						</div>
-						{!compactView && parts.length > 0 && (
-							<div className="min-w-0 truncate text-[11px] leading-tight text-vscode-descriptionForeground opacity-75">
-								{parts.join(" · ")}
-							</div>
+					<div className="flex min-w-0 items-center gap-2.5">
+						<ModelIcon modelId={modelId} displayName={modelInfo?.displayName} provider={provider} />
+						<span data-testid="model-selector-name" className="min-w-0 flex-1 truncate">
+							{modelInfo?.displayName ?? modelId}
+						</span>
+						{!compactView && modelInfo && (
+							<StandardTooltip
+								side="top"
+								delay={200}
+								maxWidth={280}
+								className={chatTriggerTooltipClassName}
+								content={<ModelCapabilityTooltipContent modelId={modelId} modelInfo={modelInfo} />}>
+								<span
+									data-testid="model-selector-caps-trigger"
+									className="inline-flex shrink-0 items-center">
+									<ModelCapabilityIcons modelInfo={modelInfo} showFallbackInfo />
+								</span>
+							</StandardTooltip>
 						)}
+						<Check
+							className={cn("size-4 shrink-0", isSelected ? "opacity-100" : "opacity-0")}
+							data-testid="model-selector-check"
+						/>
 					</div>
+					{!compactView && parts.length > 0 && (
+						<div className="min-w-0 truncate text-[11px] leading-tight text-vscode-descriptionForeground opacity-75">
+							{parts.join(" · ")}
+						</div>
+					)}
 				</button>
 				<button
 					type="button"
@@ -390,6 +392,7 @@ export const ModelSelectorContent = ({ apiConfiguration, onClose, onBack }: Mode
 						isPinned
 							? "text-vscode-focusBorder"
 							: "opacity-30 group-hover:opacity-85 hover:!opacity-100 focus-visible:opacity-100",
+						!compactView && "self-start mt-1.5",
 					)}>
 					<Pin className={cn("size-3.5", isPinned && "fill-current")} />
 				</button>
