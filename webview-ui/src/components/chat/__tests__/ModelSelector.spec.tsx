@@ -576,6 +576,7 @@ describe("ModelSelector", () => {
 			)
 
 			fireEvent.click(screen.getByTestId("model-selector-trigger"))
+			fireEvent.click(screen.getByTestId("model-selector-view-toggle"))
 			const items = screen.getAllByTestId("model-selector-item")
 			expect(items).toHaveLength(2)
 
@@ -682,6 +683,7 @@ describe("ModelSelector", () => {
 				/>,
 			)
 			fireEvent.click(screen.getByTestId("model-selector-trigger"))
+			fireEvent.click(screen.getByTestId("model-selector-view-toggle"))
 
 			const items = screen.getAllByTestId("model-selector-item")
 			const triggers = screen.getAllByTestId("model-selector-caps-trigger")
@@ -704,7 +706,7 @@ describe("ModelSelector", () => {
 			expect(plainTrigger!.querySelector('[data-testid="model-cap-info"]')).toBeInTheDocument()
 		})
 
-		test("removes the selection column and toggles the short view near the settings button", () => {
+		test("shows a selection check column and toggles the short view near the settings button", () => {
 			staticModelsOverride.value = {
 				"model-alpha": { ...base, contextWindow: 1000, maxTokens: 500, supportsImages: true },
 				"model-beta": base,
@@ -718,16 +720,12 @@ describe("ModelSelector", () => {
 			)
 			fireEvent.click(screen.getByTestId("model-selector-trigger"))
 
-			expect(document.querySelectorAll(".lucide-check")).toHaveLength(0)
-			expect(screen.getAllByTestId("model-selector-caps-trigger")).toHaveLength(2)
-			expect(screen.getAllByText(/chat:modelSelector.contextShort/)).toHaveLength(2)
+			const checks = screen.getAllByTestId("model-selector-check")
+			expect(checks).toHaveLength(2)
+			expect(checks[0]).toHaveClass("opacity-100")
+			expect(checks[1]).toHaveClass("opacity-0")
 
 			const toggle = screen.getByTestId("model-selector-view-toggle")
-			expect(toggle).toHaveAttribute("aria-pressed", "false")
-			expect(toggle).toHaveAccessibleName("chat:modelSelector.shortView")
-
-			fireEvent.click(toggle)
-
 			expect(toggle).toHaveAttribute("aria-pressed", "true")
 			expect(toggle).toHaveAccessibleName("chat:modelSelector.fullView")
 			expect(screen.queryAllByTestId("model-selector-caps-trigger")).toHaveLength(0)
@@ -737,7 +735,14 @@ describe("ModelSelector", () => {
 
 			fireEvent.click(toggle)
 
+			expect(toggle).toHaveAttribute("aria-pressed", "false")
+			expect(toggle).toHaveAccessibleName("chat:modelSelector.shortView")
 			expect(screen.getAllByTestId("model-selector-caps-trigger")).toHaveLength(2)
+			expect(screen.getAllByText(/chat:modelSelector.contextShort/)).toHaveLength(2)
+
+			fireEvent.click(toggle)
+
+			expect(screen.queryAllByTestId("model-selector-caps-trigger")).toHaveLength(0)
 		})
 	})
 })
