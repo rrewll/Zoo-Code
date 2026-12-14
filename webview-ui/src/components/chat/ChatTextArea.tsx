@@ -1304,8 +1304,8 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 									aria-hidden="true"
 									className={cn(
 										"pointer-events-none absolute inset-x-3 bottom-2 z-20 select-none truncate",
-										"font-vscode-font-family text-sm leading-vscode-editor-line-height",
-										"text-vscode-input-foreground/50",
+										"font-vscode-font-family text-base leading-vscode-editor-line-height",
+										"text-vscode-descriptionForeground",
 									)}>
 									{placeholderBottomText}
 								</div>
