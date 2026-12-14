@@ -17,13 +17,17 @@ const INITIAL_INDEXING_STATUS: IndexingStatus = {
  * Tracks the codebase indexing status for the current workspace and returns
  * the localized status label and dot color shared by the composer controls.
  */
-export const useIndexingStatus = () => {
+export const useIndexingStatus = ({ enabled = true }: { enabled?: boolean } = {}) => {
 	const { t } = useAppTranslation()
 	const { cwd } = useExtensionState()
 
 	const [indexingStatus, setIndexingStatus] = useState<IndexingStatus>(INITIAL_INDEXING_STATUS)
 
 	useEffect(() => {
+		if (!enabled) {
+			return
+		}
+
 		// Request initial indexing status.
 		vscode.postMessage({ type: "requestIndexingStatus" })
 
@@ -42,7 +46,7 @@ export const useIndexingStatus = () => {
 		return () => {
 			window.removeEventListener("message", handleMessage)
 		}
-	}, [cwd])
+	}, [cwd, enabled])
 
 	const progressPercentage = useMemo(
 		() =>

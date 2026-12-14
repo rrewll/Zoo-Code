@@ -238,7 +238,7 @@ describe("ApiConfigSelector", () => {
 		expect(searchInput.value).toBe("test")
 
 		// Find and click the X button
-		const clearButton = screen.getByTestId("popover-content").querySelector(".cursor-pointer")
+		const clearButton = screen.getByTestId("popover-content").querySelector(".codicon-close")
 		if (clearButton) {
 			fireEvent.click(clearButton)
 		}
@@ -322,25 +322,19 @@ describe("ApiConfigSelector", () => {
 		})
 	})
 
-	test("opens settings when edit button is clicked", () => {
+	test("renders the profile header with the lock action and no settings button", () => {
 		render(<ApiConfigSelector {...defaultProps} />)
 
 		const trigger = screen.getByTestId("dropdown-trigger")
 		fireEvent.click(trigger)
 
-		// Find the settings button by its icon class within the popover content
 		const popoverContent = screen.getByTestId("popover-content")
-		const settingsButton = popoverContent.querySelector('[aria-label="chat:edit"]') as HTMLElement
-		expect(settingsButton).toBeInTheDocument()
-		fireEvent.click(settingsButton)
-
-		expect(vi.mocked(vscode.postMessage)).toHaveBeenCalledWith({
-			type: "switchTab",
-			tab: "settings",
-		})
+		expect(screen.getByText("chat:modelSelector.profile")).toBeInTheDocument()
+		expect(popoverContent.querySelector('[aria-label="chat:edit"]')).not.toBeInTheDocument()
+		expect(popoverContent.querySelector('[aria-label="chat:lockApiConfigAcrossModes"]')).toBeInTheDocument()
 	})
 
-	test("renders bottom bar with title and info icon when more than 6 configs", () => {
+	test("renders header with title and info icon when more than 6 configs", () => {
 		const props = {
 			...defaultProps,
 			listApiConfigMeta: [
@@ -359,21 +353,21 @@ describe("ApiConfigSelector", () => {
 		fireEvent.click(trigger)
 
 		// Check for the title
-		expect(screen.getByText("prompts:apiConfiguration.title")).toBeInTheDocument()
+		expect(screen.getByText("chat:modelSelector.profile")).toBeInTheDocument()
 
 		// Check for the info icon
 		const infoIcon = screen.getByTestId("popover-content").querySelector(".codicon-info")
 		expect(infoIcon).toBeInTheDocument()
 	})
 
-	test("renders bottom bar with title but no info icon when 6 or fewer configs", () => {
+	test("renders header with title but no info icon when 6 or fewer configs", () => {
 		render(<ApiConfigSelector {...defaultProps} />)
 
 		const trigger = screen.getByTestId("dropdown-trigger")
 		fireEvent.click(trigger)
 
 		// Check for the title
-		expect(screen.getByText("prompts:apiConfiguration.title")).toBeInTheDocument()
+		expect(screen.getByText("chat:modelSelector.profile")).toBeInTheDocument()
 
 		// Check that info icon is not present
 		const infoIcon = screen.getByTestId("popover-content").querySelector(".codicon-info")
@@ -394,7 +388,7 @@ describe("ApiConfigSelector", () => {
 		// Should render info blurb instead of search for empty list
 		expect(screen.queryByPlaceholderText("common:ui.search_placeholder")).not.toBeInTheDocument()
 		expect(screen.getByText("prompts:apiConfiguration.select")).toBeInTheDocument()
-		expect(screen.getByText("prompts:apiConfiguration.title")).toBeInTheDocument()
+		expect(screen.getByText("chat:modelSelector.profile")).toBeInTheDocument()
 	})
 
 	test("maintains search value when pinning/unpinning", async () => {
