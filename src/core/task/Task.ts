@@ -106,6 +106,8 @@ import { SYSTEM_PROMPT } from "../prompts/system"
 import type { InstructionFailureCollector } from "../prompts/sections/custom-instructions"
 import { partitionDisabledToolsForProtocol } from "../prompts/tools/effective-tool-policy"
 import { buildNativeToolsArrayWithRestrictions } from "./build-tools"
+import { hasSubagentSessionsForTask } from "../subagents/SubagentManager"
+import { BackgroundCommandManager } from "../../services/command/BackgroundCommandManager"
 import { McpToolSelection, type McpSelectionLimits, type McpToolMatch } from "./mcpToolSelection"
 import { McpToolStatusTracker } from "./mcpToolStatus"
 import type { ToolDoc } from "../../services/tools/types"
@@ -2979,6 +2981,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 				disabledTools: state?.disabledTools,
 				modelInfo: requestModelInfo,
 				browserToolEnabled: state?.browserToolEnabled ?? DEFAULT_BROWSER_SETTINGS.browserToolEnabled,
+				...this.getRuntimeToolFlags(),
 				includeAllToolsWithRestrictions: false,
 			})
 			allTools = toolsResult.tools
@@ -5656,6 +5659,13 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 	 * guidance and the request's tool arrays resolve from one model-metadata
 	 * snapshot.
 	 */
+	private getRuntimeToolFlags() {
+		return {
+			hasActiveSubagents: hasSubagentSessionsForTask(this.taskId),
+			hasBackgroundCommands: BackgroundCommandManager.getInstance().hasProcessesForTask(this.taskId),
+		}
+	}
+
 	private async getSystemPrompt(
 		requestState: Awaited<ReturnType<ClineProvider["getState"]>> | undefined,
 		requestModelInfo?: ModelInfo,
@@ -5732,6 +5742,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 				{
 					todoListEnabled: apiConfiguration?.todoListEnabled ?? true,
 					browserToolEnabled: requestState?.browserToolEnabled ?? DEFAULT_BROWSER_SETTINGS.browserToolEnabled,
+					...this.getRuntimeToolFlags(),
 					useAgentRules:
 						vscode.workspace.getConfiguration(Package.name).get<boolean>("useAgentRules") ?? true,
 					enableSubfolderRules: enableSubfolderRules ?? false,
@@ -5926,6 +5937,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 					disabledTools: state?.disabledTools,
 					modelInfo,
 					browserToolEnabled: state?.browserToolEnabled ?? DEFAULT_BROWSER_SETTINGS.browserToolEnabled,
+					...this.getRuntimeToolFlags(),
 					includeAllToolsWithRestrictions: false,
 				})
 				allTools = toolsResult.tools
@@ -6200,6 +6212,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 							modelInfo: requestModelInfo,
 							browserToolEnabled:
 								state?.browserToolEnabled ?? DEFAULT_BROWSER_SETTINGS.browserToolEnabled,
+							...this.getRuntimeToolFlags(),
 							includeAllToolsWithRestrictions: false,
 						})
 						contextMgmtTools = toolsResult.tools
@@ -6358,6 +6371,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 				disabledTools: state?.disabledTools,
 				modelInfo,
 				browserToolEnabled: state?.browserToolEnabled ?? DEFAULT_BROWSER_SETTINGS.browserToolEnabled,
+				...this.getRuntimeToolFlags(),
 				includeAllToolsWithRestrictions: supportsAllowedFunctionNames,
 			})
 			allTools = toolsResult.tools
