@@ -48,6 +48,7 @@ import {
 import { filterModels } from "@/components/settings/utils/organizationFilters"
 
 import { IconButton } from "./IconButton"
+import { SelectorPageHeader } from "./SelectorPageHeader"
 import { chatMenuBoundsClassName, chatMenuSurfaceClassName, chatTriggerTooltipClassName } from "./chatControlStyles"
 import {
 	getModelReasoningSummary,
@@ -142,10 +143,15 @@ function getModelIdField(provider: ProviderName): string | undefined {
 	return getProviderModelConfig(provider)?.field
 }
 
+export function isUnsupportedModelProvider(provider: ProviderName | undefined): boolean {
+	const field = provider ? getModelIdField(provider) : undefined
+	return !provider || !field || UNSUPPORTED_QUICK_PICK_PROVIDERS.includes(provider)
+}
+
 function useModelListForProvider(provider: ProviderName | undefined, apiConfiguration: ProviderSettings) {
 	const isStatic = provider ? isStaticModelProvider(provider) : false
 	const field = provider ? getModelIdField(provider) : undefined
-	const isUnsupported = !provider || !field || UNSUPPORTED_QUICK_PICK_PROVIDERS.includes(provider)
+	const isUnsupported = isUnsupportedModelProvider(provider)
 	const isRouterProvider = !isStatic && !isUnsupported
 	const fetchesStaticFallbackCatalog =
 		(provider === providerIdentifiers.friendli || provider === providerIdentifiers.deepseek) && !isUnsupported
@@ -179,19 +185,17 @@ interface ModelSelectorProps {
 	menuClassName?: string
 }
 
-export const ModelSelector = ({
-	apiConfiguration,
-	disabled = false,
-	title,
-	triggerClassName = "",
-	iconOnly = false,
-	menuClassName,
-}: ModelSelectorProps) => {
-	const [open, setOpen] = React.useState(false)
+interface ModelSelectorContentProps {
+	apiConfiguration: ProviderSettings
+	onClose: () => void
+	onBack?: () => void
+}
+
+/** Model list shared by the standalone selector and the ModelControl subpage. */
+export const ModelSelectorContent = ({ apiConfiguration, onClose, onBack }: ModelSelectorContentProps) => {
 	const [compactView, setCompactView] = React.useState(false)
 	const [searchValue, setSearchValue] = React.useState("")
 	const searchInputRef = React.useRef<HTMLInputElement>(null)
-	const portalContainer = useRooPortal("roo-portal")
 	const { t } = useAppTranslation()
 	const { organizationAllowList, currentApiConfigName, pinnedModels, togglePinnedModel } = useExtensionState()
 
@@ -199,15 +203,15 @@ export const ModelSelector = ({
 	const provider: ProviderName | undefined = isRetiredProvider(providerRaw) ? undefined : providerRaw
 
 	const { id: selectedModelId, info: selectedModelInfo } = useSelectedModel(apiConfiguration)
-	const { isUnsupported, field, models, isLoading } = useModelListForProvider(provider, apiConfiguration)
+	const { field, models, isLoading } = useModelListForProvider(provider, apiConfiguration)
 
 	const filteredModelRecord = React.useMemo(
-		() => (open ? filterModels(models, provider, organizationAllowList) : null),
-		[open, models, provider, organizationAllowList],
+		() => filterModels(models, provider, organizationAllowList),
+		[models, provider, organizationAllowList],
 	)
 
 	const modelIds = React.useMemo(() => {
-		if (!open || !filteredModelRecord) return []
+		if (!filteredModelRecord) return []
 		return Object.entries(filteredModelRecord)
 			.filter(([id, info]) => {
 				if (id === selectedModelId) return true
@@ -217,49 +221,31 @@ export const ModelSelector = ({
 			})
 			.map(([id]) => id)
 			.sort((a, b) => a.localeCompare(b))
-	}, [open, filteredModelRecord, selectedModelId])
+	}, [filteredModelRecord, selectedModelId])
 
 	const searchableItems = React.useMemo(
 		() =>
-			open
-				? modelIds.map((id) => ({
-						id,
-						searchStr: [id, filteredModelRecord?.[id]?.displayName].filter(Boolean).join(" "),
-					}))
-				: [],
-		[open, modelIds, filteredModelRecord],
+			modelIds.map((id) => ({
+				id,
+				searchStr: [id, filteredModelRecord?.[id]?.displayName].filter(Boolean).join(" "),
+			})),
+		[modelIds, filteredModelRecord],
 	)
 
 	const fzfInstance = React.useMemo(
-		() =>
-			open && searchableItems.length > 0
-				? new Fzf(searchableItems, { selector: (item) => item.searchStr })
-				: null,
-		[open, searchableItems],
+		() => (searchableItems.length > 0 ? new Fzf(searchableItems, { selector: (item) => item.searchStr }) : null),
+		[searchableItems],
 	)
 
 	const filteredModelIds = React.useMemo(() => {
-		if (!open) return []
 		if (!searchValue || !fzfInstance) return modelIds
 		return fzfInstance
 			.find(searchValue)
 			.slice(0, 80)
 			.map((result) => result.item.id)
-	}, [open, modelIds, searchValue, fzfInstance])
+	}, [modelIds, searchValue, fzfInstance])
 
-	const triggerLabel = selectedModelInfo?.displayName ?? selectedModelId ?? ""
-	const triggerAriaLabel = triggerLabel ? `${title}: ${triggerLabel}` : title
-	const triggerContent = (
-		<>
-			<ModelIcon modelId={selectedModelId} displayName={selectedModelInfo?.displayName} provider={provider} />
-			{!iconOnly && <span className="min-w-0 truncate text-left">{triggerLabel}</span>}
-		</>
-	)
-
-	const openSettings = React.useCallback(() => {
-		vscode.postMessage({ type: "switchTab", tab: "settings" })
-		setOpen(false)
-	}, [])
+	const showSearch = modelIds.length > SEARCH_THRESHOLD
 
 	// The host merges this patch into the latest stored profile, so a stale
 	// snapshot cannot overwrite newer settings. `null` clears a key.
@@ -290,10 +276,10 @@ export const ModelSelector = ({
 		(modelId: string) => {
 			if (!field) return
 			if (modelId !== selectedModelId) handleModelChange(field, modelId)
-			setOpen(false)
 			setSearchValue("")
+			onClose()
 		},
-		[field, handleModelChange, selectedModelId],
+		[field, handleModelChange, selectedModelId, onClose],
 	)
 
 	const modelPinKey = React.useCallback((id: string) => `${provider ?? "default"}:${id}`, [provider])
@@ -325,18 +311,11 @@ export const ModelSelector = ({
 		searchInputRef.current?.focus()
 	}, [])
 
-	const onOpenChange = React.useCallback((isOpen: boolean) => {
-		setOpen(isOpen)
-		if (!isOpen) {
-			setSearchValue("")
-		}
-	}, [])
-
 	React.useEffect(() => {
-		if (open && searchInputRef.current) {
-			searchInputRef.current.focus()
+		if (showSearch) {
+			searchInputRef.current?.focus()
 		}
-	}, [open])
+	}, [showSearch])
 
 	const renderModelRow = (modelId: string, isPinned: boolean) => {
 		const isSelected = modelId === selectedModelId
@@ -418,6 +397,121 @@ export const ModelSelector = ({
 		)
 	}
 
+	return (
+		<div className="flex min-h-0 w-full flex-col" data-testid="model-selector-content">
+			<SelectorPageHeader
+				title={t("chat:modelSelector.title")}
+				onBack={onBack}
+				showBorder={false}
+				actions={
+					<>
+						{showSearch && (
+							<StandardTooltip content={t("chat:modelSelector.description")}>
+								<span className="codicon codicon-info text-xs text-vscode-descriptionForeground opacity-70 hover:opacity-100 cursor-help" />
+							</StandardTooltip>
+						)}
+						<IconButton
+							iconClass={compactView ? "codicon-list-unordered" : "codicon-list-flat"}
+							title={compactView ? t("chat:modelSelector.fullView") : t("chat:modelSelector.shortView")}
+							aria-pressed={compactView}
+							data-testid="model-selector-view-toggle"
+							onClick={() => setCompactView((prev) => !prev)}
+						/>
+					</>
+				}
+			/>
+
+			{showSearch ? (
+				<div className="relative shrink-0 border-b border-vscode-dropdown-border px-2 pt-1 pb-2">
+					<input
+						aria-label={t("common:ui.search_placeholder")}
+						ref={searchInputRef}
+						value={searchValue}
+						onChange={(e) => setSearchValue(e.target.value)}
+						placeholder={t("chat:modelSelector.searchPlaceholder")}
+						className="w-full h-8 px-2 py-1 text-xs bg-vscode-input-background text-vscode-input-foreground border border-vscode-input-border rounded focus:outline-0"
+						data-testid="model-search-input"
+					/>
+					{searchValue.length > 0 && (
+						<div className="absolute right-4 top-0 bottom-0 flex items-center justify-center">
+							<X
+								className="text-vscode-input-foreground opacity-50 hover:opacity-100 size-4 p-0.5 cursor-pointer"
+								onClick={onClearSearch}
+							/>
+						</div>
+					)}
+				</div>
+			) : (
+				<div className="shrink-0 border-b border-vscode-dropdown-border px-3 pt-1.5 pb-2.5">
+					<p className="m-0 text-xs text-vscode-descriptionForeground">
+						{t("chat:modelSelector.description")}
+					</p>
+				</div>
+			)}
+
+			<div className="max-h-[300px] min-h-12 overflow-y-auto">
+				{isLoading ? (
+					<div className="py-2 px-3 text-sm text-vscode-foreground/70" role="status">
+						{t("chat:modelSelector.loading")}
+					</div>
+				) : filteredModelIds.length === 0 ? (
+					<div className="py-2 px-3 text-sm text-vscode-foreground/70">{t("common:ui.no_results")}</div>
+				) : (
+					<div className="py-1">
+						{pinnedModelIds.length > 0 && (
+							<div className="border-b border-vscode-dropdown-border/70 pb-1 mb-1">
+								<div className="px-3 py-1 text-[11px] font-medium text-vscode-descriptionForeground flex items-center gap-1">
+									<Pin className="size-3 shrink-0 opacity-75" />
+									<span>{t("chat:modelSelector.pinnedModels")}</span>
+								</div>
+								{pinnedModelIds.map((modelId) => renderModelRow(modelId, true))}
+							</div>
+						)}
+						{pinnedModelIds.length > 0 && unpinnedModelIds.length > 0 && (
+							<div className="px-3 py-1 text-[11px] font-medium text-vscode-descriptionForeground">
+								{t("chat:modelSelector.allModels")}
+							</div>
+						)}
+						{unpinnedModelIds.map((modelId) => renderModelRow(modelId, false))}
+					</div>
+				)}
+			</div>
+		</div>
+	)
+}
+
+export const ModelSelector = ({
+	apiConfiguration,
+	disabled = false,
+	title,
+	triggerClassName = "",
+	iconOnly = false,
+	menuClassName,
+}: ModelSelectorProps) => {
+	const [open, setOpen] = React.useState(false)
+	const portalContainer = useRooPortal("roo-portal")
+	const { t } = useAppTranslation()
+
+	const providerRaw = apiConfiguration.apiProvider || providerIdentifiers.openrouter
+	const provider: ProviderName | undefined = isRetiredProvider(providerRaw) ? undefined : providerRaw
+
+	const { id: selectedModelId, info: selectedModelInfo } = useSelectedModel(apiConfiguration)
+	const { isUnsupported } = useModelListForProvider(provider, apiConfiguration)
+
+	const triggerLabel = selectedModelInfo?.displayName ?? selectedModelId ?? ""
+	const triggerAriaLabel = triggerLabel ? `${title}: ${triggerLabel}` : title
+	const triggerContent = (
+		<>
+			<ModelIcon modelId={selectedModelId} displayName={selectedModelInfo?.displayName} provider={provider} />
+			{!iconOnly && <span className="min-w-0 truncate text-left">{triggerLabel}</span>}
+		</>
+	)
+
+	const openSettings = React.useCallback(() => {
+		vscode.postMessage({ type: "switchTab", tab: "settings" })
+		setOpen(false)
+	}, [])
+
 	const triggerClasses = cn(
 		"inline-flex items-center gap-1.5 relative whitespace-nowrap px-1.5 py-1 text-xs",
 		selectorTriggerClassName,
@@ -442,10 +536,8 @@ export const ModelSelector = ({
 		)
 	}
 
-	const showSearch = modelIds.length > SEARCH_THRESHOLD
-
 	return (
-		<Popover open={open} onOpenChange={onOpenChange} data-testid="model-selector-root">
+		<Popover open={open} onOpenChange={setOpen} data-testid="model-selector-root">
 			<StandardTooltip
 				open={open ? false : undefined}
 				content={triggerLabel ? `${title}: ${triggerLabel}` : title}
@@ -465,9 +557,7 @@ export const ModelSelector = ({
 				sideOffset={4}
 				collisionPadding={8}
 				container={portalContainer}
-				onOpenAutoFocus={(e) => {
-					if (!showSearch) e.preventDefault()
-				}}
+				onOpenAutoFocus={(e) => e.preventDefault()}
 				onCloseAutoFocus={(e) => e.preventDefault()}
 				className={cn(
 					chatMenuBoundsClassName,
@@ -475,94 +565,7 @@ export const ModelSelector = ({
 					"@container/model-menu flex w-[min(26rem,calc(100vw-16px))] flex-col p-0",
 					menuClassName,
 				)}>
-				<div className="flex min-h-0 w-full flex-col">
-					{showSearch ? (
-						<div className="relative shrink-0 border-b border-vscode-dropdown-border p-2">
-							<input
-								aria-label={t("common:ui.search_placeholder")}
-								ref={searchInputRef}
-								value={searchValue}
-								onChange={(e) => setSearchValue(e.target.value)}
-								placeholder={t("chat:modelSelector.searchPlaceholder")}
-								className="w-full h-8 px-2 py-1 text-xs bg-vscode-input-background text-vscode-input-foreground border border-vscode-input-border rounded focus:outline-0"
-								data-testid="model-search-input"
-							/>
-							{searchValue.length > 0 && (
-								<div className="absolute right-4 top-0 bottom-0 flex items-center justify-center">
-									<X
-										className="text-vscode-input-foreground opacity-50 hover:opacity-100 size-4 p-0.5 cursor-pointer"
-										onClick={onClearSearch}
-									/>
-								</div>
-							)}
-						</div>
-					) : (
-						<div className="shrink-0 border-b border-vscode-dropdown-border p-3">
-							<p className="m-0 text-xs text-vscode-descriptionForeground">
-								{t("chat:modelSelector.description")}
-							</p>
-						</div>
-					)}
-
-					<div className="max-h-[300px] min-h-12 overflow-y-auto">
-						{isLoading ? (
-							<div className="py-2 px-3 text-sm text-vscode-foreground/70" role="status">
-								{t("chat:modelSelector.loading")}
-							</div>
-						) : filteredModelIds.length === 0 ? (
-							<div className="py-2 px-3 text-sm text-vscode-foreground/70">
-								{t("common:ui.no_results")}
-							</div>
-						) : (
-							<div className="py-1">
-								{pinnedModelIds.length > 0 && (
-									<div className="border-b border-vscode-dropdown-border/70 pb-1 mb-1">
-										<div className="px-3 py-1 text-[11px] font-medium text-vscode-descriptionForeground flex items-center gap-1">
-											<Pin className="size-3 shrink-0 opacity-75" />
-											<span>{t("chat:modelSelector.pinnedModels")}</span>
-										</div>
-										{pinnedModelIds.map((modelId) => renderModelRow(modelId, true))}
-									</div>
-								)}
-								{pinnedModelIds.length > 0 && unpinnedModelIds.length > 0 && (
-									<div className="px-3 py-1 text-[11px] font-medium text-vscode-descriptionForeground">
-										{t("chat:modelSelector.allModels")}
-									</div>
-								)}
-								{unpinnedModelIds.map((modelId) => renderModelRow(modelId, false))}
-							</div>
-						)}
-					</div>
-
-					<div className="flex shrink-0 flex-wrap items-center justify-between gap-1 border-t border-vscode-dropdown-border p-2">
-						<div className="flex flex-row gap-1">
-							<IconButton
-								iconClass="codicon-settings-gear"
-								title={t("chat:modelSelector.settings")}
-								onClick={openSettings}
-							/>
-							<IconButton
-								iconClass={compactView ? "codicon-list-unordered" : "codicon-list-flat"}
-								title={
-									compactView ? t("chat:modelSelector.fullView") : t("chat:modelSelector.shortView")
-								}
-								aria-pressed={compactView}
-								data-testid="model-selector-view-toggle"
-								onClick={() => setCompactView((prev) => !prev)}
-							/>
-						</div>
-						<div className="flex items-center gap-1 pr-1">
-							{showSearch && (
-								<StandardTooltip content={t("chat:modelSelector.description")}>
-									<span className="codicon codicon-info text-xs text-vscode-descriptionForeground opacity-70 hover:opacity-100 cursor-help" />
-								</StandardTooltip>
-							)}
-							<h4 className="m-0 font-medium text-sm text-vscode-descriptionForeground">
-								{t("chat:modelSelector.title")}
-							</h4>
-						</div>
-					</div>
-				</div>
+				<ModelSelectorContent apiConfiguration={apiConfiguration} onClose={() => setOpen(false)} />
 			</PopoverContent>
 		</Popover>
 	)

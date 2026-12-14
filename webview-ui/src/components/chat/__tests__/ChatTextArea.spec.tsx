@@ -1356,7 +1356,6 @@ describe("ChatTextArea", () => {
 			}
 			return screen.getByTestId("model-control-popover")
 		}
-		const getApiConfigDropdown = () => within(openModelControl()).getByTestId("dropdown-trigger")
 
 		it("switches the catalog, provider icon, and allowed reasoning levels after the host activates a profile", () => {
 			const state = vi.mocked(useExtensionState)
@@ -1375,17 +1374,18 @@ describe("ChatTextArea", () => {
 			const { rerender } = render(<ChatTextArea {...defaultProps} />)
 			const trigger = () => screen.getByTestId("model-control-trigger")
 			const popover = () => screen.getByTestId("model-control-popover")
-			const model = () => within(popover()).getByTestId("model-selector-trigger")
-			const effort = () => within(popover()).getByTestId("reasoning-effort-selector-trigger")
 
 			expect(trigger().querySelector('[data-provider="gemini"] svg')).toBeInTheDocument()
 			openModelControl()
-			expect(within(popover()).getByText("Google")).toBeInTheDocument()
-			expect(model().querySelector('[data-provider="gemini"] svg')).toBeInTheDocument()
-			fireEvent.click(effort())
+			expect(within(popover()).getByTestId("model-control-profile-row")).toHaveTextContent("Google")
+			expect(
+				within(popover()).getByTestId("model-control-model-row").querySelector('[data-provider="gemini"] svg'),
+			).toBeInTheDocument()
+			fireEvent.click(within(popover()).getByTestId("model-control-reasoning-row"))
 			expect(screen.getByTestId("reasoning-effort-option-medium")).toBeInTheDocument()
+			fireEvent.click(screen.getByTestId("selector-page-back"))
 
-			fireEvent.click(getApiConfigDropdown())
+			fireEvent.click(within(popover()).getByTestId("model-control-profile-row"))
 			fireEvent.click(screen.getByRole("button", { name: "DeepSeek" }))
 			expect(mockPostMessage).toHaveBeenCalledWith({ type: "loadApiConfigurationById", text: "deepseek" })
 			state.mockReturnValue({
@@ -1399,16 +1399,15 @@ describe("ChatTextArea", () => {
 			})
 			rerender(<ChatTextArea {...defaultProps} />)
 			expect(trigger().querySelector('[data-provider="deepseek"] svg')).toBeInTheDocument()
-			expect(within(popover()).getByText("DeepSeek")).toBeInTheDocument()
-			expect(model().querySelector('[data-provider="deepseek"] svg')).toBeInTheDocument()
-			fireEvent.click(model())
+			expect(within(popover()).getByTestId("model-control-profile-row")).toHaveTextContent("DeepSeek")
+			fireEvent.click(within(popover()).getByTestId("model-control-model-row"))
 			expect(
 				screen
 					.getAllByTestId("model-selector-name")
 					.every((item) => /^deepseek[- ]/i.test(item.textContent ?? "")),
 			).toBe(true)
-			fireEvent.click(model())
-			fireEvent.click(effort())
+			fireEvent.click(screen.getByTestId("selector-page-back"))
+			fireEvent.click(within(popover()).getByTestId("model-control-reasoning-row"))
 			expect(screen.queryByTestId("reasoning-effort-option-medium")).not.toBeInTheDocument()
 			expect(screen.getByTestId("reasoning-effort-option-high")).toHaveAttribute("aria-selected", "true")
 			expect(screen.getByTestId("reasoning-effort-option-max")).toBeInTheDocument()

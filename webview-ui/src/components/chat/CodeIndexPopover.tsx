@@ -47,6 +47,7 @@ import {
 } from "@src/components/ui"
 import { useRooPortal } from "@src/components/ui/hooks/useRooPortal"
 import { useEscapeKey } from "@src/hooks/useEscapeKey"
+import { IconButton } from "./IconButton"
 import {
 	useOpenRouterModelProviders,
 	OPENROUTER_DEFAULT_PROVIDER_NAME,
@@ -57,8 +58,11 @@ const DEFAULT_QDRANT_URL = "http://localhost:6333"
 const DEFAULT_OLLAMA_URL = "http://localhost:11434"
 
 interface CodeIndexPopoverProps {
-	children: React.ReactNode
+	children?: React.ReactNode
 	indexingStatus: IndexingStatus
+	/** Render the settings inline instead of inside a nested popover. */
+	embedded?: boolean
+	onBack?: () => void
 }
 
 interface LocalCodeIndexSettings {
@@ -197,6 +201,8 @@ export const createValidationSchema = (provider: EmbedderProvider, t: Translatio
 export const CodeIndexPopover: React.FC<CodeIndexPopoverProps> = ({
 	children,
 	indexingStatus: externalIndexingStatus,
+	embedded = false,
+	onBack,
 }) => {
 	const SECRET_PLACEHOLDER = "••••••••••••••••"
 	const { t } = useAppTranslation()
@@ -292,16 +298,18 @@ export const CodeIndexPopover: React.FC<CodeIndexPopoverProps> = ({
 		}
 	}, [codebaseIndexConfig])
 
+	const isOpen = embedded || open
+
 	// Request initial indexing status
 	useEffect(() => {
-		if (open) {
+		if (isOpen) {
 			vscode.postMessage({ type: "requestIndexingStatus" })
 			vscode.postMessage({ type: "requestCodeIndexSecretStatus" })
 		}
 		const handleMessage = (event: MessageEvent) => {
 			if (event.data.type === "workspaceUpdated") {
 				// When workspace changes, request updated indexing status
-				if (open) {
+				if (isOpen) {
 					vscode.postMessage({ type: "requestIndexingStatus" })
 					vscode.postMessage({ type: "requestCodeIndexSecretStatus" })
 				}
@@ -310,7 +318,7 @@ export const CodeIndexPopover: React.FC<CodeIndexPopoverProps> = ({
 
 		window.addEventListener("message", handleMessage)
 		return () => window.removeEventListener("message", handleMessage)
-	}, [open])
+	}, [isOpen])
 
 	// Use a ref to capture current settings for the save handler
 	const currentSettingsRef = useRef(currentSettings)
@@ -538,12 +546,16 @@ export const CodeIndexPopover: React.FC<CodeIndexPopoverProps> = ({
 	// Handle popover close with unsaved changes check
 	const handlePopoverClose = useCallback(() => {
 		checkUnsavedChanges(() => {
-			setOpen(false)
+			if (embedded) {
+				onBack?.()
+			} else {
+				setOpen(false)
+			}
 		})
-	}, [checkUnsavedChanges])
+	}, [checkUnsavedChanges, embedded, onBack])
 
 	// Use the shared ESC key handler hook - respects unsaved changes logic
-	useEscapeKey(open, handlePopoverClose)
+	useEscapeKey(isOpen, handlePopoverClose)
 
 	const handleSaveSettings = () => {
 		// Validate settings before saving
@@ -614,1144 +626,1106 @@ export const CodeIndexPopover: React.FC<CodeIndexPopoverProps> = ({
 
 	const portalContainer = useRooPortal("roo-portal")
 
-	return (
+	const popoverContent = (
 		<>
-			<Popover
-				open={open}
-				onOpenChange={(newOpen) => {
-					if (!newOpen) {
-						// User is trying to close the popover
-						handlePopoverClose()
-					} else {
-						setOpen(newOpen)
-					}
-				}}>
-				{children}
-				<PopoverContent
-					className="z-[60] w-[calc(100vw-32px)] max-w-[450px] max-h-[80vh] overflow-y-auto p-0"
-					align="end"
-					alignOffset={0}
-					side="bottom"
-					sideOffset={5}
-					collisionPadding={16}
-					avoidCollisions={true}
-					container={portalContainer}>
-					<div className="p-3 border-b border-vscode-dropdown-border cursor-default">
-						<div className="flex flex-row items-center gap-1 p-0 mt-0 mb-1 w-full">
-							<h4 className="m-0 pb-2 flex-1">{t("settings:codeIndex.title")}</h4>
-						</div>
-						<p className="my-0 pr-4 text-sm w-full">
-							<Trans t={t} i18nKey="settings:codeIndex.description">
-								<VSCodeLink
-									href={buildDocLink("features/experimental/codebase-indexing", "settings")}
-									style={{ display: "inline" }}
-								/>
-							</Trans>
-						</p>
+			<div className="p-3 border-b border-vscode-dropdown-border cursor-default">
+				<div className="flex flex-row items-center gap-1 p-0 mt-0 mb-1 w-full">
+					{embedded && (
+						<IconButton
+							iconClass="codicon-arrow-left"
+							title={t("common:ui.back")}
+							data-testid="selector-page-back"
+							onClick={handlePopoverClose}
+						/>
+					)}
+					<h4 className="m-0 flex-1 truncate leading-tight">{t("settings:codeIndex.title")}</h4>
+				</div>
+				<p className="my-0 pr-4 text-sm w-full">
+					<Trans t={t} i18nKey="settings:codeIndex.description">
+						<VSCodeLink
+							href={buildDocLink("features/experimental/codebase-indexing", "settings")}
+							style={{ display: "inline" }}
+						/>
+					</Trans>
+				</p>
+			</div>
+
+			<div className="p-4">
+				{/* Enable/Disable Toggle */}
+				<div className="mb-4">
+					<div className="flex items-center gap-2">
+						<VSCodeCheckbox
+							checked={currentSettings.codebaseIndexEnabled}
+							onChange={(e: any) => updateSetting("codebaseIndexEnabled", e.target.checked)}>
+							<span className="font-medium">{t("settings:codeIndex.enableLabel")}</span>
+						</VSCodeCheckbox>
+						<StandardTooltip content={t("settings:codeIndex.enableDescription")}>
+							<span className="codicon codicon-info text-xs text-vscode-descriptionForeground cursor-help" />
+						</StandardTooltip>
+					</div>
+				</div>
+
+				{/* Status Section */}
+				<div className="space-y-2">
+					<h4 className="text-sm font-medium">{t("settings:codeIndex.statusTitle")}</h4>
+					<div className="text-sm text-vscode-descriptionForeground">
+						<span
+							className={cn("inline-block w-3 h-3 rounded-full mr-2", {
+								"bg-gray-400": indexingStatus.systemStatus === "Standby",
+								"bg-yellow-500 animate-pulse": indexingStatus.systemStatus === "Indexing",
+								"bg-green-500": indexingStatus.systemStatus === "Indexed",
+								"bg-red-500": indexingStatus.systemStatus === "Error",
+							})}
+						/>
+						{t(`settings:codeIndex.indexingStatuses.${indexingStatus.systemStatus.toLowerCase()}`)}
+						{indexingStatus.message ? ` - ${indexingStatus.message}` : ""}
 					</div>
 
-					<div className="p-4">
-						{/* Enable/Disable Toggle */}
-						<div className="mb-4">
-							<div className="flex items-center gap-2">
-								<VSCodeCheckbox
-									checked={currentSettings.codebaseIndexEnabled}
-									onChange={(e: any) => updateSetting("codebaseIndexEnabled", e.target.checked)}>
-									<span className="font-medium">{t("settings:codeIndex.enableLabel")}</span>
-								</VSCodeCheckbox>
-								<StandardTooltip content={t("settings:codeIndex.enableDescription")}>
-									<span className="codicon codicon-info text-xs text-vscode-descriptionForeground cursor-help" />
-								</StandardTooltip>
-							</div>
-						</div>
-
-						{/* Status Section */}
-						<div className="space-y-2">
-							<h4 className="text-sm font-medium">{t("settings:codeIndex.statusTitle")}</h4>
-							<div className="text-sm text-vscode-descriptionForeground">
-								<span
-									className={cn("inline-block w-3 h-3 rounded-full mr-2", {
-										"bg-gray-400": indexingStatus.systemStatus === "Standby",
-										"bg-yellow-500 animate-pulse": indexingStatus.systemStatus === "Indexing",
-										"bg-green-500": indexingStatus.systemStatus === "Indexed",
-										"bg-red-500": indexingStatus.systemStatus === "Error",
-									})}
+					{indexingStatus.systemStatus === "Indexing" && (
+						<div className="mt-2">
+							<ProgressPrimitive.Root
+								className="relative h-2 w-full overflow-hidden rounded-full bg-secondary"
+								value={progressPercentage}>
+								<ProgressPrimitive.Indicator
+									className="h-full w-full flex-1 bg-primary transition-transform duration-300 ease-in-out"
+									style={{
+										transform: transformStyleString,
+									}}
 								/>
-								{t(`settings:codeIndex.indexingStatuses.${indexingStatus.systemStatus.toLowerCase()}`)}
-								{indexingStatus.message ? ` - ${indexingStatus.message}` : ""}
+							</ProgressPrimitive.Root>
+						</div>
+					)}
+				</div>
+
+				{/* Setup Settings Disclosure */}
+				<div className="mt-4">
+					<button
+						onClick={() => setIsSetupSettingsOpen(!isSetupSettingsOpen)}
+						className="flex items-center text-xs text-vscode-foreground hover:text-vscode-textLink-foreground focus:outline-none"
+						aria-expanded={isSetupSettingsOpen}>
+						<span
+							className={`codicon codicon-${isSetupSettingsOpen ? "chevron-down" : "chevron-right"} mr-1`}></span>
+						<span className="text-base font-semibold">{t("settings:codeIndex.setupConfigLabel")}</span>
+					</button>
+
+					{isSetupSettingsOpen && (
+						<div className="mt-4 space-y-4">
+							{/* Embedder Provider Section */}
+							<div className="space-y-2">
+								<label className="text-sm font-medium">
+									{t("settings:codeIndex.embedderProviderLabel")}
+								</label>
+								<Select
+									value={currentSettings.codebaseIndexEmbedderProvider}
+									onValueChange={(value: EmbedderProvider) => {
+										updateSetting("codebaseIndexEmbedderProvider", value)
+										// Clear model selection when switching providers
+										updateSetting("codebaseIndexEmbedderModelId", "")
+
+										// Auto-populate Region and Profile when switching to Bedrock
+										// if the main API provider is also configured for Bedrock
+										if (
+											value === providerIdentifiers.bedrock &&
+											apiConfiguration.apiProvider === providerIdentifiers.bedrock
+										) {
+											// Only populate if currently empty
+											if (
+												!currentSettings.codebaseIndexBedrockRegion &&
+												apiConfiguration.awsRegion
+											) {
+												updateSetting("codebaseIndexBedrockRegion", apiConfiguration.awsRegion)
+											}
+											if (
+												!currentSettings.codebaseIndexBedrockProfile &&
+												apiConfiguration.awsProfile
+											) {
+												updateSetting(
+													"codebaseIndexBedrockProfile",
+													apiConfiguration.awsProfile,
+												)
+											}
+										}
+									}}>
+									<SelectTrigger className="w-full">
+										<SelectValue />
+									</SelectTrigger>
+									<SelectContent>
+										<SelectItem value="openai">{t("settings:codeIndex.openaiProvider")}</SelectItem>
+										<SelectItem value="ollama">{t("settings:codeIndex.ollamaProvider")}</SelectItem>
+										<SelectItem value="openai-compatible">
+											{t("settings:codeIndex.openaiCompatibleProvider")}
+										</SelectItem>
+										<SelectItem value="gemini">{t("settings:codeIndex.geminiProvider")}</SelectItem>
+										<SelectItem value="mistral">
+											{t("settings:codeIndex.mistralProvider")}
+										</SelectItem>
+										<SelectItem value="vercel-ai-gateway">
+											{t("settings:codeIndex.vercelAiGatewayProvider")}
+										</SelectItem>
+										<SelectItem value="bedrock">
+											{t("settings:codeIndex.bedrockProvider")}
+										</SelectItem>
+										<SelectItem value="openrouter">
+											{t("settings:codeIndex.openRouterProvider")}
+										</SelectItem>
+										{isSembleSupported && (
+											<SelectItem value="semble">
+												{t("settings:codeIndex.sembleProvider")}
+											</SelectItem>
+										)}
+									</SelectContent>
+								</Select>
 							</div>
 
-							{indexingStatus.systemStatus === "Indexing" && (
-								<div className="mt-2">
-									<ProgressPrimitive.Root
-										className="relative h-2 w-full overflow-hidden rounded-full bg-secondary"
-										value={progressPercentage}>
-										<ProgressPrimitive.Indicator
-											className="h-full w-full flex-1 bg-primary transition-transform duration-300 ease-in-out"
-											style={{
-												transform: transformStyleString,
-											}}
-										/>
-									</ProgressPrimitive.Root>
-								</div>
-							)}
-						</div>
-
-						{/* Setup Settings Disclosure */}
-						<div className="mt-4">
-							<button
-								onClick={() => setIsSetupSettingsOpen(!isSetupSettingsOpen)}
-								className="flex items-center text-xs text-vscode-foreground hover:text-vscode-textLink-foreground focus:outline-none"
-								aria-expanded={isSetupSettingsOpen}>
-								<span
-									className={`codicon codicon-${isSetupSettingsOpen ? "chevron-down" : "chevron-right"} mr-1`}></span>
-								<span className="text-base font-semibold">
-									{t("settings:codeIndex.setupConfigLabel")}
-								</span>
-							</button>
-
-							{isSetupSettingsOpen && (
-								<div className="mt-4 space-y-4">
-									{/* Embedder Provider Section */}
+							{/* Provider-specific settings */}
+							{currentSettings.codebaseIndexEmbedderProvider === providerIdentifiers.openai && (
+								<>
 									<div className="space-y-2">
 										<label className="text-sm font-medium">
-											{t("settings:codeIndex.embedderProviderLabel")}
+											{t("settings:codeIndex.openAiKeyLabel")}
 										</label>
-										<Select
-											value={currentSettings.codebaseIndexEmbedderProvider}
-											onValueChange={(value: EmbedderProvider) => {
-												updateSetting("codebaseIndexEmbedderProvider", value)
-												// Clear model selection when switching providers
-												updateSetting("codebaseIndexEmbedderModelId", "")
-
-												// Auto-populate Region and Profile when switching to Bedrock
-												// if the main API provider is also configured for Bedrock
-												if (
-													value === providerIdentifiers.bedrock &&
-													apiConfiguration.apiProvider === providerIdentifiers.bedrock
-												) {
-													// Only populate if currently empty
-													if (
-														!currentSettings.codebaseIndexBedrockRegion &&
-														apiConfiguration.awsRegion
-													) {
-														updateSetting(
-															"codebaseIndexBedrockRegion",
-															apiConfiguration.awsRegion,
-														)
-													}
-													if (
-														!currentSettings.codebaseIndexBedrockProfile &&
-														apiConfiguration.awsProfile
-													) {
-														updateSetting(
-															"codebaseIndexBedrockProfile",
-															apiConfiguration.awsProfile,
-														)
-													}
-												}
-											}}>
-											<SelectTrigger className="w-full">
-												<SelectValue />
-											</SelectTrigger>
-											<SelectContent>
-												<SelectItem value="openai">
-													{t("settings:codeIndex.openaiProvider")}
-												</SelectItem>
-												<SelectItem value="ollama">
-													{t("settings:codeIndex.ollamaProvider")}
-												</SelectItem>
-												<SelectItem value="openai-compatible">
-													{t("settings:codeIndex.openaiCompatibleProvider")}
-												</SelectItem>
-												<SelectItem value="gemini">
-													{t("settings:codeIndex.geminiProvider")}
-												</SelectItem>
-												<SelectItem value="mistral">
-													{t("settings:codeIndex.mistralProvider")}
-												</SelectItem>
-												<SelectItem value="vercel-ai-gateway">
-													{t("settings:codeIndex.vercelAiGatewayProvider")}
-												</SelectItem>
-												<SelectItem value="bedrock">
-													{t("settings:codeIndex.bedrockProvider")}
-												</SelectItem>
-												<SelectItem value="openrouter">
-													{t("settings:codeIndex.openRouterProvider")}
-												</SelectItem>
-												{isSembleSupported && (
-													<SelectItem value="semble">
-														{t("settings:codeIndex.sembleProvider")}
-													</SelectItem>
-												)}
-											</SelectContent>
-										</Select>
+										<VSCodeTextField
+											type="password"
+											value={currentSettings.codeIndexOpenAiKey || ""}
+											onInput={(e: any) => updateSetting("codeIndexOpenAiKey", e.target.value)}
+											placeholder={t("settings:codeIndex.openAiKeyPlaceholder")}
+											className={cn("w-full", {
+												"border-red-500": formErrors.codeIndexOpenAiKey,
+											})}
+										/>
+										{formErrors.codeIndexOpenAiKey && (
+											<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
+												{formErrors.codeIndexOpenAiKey}
+											</p>
+										)}
 									</div>
 
-									{/* Provider-specific settings */}
-									{currentSettings.codebaseIndexEmbedderProvider === providerIdentifiers.openai && (
-										<>
-											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.openAiKeyLabel")}
-												</label>
-												<VSCodeTextField
-													type="password"
-													value={currentSettings.codeIndexOpenAiKey || ""}
-													onInput={(e: any) =>
-														updateSetting("codeIndexOpenAiKey", e.target.value)
-													}
-													placeholder={t("settings:codeIndex.openAiKeyPlaceholder")}
-													className={cn("w-full", {
-														"border-red-500": formErrors.codeIndexOpenAiKey,
-													})}
-												/>
-												{formErrors.codeIndexOpenAiKey && (
-													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
-														{formErrors.codeIndexOpenAiKey}
-													</p>
-												)}
-											</div>
-
-											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.modelLabel")}
-												</label>
-												<VSCodeDropdown
-													value={currentSettings.codebaseIndexEmbedderModelId}
-													onChange={(e: any) =>
-														updateSetting("codebaseIndexEmbedderModelId", e.target.value)
-													}
-													className={cn("w-full", {
-														"border-red-500": formErrors.codebaseIndexEmbedderModelId,
-													})}>
-													<VSCodeOption value="" className="p-2">
-														{t("settings:codeIndex.selectModel")}
+									<div className="space-y-2">
+										<label className="text-sm font-medium">
+											{t("settings:codeIndex.modelLabel")}
+										</label>
+										<VSCodeDropdown
+											value={currentSettings.codebaseIndexEmbedderModelId}
+											onChange={(e: any) =>
+												updateSetting("codebaseIndexEmbedderModelId", e.target.value)
+											}
+											className={cn("w-full", {
+												"border-red-500": formErrors.codebaseIndexEmbedderModelId,
+											})}>
+											<VSCodeOption value="" className="p-2">
+												{t("settings:codeIndex.selectModel")}
+											</VSCodeOption>
+											{getAvailableModels().map((modelId) => {
+												const model =
+													codebaseIndexModels?.[
+														currentSettings.codebaseIndexEmbedderProvider as keyof typeof codebaseIndexModels
+													]?.[modelId]
+												return (
+													<VSCodeOption key={modelId} value={modelId} className="p-2">
+														{modelId}{" "}
+														{model
+															? t("settings:codeIndex.modelDimensions", {
+																	dimension: model.dimension,
+																})
+															: ""}
 													</VSCodeOption>
-													{getAvailableModels().map((modelId) => {
-														const model =
-															codebaseIndexModels?.[
-																currentSettings.codebaseIndexEmbedderProvider as keyof typeof codebaseIndexModels
-															]?.[modelId]
-														return (
-															<VSCodeOption key={modelId} value={modelId} className="p-2">
-																{modelId}{" "}
-																{model
-																	? t("settings:codeIndex.modelDimensions", {
-																			dimension: model.dimension,
-																		})
-																	: ""}
-															</VSCodeOption>
-														)
-													})}
-												</VSCodeDropdown>
-												{formErrors.codebaseIndexEmbedderModelId && (
-													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
-														{formErrors.codebaseIndexEmbedderModelId}
-													</p>
-												)}
-											</div>
-										</>
-									)}
+												)
+											})}
+										</VSCodeDropdown>
+										{formErrors.codebaseIndexEmbedderModelId && (
+											<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
+												{formErrors.codebaseIndexEmbedderModelId}
+											</p>
+										)}
+									</div>
+								</>
+							)}
 
-									{currentSettings.codebaseIndexEmbedderProvider === providerIdentifiers.ollama && (
-										<>
+							{currentSettings.codebaseIndexEmbedderProvider === providerIdentifiers.ollama && (
+								<>
+									<div className="space-y-2">
+										<label className="text-sm font-medium">
+											{t("settings:codeIndex.ollamaBaseUrlLabel")}
+										</label>
+										<VSCodeTextField
+											value={currentSettings.codebaseIndexEmbedderBaseUrl || ""}
+											onInput={(e: any) =>
+												updateSetting("codebaseIndexEmbedderBaseUrl", e.target.value)
+											}
+											onBlur={(e: any) => {
+												// Set default Ollama URL if field is empty
+												if (!e.target.value.trim()) {
+													e.target.value = DEFAULT_OLLAMA_URL
+													updateSetting("codebaseIndexEmbedderBaseUrl", DEFAULT_OLLAMA_URL)
+												}
+											}}
+											placeholder={t("settings:codeIndex.ollamaUrlPlaceholder")}
+											className={cn("w-full", {
+												"border-red-500": formErrors.codebaseIndexEmbedderBaseUrl,
+											})}
+										/>
+										{formErrors.codebaseIndexEmbedderBaseUrl && (
+											<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
+												{formErrors.codebaseIndexEmbedderBaseUrl}
+											</p>
+										)}
+									</div>
+
+									<div className="space-y-2">
+										<label className="text-sm font-medium">
+											{t("settings:codeIndex.modelLabel")}
+										</label>
+										<VSCodeTextField
+											value={currentSettings.codebaseIndexEmbedderModelId || ""}
+											onInput={(e: any) =>
+												updateSetting("codebaseIndexEmbedderModelId", e.target.value)
+											}
+											placeholder={t("settings:codeIndex.modelPlaceholder")}
+											className={cn("w-full", {
+												"border-red-500": formErrors.codebaseIndexEmbedderModelId,
+											})}
+										/>
+										{formErrors.codebaseIndexEmbedderModelId && (
+											<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
+												{formErrors.codebaseIndexEmbedderModelId}
+											</p>
+										)}
+									</div>
+
+									<div className="space-y-2">
+										<label className="text-sm font-medium">
+											{t("settings:codeIndex.modelDimensionLabel")}
+										</label>
+										<VSCodeTextField
+											value={
+												currentSettings.codebaseIndexEmbedderModelDimension?.toString() || ""
+											}
+											onInput={(e: any) => {
+												const value = e.target.value
+													? parseInt(e.target.value, 10) || undefined
+													: undefined
+												updateSetting("codebaseIndexEmbedderModelDimension", value)
+											}}
+											placeholder={t("settings:codeIndex.modelDimensionPlaceholder")}
+											className={cn("w-full", {
+												"border-red-500": formErrors.codebaseIndexEmbedderModelDimension,
+											})}
+										/>
+										{formErrors.codebaseIndexEmbedderModelDimension && (
+											<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
+												{formErrors.codebaseIndexEmbedderModelDimension}
+											</p>
+										)}
+									</div>
+								</>
+							)}
+
+							{currentSettings.codebaseIndexEmbedderProvider === "openai-compatible" && (
+								<>
+									<div className="space-y-2">
+										<label className="text-sm font-medium">
+											{t("settings:codeIndex.openAiCompatibleBaseUrlLabel")}
+										</label>
+										<VSCodeTextField
+											value={currentSettings.codebaseIndexOpenAiCompatibleBaseUrl || ""}
+											onInput={(e: any) =>
+												updateSetting("codebaseIndexOpenAiCompatibleBaseUrl", e.target.value)
+											}
+											placeholder={t("settings:codeIndex.openAiCompatibleBaseUrlPlaceholder")}
+											className={cn("w-full", {
+												"border-red-500": formErrors.codebaseIndexOpenAiCompatibleBaseUrl,
+											})}
+										/>
+										{formErrors.codebaseIndexOpenAiCompatibleBaseUrl && (
+											<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
+												{formErrors.codebaseIndexOpenAiCompatibleBaseUrl}
+											</p>
+										)}
+									</div>
+
+									<div className="space-y-2">
+										<label className="text-sm font-medium">
+											{t("settings:codeIndex.openAiCompatibleApiKeyLabel")}
+										</label>
+										<VSCodeTextField
+											type="password"
+											value={currentSettings.codebaseIndexOpenAiCompatibleApiKey || ""}
+											onInput={(e: any) =>
+												updateSetting("codebaseIndexOpenAiCompatibleApiKey", e.target.value)
+											}
+											placeholder={t("settings:codeIndex.openAiCompatibleApiKeyPlaceholder")}
+											className={cn("w-full", {
+												"border-red-500": formErrors.codebaseIndexOpenAiCompatibleApiKey,
+											})}
+										/>
+										{formErrors.codebaseIndexOpenAiCompatibleApiKey && (
+											<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
+												{formErrors.codebaseIndexOpenAiCompatibleApiKey}
+											</p>
+										)}
+									</div>
+
+									<div className="space-y-2">
+										<label className="text-sm font-medium">
+											{t("settings:codeIndex.modelLabel")}
+										</label>
+										<VSCodeTextField
+											value={currentSettings.codebaseIndexEmbedderModelId || ""}
+											onInput={(e: any) =>
+												updateSetting("codebaseIndexEmbedderModelId", e.target.value)
+											}
+											placeholder={t("settings:codeIndex.modelPlaceholder")}
+											className={cn("w-full", {
+												"border-red-500": formErrors.codebaseIndexEmbedderModelId,
+											})}
+										/>
+										{formErrors.codebaseIndexEmbedderModelId && (
+											<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
+												{formErrors.codebaseIndexEmbedderModelId}
+											</p>
+										)}
+									</div>
+
+									<div className="space-y-2">
+										<label className="text-sm font-medium">
+											{t("settings:codeIndex.modelDimensionLabel")}
+										</label>
+										<VSCodeTextField
+											value={
+												currentSettings.codebaseIndexEmbedderModelDimension?.toString() || ""
+											}
+											onInput={(e: any) => {
+												const value = e.target.value
+													? parseInt(e.target.value, 10) || undefined
+													: undefined
+												updateSetting("codebaseIndexEmbedderModelDimension", value)
+											}}
+											placeholder={t("settings:codeIndex.modelDimensionPlaceholder")}
+											className={cn("w-full", {
+												"border-red-500": formErrors.codebaseIndexEmbedderModelDimension,
+											})}
+										/>
+										{formErrors.codebaseIndexEmbedderModelDimension && (
+											<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
+												{formErrors.codebaseIndexEmbedderModelDimension}
+											</p>
+										)}
+									</div>
+								</>
+							)}
+
+							{currentSettings.codebaseIndexEmbedderProvider === providerIdentifiers.gemini && (
+								<>
+									<div className="space-y-2">
+										<label className="text-sm font-medium">
+											{t("settings:codeIndex.geminiApiKeyLabel")}
+										</label>
+										<VSCodeTextField
+											type="password"
+											value={currentSettings.codebaseIndexGeminiApiKey || ""}
+											onInput={(e: any) =>
+												updateSetting("codebaseIndexGeminiApiKey", e.target.value)
+											}
+											placeholder={t("settings:codeIndex.geminiApiKeyPlaceholder")}
+											className={cn("w-full", {
+												"border-red-500": formErrors.codebaseIndexGeminiApiKey,
+											})}
+										/>
+										{formErrors.codebaseIndexGeminiApiKey && (
+											<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
+												{formErrors.codebaseIndexGeminiApiKey}
+											</p>
+										)}
+									</div>
+
+									<div className="space-y-2">
+										<label className="text-sm font-medium">
+											{t("settings:codeIndex.modelLabel")}
+										</label>
+										<VSCodeDropdown
+											value={currentSettings.codebaseIndexEmbedderModelId}
+											onChange={(e: any) =>
+												updateSetting("codebaseIndexEmbedderModelId", e.target.value)
+											}
+											className={cn("w-full", {
+												"border-red-500": formErrors.codebaseIndexEmbedderModelId,
+											})}>
+											<VSCodeOption value="" className="p-2">
+												{t("settings:codeIndex.selectModel")}
+											</VSCodeOption>
+											{getAvailableModels().map((modelId) => {
+												const model =
+													codebaseIndexModels?.[
+														currentSettings.codebaseIndexEmbedderProvider as keyof typeof codebaseIndexModels
+													]?.[modelId]
+												return (
+													<VSCodeOption key={modelId} value={modelId} className="p-2">
+														{modelId}{" "}
+														{model
+															? t("settings:codeIndex.modelDimensions", {
+																	dimension: model.dimension,
+																})
+															: ""}
+													</VSCodeOption>
+												)
+											})}
+										</VSCodeDropdown>
+										{formErrors.codebaseIndexEmbedderModelId && (
+											<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
+												{formErrors.codebaseIndexEmbedderModelId}
+											</p>
+										)}
+									</div>
+								</>
+							)}
+
+							{currentSettings.codebaseIndexEmbedderProvider === providerIdentifiers.mistral && (
+								<>
+									<div className="space-y-2">
+										<label className="text-sm font-medium">
+											{t("settings:codeIndex.mistralApiKeyLabel")}
+										</label>
+										<VSCodeTextField
+											type="password"
+											value={currentSettings.codebaseIndexMistralApiKey || ""}
+											onInput={(e: any) =>
+												updateSetting("codebaseIndexMistralApiKey", e.target.value)
+											}
+											placeholder={t("settings:codeIndex.mistralApiKeyPlaceholder")}
+											className={cn("w-full", {
+												"border-red-500": formErrors.codebaseIndexMistralApiKey,
+											})}
+										/>
+										{formErrors.codebaseIndexMistralApiKey && (
+											<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
+												{formErrors.codebaseIndexMistralApiKey}
+											</p>
+										)}
+									</div>
+
+									<div className="space-y-2">
+										<label className="text-sm font-medium">
+											{t("settings:codeIndex.modelLabel")}
+										</label>
+										<VSCodeDropdown
+											value={currentSettings.codebaseIndexEmbedderModelId}
+											onChange={(e: any) =>
+												updateSetting("codebaseIndexEmbedderModelId", e.target.value)
+											}
+											className={cn("w-full", {
+												"border-red-500": formErrors.codebaseIndexEmbedderModelId,
+											})}>
+											<VSCodeOption value="" className="p-2">
+												{t("settings:codeIndex.selectModel")}
+											</VSCodeOption>
+											{getAvailableModels().map((modelId) => {
+												const model =
+													codebaseIndexModels?.[
+														currentSettings.codebaseIndexEmbedderProvider as keyof typeof codebaseIndexModels
+													]?.[modelId]
+												return (
+													<VSCodeOption key={modelId} value={modelId} className="p-2">
+														{modelId}{" "}
+														{model
+															? t("settings:codeIndex.modelDimensions", {
+																	dimension: model.dimension,
+																})
+															: ""}
+													</VSCodeOption>
+												)
+											})}
+										</VSCodeDropdown>
+										{formErrors.codebaseIndexEmbedderModelId && (
+											<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
+												{formErrors.codebaseIndexEmbedderModelId}
+											</p>
+										)}
+									</div>
+								</>
+							)}
+
+							{currentSettings.codebaseIndexEmbedderProvider === providerIdentifiers.vercelAiGateway && (
+								<>
+									<div className="space-y-2">
+										<label className="text-sm font-medium">
+											{t("settings:codeIndex.vercelAiGatewayApiKeyLabel")}
+										</label>
+										<VSCodeTextField
+											type="password"
+											value={currentSettings.codebaseIndexVercelAiGatewayApiKey || ""}
+											onInput={(e: any) =>
+												updateSetting("codebaseIndexVercelAiGatewayApiKey", e.target.value)
+											}
+											placeholder={t("settings:codeIndex.vercelAiGatewayApiKeyPlaceholder")}
+											className={cn("w-full", {
+												"border-red-500": formErrors.codebaseIndexVercelAiGatewayApiKey,
+											})}
+										/>
+										{formErrors.codebaseIndexVercelAiGatewayApiKey && (
+											<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
+												{formErrors.codebaseIndexVercelAiGatewayApiKey}
+											</p>
+										)}
+									</div>
+
+									<div className="space-y-2">
+										<label className="text-sm font-medium">
+											{t("settings:codeIndex.modelLabel")}
+										</label>
+										<VSCodeDropdown
+											value={currentSettings.codebaseIndexEmbedderModelId}
+											onChange={(e: any) =>
+												updateSetting("codebaseIndexEmbedderModelId", e.target.value)
+											}
+											className={cn("w-full", {
+												"border-red-500": formErrors.codebaseIndexEmbedderModelId,
+											})}>
+											<VSCodeOption value="" className="p-2">
+												{t("settings:codeIndex.selectModel")}
+											</VSCodeOption>
+											{getAvailableModels().map((modelId) => {
+												const model =
+													codebaseIndexModels?.[
+														currentSettings.codebaseIndexEmbedderProvider as keyof typeof codebaseIndexModels
+													]?.[modelId]
+												return (
+													<VSCodeOption key={modelId} value={modelId} className="p-2">
+														{modelId}{" "}
+														{model
+															? t("settings:codeIndex.modelDimensions", {
+																	dimension: model.dimension,
+																})
+															: ""}
+													</VSCodeOption>
+												)
+											})}
+										</VSCodeDropdown>
+										{formErrors.codebaseIndexEmbedderModelId && (
+											<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
+												{formErrors.codebaseIndexEmbedderModelId}
+											</p>
+										)}
+									</div>
+								</>
+							)}
+
+							{currentSettings.codebaseIndexEmbedderProvider === providerIdentifiers.bedrock && (
+								<>
+									<div className="space-y-2">
+										<label className="text-sm font-medium">
+											{t("settings:codeIndex.bedrockRegionLabel")}
+										</label>
+										<VSCodeTextField
+											value={currentSettings.codebaseIndexBedrockRegion || ""}
+											onInput={(e: any) =>
+												updateSetting("codebaseIndexBedrockRegion", e.target.value)
+											}
+											placeholder={t("settings:codeIndex.bedrockRegionPlaceholder")}
+											className={cn("w-full", {
+												"border-red-500": formErrors.codebaseIndexBedrockRegion,
+											})}
+										/>
+										{formErrors.codebaseIndexBedrockRegion && (
+											<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
+												{formErrors.codebaseIndexBedrockRegion}
+											</p>
+										)}
+									</div>
+
+									<div className="space-y-2">
+										<label className="text-sm font-medium">
+											{t("settings:codeIndex.bedrockProfileLabel")}
+											<span className="text-xs text-vscode-descriptionForeground ml-1">
+												({t("settings:codeIndex.optional")})
+											</span>
+										</label>
+										<VSCodeTextField
+											value={currentSettings.codebaseIndexBedrockProfile || ""}
+											onInput={(e: any) =>
+												updateSetting("codebaseIndexBedrockProfile", e.target.value)
+											}
+											placeholder={t("settings:codeIndex.bedrockProfilePlaceholder")}
+											className={cn("w-full", {
+												"border-red-500": formErrors.codebaseIndexBedrockProfile,
+											})}
+										/>
+										{formErrors.codebaseIndexBedrockProfile && (
+											<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
+												{formErrors.codebaseIndexBedrockProfile}
+											</p>
+										)}
+										{!formErrors.codebaseIndexBedrockProfile && (
+											<p className="text-xs text-vscode-descriptionForeground mt-1 mb-0">
+												{t("settings:codeIndex.bedrockProfileDescription")}
+											</p>
+										)}
+									</div>
+
+									<div className="space-y-2">
+										<label className="text-sm font-medium">
+											{t("settings:codeIndex.modelLabel")}
+										</label>
+										<VSCodeDropdown
+											value={currentSettings.codebaseIndexEmbedderModelId}
+											onChange={(e: any) =>
+												updateSetting("codebaseIndexEmbedderModelId", e.target.value)
+											}
+											className={cn("w-full", {
+												"border-red-500": formErrors.codebaseIndexEmbedderModelId,
+											})}>
+											<VSCodeOption value="" className="p-2">
+												{t("settings:codeIndex.selectModel")}
+											</VSCodeOption>
+											{getAvailableModels().map((modelId) => {
+												const model =
+													codebaseIndexModels?.[
+														currentSettings.codebaseIndexEmbedderProvider as keyof typeof codebaseIndexModels
+													]?.[modelId]
+												return (
+													<VSCodeOption key={modelId} value={modelId} className="p-2">
+														{modelId}{" "}
+														{model
+															? t("settings:codeIndex.modelDimensions", {
+																	dimension: model.dimension,
+																})
+															: ""}
+													</VSCodeOption>
+												)
+											})}
+										</VSCodeDropdown>
+										{formErrors.codebaseIndexEmbedderModelId && (
+											<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
+												{formErrors.codebaseIndexEmbedderModelId}
+											</p>
+										)}
+									</div>
+								</>
+							)}
+
+							{currentSettings.codebaseIndexEmbedderProvider === providerIdentifiers.openrouter && (
+								<>
+									<div className="space-y-2">
+										<label className="text-sm font-medium">
+											{t("settings:codeIndex.openRouterApiKeyLabel")}
+										</label>
+										<VSCodeTextField
+											type="password"
+											value={currentSettings.codebaseIndexOpenRouterApiKey || ""}
+											onInput={(e: any) =>
+												updateSetting("codebaseIndexOpenRouterApiKey", e.target.value)
+											}
+											placeholder={t("settings:codeIndex.openRouterApiKeyPlaceholder")}
+											className={cn("w-full", {
+												"border-red-500": formErrors.codebaseIndexOpenRouterApiKey,
+											})}
+										/>
+										{formErrors.codebaseIndexOpenRouterApiKey && (
+											<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
+												{formErrors.codebaseIndexOpenRouterApiKey}
+											</p>
+										)}
+									</div>
+
+									<div className="space-y-2">
+										<label className="text-sm font-medium">
+											{t("settings:codeIndex.modelLabel")}
+										</label>
+										<VSCodeDropdown
+											value={currentSettings.codebaseIndexEmbedderModelId}
+											onChange={(e: any) =>
+												updateSetting("codebaseIndexEmbedderModelId", e.target.value)
+											}
+											className={cn("w-full", {
+												"border-red-500": formErrors.codebaseIndexEmbedderModelId,
+											})}>
+											<VSCodeOption value="" className="p-2">
+												{t("settings:codeIndex.selectModel")}
+											</VSCodeOption>
+											{getAvailableModels().map((modelId) => {
+												const model =
+													codebaseIndexModels?.[
+														currentSettings.codebaseIndexEmbedderProvider as keyof typeof codebaseIndexModels
+													]?.[modelId]
+												return (
+													<VSCodeOption key={modelId} value={modelId} className="p-2">
+														{modelId}{" "}
+														{model
+															? t("settings:codeIndex.modelDimensions", {
+																	dimension: model.dimension,
+																})
+															: ""}
+													</VSCodeOption>
+												)
+											})}
+										</VSCodeDropdown>
+										{formErrors.codebaseIndexEmbedderModelId && (
+											<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
+												{formErrors.codebaseIndexEmbedderModelId}
+											</p>
+										)}
+									</div>
+
+									{/* Provider Routing for OpenRouter */}
+									{openRouterEmbeddingProviders &&
+										Object.keys(openRouterEmbeddingProviders).length > 0 && (
 											<div className="space-y-2">
 												<label className="text-sm font-medium">
-													{t("settings:codeIndex.ollamaBaseUrlLabel")}
+													<a
+														href="https://openrouter.ai/docs/features/provider-routing"
+														target="_blank"
+														rel="noopener noreferrer"
+														className="flex items-center gap-1 hover:underline">
+														{t("settings:codeIndex.openRouterProviderRoutingLabel")}
+														<span className="codicon codicon-link-external text-xs" />
+													</a>
 												</label>
-												<VSCodeTextField
-													value={currentSettings.codebaseIndexEmbedderBaseUrl || ""}
-													onInput={(e: any) =>
-														updateSetting("codebaseIndexEmbedderBaseUrl", e.target.value)
-													}
-													onBlur={(e: any) => {
-														// Set default Ollama URL if field is empty
-														if (!e.target.value.trim()) {
-															e.target.value = DEFAULT_OLLAMA_URL
-															updateSetting(
-																"codebaseIndexEmbedderBaseUrl",
-																DEFAULT_OLLAMA_URL,
-															)
-														}
-													}}
-													placeholder={t("settings:codeIndex.ollamaUrlPlaceholder")}
-													className={cn("w-full", {
-														"border-red-500": formErrors.codebaseIndexEmbedderBaseUrl,
-													})}
-												/>
-												{formErrors.codebaseIndexEmbedderBaseUrl && (
-													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
-														{formErrors.codebaseIndexEmbedderBaseUrl}
-													</p>
-												)}
-											</div>
-
-											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.modelLabel")}
-												</label>
-												<VSCodeTextField
-													value={currentSettings.codebaseIndexEmbedderModelId || ""}
-													onInput={(e: any) =>
-														updateSetting("codebaseIndexEmbedderModelId", e.target.value)
-													}
-													placeholder={t("settings:codeIndex.modelPlaceholder")}
-													className={cn("w-full", {
-														"border-red-500": formErrors.codebaseIndexEmbedderModelId,
-													})}
-												/>
-												{formErrors.codebaseIndexEmbedderModelId && (
-													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
-														{formErrors.codebaseIndexEmbedderModelId}
-													</p>
-												)}
-											</div>
-
-											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.modelDimensionLabel")}
-												</label>
-												<VSCodeTextField
+												<Select
 													value={
-														currentSettings.codebaseIndexEmbedderModelDimension?.toString() ||
-														""
+														currentSettings.codebaseIndexOpenRouterSpecificProvider ||
+														OPENROUTER_DEFAULT_PROVIDER_NAME
 													}
-													onInput={(e: any) => {
-														const value = e.target.value
-															? parseInt(e.target.value, 10) || undefined
-															: undefined
-														updateSetting("codebaseIndexEmbedderModelDimension", value)
-													}}
-													placeholder={t("settings:codeIndex.modelDimensionPlaceholder")}
-													className={cn("w-full", {
-														"border-red-500":
-															formErrors.codebaseIndexEmbedderModelDimension,
-													})}
-												/>
-												{formErrors.codebaseIndexEmbedderModelDimension && (
-													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
-														{formErrors.codebaseIndexEmbedderModelDimension}
-													</p>
-												)}
-											</div>
-										</>
-									)}
-
-									{currentSettings.codebaseIndexEmbedderProvider === "openai-compatible" && (
-										<>
-											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.openAiCompatibleBaseUrlLabel")}
-												</label>
-												<VSCodeTextField
-													value={currentSettings.codebaseIndexOpenAiCompatibleBaseUrl || ""}
-													onInput={(e: any) =>
-														updateSetting(
-															"codebaseIndexOpenAiCompatibleBaseUrl",
-															e.target.value,
-														)
-													}
-													placeholder={t(
-														"settings:codeIndex.openAiCompatibleBaseUrlPlaceholder",
-													)}
-													className={cn("w-full", {
-														"border-red-500":
-															formErrors.codebaseIndexOpenAiCompatibleBaseUrl,
-													})}
-												/>
-												{formErrors.codebaseIndexOpenAiCompatibleBaseUrl && (
-													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
-														{formErrors.codebaseIndexOpenAiCompatibleBaseUrl}
-													</p>
-												)}
-											</div>
-
-											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.openAiCompatibleApiKeyLabel")}
-												</label>
-												<VSCodeTextField
-													type="password"
-													value={currentSettings.codebaseIndexOpenAiCompatibleApiKey || ""}
-													onInput={(e: any) =>
-														updateSetting(
-															"codebaseIndexOpenAiCompatibleApiKey",
-															e.target.value,
-														)
-													}
-													placeholder={t(
-														"settings:codeIndex.openAiCompatibleApiKeyPlaceholder",
-													)}
-													className={cn("w-full", {
-														"border-red-500":
-															formErrors.codebaseIndexOpenAiCompatibleApiKey,
-													})}
-												/>
-												{formErrors.codebaseIndexOpenAiCompatibleApiKey && (
-													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
-														{formErrors.codebaseIndexOpenAiCompatibleApiKey}
-													</p>
-												)}
-											</div>
-
-											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.modelLabel")}
-												</label>
-												<VSCodeTextField
-													value={currentSettings.codebaseIndexEmbedderModelId || ""}
-													onInput={(e: any) =>
-														updateSetting("codebaseIndexEmbedderModelId", e.target.value)
-													}
-													placeholder={t("settings:codeIndex.modelPlaceholder")}
-													className={cn("w-full", {
-														"border-red-500": formErrors.codebaseIndexEmbedderModelId,
-													})}
-												/>
-												{formErrors.codebaseIndexEmbedderModelId && (
-													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
-														{formErrors.codebaseIndexEmbedderModelId}
-													</p>
-												)}
-											</div>
-
-											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.modelDimensionLabel")}
-												</label>
-												<VSCodeTextField
-													value={
-														currentSettings.codebaseIndexEmbedderModelDimension?.toString() ||
-														""
-													}
-													onInput={(e: any) => {
-														const value = e.target.value
-															? parseInt(e.target.value, 10) || undefined
-															: undefined
-														updateSetting("codebaseIndexEmbedderModelDimension", value)
-													}}
-													placeholder={t("settings:codeIndex.modelDimensionPlaceholder")}
-													className={cn("w-full", {
-														"border-red-500":
-															formErrors.codebaseIndexEmbedderModelDimension,
-													})}
-												/>
-												{formErrors.codebaseIndexEmbedderModelDimension && (
-													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
-														{formErrors.codebaseIndexEmbedderModelDimension}
-													</p>
-												)}
-											</div>
-										</>
-									)}
-
-									{currentSettings.codebaseIndexEmbedderProvider === providerIdentifiers.gemini && (
-										<>
-											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.geminiApiKeyLabel")}
-												</label>
-												<VSCodeTextField
-													type="password"
-													value={currentSettings.codebaseIndexGeminiApiKey || ""}
-													onInput={(e: any) =>
-														updateSetting("codebaseIndexGeminiApiKey", e.target.value)
-													}
-													placeholder={t("settings:codeIndex.geminiApiKeyPlaceholder")}
-													className={cn("w-full", {
-														"border-red-500": formErrors.codebaseIndexGeminiApiKey,
-													})}
-												/>
-												{formErrors.codebaseIndexGeminiApiKey && (
-													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
-														{formErrors.codebaseIndexGeminiApiKey}
-													</p>
-												)}
-											</div>
-
-											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.modelLabel")}
-												</label>
-												<VSCodeDropdown
-													value={currentSettings.codebaseIndexEmbedderModelId}
-													onChange={(e: any) =>
-														updateSetting("codebaseIndexEmbedderModelId", e.target.value)
-													}
-													className={cn("w-full", {
-														"border-red-500": formErrors.codebaseIndexEmbedderModelId,
-													})}>
-													<VSCodeOption value="" className="p-2">
-														{t("settings:codeIndex.selectModel")}
-													</VSCodeOption>
-													{getAvailableModels().map((modelId) => {
-														const model =
-															codebaseIndexModels?.[
-																currentSettings.codebaseIndexEmbedderProvider as keyof typeof codebaseIndexModels
-															]?.[modelId]
-														return (
-															<VSCodeOption key={modelId} value={modelId} className="p-2">
-																{modelId}{" "}
-																{model
-																	? t("settings:codeIndex.modelDimensions", {
-																			dimension: model.dimension,
-																		})
-																	: ""}
-															</VSCodeOption>
-														)
-													})}
-												</VSCodeDropdown>
-												{formErrors.codebaseIndexEmbedderModelId && (
-													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
-														{formErrors.codebaseIndexEmbedderModelId}
-													</p>
-												)}
-											</div>
-										</>
-									)}
-
-									{currentSettings.codebaseIndexEmbedderProvider === providerIdentifiers.mistral && (
-										<>
-											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.mistralApiKeyLabel")}
-												</label>
-												<VSCodeTextField
-													type="password"
-													value={currentSettings.codebaseIndexMistralApiKey || ""}
-													onInput={(e: any) =>
-														updateSetting("codebaseIndexMistralApiKey", e.target.value)
-													}
-													placeholder={t("settings:codeIndex.mistralApiKeyPlaceholder")}
-													className={cn("w-full", {
-														"border-red-500": formErrors.codebaseIndexMistralApiKey,
-													})}
-												/>
-												{formErrors.codebaseIndexMistralApiKey && (
-													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
-														{formErrors.codebaseIndexMistralApiKey}
-													</p>
-												)}
-											</div>
-
-											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.modelLabel")}
-												</label>
-												<VSCodeDropdown
-													value={currentSettings.codebaseIndexEmbedderModelId}
-													onChange={(e: any) =>
-														updateSetting("codebaseIndexEmbedderModelId", e.target.value)
-													}
-													className={cn("w-full", {
-														"border-red-500": formErrors.codebaseIndexEmbedderModelId,
-													})}>
-													<VSCodeOption value="" className="p-2">
-														{t("settings:codeIndex.selectModel")}
-													</VSCodeOption>
-													{getAvailableModels().map((modelId) => {
-														const model =
-															codebaseIndexModels?.[
-																currentSettings.codebaseIndexEmbedderProvider as keyof typeof codebaseIndexModels
-															]?.[modelId]
-														return (
-															<VSCodeOption key={modelId} value={modelId} className="p-2">
-																{modelId}{" "}
-																{model
-																	? t("settings:codeIndex.modelDimensions", {
-																			dimension: model.dimension,
-																		})
-																	: ""}
-															</VSCodeOption>
-														)
-													})}
-												</VSCodeDropdown>
-												{formErrors.codebaseIndexEmbedderModelId && (
-													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
-														{formErrors.codebaseIndexEmbedderModelId}
-													</p>
-												)}
-											</div>
-										</>
-									)}
-
-									{currentSettings.codebaseIndexEmbedderProvider ===
-										providerIdentifiers.vercelAiGateway && (
-										<>
-											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.vercelAiGatewayApiKeyLabel")}
-												</label>
-												<VSCodeTextField
-													type="password"
-													value={currentSettings.codebaseIndexVercelAiGatewayApiKey || ""}
-													onInput={(e: any) =>
-														updateSetting(
-															"codebaseIndexVercelAiGatewayApiKey",
-															e.target.value,
-														)
-													}
-													placeholder={t(
-														"settings:codeIndex.vercelAiGatewayApiKeyPlaceholder",
-													)}
-													className={cn("w-full", {
-														"border-red-500": formErrors.codebaseIndexVercelAiGatewayApiKey,
-													})}
-												/>
-												{formErrors.codebaseIndexVercelAiGatewayApiKey && (
-													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
-														{formErrors.codebaseIndexVercelAiGatewayApiKey}
-													</p>
-												)}
-											</div>
-
-											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.modelLabel")}
-												</label>
-												<VSCodeDropdown
-													value={currentSettings.codebaseIndexEmbedderModelId}
-													onChange={(e: any) =>
-														updateSetting("codebaseIndexEmbedderModelId", e.target.value)
-													}
-													className={cn("w-full", {
-														"border-red-500": formErrors.codebaseIndexEmbedderModelId,
-													})}>
-													<VSCodeOption value="" className="p-2">
-														{t("settings:codeIndex.selectModel")}
-													</VSCodeOption>
-													{getAvailableModels().map((modelId) => {
-														const model =
-															codebaseIndexModels?.[
-																currentSettings.codebaseIndexEmbedderProvider as keyof typeof codebaseIndexModels
-															]?.[modelId]
-														return (
-															<VSCodeOption key={modelId} value={modelId} className="p-2">
-																{modelId}{" "}
-																{model
-																	? t("settings:codeIndex.modelDimensions", {
-																			dimension: model.dimension,
-																		})
-																	: ""}
-															</VSCodeOption>
-														)
-													})}
-												</VSCodeDropdown>
-												{formErrors.codebaseIndexEmbedderModelId && (
-													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
-														{formErrors.codebaseIndexEmbedderModelId}
-													</p>
-												)}
-											</div>
-										</>
-									)}
-
-									{currentSettings.codebaseIndexEmbedderProvider === providerIdentifiers.bedrock && (
-										<>
-											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.bedrockRegionLabel")}
-												</label>
-												<VSCodeTextField
-													value={currentSettings.codebaseIndexBedrockRegion || ""}
-													onInput={(e: any) =>
-														updateSetting("codebaseIndexBedrockRegion", e.target.value)
-													}
-													placeholder={t("settings:codeIndex.bedrockRegionPlaceholder")}
-													className={cn("w-full", {
-														"border-red-500": formErrors.codebaseIndexBedrockRegion,
-													})}
-												/>
-												{formErrors.codebaseIndexBedrockRegion && (
-													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
-														{formErrors.codebaseIndexBedrockRegion}
-													</p>
-												)}
-											</div>
-
-											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.bedrockProfileLabel")}
-													<span className="text-xs text-vscode-descriptionForeground ml-1">
-														({t("settings:codeIndex.optional")})
-													</span>
-												</label>
-												<VSCodeTextField
-													value={currentSettings.codebaseIndexBedrockProfile || ""}
-													onInput={(e: any) =>
-														updateSetting("codebaseIndexBedrockProfile", e.target.value)
-													}
-													placeholder={t("settings:codeIndex.bedrockProfilePlaceholder")}
-													className={cn("w-full", {
-														"border-red-500": formErrors.codebaseIndexBedrockProfile,
-													})}
-												/>
-												{formErrors.codebaseIndexBedrockProfile && (
-													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
-														{formErrors.codebaseIndexBedrockProfile}
-													</p>
-												)}
-												{!formErrors.codebaseIndexBedrockProfile && (
-													<p className="text-xs text-vscode-descriptionForeground mt-1 mb-0">
-														{t("settings:codeIndex.bedrockProfileDescription")}
-													</p>
-												)}
-											</div>
-
-											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.modelLabel")}
-												</label>
-												<VSCodeDropdown
-													value={currentSettings.codebaseIndexEmbedderModelId}
-													onChange={(e: any) =>
-														updateSetting("codebaseIndexEmbedderModelId", e.target.value)
-													}
-													className={cn("w-full", {
-														"border-red-500": formErrors.codebaseIndexEmbedderModelId,
-													})}>
-													<VSCodeOption value="" className="p-2">
-														{t("settings:codeIndex.selectModel")}
-													</VSCodeOption>
-													{getAvailableModels().map((modelId) => {
-														const model =
-															codebaseIndexModels?.[
-																currentSettings.codebaseIndexEmbedderProvider as keyof typeof codebaseIndexModels
-															]?.[modelId]
-														return (
-															<VSCodeOption key={modelId} value={modelId} className="p-2">
-																{modelId}{" "}
-																{model
-																	? t("settings:codeIndex.modelDimensions", {
-																			dimension: model.dimension,
-																		})
-																	: ""}
-															</VSCodeOption>
-														)
-													})}
-												</VSCodeDropdown>
-												{formErrors.codebaseIndexEmbedderModelId && (
-													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
-														{formErrors.codebaseIndexEmbedderModelId}
-													</p>
-												)}
-											</div>
-										</>
-									)}
-
-									{currentSettings.codebaseIndexEmbedderProvider ===
-										providerIdentifiers.openrouter && (
-										<>
-											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.openRouterApiKeyLabel")}
-												</label>
-												<VSCodeTextField
-													type="password"
-													value={currentSettings.codebaseIndexOpenRouterApiKey || ""}
-													onInput={(e: any) =>
-														updateSetting("codebaseIndexOpenRouterApiKey", e.target.value)
-													}
-													placeholder={t("settings:codeIndex.openRouterApiKeyPlaceholder")}
-													className={cn("w-full", {
-														"border-red-500": formErrors.codebaseIndexOpenRouterApiKey,
-													})}
-												/>
-												{formErrors.codebaseIndexOpenRouterApiKey && (
-													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
-														{formErrors.codebaseIndexOpenRouterApiKey}
-													</p>
-												)}
-											</div>
-
-											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.modelLabel")}
-												</label>
-												<VSCodeDropdown
-													value={currentSettings.codebaseIndexEmbedderModelId}
-													onChange={(e: any) =>
-														updateSetting("codebaseIndexEmbedderModelId", e.target.value)
-													}
-													className={cn("w-full", {
-														"border-red-500": formErrors.codebaseIndexEmbedderModelId,
-													})}>
-													<VSCodeOption value="" className="p-2">
-														{t("settings:codeIndex.selectModel")}
-													</VSCodeOption>
-													{getAvailableModels().map((modelId) => {
-														const model =
-															codebaseIndexModels?.[
-																currentSettings.codebaseIndexEmbedderProvider as keyof typeof codebaseIndexModels
-															]?.[modelId]
-														return (
-															<VSCodeOption key={modelId} value={modelId} className="p-2">
-																{modelId}{" "}
-																{model
-																	? t("settings:codeIndex.modelDimensions", {
-																			dimension: model.dimension,
-																		})
-																	: ""}
-															</VSCodeOption>
-														)
-													})}
-												</VSCodeDropdown>
-												{formErrors.codebaseIndexEmbedderModelId && (
-													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
-														{formErrors.codebaseIndexEmbedderModelId}
-													</p>
-												)}
-											</div>
-
-											{/* Provider Routing for OpenRouter */}
-											{openRouterEmbeddingProviders &&
-												Object.keys(openRouterEmbeddingProviders).length > 0 && (
-													<div className="space-y-2">
-														<label className="text-sm font-medium">
-															<a
-																href="https://openrouter.ai/docs/features/provider-routing"
-																target="_blank"
-																rel="noopener noreferrer"
-																className="flex items-center gap-1 hover:underline">
-																{t("settings:codeIndex.openRouterProviderRoutingLabel")}
-																<span className="codicon codicon-link-external text-xs" />
-															</a>
-														</label>
-														<Select
-															value={
-																currentSettings.codebaseIndexOpenRouterSpecificProvider ||
-																OPENROUTER_DEFAULT_PROVIDER_NAME
-															}
-															onValueChange={(value) =>
-																updateSetting(
-																	"codebaseIndexOpenRouterSpecificProvider",
-																	value,
-																)
-															}>
-															<SelectTrigger className="w-full">
-																<SelectValue />
-															</SelectTrigger>
-															<SelectContent>
-																<SelectItem value={OPENROUTER_DEFAULT_PROVIDER_NAME}>
-																	{OPENROUTER_DEFAULT_PROVIDER_NAME}
+													onValueChange={(value) =>
+														updateSetting("codebaseIndexOpenRouterSpecificProvider", value)
+													}>
+													<SelectTrigger className="w-full">
+														<SelectValue />
+													</SelectTrigger>
+													<SelectContent>
+														<SelectItem value={OPENROUTER_DEFAULT_PROVIDER_NAME}>
+															{OPENROUTER_DEFAULT_PROVIDER_NAME}
+														</SelectItem>
+														{Object.entries(openRouterEmbeddingProviders).map(
+															([value, { label }]) => (
+																<SelectItem key={value} value={value}>
+																	{label}
 																</SelectItem>
-																{Object.entries(openRouterEmbeddingProviders).map(
-																	([value, { label }]) => (
-																		<SelectItem key={value} value={value}>
-																			{label}
-																		</SelectItem>
-																	),
-																)}
-															</SelectContent>
-														</Select>
-														<p className="text-xs text-vscode-descriptionForeground mt-1 mb-0">
-															{t(
-																"settings:codeIndex.openRouterProviderRoutingDescription",
-															)}
-														</p>
-													</div>
-												)}
-										</>
-									)}
-
-									{/* Qdrant Settings — hidden for semble */}
-									{currentSettings.codebaseIndexEmbedderProvider !== "semble" && (
-										<>
-											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.qdrantUrlLabel")}
-												</label>
-												<VSCodeTextField
-													value={currentSettings.codebaseIndexQdrantUrl || ""}
-													onInput={(e: any) =>
-														updateSetting("codebaseIndexQdrantUrl", e.target.value)
-													}
-													onBlur={(e: any) => {
-														// Set default Qdrant URL if field is empty
-														if (!e.target.value.trim()) {
-															currentSettings.codebaseIndexQdrantUrl = DEFAULT_QDRANT_URL
-															updateSetting("codebaseIndexQdrantUrl", DEFAULT_QDRANT_URL)
-														}
-													}}
-													placeholder={t("settings:codeIndex.qdrantUrlPlaceholder")}
-													className={cn("w-full", {
-														"border-red-500": formErrors.codebaseIndexQdrantUrl,
-													})}
-												/>
-												{formErrors.codebaseIndexQdrantUrl && (
-													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
-														{formErrors.codebaseIndexQdrantUrl}
-													</p>
-												)}
+															),
+														)}
+													</SelectContent>
+												</Select>
+												<p className="text-xs text-vscode-descriptionForeground mt-1 mb-0">
+													{t("settings:codeIndex.openRouterProviderRoutingDescription")}
+												</p>
 											</div>
-
-											<div className="space-y-2">
-												<label className="text-sm font-medium">
-													{t("settings:codeIndex.qdrantApiKeyLabel")}
-												</label>
-												<VSCodeTextField
-													type="password"
-													value={currentSettings.codeIndexQdrantApiKey || ""}
-													onInput={(e: any) =>
-														updateSetting("codeIndexQdrantApiKey", e.target.value)
-													}
-													placeholder={t("settings:codeIndex.qdrantApiKeyPlaceholder")}
-													className={cn("w-full", {
-														"border-red-500": formErrors.codeIndexQdrantApiKey,
-													})}
-												/>
-												{formErrors.codeIndexQdrantApiKey && (
-													<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
-														{formErrors.codeIndexQdrantApiKey}
-													</p>
-												)}
-											</div>
-										</>
-									)}
-								</div>
+										)}
+								</>
 							)}
-						</div>
 
-						{/* Advanced Settings Disclosure */}
-						<div className="mt-4">
-							<button
-								onClick={() => setIsAdvancedSettingsOpen(!isAdvancedSettingsOpen)}
-								className="flex items-center text-xs text-vscode-foreground hover:text-vscode-textLink-foreground focus:outline-none"
-								aria-expanded={isAdvancedSettingsOpen}>
-								<span
-									className={`codicon codicon-${isAdvancedSettingsOpen ? "chevron-down" : "chevron-right"} mr-1`}></span>
-								<span className="text-base font-semibold">
-									{t("settings:codeIndex.advancedConfigLabel")}
-								</span>
-							</button>
-
-							{isAdvancedSettingsOpen && (
-								<div className="mt-4 space-y-4">
-									{/* Search Score Threshold Slider */}
+							{/* Qdrant Settings — hidden for semble */}
+							{currentSettings.codebaseIndexEmbedderProvider !== "semble" && (
+								<>
 									<div className="space-y-2">
-										<div className="flex items-center gap-2">
-											<label className="text-sm font-medium">
-												{t("settings:codeIndex.searchMinScoreLabel")}
-											</label>
-											<StandardTooltip
-												content={t("settings:codeIndex.searchMinScoreDescription")}>
-												<span className="codicon codicon-info text-xs text-vscode-descriptionForeground cursor-help" />
-											</StandardTooltip>
-										</div>
-										<div className="flex items-center gap-2">
-											<Slider
-												min={CODEBASE_INDEX_DEFAULTS.MIN_SEARCH_SCORE}
-												max={CODEBASE_INDEX_DEFAULTS.MAX_SEARCH_SCORE}
-												step={CODEBASE_INDEX_DEFAULTS.SEARCH_SCORE_STEP}
-												value={[
-													currentSettings.codebaseIndexSearchMinScore ??
-														CODEBASE_INDEX_DEFAULTS.DEFAULT_SEARCH_MIN_SCORE,
-												]}
-												onValueChange={(values) =>
-													updateSetting("codebaseIndexSearchMinScore", values[0])
+										<label className="text-sm font-medium">
+											{t("settings:codeIndex.qdrantUrlLabel")}
+										</label>
+										<VSCodeTextField
+											value={currentSettings.codebaseIndexQdrantUrl || ""}
+											onInput={(e: any) =>
+												updateSetting("codebaseIndexQdrantUrl", e.target.value)
+											}
+											onBlur={(e: any) => {
+												// Set default Qdrant URL if field is empty
+												if (!e.target.value.trim()) {
+													currentSettings.codebaseIndexQdrantUrl = DEFAULT_QDRANT_URL
+													updateSetting("codebaseIndexQdrantUrl", DEFAULT_QDRANT_URL)
 												}
-												className="flex-1"
-												data-testid="search-min-score-slider"
-											/>
-											<span className="w-12 text-center">
-												{(
-													currentSettings.codebaseIndexSearchMinScore ??
-													CODEBASE_INDEX_DEFAULTS.DEFAULT_SEARCH_MIN_SCORE
-												).toFixed(2)}
-											</span>
-											<VSCodeButton
-												appearance="icon"
-												title={t("settings:codeIndex.resetToDefault")}
-												onClick={() =>
-													updateSetting(
-														"codebaseIndexSearchMinScore",
-														CODEBASE_INDEX_DEFAULTS.DEFAULT_SEARCH_MIN_SCORE,
-													)
-												}>
-												<span className="codicon codicon-discard" />
-											</VSCodeButton>
-										</div>
+											}}
+											placeholder={t("settings:codeIndex.qdrantUrlPlaceholder")}
+											className={cn("w-full", {
+												"border-red-500": formErrors.codebaseIndexQdrantUrl,
+											})}
+										/>
+										{formErrors.codebaseIndexQdrantUrl && (
+											<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
+												{formErrors.codebaseIndexQdrantUrl}
+											</p>
+										)}
 									</div>
 
-									{/* Maximum Search Results Slider */}
 									<div className="space-y-2">
-										<div className="flex items-center gap-2">
-											<label className="text-sm font-medium">
-												{t("settings:codeIndex.searchMaxResultsLabel")}
-											</label>
-											<StandardTooltip
-												content={t("settings:codeIndex.searchMaxResultsDescription")}>
-												<span className="codicon codicon-info text-xs text-vscode-descriptionForeground cursor-help" />
-											</StandardTooltip>
-										</div>
-										<div className="flex items-center gap-2">
-											<Slider
-												min={CODEBASE_INDEX_DEFAULTS.MIN_SEARCH_RESULTS}
-												max={CODEBASE_INDEX_DEFAULTS.MAX_SEARCH_RESULTS}
-												step={CODEBASE_INDEX_DEFAULTS.SEARCH_RESULTS_STEP}
-												value={[
-													currentSettings.codebaseIndexSearchMaxResults ??
-														CODEBASE_INDEX_DEFAULTS.DEFAULT_SEARCH_RESULTS,
-												]}
-												onValueChange={(values) =>
-													updateSetting("codebaseIndexSearchMaxResults", values[0])
-												}
-												className="flex-1"
-												data-testid="search-max-results-slider"
-											/>
-											<span className="w-12 text-center">
-												{currentSettings.codebaseIndexSearchMaxResults ??
-													CODEBASE_INDEX_DEFAULTS.DEFAULT_SEARCH_RESULTS}
-											</span>
-											<VSCodeButton
-												appearance="icon"
-												title={t("settings:codeIndex.resetToDefault")}
-												onClick={() =>
-													updateSetting(
-														"codebaseIndexSearchMaxResults",
-														CODEBASE_INDEX_DEFAULTS.DEFAULT_SEARCH_RESULTS,
-													)
-												}>
-												<span className="codicon codicon-discard" />
-											</VSCodeButton>
-										</div>
+										<label className="text-sm font-medium">
+											{t("settings:codeIndex.qdrantApiKeyLabel")}
+										</label>
+										<VSCodeTextField
+											type="password"
+											value={currentSettings.codeIndexQdrantApiKey || ""}
+											onInput={(e: any) => updateSetting("codeIndexQdrantApiKey", e.target.value)}
+											placeholder={t("settings:codeIndex.qdrantApiKeyPlaceholder")}
+											className={cn("w-full", {
+												"border-red-500": formErrors.codeIndexQdrantApiKey,
+											})}
+										/>
+										{formErrors.codeIndexQdrantApiKey && (
+											<p className="text-xs text-vscode-errorForeground mt-1 mb-0">
+												{formErrors.codeIndexQdrantApiKey}
+											</p>
+										)}
 									</div>
-								</div>
+								</>
 							)}
 						</div>
+					)}
+				</div>
 
-						{/* Auto-enable default */}
-						{currentSettings.codebaseIndexEnabled && (
-							<div className="flex items-center gap-2 pt-4 pb-1">
-								<input
-									type="checkbox"
-									id="auto-enable-default-toggle"
-									checked={indexingStatus.autoEnableDefault ?? true}
-									onChange={(e) =>
-										vscode.postMessage({
-											type: "setAutoEnableDefault",
-											bool: e.target.checked,
-										})
-									}
-									className="accent-vscode-focusBorder"
-								/>
-								<label
-									htmlFor="auto-enable-default-toggle"
-									className="text-xs text-vscode-foreground cursor-pointer">
-									{t("settings:codeIndex.autoEnableDefaultLabel")}
-								</label>
-							</div>
-						)}
+				{/* Advanced Settings Disclosure */}
+				<div className="mt-4">
+					<button
+						onClick={() => setIsAdvancedSettingsOpen(!isAdvancedSettingsOpen)}
+						className="flex items-center text-xs text-vscode-foreground hover:text-vscode-textLink-foreground focus:outline-none"
+						aria-expanded={isAdvancedSettingsOpen}>
+						<span
+							className={`codicon codicon-${isAdvancedSettingsOpen ? "chevron-down" : "chevron-right"} mr-1`}></span>
+						<span className="text-base font-semibold">{t("settings:codeIndex.advancedConfigLabel")}</span>
+					</button>
 
-						{/* Workspace Toggle */}
-						{currentSettings.codebaseIndexEnabled && (
-							<div className="flex items-center gap-2 pt-1 pb-2">
-								<input
-									type="checkbox"
-									id="workspace-indexing-toggle"
-									checked={indexingStatus.workspaceEnabled ?? false}
-									onChange={(e) =>
-										vscode.postMessage({
-											type: "toggleWorkspaceIndexing",
-											bool: e.target.checked,
-										})
-									}
-									className="accent-vscode-focusBorder"
-								/>
-								<label
-									htmlFor="workspace-indexing-toggle"
-									className="text-xs text-vscode-foreground cursor-pointer">
-									{t("settings:codeIndex.workspaceToggleLabel")}
-								</label>
-							</div>
-						)}
-
-						{currentSettings.codebaseIndexEnabled && !indexingStatus.workspaceEnabled && (
-							<p className="text-xs text-vscode-descriptionForeground pb-2">
-								{t("settings:codeIndex.workspaceDisabledMessage")}
-							</p>
-						)}
-
-						{/* Action Buttons */}
-						<div className="flex items-center justify-between gap-2 pt-6">
-							<div className="flex gap-2">
-								{currentSettings.codebaseIndexEnabled &&
-									(indexingStatus.systemStatus === "Error" ||
-										indexingStatus.systemStatus === "Standby") && (
-										<Button
-											onClick={() => vscode.postMessage({ type: "startIndexing" })}
-											disabled={saveStatus === "saving" || hasUnsavedChanges}>
-											{t("settings:codeIndex.startIndexingButton")}
-										</Button>
-									)}
-
-								{currentSettings.codebaseIndexEnabled && indexingStatus.systemStatus === "Indexing" && (
-									<Button
-										variant="destructive"
-										onClick={() => vscode.postMessage({ type: "stopIndexing" })}>
-										{t("settings:codeIndex.stopIndexingButton")}
-									</Button>
-								)}
-
-								{currentSettings.codebaseIndexEnabled && indexingStatus.systemStatus === "Stopping" && (
-									<Button variant="destructive" disabled>
-										{t("settings:codeIndex.stoppingButton")}
-									</Button>
-								)}
-
-								{currentSettings.codebaseIndexEnabled &&
-									(indexingStatus.systemStatus === "Indexed" ||
-										indexingStatus.systemStatus === "Error") && (
-										<AlertDialog>
-											<AlertDialogTrigger asChild>
-												<Button variant="secondary">
-													{t("settings:codeIndex.clearIndexDataButton")}
-												</Button>
-											</AlertDialogTrigger>
-											<AlertDialogContent>
-												<AlertDialogHeader>
-													<AlertDialogTitle>
-														{t("settings:codeIndex.clearDataDialog.title")}
-													</AlertDialogTitle>
-													<AlertDialogDescription>
-														{t("settings:codeIndex.clearDataDialog.description")}
-													</AlertDialogDescription>
-												</AlertDialogHeader>
-												<AlertDialogFooter>
-													<AlertDialogCancel>
-														{t("settings:codeIndex.clearDataDialog.cancelButton")}
-													</AlertDialogCancel>
-													<AlertDialogAction
-														onClick={() => vscode.postMessage({ type: "clearIndexData" })}>
-														{t("settings:codeIndex.clearDataDialog.confirmButton")}
-													</AlertDialogAction>
-												</AlertDialogFooter>
-											</AlertDialogContent>
-										</AlertDialog>
-									)}
+					{isAdvancedSettingsOpen && (
+						<div className="mt-4 space-y-4">
+							{/* Search Score Threshold Slider */}
+							<div className="space-y-2">
+								<div className="flex items-center gap-2">
+									<label className="text-sm font-medium">
+										{t("settings:codeIndex.searchMinScoreLabel")}
+									</label>
+									<StandardTooltip content={t("settings:codeIndex.searchMinScoreDescription")}>
+										<span className="codicon codicon-info text-xs text-vscode-descriptionForeground cursor-help" />
+									</StandardTooltip>
+								</div>
+								<div className="flex items-center gap-2">
+									<Slider
+										min={CODEBASE_INDEX_DEFAULTS.MIN_SEARCH_SCORE}
+										max={CODEBASE_INDEX_DEFAULTS.MAX_SEARCH_SCORE}
+										step={CODEBASE_INDEX_DEFAULTS.SEARCH_SCORE_STEP}
+										value={[
+											currentSettings.codebaseIndexSearchMinScore ??
+												CODEBASE_INDEX_DEFAULTS.DEFAULT_SEARCH_MIN_SCORE,
+										]}
+										onValueChange={(values) =>
+											updateSetting("codebaseIndexSearchMinScore", values[0])
+										}
+										className="flex-1"
+										data-testid="search-min-score-slider"
+									/>
+									<span className="w-12 text-center">
+										{(
+											currentSettings.codebaseIndexSearchMinScore ??
+											CODEBASE_INDEX_DEFAULTS.DEFAULT_SEARCH_MIN_SCORE
+										).toFixed(2)}
+									</span>
+									<VSCodeButton
+										appearance="icon"
+										title={t("settings:codeIndex.resetToDefault")}
+										onClick={() =>
+											updateSetting(
+												"codebaseIndexSearchMinScore",
+												CODEBASE_INDEX_DEFAULTS.DEFAULT_SEARCH_MIN_SCORE,
+											)
+										}>
+										<span className="codicon codicon-discard" />
+									</VSCodeButton>
+								</div>
 							</div>
 
-							<Button
-								onClick={handleSaveSettings}
-								disabled={!hasUnsavedChanges || saveStatus === "saving"}>
-								{saveStatus === "saving"
-									? t("settings:codeIndex.saving")
-									: t("settings:codeIndex.saveSettings")}
-							</Button>
+							{/* Maximum Search Results Slider */}
+							<div className="space-y-2">
+								<div className="flex items-center gap-2">
+									<label className="text-sm font-medium">
+										{t("settings:codeIndex.searchMaxResultsLabel")}
+									</label>
+									<StandardTooltip content={t("settings:codeIndex.searchMaxResultsDescription")}>
+										<span className="codicon codicon-info text-xs text-vscode-descriptionForeground cursor-help" />
+									</StandardTooltip>
+								</div>
+								<div className="flex items-center gap-2">
+									<Slider
+										min={CODEBASE_INDEX_DEFAULTS.MIN_SEARCH_RESULTS}
+										max={CODEBASE_INDEX_DEFAULTS.MAX_SEARCH_RESULTS}
+										step={CODEBASE_INDEX_DEFAULTS.SEARCH_RESULTS_STEP}
+										value={[
+											currentSettings.codebaseIndexSearchMaxResults ??
+												CODEBASE_INDEX_DEFAULTS.DEFAULT_SEARCH_RESULTS,
+										]}
+										onValueChange={(values) =>
+											updateSetting("codebaseIndexSearchMaxResults", values[0])
+										}
+										className="flex-1"
+										data-testid="search-max-results-slider"
+									/>
+									<span className="w-12 text-center">
+										{currentSettings.codebaseIndexSearchMaxResults ??
+											CODEBASE_INDEX_DEFAULTS.DEFAULT_SEARCH_RESULTS}
+									</span>
+									<VSCodeButton
+										appearance="icon"
+										title={t("settings:codeIndex.resetToDefault")}
+										onClick={() =>
+											updateSetting(
+												"codebaseIndexSearchMaxResults",
+												CODEBASE_INDEX_DEFAULTS.DEFAULT_SEARCH_RESULTS,
+											)
+										}>
+										<span className="codicon codicon-discard" />
+									</VSCodeButton>
+								</div>
+							</div>
 						</div>
+					)}
+				</div>
 
-						{/* Save Status Messages */}
-						{saveStatus === "error" && (
-							<div className="mt-2">
-								<span className="text-sm text-vscode-errorForeground block">
-									{saveError || t("settings:codeIndex.saveError")}
-								</span>
-							</div>
-						)}
+				{/* Auto-enable default */}
+				{currentSettings.codebaseIndexEnabled && (
+					<div className="flex items-center gap-2 pt-4 pb-1">
+						<input
+							type="checkbox"
+							id="auto-enable-default-toggle"
+							checked={indexingStatus.autoEnableDefault ?? true}
+							onChange={(e) =>
+								vscode.postMessage({
+									type: "setAutoEnableDefault",
+									bool: e.target.checked,
+								})
+							}
+							className="accent-vscode-focusBorder"
+						/>
+						<label
+							htmlFor="auto-enable-default-toggle"
+							className="text-xs text-vscode-foreground cursor-pointer">
+							{t("settings:codeIndex.autoEnableDefaultLabel")}
+						</label>
 					</div>
-				</PopoverContent>
-			</Popover>
+				)}
+
+				{/* Workspace Toggle */}
+				{currentSettings.codebaseIndexEnabled && (
+					<div className="flex items-center gap-2 pt-1 pb-2">
+						<input
+							type="checkbox"
+							id="workspace-indexing-toggle"
+							checked={indexingStatus.workspaceEnabled ?? false}
+							onChange={(e) =>
+								vscode.postMessage({
+									type: "toggleWorkspaceIndexing",
+									bool: e.target.checked,
+								})
+							}
+							className="accent-vscode-focusBorder"
+						/>
+						<label
+							htmlFor="workspace-indexing-toggle"
+							className="text-xs text-vscode-foreground cursor-pointer">
+							{t("settings:codeIndex.workspaceToggleLabel")}
+						</label>
+					</div>
+				)}
+
+				{currentSettings.codebaseIndexEnabled && !indexingStatus.workspaceEnabled && (
+					<p className="text-xs text-vscode-descriptionForeground pb-2">
+						{t("settings:codeIndex.workspaceDisabledMessage")}
+					</p>
+				)}
+
+				{/* Action Buttons */}
+				<div className="flex items-center justify-between gap-2 pt-6">
+					<div className="flex gap-2">
+						{currentSettings.codebaseIndexEnabled &&
+							(indexingStatus.systemStatus === "Error" || indexingStatus.systemStatus === "Standby") && (
+								<Button
+									onClick={() => vscode.postMessage({ type: "startIndexing" })}
+									disabled={saveStatus === "saving" || hasUnsavedChanges}>
+									{t("settings:codeIndex.startIndexingButton")}
+								</Button>
+							)}
+
+						{currentSettings.codebaseIndexEnabled && indexingStatus.systemStatus === "Indexing" && (
+							<Button variant="destructive" onClick={() => vscode.postMessage({ type: "stopIndexing" })}>
+								{t("settings:codeIndex.stopIndexingButton")}
+							</Button>
+						)}
+
+						{currentSettings.codebaseIndexEnabled && indexingStatus.systemStatus === "Stopping" && (
+							<Button variant="destructive" disabled>
+								{t("settings:codeIndex.stoppingButton")}
+							</Button>
+						)}
+
+						{currentSettings.codebaseIndexEnabled &&
+							(indexingStatus.systemStatus === "Indexed" || indexingStatus.systemStatus === "Error") && (
+								<AlertDialog>
+									<AlertDialogTrigger asChild>
+										<Button variant="secondary">
+											{t("settings:codeIndex.clearIndexDataButton")}
+										</Button>
+									</AlertDialogTrigger>
+									<AlertDialogContent>
+										<AlertDialogHeader>
+											<AlertDialogTitle>
+												{t("settings:codeIndex.clearDataDialog.title")}
+											</AlertDialogTitle>
+											<AlertDialogDescription>
+												{t("settings:codeIndex.clearDataDialog.description")}
+											</AlertDialogDescription>
+										</AlertDialogHeader>
+										<AlertDialogFooter>
+											<AlertDialogCancel>
+												{t("settings:codeIndex.clearDataDialog.cancelButton")}
+											</AlertDialogCancel>
+											<AlertDialogAction
+												onClick={() => vscode.postMessage({ type: "clearIndexData" })}>
+												{t("settings:codeIndex.clearDataDialog.confirmButton")}
+											</AlertDialogAction>
+										</AlertDialogFooter>
+									</AlertDialogContent>
+								</AlertDialog>
+							)}
+					</div>
+
+					<Button onClick={handleSaveSettings} disabled={!hasUnsavedChanges || saveStatus === "saving"}>
+						{saveStatus === "saving"
+							? t("settings:codeIndex.saving")
+							: t("settings:codeIndex.saveSettings")}
+					</Button>
+				</div>
+
+				{/* Save Status Messages */}
+				{saveStatus === "error" && (
+					<div className="mt-2">
+						<span className="text-sm text-vscode-errorForeground block">
+							{saveError || t("settings:codeIndex.saveError")}
+						</span>
+					</div>
+				)}
+			</div>
+		</>
+	)
+
+	return (
+		<>
+			{embedded ? (
+				<div className="flex min-h-0 w-full flex-col">{popoverContent}</div>
+			) : (
+				<Popover
+					open={open}
+					onOpenChange={(newOpen) => {
+						if (!newOpen) {
+							// User is trying to close the popover
+							handlePopoverClose()
+						} else {
+							setOpen(newOpen)
+						}
+					}}>
+					{children}
+					<PopoverContent
+						className="z-[60] w-[calc(100vw-32px)] max-w-[450px] max-h-[80vh] overflow-y-auto p-0"
+						align="end"
+						alignOffset={0}
+						side="bottom"
+						sideOffset={5}
+						collisionPadding={16}
+						avoidCollisions={true}
+						container={portalContainer}>
+						{popoverContent}
+					</PopoverContent>
+				</Popover>
+			)}
 
 			{/* Discard Changes Dialog */}
 			<AlertDialog open={isDiscardDialogShow} onOpenChange={setDiscardDialogShow}>
