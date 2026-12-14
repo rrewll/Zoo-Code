@@ -1,4 +1,13 @@
 {
+	"titleBar": {
+		"more": "更多動作",
+		"newTask": "新建任務",
+		"history": "工作歷史記錄",
+		"marketplace": "應用市場",
+		"settings": "設定",
+		"openInEditor": "在編輯器中開啟",
+		"back": "返回"
+	},
 	"errorBoundary": {
 		"title": "發生錯誤",
 		"reportText": "請協助我們回報此錯誤，以利產品改善：",

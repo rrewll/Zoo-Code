@@ -1,5 +1,4 @@
 import React, { memo, useState, useMemo } from "react"
-import { ArrowLeft } from "lucide-react"
 import { DeleteTaskDialog } from "./DeleteTaskDialog"
 import { BatchDeleteTaskDialog } from "./BatchDeleteTaskDialog"
 import { Virtuoso } from "react-virtuoso"
@@ -19,6 +18,7 @@ import {
 import { useAppTranslation } from "@/i18n/TranslationContext"
 
 import { Tab, TabContent, TabHeader } from "../common/Tab"
+import { TitleWidget } from "../common/TitleWidget"
 import { useTaskSearch } from "./useTaskSearch"
 import { useGroupedTasks } from "./useGroupedTasks"
 import { countAllSubtasks } from "./types"
@@ -103,35 +103,8 @@ const HistoryView = ({ onDone }: HistoryViewProps) => {
 
 	return (
 		<Tab>
+			<TitleWidget title={t("history:history")} showBack backLabel={t("history:done")} onBack={onDone} />
 			<TabHeader className="flex flex-col gap-2">
-				<div className="flex items-center justify-between gap-2">
-					<div className="flex items-center gap-2">
-						<Button
-							variant="ghost"
-							className="px-1.5 -ml-2"
-							onClick={onDone}
-							aria-label={t("history:done")}
-							data-testid="history-done-button">
-							<ArrowLeft />
-							<span className="sr-only">{t("history:done")}</span>
-						</Button>
-						<h3 className="text-vscode-foreground m-0">{t("history:history")}</h3>
-					</div>
-					<StandardTooltip
-						content={
-							isSelectionMode ? `${t("history:exitSelectionMode")}` : `${t("history:enterSelectionMode")}`
-						}>
-						<Button
-							variant={isSelectionMode ? "primary" : "secondary"}
-							onClick={toggleSelectionMode}
-							data-testid="toggle-selection-mode-button">
-							<span
-								className={`codicon ${isSelectionMode ? "codicon-check-all" : "codicon-checklist"} mr-1`}
-							/>
-							{isSelectionMode ? t("history:exitSelection") : t("history:selectionMode")}
-						</Button>
-					</StandardTooltip>
-				</div>
 				<div className="flex flex-col gap-2">
 					<VSCodeTextField
 						className="w-full"
@@ -225,10 +198,10 @@ const HistoryView = ({ onDone }: HistoryViewProps) => {
 						</Select>
 					</div>
 
-					{/* Select all control in selection mode */}
-					{isSelectionMode && tasks.length > 0 && (
-						<div className="flex items-center py-1">
-							<div className="flex items-center gap-2">
+					{/* Selection controls below the search and filter controls */}
+					<div className="flex flex-wrap items-center gap-2 py-1">
+						{isSelectionMode && tasks.length > 0 && (
+							<div className="flex min-w-0 flex-1 items-center gap-2">
 								<Checkbox
 									checked={tasks.length > 0 && selectedTaskIds.length === tasks.length}
 									onCheckedChange={(checked) => toggleSelectAll(checked === true)}
@@ -246,8 +219,26 @@ const HistoryView = ({ onDone }: HistoryViewProps) => {
 									})}
 								</span>
 							</div>
+						)}
+						<div className="ml-auto">
+							<StandardTooltip
+								content={
+									isSelectionMode
+										? `${t("history:exitSelectionMode")}`
+										: `${t("history:enterSelectionMode")}`
+								}>
+								<Button
+									variant={isSelectionMode ? "primary" : "secondary"}
+									onClick={toggleSelectionMode}
+									data-testid="toggle-selection-mode-button">
+									<span
+										className={`codicon ${isSelectionMode ? "codicon-check-all" : "codicon-checklist"} mr-1`}
+									/>
+									{isSelectionMode ? t("history:exitSelection") : t("history:selectionMode")}
+								</Button>
+							</StandardTooltip>
 						</div>
-					)}
+					</div>
 				</div>
 			</TabHeader>
 

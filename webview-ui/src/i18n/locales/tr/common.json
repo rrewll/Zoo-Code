@@ -1,4 +1,13 @@
 {
+	"titleBar": {
+		"more": "Daha fazla işlem",
+		"newTask": "Yeni Görev",
+		"history": "Görev Geçmişi",
+		"marketplace": "Marketplace",
+		"settings": "Ayarlar",
+		"openInEditor": "Düzenleyicide Aç",
+		"back": "Geri"
+	},
 	"errorBoundary": {
 		"title": "Bir şeyler yanlış gitti",
 		"reportText": "Bu hatayı bildirerek iyileştirmemize yardımcı olun",

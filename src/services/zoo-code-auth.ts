@@ -1,6 +1,7 @@
 import * as vscode from "vscode"
 
 import { t } from "../i18n"
+import { Package } from "../shared/package"
 
 const ZOO_CODE_TOKEN_KEY = "zoo-code-session-token"
 const ZOO_CODE_USER_NAME_KEY = "zoo-code-user-name"
@@ -158,6 +159,15 @@ export async function clearZooCodeToken(): Promise<void> {
 
 export function getZooCodeBaseUrl(): string {
 	return process.env.ZOO_CODE_BASE_URL || "https://www.zoocode.dev"
+}
+
+export function getZooCodeSignInUrl(): string {
+	const callbackUri = encodeURIComponent(
+		`${vscode.env.uriScheme}://${Package.publisher}.${Package.name}/auth-callback`,
+	)
+	const device = encodeURIComponent(vscode.env.appName || "VS Code")
+	const editor = encodeURIComponent("VS Code")
+	return `${getZooCodeBaseUrl()}/dashboard/connect?device=${device}&editor=${editor}&version=${Package.version}&callback_uri=${callbackUri}`
 }
 
 export async function handleAuthCallback(token: string): Promise<boolean> {

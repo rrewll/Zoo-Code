@@ -6884,3 +6884,36 @@ describe("worktree draft command isolation", () => {
 		},
 	)
 })
+
+describe("webviewMessageHandler - title bar buttons", () => {
+	beforeEach(() => {
+		vi.clearAllMocks()
+	})
+
+	it("newTaskButtonClicked evicts the current task, refreshes the workspace, and focuses the chat input", async () => {
+		const provider = {
+			evictCurrentTask: vi.fn().mockResolvedValue(undefined),
+			refreshWorkspace: vi.fn().mockResolvedValue(undefined),
+			postMessageToWebview: vi.fn().mockResolvedValue(undefined),
+		} as unknown as ClineProvider
+
+		await webviewMessageHandler(provider, { type: "newTaskButtonClicked" })
+
+		expect(provider.evictCurrentTask).toHaveBeenCalledOnce()
+		expect(provider.refreshWorkspace).toHaveBeenCalledOnce()
+		expect(provider.postMessageToWebview).toHaveBeenNthCalledWith(1, {
+			type: "action",
+			action: "chatButtonClicked",
+		})
+		expect(provider.postMessageToWebview).toHaveBeenNthCalledWith(2, {
+			type: "action",
+			action: "focusInput",
+		})
+	})
+
+	it("popoutButtonClicked executes the popout command", async () => {
+		await webviewMessageHandler(mockClineProvider, { type: "popoutButtonClicked" })
+
+		expect(vscode.commands.executeCommand).toHaveBeenCalledWith("zoo-code.popoutButtonClicked")
+	})
+})

@@ -14,7 +14,7 @@ import {
 	X,
 	ListEnd,
 	Square,
-	ArrowRight,
+	ArrowUp,
 	LogIn,
 	LogOut,
 	SquareArrowOutUpRight,
@@ -1259,10 +1259,7 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 		return (
 			<div
 				ref={composerCardRef}
-				className={cn(
-					"relative min-w-0 rounded-xl border border-vscode-foreground/10 bg-vscode-foreground/5 p-1.5",
-					isEditMode ? "w-full" : "mx-2.5 mb-3",
-				)}>
+				className={cn("relative min-w-0 rounded-xl shadow-md", isEditMode ? "w-full" : "mx-2.5 mb-3")}>
 				<div
 					className={cn(
 						"zoo-composer-card @container/composer min-w-0 rounded-[10px] border bg-vscode-editor-background focus-within:border-vscode-focusBorder",
@@ -1729,7 +1726,7 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 								{showStop ? (
 									<Square className="size-3 stroke-none fill-current" />
 								) : (
-									<ArrowRight className="size-4" />
+									<ArrowUp className="size-4" />
 								)}
 							</button>
 						</StandardTooltip>

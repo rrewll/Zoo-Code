@@ -48,6 +48,10 @@ vi.mock("../../common/Tab", () => ({
 	),
 }))
 
+vi.mock("../../common/TitleWidget", () => ({
+	TitleWidget: ({ title }: any) => <div data-testid="title-widget">{title}</div>,
+}))
+
 vi.mock("../RooHero", () => ({
 	default: () => <div data-testid="roo-hero">Roo Hero</div>,
 }))

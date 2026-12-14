@@ -1,4 +1,13 @@
 {
+	"titleBar": {
+		"more": "Thêm hành động",
+		"newTask": "Tác Vụ Mới",
+		"history": "Lịch Sử Tác Vụ",
+		"marketplace": "Marketplace",
+		"settings": "Cài đặt",
+		"openInEditor": "Mở trong Trình Soạn Thảo",
+		"back": "Quay lại"
+	},
 	"errorBoundary": {
 		"title": "Đã xảy ra lỗi",
 		"reportText": "Vui lòng giúp chúng tôi cải thiện bằng cách báo cáo lỗi này trên",

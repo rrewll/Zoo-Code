@@ -44,6 +44,15 @@ export interface TaskHeaderProps {
 	contextTokens: number
 	buttonsDisabled: boolean
 	handleCondenseContext: (taskId: string) => void
+	/** When true, the title row and subtask back button are rendered by the shared TitleWidget instead. */
+	hideTitle?: boolean
+	/** Controlled expansion state. Omit to keep the internal state. */
+	isExpanded?: boolean
+	onToggleExpand?: () => void
+	/** Controlled rename state. Omit to keep the internal state. */
+	isRenaming?: boolean
+	onStartRename?: () => void
+	onRenameDone?: () => void
 }
 
 const TaskHeader = ({
@@ -60,12 +69,23 @@ const TaskHeader = ({
 	contextTokens,
 	buttonsDisabled,
 	handleCondenseContext,
+	hideTitle,
+	isExpanded: controlledExpanded,
+	onToggleExpand,
+	isRenaming: controlledRenaming,
+	onStartRename,
+	onRenameDone,
 }: TaskHeaderProps) => {
 	const { t } = useAppTranslation()
 	const { apiConfiguration, currentTaskItem, timeFormat, dateFormat } = useExtensionState()
 	const { id: modelId, info: model } = useSelectedModel(apiConfiguration)
-	const [isTaskExpanded, setIsTaskExpanded] = useState(false)
-	const [isRenaming, setIsRenaming] = useState(false)
+	const [internalExpanded, setInternalExpanded] = useState(false)
+	const [internalRenaming, setInternalRenaming] = useState(false)
+	const isTaskExpanded = controlledExpanded ?? internalExpanded
+	const isRenaming = controlledRenaming ?? internalRenaming
+	const toggleExpanded = () => (onToggleExpand ? onToggleExpand() : setInternalExpanded((value) => !value))
+	const startRename = () => (onStartRename ? onStartRename() : setInternalRenaming(true))
+	const finishRename = () => (onRenameDone ? onRenameDone() : setInternalRenaming(false))
 	const customTitle = currentTaskItem?.title || currentTaskItem?.autoTitle
 
 	const textContainerRef = useRef<HTMLDivElement>(null)
@@ -116,7 +136,7 @@ const TaskHeader = ({
 
 	return (
 		<div className="group pt-2 pb-0 px-3">
-			{isSubtask && (
+			{!hideTitle && isSubtask && (
 				<div className="mb-2" onClick={(e) => e.stopPropagation()}>
 					<Button
 						variant="ghost"
@@ -167,46 +187,49 @@ const TaskHeader = ({
 						return
 					}
 
-					setIsTaskExpanded(!isTaskExpanded)
+					toggleExpanded()
 				}}>
-				<div className="flex justify-between items-center gap-0">
-					<div className="flex items-center select-none grow min-w-0">
-						<div className="grow min-w-0">
-							{isTaskExpanded &&
-								(isRenaming && currentTaskItem ? (
-									<TaskTitleEditor
-										item={currentTaskItem}
-										onDone={() => setIsRenaming(false)}
-										className="text-sm"
-									/>
-								) : (
-									<span className="font-bold">{customTitle || t("chat:task.title")}</span>
-								))}
-							{!isTaskExpanded && (
-								<div className="flex items-center gap-2 whitespace-nowrap overflow-hidden text-ellipsis">
-									{customTitle ? (
-										<span className="overflow-hidden text-ellipsis">{customTitle}</span>
+				{!hideTitle && (
+					<div className="flex justify-between items-center gap-0">
+						<div className="flex items-center select-none grow min-w-0">
+							<div className="grow min-w-0">
+								{isTaskExpanded &&
+									(isRenaming && currentTaskItem ? (
+										<TaskTitleEditor
+											item={currentTaskItem}
+											onDone={finishRename}
+											className="text-sm"
+										/>
 									) : (
-										<Mention text={task.text} />
-									)}
-								</div>
-							)}
-						</div>
-						<div className="flex items-center shrink-0 ml-2" onClick={(e) => e.stopPropagation()}>
-							<StandardTooltip content={isTaskExpanded ? t("chat:task.collapse") : t("chat:task.expand")}>
-								<button
-									onClick={() => setIsTaskExpanded(!isTaskExpanded)}
-									className="shrink-0 min-h-[20px] min-w-[20px] p-[2px] cursor-pointer opacity-85 hover:opacity-100 bg-transparent border-none rounded-md">
-									{isTaskExpanded ? (
-										<ChevronUp size={16} />
-									) : (
-										<ChevronDown size={16} className="opacity-0 group-hover:opacity-100" />
-									)}
-								</button>
-							</StandardTooltip>
+										<span className="font-bold">{customTitle || t("chat:task.title")}</span>
+									))}
+								{!isTaskExpanded && (
+									<div className="flex items-center gap-2 whitespace-nowrap overflow-hidden text-ellipsis">
+										{customTitle ? (
+											<span className="overflow-hidden text-ellipsis">{customTitle}</span>
+										) : (
+											<Mention text={task.text} />
+										)}
+									</div>
+								)}
+							</div>
+							<div className="flex items-center shrink-0 ml-2" onClick={(e) => e.stopPropagation()}>
+								<StandardTooltip
+									content={isTaskExpanded ? t("chat:task.collapse") : t("chat:task.expand")}>
+									<button
+										onClick={toggleExpanded}
+										className="shrink-0 min-h-[20px] min-w-[20px] p-[2px] cursor-pointer opacity-85 hover:opacity-100 bg-transparent border-none rounded-md">
+										{isTaskExpanded ? (
+											<ChevronUp size={16} />
+										) : (
+											<ChevronDown size={16} className="opacity-0 group-hover:opacity-100" />
+										)}
+									</button>
+								</StandardTooltip>
+							</div>
 						</div>
 					</div>
-				</div>
+				)}
 				{!isTaskExpanded && contextWindow > 0 && (
 					<div
 						className="flex items-center justify-between text-sm text-muted-foreground/70"
@@ -352,7 +375,7 @@ const TaskHeader = ({
 							<TaskActions
 								item={currentTaskItem}
 								buttonsDisabled={buttonsDisabled}
-								onRename={isRenaming ? undefined : () => setIsRenaming(true)}
+								onRename={isRenaming ? undefined : startRename}
 							/>
 						</div>
 

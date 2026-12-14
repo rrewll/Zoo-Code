@@ -1,4 +1,13 @@
 {
+	"titleBar": {
+		"more": "Tindakan lainnya",
+		"newTask": "Tugas Baru",
+		"history": "Riwayat Tugas",
+		"marketplace": "Marketplace",
+		"settings": "Pengaturan",
+		"openInEditor": "Buka di Editor",
+		"back": "Kembali"
+	},
 	"errorBoundary": {
 		"title": "Terjadi kesalahan",
 		"reportText": "Bantu kami meningkatkan dengan melaporkan kesalahan ini di",

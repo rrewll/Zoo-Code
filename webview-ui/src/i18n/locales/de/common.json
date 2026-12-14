@@ -1,4 +1,13 @@
 {
+	"titleBar": {
+		"more": "Weitere Aktionen",
+		"newTask": "Neue Aufgabe",
+		"history": "Aufgabenverlauf",
+		"marketplace": "Marktplatz",
+		"settings": "Einstellungen",
+		"openInEditor": "Im Editor öffnen",
+		"back": "Zurück"
+	},
 	"errorBoundary": {
 		"title": "Etwas ist schiefgelaufen",
 		"reportText": "Bitte hilf uns, besser zu werden, indem du diesen Fehler meldest auf",
