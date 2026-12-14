@@ -405,6 +405,8 @@ export type ExtensionState = Pick<
 	| "terminalZdotdir"
 	| "terminalProfile"
 	| "execaShellPath"
+	| "terminalSandboxEnabled"
+	| "terminalSandboxAllowNetwork"
 	| "diagnosticsEnabled"
 	| "autoCloseZooOpenedFiles"
 	| "autoCloseZooOpenedFilesAfterUserEdited"
