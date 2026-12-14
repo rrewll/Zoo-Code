@@ -632,7 +632,7 @@
 		"files": "Fitxers",
 		"folder": "Carpeta",
 		"mentions": "Mencions",
-		"actions": "Accions",
+		"slashCommands": "Comandes de barra",
 		"browser": "Navegador",
 		"browserOn": "Activat",
 		"browserOff": "Desactivat",

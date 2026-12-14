@@ -626,7 +626,7 @@
 		"files": "File",
 		"folder": "Folder",
 		"mentions": "Sebutan",
-		"actions": "Tindakan",
+		"slashCommands": "Perintah Slash",
 		"browser": "Peramban",
 		"browserOn": "Aktif",
 		"browserOff": "Nonaktif",

@@ -626,7 +626,7 @@
 		"files": "Bestanden",
 		"folder": "Map",
 		"mentions": "Vermeldingen",
-		"actions": "Acties",
+		"slashCommands": "Slash-opdrachten",
 		"browser": "Browser",
 		"browserOn": "Aan",
 		"browserOff": "Uit",

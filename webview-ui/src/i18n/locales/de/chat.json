@@ -626,7 +626,7 @@
 		"files": "Dateien",
 		"folder": "Ordner",
 		"mentions": "Erwähnungen",
-		"actions": "Aktionen",
+		"slashCommands": "Slash-Befehle",
 		"browser": "Browser",
 		"browserOn": "An",
 		"browserOff": "Aus",

@@ -8,7 +8,7 @@ import {
 	Paperclip,
 	Folder,
 	AtSign,
-	SquarePen,
+	SquareSlash,
 	Globe,
 	VolumeX,
 	X,
@@ -141,7 +141,7 @@ function computeComposerToolbarLayout({
 	}
 
 	const modelReserve = Math.min(200, Math.max(90, Math.ceil(modelLabel.length * 6.3) + 32))
-	const horizontalPadding = composerWidth >= 480 ? 32 : 16
+	const horizontalPadding = composerWidth >= 480 ? 22 : 14
 	const gapWidth = composerWidth >= 480 ? 18 : 12
 	const extraActionButtons = (isEditMode ? 32 : 0) + (hasEnqueue ? 32 : 0)
 	const chromeWidth = horizontalPadding + 56 + gapWidth + extraActionButtons + 38
@@ -1168,7 +1168,7 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 			setComposerMenuOpen(false)
 		}
 
-		const openActionsMenu = () => {
+		const openSlashCommandsMenu = () => {
 			const editor = textAreaRef.current
 			if (!editor) return
 
@@ -1203,6 +1203,7 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 			}
 		})
 
+		const placeholderBottomText = `(${t("chat:addContext")}${shouldDisableImages ? `, ${t("chat:dragFiles")}` : `, ${t("chat:dragFilesImages")}`})`
 		const showStop = !isEditMode && isStreaming
 		const sendLabel = showStop
 			? t("chat:stop.title")
@@ -1376,11 +1377,23 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 								className={cn(
 									COMPOSER_TEXT,
 									selectedImages.length > 0 ? "pt-2" : "pt-3",
-									"box-border min-h-[40px] w-full resize-none overflow-x-hidden overflow-y-auto border-0 bg-transparent text-vscode-input-foreground placeholder:text-vscode-descriptionForeground focus:outline-0 scrollbar-none scrollbar-hide",
+									"box-border min-h-[64px] w-full resize-none overflow-x-hidden overflow-y-auto border-0 bg-transparent text-vscode-input-foreground placeholder:text-vscode-descriptionForeground focus:outline-0 scrollbar-none scrollbar-hide",
 									isDraggingOver && "bg-vscode-focusBorder/5",
 								)}
 								onScroll={() => updateHighlights()}
 							/>
+							{!normalizedInputValue && (
+								<div
+									data-testid="composer-placeholder-hint"
+									aria-hidden="true"
+									className={cn(
+										"pointer-events-none absolute inset-x-3 bottom-2 z-20 select-none truncate",
+										"font-vscode-font-family text-sm leading-vscode-editor-line-height",
+										"text-vscode-input-foreground/50",
+									)}>
+									{placeholderBottomText}
+								</div>
+							)}
 						</div>
 					</div>
 
@@ -1388,7 +1401,7 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 
 					<div
 						data-testid="composer-toolbar"
-						className="flex min-w-0 flex-nowrap items-center gap-1 px-2 pb-2 @min-[480px]/composer:gap-1.5 @min-[480px]/composer:px-4">
+						className="flex min-w-0 flex-nowrap items-center gap-1 pl-1.5 pr-2 pb-2 @min-[480px]/composer:gap-1.5 @min-[480px]/composer:pr-4">
 						<Popover open={composerMenuOpen} onOpenChange={setComposerMenuOpen}>
 							<PopoverTrigger
 								data-testid="composer-overflow-trigger"
@@ -1447,9 +1460,9 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 									<AtSign className={COMPOSER_MENU_ICON} />
 									{t("chat:composerMenu.mentions")}
 								</button>
-								<button type="button" onClick={openActionsMenu} className={COMPOSER_MENU_BUTTON}>
-									<SquarePen className={COMPOSER_MENU_ICON} />
-									{t("chat:composerMenu.actions")}
+								<button type="button" onClick={openSlashCommandsMenu} className={COMPOSER_MENU_BUTTON}>
+									<SquareSlash className={COMPOSER_MENU_ICON} />
+									{t("chat:composerMenu.slashCommands")}
 								</button>
 								<button
 									type="button"

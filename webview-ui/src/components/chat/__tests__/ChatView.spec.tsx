@@ -314,6 +314,7 @@ vi.mock("../ChatTextArea", () => {
 					data-sending-disabled={props.sendingDisabled}
 					data-select-api-config-disabled={props.selectApiConfigDisabled}
 					data-is-streaming={String(Boolean(props.isStreaming))}
+					data-placeholder={props.placeholderText}
 				/>
 			</div>
 		)
@@ -1169,6 +1170,15 @@ describe("ChatView - Version Indicator Tests", () => {
 
 describe("ChatView - Welcome Screen Display Tests", () => {
 	beforeEach(() => vi.clearAllMocks())
+
+	it("uses the message placeholder on the welcome screen", () => {
+		const { getByTestId } = renderChatView()
+
+		expect(getByTestId("chat-textarea").querySelector("input")).toHaveAttribute(
+			"data-placeholder",
+			"chat:typeMessage",
+		)
+	})
 
 	it("shows RooTips on the welcome screen regardless of task history or cloud auth", async () => {
 		const { getByTestId, queryByTestId } = renderChatView()

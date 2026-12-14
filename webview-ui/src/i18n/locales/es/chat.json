@@ -632,7 +632,7 @@
 		"files": "Archivos",
 		"folder": "Carpeta",
 		"mentions": "Menciones",
-		"actions": "Acciones",
+		"slashCommands": "Comandos de Barra",
 		"browser": "Navegador",
 		"browserOn": "Activado",
 		"browserOff": "Desactivado",

@@ -1677,7 +1677,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		}
 	}, [modifiedMessages.length, isStreaming, isHidden, task])
 
-	const placeholderText = task ? t("chat:typeMessage") : t("chat:typeTask")
+	const placeholderText = t("chat:typeMessage")
 
 	const switchToMode = useCallback(
 		(modeSlug: string): void => {

@@ -621,7 +621,7 @@
 		"files": "文件",
 		"folder": "文件夹",
 		"mentions": "提及",
-		"actions": "操作",
+		"slashCommands": "斜杠命令",
 		"browser": "浏览器",
 		"browserOn": "开启",
 		"browserOff": "关闭",

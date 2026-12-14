@@ -626,7 +626,7 @@
 		"files": "फ़ाइलें",
 		"folder": "फ़ोल्डर",
 		"mentions": "उल्लेख",
-		"actions": "क्रियाएं",
+		"slashCommands": "स्लैश कमांड",
 		"browser": "ब्राउज़र",
 		"browserOn": "चालू",
 		"browserOff": "बंद",

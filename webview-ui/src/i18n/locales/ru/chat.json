@@ -224,7 +224,7 @@
 		"files": "Файлы",
 		"folder": "Папка",
 		"mentions": "Упоминания",
-		"actions": "Действия",
+		"slashCommands": "Слэш-команды",
 		"browser": "Браузер",
 		"browserOn": "Вкл",
 		"browserOff": "Выкл",

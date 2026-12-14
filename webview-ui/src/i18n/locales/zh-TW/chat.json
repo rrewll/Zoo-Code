@@ -611,7 +611,7 @@
 		"files": "檔案",
 		"folder": "資料夾",
 		"mentions": "提及",
-		"actions": "操作",
+		"slashCommands": "斜線命令",
 		"browser": "瀏覽器",
 		"browserOn": "開啟",
 		"browserOff": "關閉",
