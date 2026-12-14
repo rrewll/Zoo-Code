@@ -1128,7 +1128,7 @@ describe("ChatView - Welcome Screen Display Tests", () => {
 
 	it("reveals the title border when the welcome content starts scrolling", () => {
 		const { getByTestId } = renderChatView()
-		const titleWidget = getByTestId("title-widget")
+		const titleWidget = getByTestId("header-widget")
 		const scrollContainer = getByTestId("welcome-scroll-container")
 
 		expect(titleWidget).toHaveClass("border-transparent")

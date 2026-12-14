@@ -59,7 +59,7 @@ import { StandardTooltip, Button } from "@src/components/ui"
 
 import TelemetryBanner from "../common/TelemetryBanner"
 import VersionIndicator from "../common/VersionIndicator"
-import { TitleWidget } from "../common/TitleWidget"
+import { HeaderWidget } from "../common/HeaderWidget"
 import HistoryPreview from "../history/HistoryPreview"
 import { TaskTitleEditor } from "../history/TaskTitleEditor"
 import Announcement from "./Announcement"
@@ -1862,7 +1862,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		<div
 			data-testid="chat-view"
 			className={isHidden ? "hidden" : "fixed top-0 left-0 right-0 bottom-0 flex flex-col overflow-hidden"}>
-			<TitleWidget
+			<HeaderWidget
 				title={taskTitle}
 				titleClassName="text-sm"
 				showBack={Boolean(task)}

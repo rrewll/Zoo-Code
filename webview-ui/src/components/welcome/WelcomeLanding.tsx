@@ -3,7 +3,7 @@ import { Button } from "@src/components/ui"
 import { useAppTranslation } from "@src/i18n/TranslationContext"
 
 import { Tab, TabContent } from "../common/Tab"
-import { TitleWidget } from "../common/TitleWidget"
+import { HeaderWidget } from "../common/HeaderWidget"
 import RooHero from "./RooHero"
 
 interface WelcomeLandingProps {
@@ -16,7 +16,7 @@ export function WelcomeLanding({ onGetStarted, onImportSettings }: WelcomeLandin
 
 	return (
 		<Tab>
-			<TitleWidget />
+			<HeaderWidget />
 			<TabContent className="relative flex flex-col gap-4 p-6 justify-center">
 				<RooHero />
 				<h2 className="mt-0 mb-0 text-xl">{t("welcome:landing.greeting")}</h2>

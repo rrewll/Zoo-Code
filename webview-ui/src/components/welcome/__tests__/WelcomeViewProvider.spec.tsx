@@ -48,8 +48,8 @@ vi.mock("../../common/Tab", () => ({
 	),
 }))
 
-vi.mock("../../common/TitleWidget", () => ({
-	TitleWidget: ({ title }: any) => <div data-testid="title-widget">{title}</div>,
+vi.mock("../../common/HeaderWidget", () => ({
+	HeaderWidget: ({ title }: any) => <div data-testid="header-widget">{title}</div>,
 }))
 
 vi.mock("../RooHero", () => ({
