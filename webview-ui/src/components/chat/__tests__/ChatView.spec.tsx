@@ -1126,6 +1126,22 @@ describe("ChatView - Welcome Screen Display Tests", () => {
 		expect(queryByTestId("dismissible-upsell")).not.toBeInTheDocument()
 	})
 
+	it("reveals the title border when the welcome content starts scrolling", () => {
+		const { getByTestId } = renderChatView()
+		const titleWidget = getByTestId("title-widget")
+		const scrollContainer = getByTestId("welcome-scroll-container")
+
+		expect(titleWidget).toHaveClass("border-transparent")
+
+		Object.defineProperty(scrollContainer, "scrollTop", { configurable: true, value: 24 })
+		fireEvent.scroll(scrollContainer)
+		expect(titleWidget).toHaveClass("border-vscode-panel-border")
+
+		Object.defineProperty(scrollContainer, "scrollTop", { configurable: true, value: 0 })
+		fireEvent.scroll(scrollContainer)
+		expect(titleWidget).toHaveClass("border-transparent")
+	})
+
 	it("does not show welcome content when there is an active task", async () => {
 		const { queryByTestId } = renderChatView()
 

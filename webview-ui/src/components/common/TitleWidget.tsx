@@ -41,6 +41,8 @@ export interface TitleWidgetProps {
 	overflowActions?: TitleWidgetAction[]
 	/** When true, the shared navigation buttons start inside the "..." menu. */
 	compact?: boolean
+	/** Whether the bottom border is visible. Defaults to true. */
+	showBorder?: boolean
 	className?: string
 	testId?: string
 }
@@ -138,6 +140,7 @@ export function TitleWidget({
 	actions,
 	overflowActions = [],
 	compact = false,
+	showBorder = true,
 	className,
 	testId,
 }: TitleWidgetProps) {
@@ -368,7 +371,8 @@ export function TitleWidget({
 		<div
 			data-testid={testId ?? "title-widget"}
 			className={cn(
-				"relative z-20 flex h-10 shrink-0 items-center border-b border-vscode-panel-border bg-vscode-sideBar-background px-3",
+				"relative z-20 flex h-10 shrink-0 items-center border-b bg-vscode-sideBar-background px-3 transition-colors duration-200",
+				showBorder ? "border-vscode-panel-border" : "border-transparent",
 				className,
 			)}>
 			<div ref={rowRef} className="flex min-w-0 flex-1 items-center justify-between gap-2">

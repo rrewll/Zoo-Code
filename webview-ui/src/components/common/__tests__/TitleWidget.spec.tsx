@@ -106,6 +106,18 @@ describe("TitleWidget", () => {
 		expect(screen.getByTestId("title-widget-settings")).toBeInTheDocument()
 	})
 
+	it("shows the bottom border by default", () => {
+		renderWithExtensionState(<TitleWidget title="My title" />)
+
+		expect(screen.getByTestId("title-widget")).toHaveClass("border-vscode-panel-border")
+	})
+
+	it("hides the bottom border when showBorder is false", () => {
+		renderWithExtensionState(<TitleWidget title="My title" showBorder={false} />)
+
+		expect(screen.getByTestId("title-widget")).toHaveClass("border-transparent")
+	})
+
 	it("renders the account badge", () => {
 		renderWithExtensionState(<TitleWidget title="My title" />, {
 			state: { zooCodeIsAuthenticated: true, zooCodeUserEmail: "user@example.com" },

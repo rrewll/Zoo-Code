@@ -171,11 +171,18 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 
 	const [isTaskExpanded, setIsTaskExpanded] = useState(false)
 	const [isTaskRenaming, setIsTaskRenaming] = useState(false)
+	const [isWelcomeScrolled, setIsWelcomeScrolled] = useState(false)
 
 	useEffect(() => {
 		setIsTaskExpanded(false)
 		setIsTaskRenaming(false)
+		setIsWelcomeScrolled(false)
 	}, [task?.ts])
+
+	const handleWelcomeScroll = useCallback((event: React.UIEvent<HTMLDivElement>) => {
+		const scrolled = event.currentTarget.scrollTop > 4
+		setIsWelcomeScrolled((previous) => (previous === scrolled ? previous : scrolled))
+	}, [])
 
 	const latestTodos = useMemo(() => {
 		// First check if we have initial todos from the state (for new subtasks)
@@ -1860,6 +1867,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 				titleClassName="text-sm"
 				showBack={Boolean(task)}
 				onBack={currentTaskItem?.parentTaskId ? handleBackToParentTask : startNewTask}
+				showBorder={Boolean(task) || isWelcomeScrolled}
 			/>
 			{telemetrySetting === "unset" && <TelemetryBanner />}
 			{(showAnnouncement || showAnnouncementModal) && (
@@ -1915,8 +1923,11 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 					)}
 				</>
 			) : (
-				<div className="flex flex-1 flex-col p-6 min-h-0 overflow-y-auto gap-4 relative">
-					<div className="flex flex-col items-start gap-2 my-auto min-[400px]:px-6">
+				<div
+					data-testid="welcome-scroll-container"
+					onScroll={handleWelcomeScroll}
+					className="flex flex-1 flex-col px-6 pb-6 pt-0 min-h-0 overflow-y-auto gap-4 relative">
+					<div className="flex flex-col items-start gap-2 min-[400px]:px-6">
 						<VersionIndicator
 							onClick={() => setShowAnnouncementModal(true)}
 							className="absolute top-2 right-3 z-10"
