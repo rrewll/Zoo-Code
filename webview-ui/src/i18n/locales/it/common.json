@@ -1,4 +1,13 @@
 {
+	"titleBar": {
+		"more": "Altre azioni",
+		"newTask": "Nuovo Task",
+		"history": "Cronologia Attività",
+		"marketplace": "Marketplace",
+		"settings": "Impostazioni",
+		"openInEditor": "Apri nell'Editor",
+		"back": "Indietro"
+	},
 	"errorBoundary": {
 		"title": "Qualcosa è andato storto",
 		"reportText": "Aiutaci a migliorare segnalando questo errore su",

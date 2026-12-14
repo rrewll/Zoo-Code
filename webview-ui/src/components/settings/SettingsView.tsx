@@ -26,10 +26,10 @@ import {
 	Plug,
 	Server,
 	UsersRound,
-	ArrowLeft,
 	GitCommitVertical,
 	GraduationCap,
 	ScrollText,
+	Save,
 } from "lucide-react"
 
 import {
@@ -65,7 +65,8 @@ import {
 	StandardTooltip,
 } from "@src/components/ui"
 
-import { Tab, TabContent, TabHeader, TabList, TabTrigger } from "../common/Tab"
+import { Tab, TabContent, TabList, TabTrigger } from "../common/Tab"
+import { TitleWidget, type TitleWidgetAction } from "../common/TitleWidget"
 import { SetCachedStateField, SetExperimentEnabled } from "./types"
 import { SectionHeader } from "./SectionHeader"
 import ApiConfigManager from "./ApiConfigManager"
@@ -1185,39 +1186,47 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 		[handleTabChange],
 	)
 
+	const saveTooltip = !isSettingValid
+		? errorMessage
+		: isChangeDetected
+			? t("settings:header.saveButtonTooltip")
+			: t("settings:header.nothingChangedTooltip")
+	const saveDisabled = !isChangeDetected || !isSettingValid || !!pendingSaveId
+	const titleOverflowActions: TitleWidgetAction[] = [
+		{
+			key: "save",
+			icon: Save,
+			label: t("settings:common.save"),
+			tooltip: saveTooltip,
+			onClick: handleSubmit,
+			disabled: saveDisabled,
+			testId: "save-button",
+			render: (
+				<StandardTooltip content={saveTooltip}>
+					<Button
+						variant={isSettingValid ? "primary" : "secondary"}
+						className={!isSettingValid ? "!border-vscode-errorForeground" : ""}
+						onClick={handleSubmit}
+						disabled={saveDisabled}
+						data-testid="save-button">
+						{t("settings:common.save")}
+					</Button>
+				</StandardTooltip>
+			),
+		},
+	]
+
 	return (
 		<Tab>
-			<TabHeader className="flex justify-between items-center gap-2">
-				<div className="flex items-center gap-2 grow">
-					<StandardTooltip content={t("settings:header.doneButtonTooltip")}>
-						<Button variant="ghost" className="px-1.5 -ml-2" onClick={() => checkUnsaveChanges(onDone)}>
-							<ArrowLeft />
-							<span className="sr-only">{t("settings:common.done")}</span>
-						</Button>
-					</StandardTooltip>
-					<h3 className="text-vscode-foreground m-0 flex-shrink-0">{t("settings:header.title")}</h3>
-				</div>
-				<div className="flex items-center gap-2 shrink-0">
-					<SettingsSearch index={searchIndex} onNavigate={handleSearchNavigate} sections={sections} />
-					<StandardTooltip
-						content={
-							!isSettingValid
-								? errorMessage
-								: isChangeDetected
-									? t("settings:header.saveButtonTooltip")
-									: t("settings:header.nothingChangedTooltip")
-						}>
-						<Button
-							variant={isSettingValid ? "primary" : "secondary"}
-							className={!isSettingValid ? "!border-vscode-errorForeground" : ""}
-							onClick={handleSubmit}
-							disabled={!isChangeDetected || !isSettingValid || !!pendingSaveId}
-							data-testid="save-button">
-							{t("settings:common.save")}
-						</Button>
-					</StandardTooltip>
-				</div>
-			</TabHeader>
+			<TitleWidget
+				title={t("settings:header.title")}
+				showBack
+				backLabel={t("settings:common.done")}
+				onBack={() => checkUnsaveChanges(onDone)}
+				actions={<SettingsSearch index={searchIndex} onNavigate={handleSearchNavigate} sections={sections} />}
+				overflowActions={titleOverflowActions}
+				compact
+			/>
 
 			{/* Vertical tabs layout */}
 			<div ref={containerRef} className={cn(settingsTabsContainer, isCompactMode && "narrow")}>

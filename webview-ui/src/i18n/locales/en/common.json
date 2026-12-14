@@ -22,6 +22,15 @@
 		"close": "Close",
 		"clear_search_aria_label": "Clear search"
 	},
+	"titleBar": {
+		"more": "More Actions",
+		"newTask": "New Task",
+		"history": "Task History",
+		"marketplace": "Marketplace",
+		"settings": "Settings",
+		"openInEditor": "Open in Editor",
+		"back": "Back"
+	},
 	"mermaid": {
 		"loading": "Generating mermaid diagram...",
 		"render_error": "Unable to Render Diagram",

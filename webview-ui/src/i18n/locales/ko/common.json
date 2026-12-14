@@ -1,4 +1,13 @@
 {
+	"titleBar": {
+		"more": "추가 작업",
+		"newTask": "새 작업",
+		"history": "작업 기록",
+		"marketplace": "마켓플레이스",
+		"settings": "설정",
+		"openInEditor": "에디터에서 열기",
+		"back": "뒤로"
+	},
 	"errorBoundary": {
 		"title": "문제가 발생했습니다",
 		"reportText": "이 오류를 보고하여 개선에 도움을 주세요",

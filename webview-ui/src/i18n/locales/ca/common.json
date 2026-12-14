@@ -1,4 +1,13 @@
 {
+	"titleBar": {
+		"more": "Més accions",
+		"newTask": "Nova tasca",
+		"history": "Historial de tasques",
+		"marketplace": "Mercat",
+		"settings": "Configuració",
+		"openInEditor": "Obrir a l'editor",
+		"back": "Enrere"
+	},
 	"errorBoundary": {
 		"title": "Alguna cosa ha anat malament",
 		"reportText": "Si us plau, ajuda'ns a millorar informant d'aquest error a",

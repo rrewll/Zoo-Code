@@ -1,4 +1,13 @@
 {
+	"titleBar": {
+		"more": "その他のアクション",
+		"newTask": "新しいタスク",
+		"history": "タスク履歴",
+		"marketplace": "マーケットプレイス",
+		"settings": "設定",
+		"openInEditor": "エディタで開く",
+		"back": "戻る"
+	},
 	"errorBoundary": {
 		"title": "問題が発生しました",
 		"reportText": "このエラーを報告して改善にご協力ください",

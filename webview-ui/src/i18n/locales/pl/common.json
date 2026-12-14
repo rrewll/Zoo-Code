@@ -1,4 +1,13 @@
 {
+	"titleBar": {
+		"more": "Więcej działań",
+		"newTask": "Nowe Zadanie",
+		"history": "Historia Zadań",
+		"marketplace": "Marketplace",
+		"settings": "Ustawienia",
+		"openInEditor": "Otwórz w Edytorze",
+		"back": "Wstecz"
+	},
 	"errorBoundary": {
 		"title": "Coś poszło nie tak",
 		"reportText": "Pomóż nam ulepszyć aplikację, zgłaszając ten błąd na",

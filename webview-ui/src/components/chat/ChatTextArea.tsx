@@ -13,7 +13,7 @@ import {
 	X,
 	ListEnd,
 	Square,
-	ArrowRight,
+	ArrowUp,
 } from "lucide-react"
 
 import type { ExtensionMessage, MentionSegment } from "@roo-code/types"
@@ -54,7 +54,6 @@ import { AutoApproveDropdown } from "./AutoApproveDropdown"
 import { MAX_IMAGES_PER_MESSAGE } from "./constants"
 import ContextMenu from "./ContextMenu"
 import { IndexingStatusBadge } from "./IndexingStatusBadge"
-import { ZooCodeAuthBadge } from "./ZooCodeAuthBadge"
 import { usePromptHistory } from "./hooks/usePromptHistory"
 
 const COMPOSER_TEXT = "px-3 pb-2 font-vscode-font-family text-base leading-vscode-editor-line-height"
@@ -1245,10 +1244,7 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 		return (
 			<div
 				ref={composerCardRef}
-				className={cn(
-					"relative min-w-0 rounded-xl border border-vscode-foreground/10 bg-vscode-foreground/5 p-1.5",
-					isEditMode ? "w-full" : "mx-2.5 mb-3",
-				)}>
+				className={cn("relative min-w-0 rounded-xl shadow-md", isEditMode ? "w-full" : "mx-2.5 mb-3")}>
 				<div
 					className={cn(
 						"zoo-composer-card @container/composer min-w-0 rounded-[10px] border bg-vscode-editor-background focus-within:border-vscode-focusBorder",
@@ -1614,7 +1610,6 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 							</StandardTooltip>
 						)}
 						{!isEditMode && <IndexingStatusBadge />}
-						{!isEditMode && <ZooCodeAuthBadge className="ml-0" />}
 						{showStop && hasInputContent && onEnqueueMessage && (
 							<StandardTooltip content={t("chat:enqueueMessage")} className={chatTriggerTooltipClassName}>
 								<button
@@ -1637,7 +1632,7 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 								{showStop ? (
 									<Square className="size-3 stroke-none fill-current" />
 								) : (
-									<ArrowRight className="size-4" />
+									<ArrowUp className="size-4" />
 								)}
 							</button>
 						</StandardTooltip>

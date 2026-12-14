@@ -80,8 +80,8 @@ export const ZooCodeAuthBadge: React.FC<ZooCodeAuthBadgeProps> = ({ className })
 	}
 
 	return (
-		<div ref={ref} className={cn("relative ml-2", className)}>
-			{/* The icon button */}
+		<div ref={ref} className={cn("relative", className)}>
+			{/* The avatar button */}
 			<button
 				onClick={() => setIsOpen(!isOpen)}
 				className={cn(
@@ -129,11 +129,11 @@ export const ZooCodeAuthBadge: React.FC<ZooCodeAuthBadgeProps> = ({ className })
 				)}
 			</button>
 
-			{/* Popover */}
+			{/* Dropdown menu */}
 			{isOpen && (
 				<div
 					className={cn(
-						"absolute bottom-[calc(100%+8px)] right-0 z-[9999] min-w-[180px] overflow-hidden rounded-md shadow-lg",
+						"absolute top-[calc(100%+6px)] right-0 z-[9999] min-w-[180px] overflow-hidden rounded-md shadow-lg",
 						"border border-[var(--vscode-menu-border,var(--vscode-widget-border,#3c3c3c))]",
 						"bg-[var(--vscode-menu-background)]",
 					)}>

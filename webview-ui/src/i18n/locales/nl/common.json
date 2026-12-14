@@ -1,4 +1,13 @@
 {
+	"titleBar": {
+		"more": "Meer acties",
+		"newTask": "Nieuwe Taak",
+		"history": "Taakgeschiedenis",
+		"marketplace": "Marktplaats",
+		"settings": "Instellingen",
+		"openInEditor": "Openen in Editor",
+		"back": "Terug"
+	},
 	"errorBoundary": {
 		"title": "Er is iets misgegaan",
 		"reportText": "Help ons te verbeteren door deze fout te melden op",

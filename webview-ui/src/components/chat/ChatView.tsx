@@ -13,7 +13,7 @@ import { Virtualizer, type VirtualizerHandle } from "virtua"
 import removeMd from "remove-markdown"
 import useSound from "use-sound"
 import { LRUCache } from "lru-cache"
-import { ArrowDown } from "lucide-react"
+import { ArrowDown, ChevronDown, ChevronUp } from "lucide-react"
 
 import { useDebounceEffect } from "@src/utils/useDebounceEffect"
 import { appendImages } from "@src/utils/imageUtils"
@@ -59,12 +59,15 @@ import { StandardTooltip, Button } from "@src/components/ui"
 
 import TelemetryBanner from "../common/TelemetryBanner"
 import VersionIndicator from "../common/VersionIndicator"
+import { TitleWidget } from "../common/TitleWidget"
 import HistoryPreview from "../history/HistoryPreview"
+import { TaskTitleEditor } from "../history/TaskTitleEditor"
 import Announcement from "./Announcement"
 import ChatRow from "./ChatRow"
 import WarningRow from "./WarningRow"
 import { ChatTextArea } from "./ChatTextArea"
 import TaskHeader from "./TaskHeader"
+import { Mention } from "./Mention"
 import ProfileViolationWarning from "./ProfileViolationWarning"
 import { CheckpointWarning } from "./CheckpointWarning"
 import { DynamicToolsStatus } from "./DynamicToolsStatus"
@@ -165,6 +168,14 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 	// task, then the extension is in a bad state and needs to be debugged (see
 	// Cline.abort).
 	const task = useMemo(() => messages.at(0), [messages])
+
+	const [isTaskExpanded, setIsTaskExpanded] = useState(false)
+	const [isTaskRenaming, setIsTaskRenaming] = useState(false)
+
+	useEffect(() => {
+		setIsTaskExpanded(false)
+		setIsTaskRenaming(false)
+	}, [task?.ts])
 
 	const latestTodos = useMemo(() => {
 		// First check if we have initial todos from the state (for new subtasks)
@@ -1814,11 +1825,42 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 	const hasApprovalButtons = Boolean(primaryButtonText || secondaryButtonText)
 	const areButtonsVisible = showScrollToBottom || hasApprovalButtons
 	const currentTaskAggregatedCosts = currentTaskId ? aggregatedCostsMap.get(currentTaskId) : undefined
+	const customTaskTitle = currentTaskItem?.title || currentTaskItem?.autoTitle
+
+	const taskTitle = task ? (
+		isTaskRenaming && currentTaskItem ? (
+			<TaskTitleEditor item={currentTaskItem} onDone={() => setIsTaskRenaming(false)} className="text-sm" />
+		) : (
+			<button
+				type="button"
+				onClick={() => setIsTaskExpanded((value) => !value)}
+				className="flex max-w-full min-w-0 cursor-pointer items-center gap-1 border-none bg-transparent p-0 text-left text-sm font-semibold text-vscode-foreground">
+				<span className="truncate">{customTaskTitle ? customTaskTitle : <Mention text={task.text} />}</span>
+				{isTaskExpanded ? (
+					<ChevronUp className="size-4 shrink-0" />
+				) : (
+					<ChevronDown className="size-4 shrink-0" />
+				)}
+			</button>
+		)
+	) : undefined
+
+	const handleBackToParentTask = () => {
+		if (currentTaskItem?.parentTaskId) {
+			vscode.postMessage({ type: "showTaskWithId", text: currentTaskItem.parentTaskId })
+		}
+	}
 
 	return (
 		<div
 			data-testid="chat-view"
 			className={isHidden ? "hidden" : "fixed top-0 left-0 right-0 bottom-0 flex flex-col overflow-hidden"}>
+			<TitleWidget
+				title={taskTitle}
+				titleClassName="text-sm"
+				showBack={Boolean(task)}
+				onBack={currentTaskItem?.parentTaskId ? handleBackToParentTask : startNewTask}
+			/>
 			{telemetrySetting === "unset" && <TelemetryBanner />}
 			{(showAnnouncement || showAnnouncementModal) && (
 				<Announcement
@@ -1856,6 +1898,12 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 						buttonsDisabled={sendingDisabled}
 						handleCondenseContext={handleCondenseContext}
 						todos={latestTodos}
+						hideTitle
+						isExpanded={isTaskExpanded}
+						onToggleExpand={() => setIsTaskExpanded((value) => !value)}
+						isRenaming={isTaskRenaming}
+						onStartRename={() => setIsTaskRenaming(true)}
+						onRenameDone={() => setIsTaskRenaming(false)}
 					/>
 
 					<DynamicToolsStatus />
@@ -1867,7 +1915,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 					)}
 				</>
 			) : (
-				<div className="flex flex-col h-full p-6 min-h-0 overflow-y-auto gap-4 relative">
+				<div className="flex flex-1 flex-col p-6 min-h-0 overflow-y-auto gap-4 relative">
 					<div className="flex flex-col items-start gap-2 my-auto min-[400px]:px-6">
 						<VersionIndicator
 							onClick={() => setShowAnnouncementModal(true)}

@@ -12,7 +12,12 @@ import {
 } from "@roo-code/types"
 
 import { ApiHandlerOptions, GetModelsOptions } from "../../shared/api"
-import { clearZooCodeToken, getZooCodeBaseUrl, resolveZooGatewaySessionToken } from "../../services/zoo-code-auth"
+import {
+	clearZooCodeToken,
+	getZooCodeBaseUrl,
+	getZooCodeSignInUrl,
+	resolveZooGatewaySessionToken,
+} from "../../services/zoo-code-auth"
 import { Package } from "../../shared/package"
 import { t } from "../../i18n"
 
@@ -73,15 +78,6 @@ export function toGatewayStreamError(raw: unknown): Error {
 	})
 }
 
-function buildZooCodeSignInUrl(): string {
-	const callbackUri = encodeURIComponent(
-		`${vscode.env.uriScheme}://${Package.publisher}.${Package.name}/auth-callback`,
-	)
-	const device = encodeURIComponent(vscode.env.appName || "VS Code")
-	const editor = encodeURIComponent("VS Code")
-	return `${getZooCodeBaseUrl()}/dashboard/connect?device=${device}&editor=${editor}&version=${Package.version}&callback_uri=${callbackUri}`
-}
-
 type ZooGatewayApiErrorAction =
 	| { kind: "sign_in" }
 	| { kind: "add_credits"; budgetExceeded: boolean }
@@ -125,7 +121,7 @@ async function surfaceGatewayApiError(error: unknown): Promise<void> {
 				t("common:zooAuth.buttons.sign_in"),
 			)
 			if (clicked) {
-				void vscode.env.openExternal(vscode.Uri.parse(buildZooCodeSignInUrl()))
+				void vscode.env.openExternal(vscode.Uri.parse(getZooCodeSignInUrl()))
 			}
 			return
 		}

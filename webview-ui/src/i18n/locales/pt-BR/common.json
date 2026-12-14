@@ -1,4 +1,13 @@
 {
+	"titleBar": {
+		"more": "Mais ações",
+		"newTask": "Nova Tarefa",
+		"history": "Histórico de Tarefas",
+		"marketplace": "Marketplace",
+		"settings": "Configurações",
+		"openInEditor": "Abrir no Editor",
+		"back": "Voltar"
+	},
 	"errorBoundary": {
 		"title": "Algo deu errado",
 		"reportText": "Ajude-nos a melhorar relatando este erro em",

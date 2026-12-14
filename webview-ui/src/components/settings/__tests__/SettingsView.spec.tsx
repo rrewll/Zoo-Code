@@ -1103,7 +1103,7 @@ describe("SettingsView - Allowed Commands", () => {
 			fireEvent.click(soundCheckbox)
 
 			// Click the Done button
-			const doneButton = screen.getByText("settings:common.done")
+			const doneButton = screen.getByTestId("title-widget-back")
 			fireEvent.click(doneButton)
 
 			// Check that unsaved changes dialog is shown
@@ -1201,7 +1201,7 @@ describe("SettingsView - Duplicate Commands", () => {
 		expect(within(content).getByText("npm test")).toBeInTheDocument()
 
 		// Click Done, which opens the unsaved-changes dialog since a change is detected
-		const doneButton = screen.getByText("settings:common.done")
+		const doneButton = screen.getByTestId("title-widget-back")
 		fireEvent.click(doneButton)
 
 		// Confirm discard

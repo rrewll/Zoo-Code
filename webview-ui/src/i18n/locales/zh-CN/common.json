@@ -1,4 +1,13 @@
 {
+	"titleBar": {
+		"more": "更多操作",
+		"newTask": "新建任务",
+		"history": "任务历史记录",
+		"marketplace": "应用市场",
+		"settings": "设置",
+		"openInEditor": "在编辑器中打开",
+		"back": "返回"
+	},
 	"errorBoundary": {
 		"title": "出现了错误",
 		"reportText": "请通过在以下位置报告此错误来帮助我们改进",

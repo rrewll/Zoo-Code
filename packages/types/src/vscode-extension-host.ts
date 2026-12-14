@@ -643,6 +643,8 @@ export interface WebviewMessage {
 		| "askResponse"
 		| "terminalOperation"
 		| "clearTask"
+		| "newTaskButtonClicked"
+		| "popoutButtonClicked"
 		| "didShowAnnouncement"
 		| "selectImages"
 		| "selectFiles"
