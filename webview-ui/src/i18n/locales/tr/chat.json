@@ -122,6 +122,9 @@
 	"selectModel": "Model seç",
 	"modelSelector": {
 		"title": "Modeller",
+		"profile": "Profil",
+		"shortView": "Kısa görünüm",
+		"fullView": "Tam görünüm",
 		"settings": "Model Ayarları",
 		"description": "Bu API yapılandırması için kullanılacak modeli seçin.",
 		"searchPlaceholder": "Model ara...",

@@ -56,12 +56,12 @@ describe("ChatTextArea - lockApiConfigAcrossModes toggle", () => {
 	})
 
 	/**
-	 * Helper: Opens the ApiConfigSelector popover by clicking the trigger,
-	 * then returns the lock toggle button by its aria-label.
+	 * Helper: Opens the unified model control, then its profile menu, and
+	 * returns the lock toggle button by its aria-label.
 	 */
 	const openPopoverAndGetLockToggle = (ariaLabel: string) => {
-		const trigger = screen.getByTestId("dropdown-trigger")
-		fireEvent.click(trigger)
+		fireEvent.click(screen.getByTestId("model-control-trigger"))
+		fireEvent.click(screen.getByTestId("dropdown-trigger"))
 		return screen.getByRole("button", { name: ariaLabel })
 	}
 

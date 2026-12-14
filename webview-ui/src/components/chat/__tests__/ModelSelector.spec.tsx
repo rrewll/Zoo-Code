@@ -334,7 +334,7 @@ describe("ModelSelector", () => {
 		fireEvent.click(screen.getByTestId("model-selector-trigger"))
 		fireEvent.change(screen.getByTestId("model-search-input"), { target: { value: "claude-sonnet-4-5" } })
 		const items = screen.getAllByTestId("model-selector-item")
-		const active = items.find((el) => el.querySelector(".lucide-check"))!
+		const active = items.find((el) => el.getAttribute("aria-current") === "true")!
 		fireEvent.click(active)
 
 		expect(vscode.postMessage).not.toHaveBeenCalled()
@@ -616,81 +616,20 @@ describe("ModelSelector", () => {
 		})
 	})
 
-	describe("pinned provider profiles", () => {
-		test("shows only pinned profiles below search and switches profile on click", () => {
-			extensionState.currentApiConfigName = "Command"
+	describe("provider profiles and model pins", () => {
+		test("does not render pinned profiles or profile management in the model filter popup", () => {
 			extensionState.listApiConfigMeta = [
-				{
-					id: "cfg-1",
-					name: "Command",
-					apiProvider: providerIdentifiers.commandCode,
-					modelId: "deepseek/deepseek-v4-flash",
-				},
-				{
-					id: "cfg-2",
-					name: "Anthropic Work",
-					apiProvider: providerIdentifiers.anthropic,
-					modelId: "claude-sonnet-4-6",
-				},
-				{
-					id: "cfg-3",
-					name: "Unpinned",
-					apiProvider: providerIdentifiers.openaiNative,
-					modelId: "gpt-5.4",
-				},
-			]
-			extensionState.pinnedApiConfigs = { "cfg-1": true, "cfg-2": true }
-
-			render(<ModelSelector apiConfiguration={anthropicConfig} title="Select model" />)
-			fireEvent.click(screen.getByTestId("model-selector-trigger"))
-
-			const pinnedSection = screen.getByTestId("model-selector-pinned-profiles")
-			expect(pinnedSection).toHaveTextContent("chat:modelSelector.pinnedProfiles")
-
-			const pinnedButtons = screen.getAllByTestId("model-selector-pinned-profile")
-			expect(pinnedButtons).toHaveLength(2)
-			expect(pinnedButtons[0]).toHaveTextContent("Command")
-			expect(pinnedButtons[0]).toHaveAttribute("aria-pressed", "true")
-			expect(pinnedButtons[1]).toHaveTextContent("Anthropic Work")
-			expect(pinnedButtons[1]).toHaveAttribute("aria-pressed", "false")
-
-			fireEvent.click(pinnedButtons[1])
-			expect(vscode.postMessage).toHaveBeenCalledWith({
-				type: "loadApiConfigurationById",
-				text: "cfg-2",
-			})
-		})
-
-		test("allows pinning and unpinning provider profiles inline via manage-profiles toggle", () => {
-			extensionState.listApiConfigMeta = [
-				{
-					id: "cfg-1",
-					name: "Command",
-					apiProvider: providerIdentifiers.commandCode,
-					modelId: "deepseek/deepseek-v4-flash",
-				},
-				{
-					id: "cfg-2",
-					name: "Anthropic Work",
-					apiProvider: providerIdentifiers.anthropic,
-					modelId: "claude-sonnet-4-6",
-				},
+				{ id: "cfg-1", name: "Command", modelId: "deepseek/deepseek-v4-flash" },
+				{ id: "cfg-2", name: "Anthropic Work", modelId: "claude-sonnet-4-6" },
 			]
 			extensionState.pinnedApiConfigs = { "cfg-1": true }
 
 			render(<ModelSelector apiConfiguration={anthropicConfig} title="Select model" />)
 			fireEvent.click(screen.getByTestId("model-selector-trigger"))
 
-			fireEvent.click(screen.getByTestId("model-selector-manage-profiles"))
-			const pinProfile2 = screen.getByTestId("model-selector-pin-profile-cfg-2")
-			expect(pinProfile2).toHaveAttribute("aria-pressed", "false")
-
-			fireEvent.click(pinProfile2)
-			expect(extensionState.togglePinnedApiConfig).toHaveBeenCalledWith("cfg-2")
-			expect(vscode.postMessage).toHaveBeenCalledWith({
-				type: "toggleApiConfigPin",
-				text: "cfg-2",
-			})
+			expect(screen.queryByTestId("model-selector-pinned-profiles")).not.toBeInTheDocument()
+			expect(screen.queryByTestId("model-selector-manage-profiles")).not.toBeInTheDocument()
+			expect(screen.queryByTestId("model-selector-pinned-profile")).not.toBeInTheDocument()
 		})
 
 		test("pins and unpins models per provider and renders pinned models first", () => {
@@ -763,6 +702,42 @@ describe("ModelSelector", () => {
 			expect(plainTrigger).toBeInTheDocument()
 			expect(richTrigger!.querySelector('[data-testid="model-cap-images"]')).toBeInTheDocument()
 			expect(plainTrigger!.querySelector('[data-testid="model-cap-info"]')).toBeInTheDocument()
+		})
+
+		test("removes the selection column and toggles the short view near the settings button", () => {
+			staticModelsOverride.value = {
+				"model-alpha": { ...base, contextWindow: 1000, maxTokens: 500, supportsImages: true },
+				"model-beta": base,
+			}
+
+			render(
+				<ModelSelector
+					apiConfiguration={{ apiProvider: providerIdentifiers.anthropic, apiModelId: "model-alpha" }}
+					title="Select model"
+				/>,
+			)
+			fireEvent.click(screen.getByTestId("model-selector-trigger"))
+
+			expect(document.querySelectorAll(".lucide-check")).toHaveLength(0)
+			expect(screen.getAllByTestId("model-selector-caps-trigger")).toHaveLength(2)
+			expect(screen.getAllByText(/chat:modelSelector.contextShort/)).toHaveLength(2)
+
+			const toggle = screen.getByTestId("model-selector-view-toggle")
+			expect(toggle).toHaveAttribute("aria-pressed", "false")
+			expect(toggle).toHaveAccessibleName("chat:modelSelector.shortView")
+
+			fireEvent.click(toggle)
+
+			expect(toggle).toHaveAttribute("aria-pressed", "true")
+			expect(toggle).toHaveAccessibleName("chat:modelSelector.fullView")
+			expect(screen.queryAllByTestId("model-selector-caps-trigger")).toHaveLength(0)
+			expect(screen.queryAllByText(/chat:modelSelector.contextShort/)).toHaveLength(0)
+			expect(screen.getAllByTestId("model-selector-name")).toHaveLength(2)
+			expect(screen.getAllByTestId("model-selector-pin-model")).toHaveLength(2)
+
+			fireEvent.click(toggle)
+
+			expect(screen.getAllByTestId("model-selector-caps-trigger")).toHaveLength(2)
 		})
 	})
 })

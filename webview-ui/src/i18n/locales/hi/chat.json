@@ -122,6 +122,9 @@
 	"selectModel": "मॉडल चुनें",
 	"modelSelector": {
 		"title": "मॉडल",
+		"profile": "प्रोफ़ाइल",
+		"shortView": "संक्षिप्त दृश्य",
+		"fullView": "पूर्ण दृश्य",
 		"settings": "मॉडल सेटिंग्स",
 		"description": "इस API कॉन्फ़िगरेशन के लिए उपयोग किया जाने वाला मॉडल चुनें।",
 		"searchPlaceholder": "मॉडल खोजें...",

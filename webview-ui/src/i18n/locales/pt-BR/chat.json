@@ -123,6 +123,9 @@
 	"selectModel": "Selecionar modelo",
 	"modelSelector": {
 		"title": "Modelos",
+		"profile": "Perfil",
+		"shortView": "Visualização curta",
+		"fullView": "Visualização completa",
 		"settings": "Configurações do modelo",
 		"description": "Escolha o modelo usado nesta configuração de API.",
 		"searchPlaceholder": "Pesquisar modelos...",

@@ -151,6 +151,9 @@
 	"selectModel": "Pilih model",
 	"modelSelector": {
 		"title": "Model",
+		"profile": "Profil",
+		"shortView": "Tampilan ringkas",
+		"fullView": "Tampilan lengkap",
 		"settings": "Pengaturan Model",
 		"description": "Pilih model yang digunakan untuk konfigurasi API ini.",
 		"searchPlaceholder": "Cari model...",

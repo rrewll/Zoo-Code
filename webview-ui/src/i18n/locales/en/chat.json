@@ -194,6 +194,9 @@
 	},
 	"modelSelector": {
 		"title": "Models",
+		"profile": "Profile",
+		"shortView": "Short view",
+		"fullView": "Full view",
 		"pinnedProfiles": "Pinned profiles",
 		"manageProfiles": "Profiles",
 		"pinnedModels": "Pinned models",

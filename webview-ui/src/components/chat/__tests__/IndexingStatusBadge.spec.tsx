@@ -108,6 +108,12 @@ describe("IndexingStatusBadge", () => {
 		expect(button).toBeInTheDocument()
 	})
 
+	it("renders a full-width status row with the active status label", () => {
+		render(<IndexingStatusBadge variant="row" />)
+		const row = screen.getByTestId("indexing-status-row")
+		expect(row).toHaveTextContent("Index ready")
+	})
+
 	it("shows standby status by default", () => {
 		renderComponent()
 		const button = screen.getByRole("button")

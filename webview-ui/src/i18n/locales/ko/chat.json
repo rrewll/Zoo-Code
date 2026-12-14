@@ -167,6 +167,9 @@
 	},
 	"modelSelector": {
 		"title": "모델",
+		"profile": "프로필",
+		"shortView": "간단히 보기",
+		"fullView": "전체 보기",
 		"settings": "모델 설정",
 		"description": "이 API 구성에서 사용할 모델을 선택하세요.",
 		"searchPlaceholder": "모델 검색...",

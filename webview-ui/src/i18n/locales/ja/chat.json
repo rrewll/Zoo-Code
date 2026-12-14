@@ -121,6 +121,9 @@
 	"selectModel": "モデルを選択",
 	"modelSelector": {
 		"title": "モデル",
+		"profile": "プロファイル",
+		"shortView": "簡易表示",
+		"fullView": "詳細表示",
 		"settings": "モデル設定",
 		"description": "この API 設定で使用するモデルを選択します。",
 		"searchPlaceholder": "モデルを検索...",

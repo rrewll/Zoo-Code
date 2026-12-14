@@ -121,6 +121,9 @@
 	"selectModel": "Chọn mô hình",
 	"modelSelector": {
 		"title": "Mô hình",
+		"profile": "Hồ sơ",
+		"shortView": "Chế độ xem gọn",
+		"fullView": "Chế độ xem đầy đủ",
 		"settings": "Cài đặt mô hình",
 		"description": "Chọn mô hình được dùng cho cấu hình API này.",
 		"searchPlaceholder": "Tìm kiếm mô hình...",

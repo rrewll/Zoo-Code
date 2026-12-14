@@ -628,7 +628,7 @@ export const CodeIndexPopover: React.FC<CodeIndexPopoverProps> = ({
 				}}>
 				{children}
 				<PopoverContent
-					className="w-[calc(100vw-32px)] max-w-[450px] max-h-[80vh] overflow-y-auto p-0"
+					className="z-[60] w-[calc(100vw-32px)] max-w-[450px] max-h-[80vh] overflow-y-auto p-0"
 					align="end"
 					alignOffset={0}
 					side="bottom"

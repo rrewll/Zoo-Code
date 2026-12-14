@@ -1350,8 +1350,13 @@ describe("ChatTextArea", () => {
 	})
 
 	describe("selectApiConfig", () => {
-		// Helper function to get the API config dropdown
-		const getApiConfigDropdown = () => screen.getByTestId("dropdown-trigger")
+		const openModelControl = () => {
+			if (!screen.queryByTestId("model-control-popover")) {
+				fireEvent.click(screen.getByTestId("model-control-trigger"))
+			}
+			return screen.getByTestId("model-control-popover")
+		}
+		const getApiConfigDropdown = () => within(openModelControl()).getByTestId("dropdown-trigger")
 
 		it("switches the catalog, provider icon, and allowed reasoning levels after the host activates a profile", () => {
 			const state = vi.mocked(useExtensionState)
@@ -1368,8 +1373,14 @@ describe("ChatTextArea", () => {
 				apiConfiguration: { apiProvider: providerIdentifiers.gemini, apiModelId: "gemini-3.8-flash" },
 			})
 			const { rerender } = render(<ChatTextArea {...defaultProps} />)
-			const model = () => screen.getByTestId("model-selector-trigger")
-			const effort = () => screen.getByTestId("reasoning-effort-selector-trigger")
+			const trigger = () => screen.getByTestId("model-control-trigger")
+			const popover = () => screen.getByTestId("model-control-popover")
+			const model = () => within(popover()).getByTestId("model-selector-trigger")
+			const effort = () => within(popover()).getByTestId("reasoning-effort-selector-trigger")
+
+			expect(trigger().querySelector('[data-provider="gemini"] svg')).toBeInTheDocument()
+			openModelControl()
+			expect(within(popover()).getByText("Google")).toBeInTheDocument()
 			expect(model().querySelector('[data-provider="gemini"] svg')).toBeInTheDocument()
 			fireEvent.click(effort())
 			expect(screen.getByTestId("reasoning-effort-option-medium")).toBeInTheDocument()
@@ -1387,7 +1398,8 @@ describe("ChatTextArea", () => {
 				},
 			})
 			rerender(<ChatTextArea {...defaultProps} />)
-			expect(getApiConfigDropdown()).toHaveTextContent("DeepSeek")
+			expect(trigger().querySelector('[data-provider="deepseek"] svg')).toBeInTheDocument()
+			expect(within(popover()).getByText("DeepSeek")).toBeInTheDocument()
 			expect(model().querySelector('[data-provider="deepseek"] svg')).toBeInTheDocument()
 			fireEvent.click(model())
 			expect(
@@ -1403,13 +1415,13 @@ describe("ChatTextArea", () => {
 		})
 		it("should be enabled independently of sendingDisabled", () => {
 			render(<ChatTextArea {...defaultProps} sendingDisabled={true} selectApiConfigDisabled={false} />)
-			const apiConfigDropdown = getApiConfigDropdown()
-			expect(apiConfigDropdown).not.toHaveAttribute("disabled")
+			const trigger = screen.getByTestId("model-control-trigger")
+			expect(trigger).not.toHaveAttribute("disabled")
 		})
 		it("should be disabled when selectApiConfigDisabled is true", () => {
 			render(<ChatTextArea {...defaultProps} sendingDisabled={true} selectApiConfigDisabled={true} />)
-			const apiConfigDropdown = getApiConfigDropdown()
-			expect(apiConfigDropdown).toHaveAttribute("disabled")
+			const trigger = screen.getByTestId("model-control-trigger")
+			expect(trigger).toHaveAttribute("disabled")
 		})
 
 		describe("enter key behavior", () => {

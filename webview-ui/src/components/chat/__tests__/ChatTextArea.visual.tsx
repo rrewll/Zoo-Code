@@ -20,7 +20,7 @@ for (const theme of visualThemes) {
 			await expect(card).toHaveCSS("background-color", editorBackground)
 		}
 		await expect(story.getByRole("button", { name: "Ask for approval" })).toBeVisible()
-		await expect(story.getByTestId("model-selector-trigger")).toBeVisible()
+		await expect(story.getByTestId("model-control-trigger")).toBeVisible()
 		await editor.blur()
 		await expect(story).toHaveScreenshot(`chat-composer-resting-${theme.name}.png`)
 
@@ -28,8 +28,8 @@ for (const theme of visualThemes) {
 		await expect(editor).toBeFocused()
 		await expect(story).toHaveScreenshot(`chat-composer-focus-${theme.name}.png`)
 		if (theme.name === "dark") {
-			await story.getByTestId("model-selector-trigger").click()
-			await expect(page.getByTestId("model-selector-popover")).toHaveScreenshot(
+			await story.getByTestId("model-control-trigger").click()
+			await expect(page.getByTestId("model-control-popover")).toHaveScreenshot(
 				"chat-composer-model-menu-dark.png",
 			)
 			await page.keyboard.press("Escape")
@@ -56,13 +56,9 @@ test("keeps all composer menus usable in a narrow Russian sidebar", async ({ mou
 	const actions = [
 		["composer-overflow-trigger", "[data-testid='composer-actions-menu']"],
 		["auto-approve-dropdown-trigger", "[data-testid='auto-approve-dropdown-menu']"],
-		["dropdown-trigger", "[data-menu='profiles']"],
-		["model-selector-trigger", "[data-testid='model-selector-popover']"],
-		["reasoning-effort-selector-trigger", "[data-testid='reasoning-effort-selector-menu']"],
+		["model-control-trigger", "[data-testid='model-control-popover']"],
 	] as const
-	await expect(toolbar.getByTestId("model-selector-trigger")).toHaveText("DeepSeek V4 Pro 0813")
-	await expect(toolbar.getByTestId("mode-selector-trigger")).toHaveText("Архитектор")
-	await expect(toolbar.getByTestId("reasoning-effort-selector-trigger")).toHaveAccessibleName(/Высокий/)
+	await expect(toolbar.getByTestId("model-control-trigger")).toHaveText("DeepSeek V4 Pro 0813")
 	await toolbar.getByTestId("composer-overflow-trigger").click()
 	const plusMenu = page.getByTestId("composer-actions-menu")
 	await expect(plusMenu).toBeVisible()
@@ -76,24 +72,19 @@ test("keeps all composer menus usable in a narrow Russian sidebar", async ({ mou
 		expect(bounds?.height, `Toolbar height at ${width}px`).toBeLessThan(rowLimit)
 		await expect.poll(() => toolbar.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true)
 
-		// At very narrow widths the secondary controls move into the "..." menu.
-		const narrow = width <= 320
+		// Below 480px the mode selector collapses into the "..." menu while the unified model control stays visible.
+		const narrow = width < 480
 		if (narrow) {
 			await expect(toolbar.getByTestId("mode-selector-trigger")).toHaveCount(0)
-			await expect(toolbar.getByTestId("dropdown-trigger")).toHaveCount(0)
-			await expect(toolbar.getByTestId("reasoning-effort-selector-trigger")).toHaveCount(0)
+			await expect(toolbar.getByTestId("model-control-trigger")).toBeVisible()
 			await toolbar.getByTestId("composer-more-trigger").click()
-			const moreMenu = page.getByTestId("composer-more-menu")
-			await expect(moreMenu.getByTestId("mode-selector-trigger")).toBeVisible()
-			await expect(moreMenu.getByTestId("dropdown-trigger")).toBeVisible()
-			await expect(moreMenu.getByTestId("reasoning-effort-selector-trigger")).toBeVisible()
+			const narrowMoreMenu = page.getByTestId("composer-more-menu")
+			await expect(narrowMoreMenu.getByTestId("mode-selector-trigger")).toBeVisible()
 			await page.keyboard.press("Escape")
-			await expect(moreMenu).toBeHidden()
+			await expect(narrowMoreMenu).toBeHidden()
 		}
 
-		const visibleActions = narrow
-			? actions.filter(([id]) => id !== "dropdown-trigger" && id !== "reasoning-effort-selector-trigger")
-			: actions
+		const visibleActions = actions
 		for (const [triggerId, menuSelector] of visibleActions) {
 			await test.step(`Open ${triggerId} at ${width}px`, async () => {
 				await toolbar.getByTestId(triggerId).click({ timeout: 3500 })
