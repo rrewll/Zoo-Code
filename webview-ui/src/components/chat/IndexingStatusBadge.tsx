@@ -1,99 +1,57 @@
-import React, { useState, useEffect, useMemo } from "react"
-import { Database } from "lucide-react"
-
-import type { IndexingStatus, IndexingStatusUpdateMessage } from "@roo-code/types"
+import React from "react"
+import { ChevronRight, Database } from "lucide-react"
 
 import { cn } from "@src/lib/utils"
-import { vscode } from "@src/utils/vscode"
 import { useAppTranslation } from "@/i18n/TranslationContext"
 
-import { useExtensionState } from "@src/context/ExtensionStateContext"
 import { PopoverTrigger, StandardTooltip, Button } from "@src/components/ui"
 
 import { CodeIndexPopover } from "./CodeIndexPopover"
 import { enabledChatControlClassName } from "./chatControlStyles"
+import { useIndexingStatus } from "./hooks/useIndexingStatus"
 
 interface IndexingStatusBadgeProps {
 	className?: string
+	/** "icon" renders the compact toolbar button; "row" renders a full-width menu row. */
+	variant?: "icon" | "row"
 }
 
-export const IndexingStatusBadge: React.FC<IndexingStatusBadgeProps> = ({ className }) => {
+export const IndexingStatusBadge: React.FC<IndexingStatusBadgeProps> = ({ className, variant = "icon" }) => {
 	const { t } = useAppTranslation()
-	const { cwd } = useExtensionState()
+	const { indexingStatus, statusLabel, statusColorClass } = useIndexingStatus()
 
-	const [indexingStatus, setIndexingStatus] = useState<IndexingStatus>({
-		systemStatus: "Standby",
-		processedItems: 0,
-		totalItems: 0,
-		currentItemUnit: "items",
-	})
-
-	useEffect(() => {
-		// Request initial indexing status.
-		vscode.postMessage({ type: "requestIndexingStatus" })
-
-		// Set up message listener for status updates.
-		const handleMessage = (event: MessageEvent<IndexingStatusUpdateMessage>) => {
-			if (event.data.type === "indexingStatusUpdate") {
-				const status = event.data.values
-				if (!status.workspacePath || status.workspacePath === cwd) {
-					setIndexingStatus(status)
-				}
-			}
-		}
-
-		window.addEventListener("message", handleMessage)
-
-		return () => {
-			window.removeEventListener("message", handleMessage)
-		}
-	}, [cwd])
-
-	const progressPercentage = useMemo(
-		() =>
-			indexingStatus.totalItems > 0
-				? Math.round((indexingStatus.processedItems / indexingStatus.totalItems) * 100)
-				: 0,
-		[indexingStatus.processedItems, indexingStatus.totalItems],
-	)
-
-	const tooltipText = useMemo(() => {
-		switch (indexingStatus.systemStatus) {
-			case "Standby":
-				return t("chat:indexingStatus.ready")
-			case "Indexing":
-				return t("chat:indexingStatus.indexing", { percentage: progressPercentage })
-			case "Indexed":
-				return t("chat:indexingStatus.indexed")
-			case "Stopping":
-				return t("chat:indexingStatus.stopping")
-			case "Error":
-				return t("chat:indexingStatus.error")
-			default:
-				return t("chat:indexingStatus.status")
-		}
-	}, [indexingStatus.systemStatus, progressPercentage, t])
-
-	const statusColorClass = useMemo(() => {
-		const statusColors = {
-			Standby: "bg-vscode-descriptionForeground/60",
-			Indexing: "bg-yellow-500 animate-pulse",
-			Indexed: "bg-green-500",
-			Stopping: "bg-amber-500 animate-pulse",
-			Error: "bg-red-500",
-		}
-
-		return statusColors[indexingStatus.systemStatus as keyof typeof statusColors] || statusColors.Standby
-	}, [indexingStatus.systemStatus])
+	if (variant === "row") {
+		return (
+			<CodeIndexPopover indexingStatus={indexingStatus}>
+				<PopoverTrigger asChild>
+					<button
+						type="button"
+						data-testid="indexing-status-row"
+						aria-label={`${t("settings:codeIndex.title")}: ${statusLabel}`}
+						className={cn(
+							"flex min-h-8 w-full min-w-0 items-center gap-2 rounded-md border-0 bg-transparent px-2 py-1.5 text-left text-xs text-vscode-foreground cursor-pointer",
+							"focus:outline-none focus-visible:ring-1 focus-visible:ring-vscode-focusBorder",
+							enabledChatControlClassName,
+							className,
+						)}>
+						<Database className="size-4 shrink-0 text-vscode-descriptionForeground" />
+						<span className="min-w-0 flex-1 truncate">{statusLabel}</span>
+						<span className={cn("size-2 shrink-0 rounded-full", statusColorClass)} />
+						<ChevronRight className="size-3.5 shrink-0 opacity-70" />
+					</button>
+				</PopoverTrigger>
+			</CodeIndexPopover>
+		)
+	}
 
 	return (
 		<CodeIndexPopover indexingStatus={indexingStatus}>
-			<StandardTooltip content={tooltipText}>
+			<StandardTooltip content={statusLabel}>
 				<PopoverTrigger asChild>
 					<Button
 						variant="ghost"
 						size="sm"
-						aria-label={tooltipText}
+						aria-label={statusLabel}
 						className={cn(
 							"relative h-5 w-5 p-0",
 							"text-vscode-foreground opacity-85",

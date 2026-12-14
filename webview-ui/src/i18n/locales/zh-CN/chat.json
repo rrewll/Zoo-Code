@@ -115,6 +115,9 @@
 	"selectModel": "选择模型",
 	"modelSelector": {
 		"title": "模型",
+		"profile": "配置文件",
+		"shortView": "简洁视图",
+		"fullView": "完整视图",
 		"settings": "模型设置",
 		"description": "选择此 API 配置使用的模型。",
 		"searchPlaceholder": "搜索模型...",

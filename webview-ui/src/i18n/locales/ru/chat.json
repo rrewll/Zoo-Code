@@ -126,6 +126,9 @@
 	},
 	"modelSelector": {
 		"title": "Модели",
+		"profile": "Профиль",
+		"shortView": "Краткий вид",
+		"fullView": "Полный вид",
 		"pinnedProfiles": "Избранные профили",
 		"manageProfiles": "Профили",
 		"pinnedModels": "Избранные модели",

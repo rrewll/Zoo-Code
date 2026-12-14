@@ -1,6 +1,6 @@
 import React from "react"
 import { Fzf } from "fzf"
-import { Check, ChevronRight, Cpu, Gauge, Network, Pin, Terminal, X } from "lucide-react"
+import { Cpu, Network, Pin, Terminal, X } from "lucide-react"
 import { RiGrokAiFill, RiOpenaiFill, RiZhipuAiFill } from "react-icons/ri"
 import {
 	SiAnthropic,
@@ -32,7 +32,6 @@ import {
 import { cn } from "@/lib/utils"
 import { enabledSelectorTriggerClassName, selectorTriggerClassName } from "@/components/ui/selectorTriggerStyles"
 import { useRooPortal } from "@/components/ui/hooks/useRooPortal"
-import { useProviderUsage } from "@/components/ui/hooks/useProviderUsage"
 import { useRouterModels } from "@/components/ui/hooks/useRouterModels"
 import { useSelectedModel } from "@/components/ui/hooks/useSelectedModel"
 import { Popover, PopoverContent, PopoverTrigger, StandardTooltip } from "@/components/ui"
@@ -96,7 +95,7 @@ const modelFamilies = [
 	{ name: "nemotron", pattern: /^(?:nvidia|nemotron)(?:\b|_)/i, icon: SiNvidia },
 ] as const
 
-function ModelIcon({
+export function ModelIcon({
 	modelId,
 	displayName,
 	provider,
@@ -126,56 +125,6 @@ function ModelIcon({
 }
 
 const SEARCH_THRESHOLD = 6
-
-function formatResetRemaining(
-	t: (key: string, options?: Record<string, unknown>) => string,
-	resetAtMs?: number,
-	resetText?: string,
-): string | undefined {
-	if (resetText) return resetText
-	if (!resetAtMs) return undefined
-	const diffMs = resetAtMs - Date.now()
-	if (diffMs <= 0) return t("chat:modelSelector.resetSoon")
-
-	const totalMinutes = Math.max(1, Math.floor(diffMs / 60_000))
-	const days = Math.floor(totalMinutes / 1440)
-	const hours = Math.floor((totalMinutes % 1440) / 60)
-	const minutes = totalMinutes % 60
-
-	if (days > 0) return t("chat:modelSelector.resetInDaysHours", { days, hours })
-	if (hours > 0) return t("chat:modelSelector.resetInHoursMinutes", { hours, minutes })
-	return t("chat:modelSelector.resetInMinutes", { minutes })
-}
-
-function UsageRing({ percent }: { percent: number }) {
-	const clamped = Math.max(0, Math.min(100, percent))
-	const radius = 6
-	const circumference = 2 * Math.PI * radius
-	const strokeDashoffset = circumference * (1 - clamped / 100)
-	const strokeColor =
-		clamped >= 50
-			? "var(--vscode-charts-green, #3fb950)"
-			: clamped >= 20
-				? "var(--vscode-charts-yellow, #d29922)"
-				: "var(--vscode-charts-red, #f85149)"
-
-	return (
-		<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" className="shrink-0 -rotate-90">
-			<circle cx="8" cy="8" r={radius} fill="none" stroke="currentColor" strokeOpacity="0.18" strokeWidth="2" />
-			<circle
-				cx="8"
-				cy="8"
-				r={radius}
-				fill="none"
-				stroke={strokeColor}
-				strokeWidth="2"
-				strokeDasharray={circumference}
-				strokeDashoffset={strokeDashoffset}
-				strokeLinecap="round"
-			/>
-		</svg>
-	)
-}
 
 const BEDROCK_CUSTOM_ARN_MODEL_ID = "custom-arn"
 
@@ -226,6 +175,8 @@ interface ModelSelectorProps {
 	triggerClassName?: string
 	/** Render only the model icon when the toolbar is ultra-narrow. */
 	iconOnly?: boolean
+	/** Optional classes for the popover menu surface (e.g. higher z-index when nested). */
+	menuClassName?: string
 }
 
 export const ModelSelector = ({
@@ -234,35 +185,18 @@ export const ModelSelector = ({
 	title,
 	triggerClassName = "",
 	iconOnly = false,
+	menuClassName,
 }: ModelSelectorProps) => {
 	const [open, setOpen] = React.useState(false)
-	const [usageOpen, setUsageOpen] = React.useState(false)
-	const [manageProfilesOpen, setManageProfilesOpen] = React.useState(false)
+	const [compactView, setCompactView] = React.useState(false)
 	const [searchValue, setSearchValue] = React.useState("")
 	const searchInputRef = React.useRef<HTMLInputElement>(null)
 	const portalContainer = useRooPortal("roo-portal")
 	const { t } = useAppTranslation()
-	const {
-		organizationAllowList,
-		currentApiConfigName,
-		listApiConfigMeta,
-		pinnedApiConfigs,
-		togglePinnedApiConfig,
-		pinnedModels,
-		togglePinnedModel,
-	} = useExtensionState()
-
-	const pinnedProfiles = React.useMemo(
-		() => (listApiConfigMeta ?? []).filter((config) => Boolean(pinnedApiConfigs?.[config.id])),
-		[listApiConfigMeta, pinnedApiConfigs],
-	)
+	const { organizationAllowList, currentApiConfigName, pinnedModels, togglePinnedModel } = useExtensionState()
 
 	const providerRaw = apiConfiguration.apiProvider || providerIdentifiers.openrouter
 	const provider: ProviderName | undefined = isRetiredProvider(providerRaw) ? undefined : providerRaw
-
-	const { data: providerUsage } = useProviderUsage(apiConfiguration, {
-		enabled: open && Boolean(provider),
-	})
 
 	const { id: selectedModelId, info: selectedModelInfo } = useSelectedModel(apiConfiguration)
 	const { isUnsupported, field, models, isLoading } = useModelListForProvider(provider, apiConfiguration)
@@ -386,25 +320,6 @@ export const ModelSelector = ({
 		[modelPinKey, togglePinnedModel],
 	)
 
-	const handleTogglePinProfile = React.useCallback(
-		(configId: string) => {
-			togglePinnedApiConfig?.(configId)
-			vscode.postMessage({ type: "toggleApiConfigPin", text: configId })
-		},
-		[togglePinnedApiConfig],
-	)
-
-	const handleSelectProfile = React.useCallback(
-		(configId: string, configName: string) => {
-			if (configName !== currentApiConfigName) {
-				vscode.postMessage({ type: "loadApiConfigurationById", text: configId })
-			}
-			setOpen(false)
-			setSearchValue("")
-		},
-		[currentApiConfigName],
-	)
-
 	const onClearSearch = React.useCallback(() => {
 		setSearchValue("")
 		searchInputRef.current?.focus()
@@ -414,8 +329,6 @@ export const ModelSelector = ({
 		setOpen(isOpen)
 		if (!isOpen) {
 			setSearchValue("")
-			setUsageOpen(false)
-			setManageProfilesOpen(false)
 		}
 	}, [])
 
@@ -453,7 +366,10 @@ export const ModelSelector = ({
 					type="button"
 					onClick={() => handleSelect(modelId)}
 					aria-current={isSelected ? "true" : undefined}
-					className="flex-1 min-w-0 px-3 py-2 text-sm text-left cursor-pointer flex items-center gap-2.5 bg-transparent border-0 text-inherit focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-focusBorder"
+					className={cn(
+						"flex-1 min-w-0 px-3 text-sm text-left cursor-pointer flex items-center gap-2.5 bg-transparent border-0 text-inherit focus-visible:outline focus-visible:outline-1 focus-visible:outline-vscode-focusBorder",
+						compactView ? "py-1.5" : "py-2",
+					)}
 					data-testid="model-selector-item">
 					<ModelIcon modelId={modelId} displayName={modelInfo?.displayName} provider={provider} />
 					<div className="flex-1 min-w-0 flex flex-col gap-0.5">
@@ -461,7 +377,7 @@ export const ModelSelector = ({
 							<span data-testid="model-selector-name" className="min-w-0 truncate">
 								{modelInfo?.displayName ?? modelId}
 							</span>
-							{modelInfo && (
+							{!compactView && modelInfo && (
 								<StandardTooltip
 									side="top"
 									delay={200}
@@ -476,13 +392,12 @@ export const ModelSelector = ({
 								</StandardTooltip>
 							)}
 						</div>
-						{parts.length > 0 && (
+						{!compactView && parts.length > 0 && (
 							<div className="min-w-0 truncate text-[11px] leading-tight text-vscode-descriptionForeground opacity-75">
 								{parts.join(" · ")}
 							</div>
 						)}
 					</div>
-					<Check className={cn("size-4 shrink-0 p-0.5", isSelected ? "opacity-100" : "opacity-0")} />
 				</button>
 				<button
 					type="button"
@@ -558,6 +473,7 @@ export const ModelSelector = ({
 					chatMenuBoundsClassName,
 					chatMenuSurfaceClassName,
 					"@container/model-menu flex w-[min(26rem,calc(100vw-16px))] flex-col p-0",
+					menuClassName,
 				)}>
 				<div className="flex min-h-0 w-full flex-col">
 					{showSearch ? (
@@ -585,114 +501,6 @@ export const ModelSelector = ({
 							<p className="m-0 text-xs text-vscode-descriptionForeground">
 								{t("chat:modelSelector.description")}
 							</p>
-						</div>
-					)}
-
-					{listApiConfigMeta && listApiConfigMeta.length > 0 && (
-						<div
-							data-testid="model-selector-pinned-profiles"
-							className="shrink-0 border-b border-vscode-dropdown-border px-2.5 py-2 bg-vscode-sideBar-background/30">
-							<div className="mb-1.5 flex items-center justify-between gap-2 px-0.5 text-[11px] font-medium text-vscode-descriptionForeground">
-								<span className="inline-flex items-center gap-1">
-									<Pin className="size-3 shrink-0 opacity-75" />
-									<span>{t("chat:modelSelector.pinnedProfiles")}</span>
-								</span>
-								<button
-									type="button"
-									data-testid="model-selector-manage-profiles"
-									aria-expanded={manageProfilesOpen}
-									onClick={() => setManageProfilesOpen((prev) => !prev)}
-									className="inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[11px] text-vscode-descriptionForeground hover:bg-vscode-list-hoverBackground hover:text-vscode-foreground cursor-pointer border-0 bg-transparent">
-									<span>{t("chat:modelSelector.manageProfiles")}</span>
-									<ChevronRight
-										className={cn("size-3 transition-transform", manageProfilesOpen && "rotate-90")}
-									/>
-								</button>
-							</div>
-							{manageProfilesOpen ? (
-								<div className="max-h-36 overflow-y-auto space-y-0.5">
-									{listApiConfigMeta.map((profile) => {
-										const isPinned = Boolean(pinnedApiConfigs?.[profile.id])
-										const isActiveProfile = profile.name === currentApiConfigName
-										const profileProvider =
-											profile.apiProvider && !isRetiredProvider(profile.apiProvider)
-												? profile.apiProvider
-												: undefined
-										return (
-											<div
-												key={profile.id}
-												className={cn(
-													"flex items-center gap-1 rounded-md pr-1 hover:bg-vscode-list-hoverBackground",
-													isActiveProfile &&
-														"bg-vscode-list-activeSelectionBackground text-vscode-list-activeSelectionForeground",
-												)}>
-												<button
-													type="button"
-													onClick={() => handleSelectProfile(profile.id, profile.name)}
-													className="flex min-w-0 flex-1 items-center gap-1.5 border-0 bg-transparent px-2 py-1 text-left text-xs text-inherit cursor-pointer">
-													<ModelIcon modelId={profile.modelId} provider={profileProvider} />
-													<span className="truncate font-medium">{profile.name}</span>
-													{profile.modelId && (
-														<span className="ml-auto truncate text-[10px] opacity-65 max-w-[130px]">
-															{profile.modelId}
-														</span>
-													)}
-												</button>
-												<button
-													type="button"
-													data-testid={`model-selector-pin-profile-${profile.id}`}
-													aria-label={isPinned ? t("chat:unpin") : t("chat:pin")}
-													title={isPinned ? t("chat:unpin") : t("chat:pin")}
-													aria-pressed={isPinned}
-													onClick={() => handleTogglePinProfile(profile.id)}
-													className={cn(
-														"inline-flex size-6 shrink-0 items-center justify-center rounded border-0 bg-transparent cursor-pointer hover:bg-vscode-toolbar-hoverBackground",
-														isPinned
-															? "opacity-100 text-vscode-focusBorder"
-															: "opacity-55 hover:opacity-100",
-													)}>
-													<Pin className={cn("size-3", isPinned && "fill-current")} />
-												</button>
-											</div>
-										)
-									})}
-								</div>
-							) : (
-								pinnedProfiles.length > 0 && (
-									<div className="flex flex-wrap gap-1.5">
-										{pinnedProfiles.map((profile) => {
-											const isActiveProfile = profile.name === currentApiConfigName
-											const profileProvider =
-												profile.apiProvider && !isRetiredProvider(profile.apiProvider)
-													? profile.apiProvider
-													: undefined
-											return (
-												<button
-													key={profile.id}
-													type="button"
-													data-testid="model-selector-pinned-profile"
-													aria-pressed={isActiveProfile}
-													title={
-														profile.modelId
-															? `${profile.name} · ${profile.modelId}`
-															: profile.name
-													}
-													onClick={() => handleSelectProfile(profile.id, profile.name)}
-													className={cn(
-														"inline-flex max-w-full items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs transition-colors cursor-pointer",
-														isActiveProfile
-															? "border-vscode-focusBorder/60 bg-vscode-list-activeSelectionBackground text-vscode-list-activeSelectionForeground font-medium"
-															: "border-zoo-composer-menu-border bg-vscode-editor-background/70 text-vscode-foreground hover:bg-vscode-list-hoverBackground",
-													)}>
-													<ModelIcon modelId={profile.modelId} provider={profileProvider} />
-													<span className="truncate max-w-[140px]">{profile.name}</span>
-													{isActiveProfile && <Check className="size-3 shrink-0" />}
-												</button>
-											)
-										})}
-									</div>
-								)
-							)}
 						</div>
 					)}
 
@@ -726,71 +534,21 @@ export const ModelSelector = ({
 						)}
 					</div>
 
-					{providerUsage && providerUsage.limits.length > 0 && (
-						<div className="shrink-0 border-t border-vscode-dropdown-border p-1.5">
-							<button
-								type="button"
-								data-testid="model-selector-usage-toggle"
-								aria-expanded={usageOpen}
-								onClick={() => setUsageOpen((prev) => !prev)}
-								className={cn(
-									"flex w-full items-center justify-between gap-2 rounded-md border-0 px-2 py-1.5 text-xs text-vscode-foreground cursor-pointer transition-colors",
-									usageOpen
-										? "bg-vscode-list-activeSelectionBackground text-vscode-list-activeSelectionForeground"
-										: "bg-transparent hover:bg-vscode-list-hoverBackground",
-								)}>
-								<span className="flex items-center gap-2 min-w-0">
-									<Gauge className="size-3.5 shrink-0 opacity-85" />
-									<span className="truncate">{t("chat:modelSelector.usage")}</span>
-								</span>
-								<ChevronRight
-									className={cn(
-										"size-3.5 shrink-0 opacity-70 transition-transform",
-										usageOpen && "rotate-90",
-									)}
-								/>
-							</button>
-							{usageOpen && (
-								<div
-									data-testid="model-selector-usage-panel"
-									className="mt-1.5 space-y-2 rounded-lg border border-vscode-dropdown-border bg-vscode-editor-background/60 p-2.5 text-xs">
-									{providerUsage.title && (
-										<div className="font-medium text-vscode-foreground truncate">
-											{providerUsage.title}
-										</div>
-									)}
-									{providerUsage.limits.map((item) => {
-										const resetLabel = formatResetRemaining(t, item.resetAtMs, item.resetText)
-										return (
-											<div key={item.id} className="flex items-center justify-between gap-3">
-												<div className="min-w-0">
-													<div className="text-vscode-foreground truncate">{item.label}</div>
-													{resetLabel && (
-														<div className="text-[11px] text-vscode-descriptionForeground truncate">
-															{resetLabel}
-														</div>
-													)}
-												</div>
-												<div className="flex items-center gap-1.5 shrink-0 tabular-nums text-vscode-foreground">
-													<span>{item.valueText}</span>
-													{typeof item.remainingPercent === "number" && (
-														<UsageRing percent={item.remainingPercent} />
-													)}
-												</div>
-											</div>
-										)
-									})}
-								</div>
-							)}
-						</div>
-					)}
-
 					<div className="flex shrink-0 flex-wrap items-center justify-between gap-1 border-t border-vscode-dropdown-border p-2">
 						<div className="flex flex-row gap-1">
 							<IconButton
 								iconClass="codicon-settings-gear"
 								title={t("chat:modelSelector.settings")}
 								onClick={openSettings}
+							/>
+							<IconButton
+								iconClass={compactView ? "codicon-list-unordered" : "codicon-list-flat"}
+								title={
+									compactView ? t("chat:modelSelector.fullView") : t("chat:modelSelector.shortView")
+								}
+								aria-pressed={compactView}
+								data-testid="model-selector-view-toggle"
+								onClick={() => setCompactView((prev) => !prev)}
 							/>
 						</div>
 						<div className="flex items-center gap-1 pr-1">

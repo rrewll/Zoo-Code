@@ -142,6 +142,9 @@
 	"selectModel": "選擇模型",
 	"modelSelector": {
 		"title": "模型",
+		"profile": "設定檔",
+		"shortView": "精簡檢視",
+		"fullView": "完整檢視",
 		"settings": "模型設定",
 		"description": "選擇此 API 設定使用的模型。",
 		"searchPlaceholder": "搜尋模型...",

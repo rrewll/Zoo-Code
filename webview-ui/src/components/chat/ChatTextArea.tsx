@@ -42,18 +42,11 @@ import { useSelectedModel } from "@src/components/ui/hooks/useSelectedModel"
 
 import Thumbnails from "../common/Thumbnails"
 import { ModeSelector } from "./ModeSelector"
-import { ApiConfigSelector } from "./ApiConfigSelector"
-import { ModelSelector } from "./ModelSelector"
-import {
-	ReasoningEffortSelector,
-	getReasoningEffortOptions,
-	type ReasoningEffortOption,
-} from "./ReasoningEffortSelector"
+import { ModelControl } from "./ModelControl"
 import { chatMenuBoundsClassName, chatMenuSurfaceClassName, chatTriggerTooltipClassName } from "./chatControlStyles"
 import { AutoApproveDropdown } from "./AutoApproveDropdown"
 import { MAX_IMAGES_PER_MESSAGE } from "./constants"
 import ContextMenu from "./ContextMenu"
-import { IndexingStatusBadge } from "./IndexingStatusBadge"
 import { usePromptHistory } from "./hooks/usePromptHistory"
 
 const COMPOSER_TEXT = "px-3 pb-2 font-vscode-font-family text-base leading-vscode-editor-line-height"
@@ -86,45 +79,33 @@ const isFileDrag = (dataTransfer: DataTransfer): boolean =>
 
 interface ComposerToolbarLayout {
 	showMode: boolean
-	showProfile: boolean
-	showReasoning: boolean
 	compactMode: boolean
-	compactProfile: boolean
-	compactReasoning: boolean
 	compactAutoApprove: boolean
 	compactModel: boolean
 }
 
 const FULL_TOOLBAR_LAYOUT: ComposerToolbarLayout = {
 	showMode: true,
-	showProfile: true,
-	showReasoning: true,
 	compactMode: false,
-	compactProfile: false,
-	compactReasoning: false,
 	compactAutoApprove: false,
 	compactModel: false,
 }
 
 /**
- * Keeps the active model name untruncated by collapsing secondary toolbar
- * controls to icons first, and moving them into the "+" menu only when even
- * icon buttons would crowd out the model label.
+ * Keeps the active model name untruncated by collapsing the mode selector to
+ * its icon first, and moving it into the "..." menu only when even that icon
+ * slot would crowd out the model label.
  */
 function computeComposerToolbarLayout({
 	composerWidth,
 	modelLabel,
-	profileLabelLength,
 	hasMode,
-	hasReasoning,
 	isEditMode,
 	hasEnqueue,
 }: {
 	composerWidth: number | null
 	modelLabel: string
-	profileLabelLength: number
 	hasMode: boolean
-	hasReasoning: boolean
 	isEditMode: boolean
 	hasEnqueue: boolean
 }): ComposerToolbarLayout {
@@ -140,11 +121,11 @@ function computeComposerToolbarLayout({
 	const fixedBaseWidth = chromeWidth + modelReserve
 
 	const ICON_SLOT = composerWidth >= 480 ? 32 : 30
-	const totalIconsNeeded = ((hasMode ? 1 : 0) + (hasReasoning ? 1 : 0) + 1) * ICON_SLOT
+	const totalIconsNeeded = (hasMode ? 1 : 0) * ICON_SLOT
 	let remaining = composerWidth - fixedBaseWidth
-	const hasOverflow = remaining < totalIconsNeeded
+	const hasOverflow = hasMode && remaining < totalIconsNeeded
 	if (hasOverflow) {
-		// Reserve space for the "..." overflow button when at least one control moves into it.
+		// Reserve space for the "..." overflow button when the mode control moves into it.
 		remaining -= ICON_SLOT
 	}
 
@@ -157,46 +138,17 @@ function computeComposerToolbarLayout({
 		remaining -= ICON_SLOT
 	}
 
-	let showReasoning = false
-	if (hasReasoning && remaining >= ICON_SLOT) {
-		showReasoning = true
-		remaining -= ICON_SLOT
-	}
-
-	let showProfile = false
-	if (remaining >= ICON_SLOT) {
-		showProfile = true
-		remaining -= ICON_SLOT
-	}
-
 	let compactMode = true
 	if (showMode && remaining >= 58) {
 		compactMode = false
 		remaining -= 58
 	}
 
-	const profileExtra = Math.min(84, Math.max(36, profileLabelLength * 7 + 8))
-	let compactProfile = true
-	if (showProfile && remaining >= profileExtra) {
-		compactProfile = false
-		remaining -= profileExtra
-	}
-
-	let compactReasoning = true
-	if (showReasoning && remaining >= 86) {
-		compactReasoning = false
-		remaining -= 86
-	}
-
 	const compactAutoApprove = remaining < 118
 
 	return {
 		showMode,
-		showProfile,
-		showReasoning,
 		compactMode,
-		compactProfile,
-		compactReasoning,
 		compactAutoApprove,
 		compactModel,
 	}
@@ -274,30 +226,16 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 			filePaths,
 			openedTabs,
 			apiConfiguration,
-			currentApiConfigName,
-			listApiConfigMeta,
 			customModes,
 			customModePrompts,
 			cwd,
-			pinnedApiConfigs,
-			togglePinnedApiConfig,
 			taskHistory,
 			clineMessages,
 			commands,
 			enterBehavior,
-			lockApiConfigAcrossModes,
 			browserToolEnabled,
 			setBrowserToolEnabled,
 		} = useExtensionState()
-
-		// Find the ID and display text for the currently selected API configuration.
-		const { currentConfigId, displayName } = useMemo(() => {
-			const currentConfig = listApiConfigMeta?.find((config) => config.name === currentApiConfigName)
-			return {
-				currentConfigId: currentConfig?.id || "",
-				displayName: currentApiConfigName || "", // Use the name directly for display.
-			}
-		}, [listApiConfigMeta, currentApiConfigName])
 
 		const [gitCommits, setGitCommits] = useState<any[]>([])
 		const [showDropdown, setShowDropdown] = useState(false)
@@ -1197,32 +1135,19 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 
 		const { id: selectedModelId, info: selectedModelInfo } = useSelectedModel(apiConfiguration)
 		const modelLabel = selectedModelInfo?.displayName ?? selectedModelId ?? ""
-		const hasReasoningOptions = useMemo(
-			() =>
-				getReasoningEffortOptions(
-					selectedModelInfo?.supportsReasoningEffort as boolean | ReasoningEffortOption[] | undefined,
-					selectedModelInfo?.requiredReasoningEffort,
-				).length > 0,
-			[selectedModelInfo?.supportsReasoningEffort, selectedModelInfo?.requiredReasoningEffort],
-		)
 		const hasEnqueueButton = Boolean(showStop && hasInputContent && onEnqueueMessage)
 		const toolbarLayout = useMemo(
 			() =>
 				computeComposerToolbarLayout({
 					composerWidth,
 					modelLabel,
-					profileLabelLength: displayName.length,
 					hasMode: Boolean(mode),
-					hasReasoning: hasReasoningOptions,
 					isEditMode,
 					hasEnqueue: hasEnqueueButton,
 				}),
-			[composerWidth, modelLabel, displayName.length, mode, hasReasoningOptions, isEditMode, hasEnqueueButton],
+			[composerWidth, modelLabel, mode, isEditMode, hasEnqueueButton],
 		)
-		const hasOverflowControls =
-			(Boolean(mode) && !toolbarLayout.showMode) ||
-			!toolbarLayout.showProfile ||
-			(hasReasoningOptions && !toolbarLayout.showReasoning)
+		const hasOverflowControls = Boolean(mode) && !toolbarLayout.showMode
 
 		const handleModeChange = useCallback(
 			(value: Mode) => {
@@ -1231,16 +1156,6 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 			},
 			[setMode],
 		)
-
-		// Helper function to handle API config change
-		const handleApiConfigChange = useCallback((value: string) => {
-			vscode.postMessage({ type: "loadApiConfigurationById", text: value })
-		}, [])
-
-		const handleToggleLockApiConfig = useCallback(() => {
-			const newValue = !lockApiConfigAcrossModes
-			vscode.postMessage({ type: "lockApiConfigAcrossModes", bool: newValue })
-		}, [lockApiConfigAcrossModes])
 
 		return (
 			<div
@@ -1528,33 +1443,6 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 											menuClassName="z-[60]"
 										/>
 									)}
-									{!toolbarLayout.showProfile && (
-										<ApiConfigSelector
-											value={currentConfigId}
-											displayName={displayName}
-											disabled={selectApiConfigDisabled}
-											title={t("chat:selectProfile")}
-											onChange={handleApiConfigChange}
-											triggerClassName={COMPOSER_MENU_BUTTON}
-											alwaysShowName
-											listApiConfigMeta={listApiConfigMeta || []}
-											pinnedApiConfigs={pinnedApiConfigs}
-											togglePinnedApiConfig={togglePinnedApiConfig}
-											lockApiConfigAcrossModes={!!lockApiConfigAcrossModes}
-											onToggleLockApiConfig={handleToggleLockApiConfig}
-											menuClassName="z-[60]"
-										/>
-									)}
-									{hasReasoningOptions && !toolbarLayout.showReasoning && (
-										<ReasoningEffortSelector
-											apiConfiguration={apiConfiguration}
-											disabled={selectApiConfigDisabled}
-											title={t("settings:providers.reasoningEffort.label")}
-											triggerClassName={COMPOSER_MENU_BUTTON}
-											compact={false}
-											menuClassName="z-[60]"
-										/>
-									)}
 								</PopoverContent>
 							</Popover>
 						)}
@@ -1576,40 +1464,13 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 							triggerClassName={cn(COMPOSER_TRIGGER, "max-w-40 shrink-0")}
 						/>
 						<div className="flex min-w-0 flex-1 items-center justify-end gap-1">
-							{toolbarLayout.showProfile && (
-								<ApiConfigSelector
-									value={currentConfigId}
-									displayName={displayName}
-									disabled={selectApiConfigDisabled}
-									title={t("chat:selectProfile")}
-									onChange={handleApiConfigChange}
-									triggerClassName={cn(COMPOSER_TRIGGER, "max-w-24 shrink-0")}
-									iconOnly={toolbarLayout.compactProfile}
-									listApiConfigMeta={listApiConfigMeta || []}
-									pinnedApiConfigs={pinnedApiConfigs}
-									togglePinnedApiConfig={togglePinnedApiConfig}
-									lockApiConfigAcrossModes={!!lockApiConfigAcrossModes}
-									onToggleLockApiConfig={handleToggleLockApiConfig}
-								/>
-							)}
-							<ModelSelector
-								key={`model:${currentConfigId}:${apiConfiguration.apiProvider}`}
+							<ModelControl
 								apiConfiguration={apiConfiguration}
 								disabled={selectApiConfigDisabled}
-								title={t("chat:selectModel")}
-								iconOnly={toolbarLayout.compactModel}
+								compact={toolbarLayout.compactModel}
+								showCodeIndex={!isEditMode}
 								triggerClassName={cn(COMPOSER_TRIGGER, "max-w-full min-w-0")}
 							/>
-							{toolbarLayout.showReasoning && (
-								<ReasoningEffortSelector
-									key={`effort:${currentConfigId}:${apiConfiguration.apiProvider}`}
-									apiConfiguration={apiConfiguration}
-									disabled={selectApiConfigDisabled}
-									title={t("settings:providers.reasoningEffort.label")}
-									triggerClassName={cn(COMPOSER_TRIGGER, "max-w-28 shrink-0")}
-									compact={toolbarLayout.compactReasoning}
-								/>
-							)}
 						</div>
 						{isEditMode && (
 							<StandardTooltip content={t("chat:cancel.title")} className={chatTriggerTooltipClassName}>
@@ -1622,7 +1483,6 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 								</button>
 							</StandardTooltip>
 						)}
-						{!isEditMode && <IndexingStatusBadge />}
 						{showStop && hasInputContent && onEnqueueMessage && (
 							<StandardTooltip content={t("chat:enqueueMessage")} className={chatTriggerTooltipClassName}>
 								<button
@@ -1641,7 +1501,7 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 								aria-label={sendLabel}
 								disabled={sendDisabled}
 								onClick={showStop ? onStop : onSend}
-								className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border-0 bg-vscode-button-background text-vscode-button-foreground enabled:cursor-pointer enabled:hover:bg-vscode-button-hoverBackground focus:outline-none focus-visible:ring-1 focus-visible:ring-vscode-focusBorder disabled:opacity-50 @max-[250px]/composer:ml-auto">
+								className="ml-1 inline-flex size-7 shrink-0 items-center justify-center rounded-full border-0 bg-vscode-button-background text-vscode-button-foreground enabled:cursor-pointer enabled:hover:bg-vscode-button-hoverBackground focus:outline-none focus-visible:ring-1 focus-visible:ring-vscode-focusBorder disabled:opacity-50 @max-[250px]/composer:ml-auto">
 								{showStop ? (
 									<Square className="size-3 stroke-none fill-current" />
 								) : (
