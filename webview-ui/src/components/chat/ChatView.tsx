@@ -2007,22 +2007,25 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 	const areButtonsVisible = showScrollToBottom || hasApprovalButtons
 	const currentTaskAggregatedCosts = currentTaskId ? aggregatedCostsMap.get(currentTaskId) : undefined
 	const customTaskTitle = currentTaskItem?.title || currentTaskItem?.autoTitle
+	const taskTitleText = task ? customTaskTitle || task.text : ""
+
+	const taskTitleButton = task ? (
+		<button
+			type="button"
+			onClick={() => setIsTaskExpanded((value) => !value)}
+			className="flex max-w-full min-w-0 cursor-pointer items-center gap-1 border-none bg-transparent p-0 text-left text-sm font-semibold text-vscode-foreground">
+			<span className="truncate">{customTaskTitle ? customTaskTitle : <Mention text={task.text} />}</span>
+			{isTaskExpanded ? <ChevronUp className="size-4 shrink-0" /> : <ChevronDown className="size-4 shrink-0" />}
+		</button>
+	) : undefined
 
 	const taskTitle = task ? (
 		isTaskRenaming && currentTaskItem ? (
 			<TaskTitleEditor item={currentTaskItem} onDone={() => setIsTaskRenaming(false)} className="text-sm" />
 		) : (
-			<button
-				type="button"
-				onClick={() => setIsTaskExpanded((value) => !value)}
-				className="flex max-w-full min-w-0 cursor-pointer items-center gap-1 border-none bg-transparent p-0 text-left text-sm font-semibold text-vscode-foreground">
-				<span className="truncate">{customTaskTitle ? customTaskTitle : <Mention text={task.text} />}</span>
-				{isTaskExpanded ? (
-					<ChevronUp className="size-4 shrink-0" />
-				) : (
-					<ChevronDown className="size-4 shrink-0" />
-				)}
-			</button>
+			<StandardTooltip content={taskTitleText} delay={1000}>
+				{taskTitleButton}
+			</StandardTooltip>
 		)
 	) : undefined
 

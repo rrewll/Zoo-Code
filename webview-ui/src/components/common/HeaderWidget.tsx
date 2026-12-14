@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
-import { ArrowLeft, Blocks, ExternalLink, History, MoreHorizontal, Pencil, Settings } from "lucide-react"
+import { ArrowLeft, Blocks, ExternalLink, History, MoreHorizontal, Plus, Settings } from "lucide-react"
 
 import { StandardTooltip } from "@src/components/ui"
 import { useAppTranslation } from "@src/i18n/TranslationContext"
@@ -152,7 +152,7 @@ export function HeaderWidget({
 	const sharedActions: HeaderWidgetAction[] = [
 		{
 			key: "new-task",
-			icon: Pencil,
+			icon: Plus,
 			label: t("common:titleBar.newTask"),
 			onClick: () => vscode.postMessage({ type: "newTaskButtonClicked" }),
 			testId: "header-widget-new-task",

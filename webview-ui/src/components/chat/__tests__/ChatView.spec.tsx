@@ -1,6 +1,7 @@
 // pnpm --filter @roo-code/vscode-webview test src/components/chat/__tests__/ChatView.spec.tsx
 
 import React from "react"
+import userEvent from "@testing-library/user-event"
 import {
 	makeExtensionState,
 	mockVscodePostMessage,
@@ -1233,6 +1234,21 @@ describe("ChatView - Welcome Screen Display Tests", () => {
 			expect(queryByTestId("dismissible-upsell")).not.toBeInTheDocument()
 			expect(queryByTestId("roo-tips")).not.toBeInTheDocument()
 			expect(queryByTestId("roo-hero")).not.toBeInTheDocument()
+		})
+	})
+})
+
+describe("ChatView - Task Title Tooltip", () => {
+	it("shows the full task title on hover", async () => {
+		const user = userEvent.setup()
+		renderChatView()
+		await dispatchTaskState("A very long task title", 1_000)
+
+		const titleButton = await screen.findByRole("button", { name: "A very long task title" })
+		await user.hover(titleButton)
+
+		await waitFor(() => expect(screen.getByRole("tooltip")).toHaveTextContent("A very long task title"), {
+			timeout: 2500,
 		})
 	})
 })
