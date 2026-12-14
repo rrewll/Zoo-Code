@@ -617,7 +617,7 @@
 		"files": "Arquivos",
 		"folder": "Pasta",
 		"mentions": "Menções",
-		"actions": "Ações",
+		"slashCommands": "Comandos de Barra",
 		"browser": "Navegador",
 		"browserOn": "Ativado",
 		"browserOff": "Desativado"

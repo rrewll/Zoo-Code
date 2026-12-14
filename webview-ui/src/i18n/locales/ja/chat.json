@@ -605,7 +605,7 @@
 		"files": "ファイル",
 		"folder": "フォルダー",
 		"mentions": "メンション",
-		"actions": "アクション",
+		"slashCommands": "スラッシュコマンド",
 		"browser": "ブラウザー",
 		"browserOn": "オン",
 		"browserOff": "オフ"

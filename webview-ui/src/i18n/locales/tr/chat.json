@@ -612,7 +612,7 @@
 		"files": "Dosyalar",
 		"folder": "Klasör",
 		"mentions": "Bahsetmeler",
-		"actions": "Eylemler",
+		"slashCommands": "Eğik Çizgi Komutları",
 		"browser": "Tarayıcı",
 		"browserOn": "Açık",
 		"browserOff": "Kapalı"

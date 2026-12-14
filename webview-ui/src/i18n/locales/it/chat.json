@@ -617,7 +617,7 @@
 		"files": "File",
 		"folder": "Cartella",
 		"mentions": "Menzioni",
-		"actions": "Azioni",
+		"slashCommands": "Comandi Slash",
 		"browser": "Browser",
 		"browserOn": "Attivo",
 		"browserOff": "Disattivo"

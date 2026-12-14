@@ -606,7 +606,7 @@
 		"files": "Tệp",
 		"folder": "Thư mục",
 		"mentions": "Đề cập",
-		"actions": "Thao tác",
+		"slashCommands": "Lệnh Gạch Chéo",
 		"browser": "Trình duyệt",
 		"browserOn": "Bật",
 		"browserOff": "Tắt"

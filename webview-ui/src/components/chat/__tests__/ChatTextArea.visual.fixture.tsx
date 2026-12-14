@@ -40,7 +40,7 @@ export function ChatTextAreaStory({ narrowRussian = false }: { narrowRussian?: b
 					setInputValue={setInputValue}
 					sendingDisabled={false}
 					selectApiConfigDisabled={false}
-					placeholderText={narrowRussian ? "Что создадим?" : "Build anything"}
+					placeholderText={narrowRussian ? "Введите сообщение..." : "Type a message..."}
 					selectedImages={selectedImages}
 					setSelectedImages={setSelectedImages}
 					onSend={() => undefined}

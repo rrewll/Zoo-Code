@@ -617,7 +617,7 @@
 		"files": "Fichiers",
 		"folder": "Dossier",
 		"mentions": "Mentions",
-		"actions": "Actions",
+		"slashCommands": "Commandes Slash",
 		"browser": "Navigateur",
 		"browserOn": "Activé",
 		"browserOff": "Désactivé"

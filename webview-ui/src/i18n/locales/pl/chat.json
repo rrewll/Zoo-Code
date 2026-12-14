@@ -623,7 +623,7 @@
 		"files": "Pliki",
 		"folder": "Folder",
 		"mentions": "Wzmianki",
-		"actions": "Akcje",
+		"slashCommands": "Polecenia Slash",
 		"browser": "Przeglądarka",
 		"browserOn": "Wł.",
 		"browserOff": "Wył."

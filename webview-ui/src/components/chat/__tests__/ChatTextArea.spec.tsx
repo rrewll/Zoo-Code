@@ -98,7 +98,20 @@ describe("ChatTextArea", () => {
 		}
 	})
 
-	it("shows Files, Folder, Mentions, Actions and Browser in the plus menu while speech is idle", () => {
+	it.each([
+		[false, "chat:dragFilesImages"],
+		[true, "chat:dragFiles"],
+	])("shows the composer shortcut hint while empty (shouldDisableImages=%s)", (shouldDisableImages, expectedDrag) => {
+		const { rerender } = render(<ChatTextArea {...defaultProps} shouldDisableImages={shouldDisableImages} />)
+		const hint = screen.getByTestId("composer-placeholder-hint")
+		expect(hint).toHaveTextContent("chat:addContext")
+		expect(hint).toHaveTextContent(expectedDrag)
+
+		rerender(<ChatTextArea {...defaultProps} shouldDisableImages={shouldDisableImages} inputValue="Draft" />)
+		expect(screen.queryByTestId("composer-placeholder-hint")).not.toBeInTheDocument()
+	})
+
+	it("shows Files, Folder, Mentions, Slash commands and Browser in the plus menu while speech is idle", () => {
 		const setBrowserToolEnabled = vi.fn()
 		;(useExtensionState as ReturnType<typeof vi.fn>).mockReturnValue({
 			filePaths: [],
@@ -120,7 +133,7 @@ describe("ChatTextArea", () => {
 		expect(actions[0]).toHaveAccessibleName("chat:composerMenu.files")
 		expect(actions[1]).toHaveAccessibleName("chat:composerMenu.folder")
 		expect(actions[2]).toHaveAccessibleName("chat:composerMenu.mentions")
-		expect(actions[3]).toHaveAccessibleName("chat:composerMenu.actions")
+		expect(actions[3]).toHaveAccessibleName("chat:composerMenu.slashCommands")
 		expect(actions[4]).toHaveTextContent("chat:composerMenu.browser")
 
 		fireEvent.click(actions[4])
@@ -1402,7 +1415,7 @@ describe("ChatTextArea", () => {
 		expect(screen.getByText("chat:contextMenu.problems")).toBeInTheDocument()
 
 		fireEvent.click(screen.getByTestId("composer-overflow-trigger"))
-		fireEvent.click(screen.getByRole("button", { name: "chat:composerMenu.actions" }))
+		fireEvent.click(screen.getByRole("button", { name: "chat:composerMenu.slashCommands" }))
 		expect(editor.value.startsWith("/")).toBe(true)
 
 		fireEvent(
@@ -1415,10 +1428,8 @@ describe("ChatTextArea", () => {
 	})
 
 	describe("blank suggestion copy crash (issue #1226)", () => {
-		const getSendButton = (container: HTMLElement) => {
-			const buttons = container.querySelectorAll("button")
-			return Array.from(buttons).find((button) => button.querySelector(".lucide-arrow-right") !== null)
-		}
+		const getSendButton = (container: HTMLElement) =>
+			container.querySelector<HTMLButtonElement>('[data-testid="composer-send"]')
 
 		it("renders without crashing and treats an undefined inputValue as empty", () => {
 			// Intentionally pass the malformed value that #1226 produced at runtime:

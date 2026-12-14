@@ -605,7 +605,7 @@
 		"files": "파일",
 		"folder": "폴더",
 		"mentions": "멘션",
-		"actions": "작업",
+		"slashCommands": "슬래시 명령",
 		"browser": "브라우저",
 		"browserOn": "켜짐",
 		"browserOff": "꺼짐"

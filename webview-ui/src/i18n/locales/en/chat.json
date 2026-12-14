@@ -239,7 +239,7 @@
 		"files": "Files",
 		"folder": "Folder",
 		"mentions": "Mentions",
-		"actions": "Actions",
+		"slashCommands": "Slash commands",
 		"browser": "Browser",
 		"browserOn": "On",
 		"browserOff": "Off"
