@@ -166,7 +166,7 @@ const TaskHeader = ({
 					"px-3 pt-2.5 pb-2 flex flex-col gap-1.5 relative z-1 cursor-pointer",
 					"bg-vscode-input-background hover:bg-vscode-input-background/90",
 					"text-vscode-foreground/80 hover:text-vscode-foreground",
-					"shadow-lg shadow-vscode-sideBar-background/50 rounded-xl",
+					"border border-vscode-panel-border shadow-lg shadow-vscode-sideBar-background/50 rounded-xl",
 				)}
 				onClick={(e) => {
 					// Don't expand if clicking on buttons or interactive elements
@@ -379,7 +379,7 @@ const TaskHeader = ({
 							/>
 						</div>
 
-						<div className="pt-3 mt-2 -mx-2.5 px-2.5 border-t border-vscode-sideBar-background">
+						<div className="pt-3 mt-2 -mx-2.5 px-2.5 border-t border-vscode-panel-border/60">
 							<table className="w-full text-sm">
 								<tbody>
 									{contextWindow > 0 && (
