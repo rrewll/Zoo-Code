@@ -44,7 +44,7 @@ export interface TaskHeaderProps {
 	contextTokens: number
 	buttonsDisabled: boolean
 	handleCondenseContext: (taskId: string) => void
-	/** When true, the title row and subtask back button are rendered by the shared TitleWidget instead. */
+	/** When true, the title row and subtask back button are rendered by the shared HeaderWidget instead. */
 	hideTitle?: boolean
 	/** Controlled expansion state. Omit to keep the internal state. */
 	isExpanded?: boolean

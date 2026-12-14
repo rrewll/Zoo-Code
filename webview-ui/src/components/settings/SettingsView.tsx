@@ -68,7 +68,7 @@ import {
 } from "@src/components/ui"
 
 import { Tab, TabContent, TabList, TabTrigger } from "../common/Tab"
-import { TitleWidget, type TitleWidgetAction } from "../common/TitleWidget"
+import { HeaderWidget, type HeaderWidgetAction } from "../common/HeaderWidget"
 import { SetCachedStateField, SetExperimentEnabled } from "./types"
 import { SectionHeader } from "./SectionHeader"
 import ApiConfigManager from "./ApiConfigManager"
@@ -1206,7 +1206,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 			? t("settings:header.saveButtonTooltip")
 			: t("settings:header.nothingChangedTooltip")
 	const saveDisabled = !isChangeDetected || !isSettingValid || !!pendingSaveId
-	const titleOverflowActions: TitleWidgetAction[] = [
+	const titleOverflowActions: HeaderWidgetAction[] = [
 		{
 			key: "save",
 			icon: Save,
@@ -1219,7 +1219,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 				<StandardTooltip content={saveTooltip}>
 					<Button
 						variant={isSettingValid ? "primary" : "secondary"}
-						className={!isSettingValid ? "!border-vscode-errorForeground" : ""}
+						className={cn("ml-1.5", !isSettingValid && "!border-vscode-errorForeground")}
 						onClick={handleSubmit}
 						disabled={saveDisabled}
 						data-testid="save-button">
@@ -1232,7 +1232,7 @@ const SettingsView = forwardRef<SettingsViewRef, SettingsViewProps>(({ onDone, t
 
 	return (
 		<Tab>
-			<TitleWidget
+			<HeaderWidget
 				title={t("settings:header.title")}
 				showBack
 				backLabel={t("settings:common.done")}

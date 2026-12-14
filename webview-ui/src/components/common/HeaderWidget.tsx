@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
-import { ArrowLeft, ExternalLink, History, MoreHorizontal, Pencil, Settings, Store } from "lucide-react"
+import { ArrowLeft, Blocks, ExternalLink, History, MoreHorizontal, Pencil, Settings } from "lucide-react"
 
 import { StandardTooltip } from "@src/components/ui"
 import { useAppTranslation } from "@src/i18n/TranslationContext"
@@ -8,7 +8,7 @@ import { cn } from "@src/lib/utils"
 
 import { ZooCodeAuthBadge } from "../chat/ZooCodeAuthBadge"
 
-export interface TitleWidgetAction {
+export interface HeaderWidgetAction {
 	/** Stable key used to keep the measured inline width across renders. */
 	key: string
 	/** Icon shown in the overflow menu item, and on the inline button when `render` is omitted. */
@@ -26,7 +26,7 @@ export interface TitleWidgetAction {
 	render?: React.ReactNode
 }
 
-export interface TitleWidgetProps {
+export interface HeaderWidgetProps {
 	/** Page title. A string or a custom node (for example a task title). */
 	title?: React.ReactNode
 	/** Overrides the title typography. Defaults to the large page title size. */
@@ -38,7 +38,7 @@ export interface TitleWidgetProps {
 	/** Controls that stay inline in the title row (for example a search input). */
 	actions?: React.ReactNode
 	/** Icon actions that move into the "..." menu when the row is too narrow. */
-	overflowActions?: TitleWidgetAction[]
+	overflowActions?: HeaderWidgetAction[]
 	/** When true, the shared navigation buttons start inside the "..." menu. */
 	compact?: boolean
 	/** Whether the bottom border is visible. Defaults to true. */
@@ -78,7 +78,7 @@ interface TitleIconButtonProps {
 	active?: boolean
 }
 
-function TitleIconButton({ icon: Icon, title, onClick, testId, disabled, active }: TitleIconButtonProps) {
+function HeaderIconButton({ icon: Icon, title, onClick, testId, disabled, active }: TitleIconButtonProps) {
 	return (
 		<StandardTooltip content={title}>
 			<button
@@ -106,7 +106,7 @@ interface TitleMenuItemProps {
 	disabled?: boolean
 }
 
-function TitleMenuItem({ icon: Icon, label, onClick, testId, disabled }: TitleMenuItemProps) {
+function HeaderMenuItem({ icon: Icon, label, onClick, testId, disabled }: TitleMenuItemProps) {
 	return (
 		<button
 			type="button"
@@ -121,17 +121,17 @@ function TitleMenuItem({ icon: Icon, label, onClick, testId, disabled }: TitleMe
 	)
 }
 
-interface TitleLayout {
+interface HeaderLayout {
 	shared: number
 	actions: number
 }
 
 /**
- * Shared title bar used at the top of every page view: an optional back button,
+ * Shared header bar used at the top of every page view: an optional back button,
  * the page title, view-specific controls, and the application menu buttons.
  * Controls that do not fit collapse into the "..." menu.
  */
-export function TitleWidget({
+export function HeaderWidget({
 	title,
 	titleClassName,
 	showBack,
@@ -143,50 +143,50 @@ export function TitleWidget({
 	showBorder = true,
 	className,
 	testId,
-}: TitleWidgetProps) {
+}: HeaderWidgetProps) {
 	const { t } = useAppTranslation()
 	const resolvedBackLabel = backLabel ?? t("common:titleBar.back")
 	const [menuOpen, setMenuOpen] = useState(false)
 	const menuRef = useRef<HTMLDivElement>(null)
 
-	const sharedActions: TitleWidgetAction[] = [
+	const sharedActions: HeaderWidgetAction[] = [
 		{
 			key: "new-task",
 			icon: Pencil,
 			label: t("common:titleBar.newTask"),
 			onClick: () => vscode.postMessage({ type: "newTaskButtonClicked" }),
-			testId: "title-widget-new-task",
+			testId: "header-widget-new-task",
 		},
 		{
 			key: "marketplace",
-			icon: Store,
+			icon: Blocks,
 			label: t("common:titleBar.marketplace"),
 			onClick: () => window.postMessage({ type: "action", action: "marketplaceButtonClicked" }, "*"),
-			testId: "title-widget-marketplace",
+			testId: "header-widget-marketplace",
 		},
 		{
 			key: "settings",
 			icon: Settings,
 			label: t("common:titleBar.settings"),
 			onClick: () => vscode.postMessage({ type: "switchTab", tab: "settings" }),
-			testId: "title-widget-settings",
+			testId: "header-widget-settings",
 		},
 	]
 
-	const menuOnlyActions: TitleWidgetAction[] = [
+	const menuOnlyActions: HeaderWidgetAction[] = [
 		{
 			key: "history",
 			icon: History,
 			label: t("common:titleBar.history"),
 			onClick: () => vscode.postMessage({ type: "switchTab", tab: "history" }),
-			testId: "title-widget-history",
+			testId: "header-widget-history",
 		},
 		{
 			key: "open-in-editor",
 			icon: ExternalLink,
 			label: t("common:titleBar.openInEditor"),
 			onClick: () => vscode.postMessage({ type: "popoutButtonClicked" }),
-			testId: "title-widget-open-in-editor",
+			testId: "header-widget-open-in-editor",
 		},
 	]
 
@@ -197,7 +197,7 @@ export function TitleWidget({
 	const actionElements = useRef(new Map<string, HTMLDivElement>())
 	const actionWidths = useRef(new Map<string, number>())
 
-	const [layout, setLayout] = useState<TitleLayout>(() => ({
+	const [layout, setLayout] = useState<HeaderLayout>(() => ({
 		shared: sharedActions.length,
 		actions: overflowActions.length,
 	}))
@@ -369,7 +369,7 @@ export function TitleWidget({
 
 	return (
 		<div
-			data-testid={testId ?? "title-widget"}
+			data-testid={testId ?? "header-widget"}
 			className={cn(
 				"relative z-20 flex h-10 shrink-0 items-center border-b bg-vscode-sideBar-background px-3 transition-colors duration-200",
 				showBorder ? "border-vscode-panel-border" : "border-transparent",
@@ -382,7 +382,7 @@ export function TitleWidget({
 							<button
 								type="button"
 								aria-label={resolvedBackLabel}
-								data-testid="title-widget-back"
+								data-testid="header-widget-back"
 								onClick={onBack}
 								className={cn(iconButtonClass, "-ml-1")}>
 								<ArrowLeft className="size-4" />
@@ -414,7 +414,7 @@ export function TitleWidget({
 									{action.render}
 								</div>
 							) : (
-								<TitleIconButton
+								<HeaderIconButton
 									key={action.key}
 									icon={action.icon}
 									title={action.tooltip ?? action.label}
@@ -428,7 +428,7 @@ export function TitleWidget({
 					)}
 					{sharedActions.map((action, index) =>
 						index < visibleShared ? (
-							<TitleIconButton
+							<HeaderIconButton
 								key={action.key}
 								icon={action.icon}
 								title={action.label}
@@ -438,18 +438,16 @@ export function TitleWidget({
 						) : null,
 					)}
 					<div ref={menuRef} className="relative">
-						<StandardTooltip content={t("common:titleBar.more")}>
-							<button
-								type="button"
-								aria-label={t("common:titleBar.more")}
-								aria-haspopup="menu"
-								aria-expanded={menuOpen}
-								data-testid="title-widget-more"
-								onClick={() => setMenuOpen((open) => !open)}
-								className={iconButtonClass}>
-								<MoreHorizontal className="size-3.5" />
-							</button>
-						</StandardTooltip>
+						<button
+							type="button"
+							aria-label={t("common:titleBar.more")}
+							aria-haspopup="menu"
+							aria-expanded={menuOpen}
+							data-testid="header-widget-more"
+							onClick={() => setMenuOpen((open) => !open)}
+							className={iconButtonClass}>
+							<MoreHorizontal className="size-3.5" />
+						</button>
 						{menuOpen && (
 							<div
 								role="menu"
@@ -459,7 +457,7 @@ export function TitleWidget({
 									"bg-[var(--vscode-menu-background)]",
 								)}>
 								{menuActions.map((action) => (
-									<TitleMenuItem
+									<HeaderMenuItem
 										key={action.key}
 										icon={action.icon}
 										label={action.label}

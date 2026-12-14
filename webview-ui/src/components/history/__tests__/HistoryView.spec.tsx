@@ -49,7 +49,7 @@ describe("HistoryView", () => {
 
 		// Check for main UI elements
 		expect(screen.getByText("history:history")).toBeInTheDocument()
-		expect(screen.getByTestId("title-widget-back")).toBeInTheDocument()
+		expect(screen.getByTestId("header-widget-back")).toBeInTheDocument()
 		expect(screen.getByPlaceholderText("history:searchPlaceholder")).toBeInTheDocument()
 	})
 
@@ -57,7 +57,7 @@ describe("HistoryView", () => {
 		const onDone = vi.fn()
 		render(<HistoryView onDone={onDone} />)
 
-		const doneButton = screen.getByTestId("title-widget-back")
+		const doneButton = screen.getByTestId("header-widget-back")
 		fireEvent.click(doneButton)
 
 		expect(onDone).toHaveBeenCalled()

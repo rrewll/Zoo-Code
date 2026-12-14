@@ -13,7 +13,7 @@ import { Button } from "@src/components/ui"
 
 import ApiOptions from "../settings/ApiOptions"
 import { Tab, TabContent } from "../common/Tab"
-import { TitleWidget } from "../common/TitleWidget"
+import { HeaderWidget } from "../common/HeaderWidget"
 
 import { WelcomeLanding } from "./WelcomeLanding"
 
@@ -113,7 +113,7 @@ const WelcomeViewProvider = () => {
 
 	return (
 		<Tab>
-			<TitleWidget
+			<HeaderWidget
 				showBack
 				backLabel={t("welcome:providerSignup.goBack")}
 				onBack={() => setShowProviderSetup(false)}

@@ -18,7 +18,7 @@ import {
 import { useAppTranslation } from "@/i18n/TranslationContext"
 
 import { Tab, TabContent, TabHeader } from "../common/Tab"
-import { TitleWidget } from "../common/TitleWidget"
+import { HeaderWidget } from "../common/HeaderWidget"
 import { useTaskSearch } from "./useTaskSearch"
 import { useGroupedTasks } from "./useGroupedTasks"
 import { countAllSubtasks } from "./types"
@@ -103,7 +103,7 @@ const HistoryView = ({ onDone }: HistoryViewProps) => {
 
 	return (
 		<Tab>
-			<TitleWidget title={t("history:history")} showBack backLabel={t("history:done")} onBack={onDone} />
+			<HeaderWidget title={t("history:history")} showBack backLabel={t("history:done")} onBack={onDone} />
 			<TabHeader className="flex flex-col gap-2">
 				<div className="flex flex-col gap-2">
 					<VSCodeTextField

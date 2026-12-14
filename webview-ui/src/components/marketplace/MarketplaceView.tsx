@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useContext } from "react"
 import { Tab, TabContent, TabHeader } from "../common/Tab"
-import { TitleWidget } from "../common/TitleWidget"
+import { HeaderWidget } from "../common/HeaderWidget"
 import { MarketplaceViewStateManager } from "./MarketplaceViewStateManager"
 import { useStateManager } from "./useStateManager"
 import { useAppTranslation } from "@/i18n/TranslationContext"
@@ -98,7 +98,7 @@ export function MarketplaceView({ stateManager, onDone, targetTab }: Marketplace
 	return (
 		<TooltipProvider delayDuration={300}>
 			<Tab>
-				<TitleWidget
+				<HeaderWidget
 					title={t("marketplace:title")}
 					showBack
 					backLabel={t("settings:back")}
