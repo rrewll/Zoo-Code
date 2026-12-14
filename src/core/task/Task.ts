@@ -68,6 +68,7 @@ import { ApiHandler, ApiHandlerCreateMessageMetadata, buildApiHandler } from "..
 import { disposeApiHandler } from "../../api/dispose-api-handler"
 import { ApiStream, GroundingSource } from "../../api/transform/stream"
 import { maybeRemoveImageBlocks } from "../../api/transform/image-cleaning"
+import { resolveAdaptiveReasoningEffort } from "../../api/transform/auto-reasoning"
 import { OutputTokenLimitError } from "../../api/providers/utils/output-token-limit-error"
 
 // shared
@@ -4044,9 +4045,12 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 		// task from pinning every file it ever read.
 		this.observationRegistry.close()
 
-		// Release any terminals associated with this task.
+		// Abort any active terminal processes and release terminals associated with this task.
 		try {
-			// Release any terminals associated with this task.
+			for (const process of this.terminalProcesses.values()) {
+				process.abort()
+			}
+			this.terminalProcesses.clear()
 			TerminalRegistry.releaseTerminalsForTask(this.taskId)
 		} catch (error) {
 			console.error("Error releasing terminals:", error)
@@ -6367,6 +6371,12 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 		}
 
 		const shouldIncludeTools = allTools.length > 0 && modelInfo?.supportsToolCalling !== false
+		const adaptiveReasoningEffort = resolveAdaptiveReasoningEffort({
+			apiConfiguration,
+			modelInfo,
+			mode,
+			messages: cleanConversationHistory as unknown as Anthropic.Messages.MessageParam[],
+		})
 
 		// Create an AbortController to allow cancelling the request mid-stream
 		this.currentRequestAbortController = new AbortController()
@@ -6377,6 +6387,7 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 			taskId: this.taskId,
 			suppressPreviousResponseId: this.skipPrevResponseIdOnce,
 			abortSignal,
+			...(adaptiveReasoningEffort ? { reasoningEffort: adaptiveReasoningEffort } : {}),
 			// Include tools whenever they are present.
 			...(shouldIncludeTools
 				? {
