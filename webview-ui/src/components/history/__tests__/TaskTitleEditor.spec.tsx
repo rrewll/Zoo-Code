@@ -37,6 +37,12 @@ describe("TaskTitleEditor", () => {
 		expect(input).toHaveValue(expected)
 	})
 
+	it("uses a single-line input", () => {
+		const { input } = renderEditor()
+
+		expect(input.tagName).toBe("INPUT")
+	})
+
 	it("sends the trimmed title on Enter", () => {
 		const { input, onDone } = renderEditor()
 
@@ -50,10 +56,10 @@ describe("TaskTitleEditor", () => {
 		expect(onDone).toHaveBeenCalled()
 	})
 
-	it("collapses line breaks and repeated spaces into one line", () => {
+	it("collapses repeated spaces", () => {
 		const { input } = renderEditor()
 
-		submit(input, "  First line\n\nsecond   line ")
+		submit(input, "  First line   second   line ")
 
 		expect(vscode.postMessage).toHaveBeenCalledWith({
 			type: "renameTaskWithId",
