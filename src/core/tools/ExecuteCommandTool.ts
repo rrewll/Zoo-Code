@@ -223,6 +223,8 @@ export class ExecuteCommandTool extends BaseTool<"execute_command"> {
 			const sandboxPreview = prepareSandboxedCommand(canonicalCommand, {
 				enabled: providerState?.terminalSandboxEnabled ?? true,
 				allowNetwork: providerState?.terminalSandboxAllowNetwork ?? true,
+				writablePaths: providerState?.terminalSandboxWritablePaths,
+				allowedHosts: providerState?.terminalSandboxAllowedHosts,
 				cwd: workingDirectory,
 			})
 
@@ -368,6 +370,8 @@ export class ExecuteCommandTool extends BaseTool<"execute_command"> {
 			const freshSandbox = prepareSandboxedCommand(canonicalCommand, {
 				enabled: freshState?.terminalSandboxEnabled ?? true,
 				allowNetwork: freshState?.terminalSandboxAllowNetwork ?? true,
+				writablePaths: freshState?.terminalSandboxWritablePaths,
+				allowedHosts: freshState?.terminalSandboxAllowedHosts,
 				cwd: workingDirectory,
 			})
 

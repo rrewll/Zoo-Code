@@ -409,6 +409,8 @@ export type ExtensionState = Pick<
 	| "execaShellPath"
 	| "terminalSandboxEnabled"
 	| "terminalSandboxAllowNetwork"
+	| "terminalSandboxWritablePaths"
+	| "terminalSandboxAllowedHosts"
 	| "diagnosticsEnabled"
 	| "autoCloseZooOpenedFiles"
 	| "autoCloseZooOpenedFilesAfterUserEdited"
