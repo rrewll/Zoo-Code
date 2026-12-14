@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, useState } from "react"
-import { Brain, ChevronRight, Database, Gauge, Layers } from "lucide-react"
+import { ChevronRight, Database } from "lucide-react"
 
 import { type ProviderSettings, type ProviderName, providerIdentifiers, isRetiredProvider } from "@roo-code/types"
 
@@ -30,9 +30,9 @@ import { useIndexingStatus } from "./hooks/useIndexingStatus"
 import { chatMenuBoundsClassName, chatMenuSurfaceClassName, chatTriggerTooltipClassName } from "./chatControlStyles"
 
 const CONTROL_ROW_CLASS =
-	"flex min-h-8 w-full min-w-0 items-center gap-2 rounded-md border-0 bg-transparent px-2 py-1.5 text-left text-xs text-vscode-foreground hover:bg-vscode-list-hoverBackground cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-vscode-focusBorder disabled:cursor-not-allowed disabled:opacity-50"
-const SECTION_CLASS = "flex flex-col gap-1 p-1.5"
-const SECTION_LABEL_CLASS = "px-2 pt-1 text-[11px] font-medium text-vscode-descriptionForeground"
+	"flex min-h-8 min-w-0 flex-1 items-center gap-2 rounded-md border-0 bg-transparent px-2 py-1.5 text-left text-xs text-vscode-foreground hover:bg-vscode-list-hoverBackground cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-vscode-focusBorder disabled:cursor-not-allowed disabled:opacity-50"
+const SECTION_CLASS = "flex items-center gap-2 border-t border-vscode-dropdown-border p-1.5 first:border-t-0"
+const SECTION_LABEL_CLASS = "w-28 shrink-0 px-2 text-[11px] font-medium leading-tight text-vscode-descriptionForeground"
 
 type ModelControlPage = "main" | "profile" | "model" | "reasoning" | "codeIndex"
 
@@ -175,6 +175,7 @@ export const ModelControl = ({
 					<div className="flex min-h-0 w-full flex-col">
 						<SelectorPageHeader
 							title={t("chat:modelSelector.settings")}
+							showBorder={false}
 							actions={
 								<IconButton
 									iconClass="codicon-settings-gear"
@@ -192,12 +193,11 @@ export const ModelControl = ({
 								disabled={disabled}
 								onClick={() => setPage("profile")}
 								className={CONTROL_ROW_CLASS}>
-								<Layers className="size-4 shrink-0 text-vscode-descriptionForeground" />
 								<span className="min-w-0 flex-1 truncate text-left">{displayName}</span>
 								<ChevronRight className="size-3.5 shrink-0 opacity-70" />
 							</button>
 						</section>
-						<section className={cn(SECTION_CLASS, "border-t border-vscode-dropdown-border")}>
+						<section className={SECTION_CLASS}>
 							<div className={SECTION_LABEL_CLASS}>{t("settings:codeIndex.modelLabel")}</div>
 							<button
 								type="button"
@@ -217,18 +217,17 @@ export const ModelControl = ({
 						{providerUsage && providerUsage.limits.length > 0 && (
 							<section
 								data-testid="model-control-usage"
-								className={cn(SECTION_CLASS, "border-t border-vscode-dropdown-border p-2.5")}>
-								<div className="flex items-center gap-2 text-xs font-medium text-vscode-foreground">
-									<Gauge className="size-3.5 shrink-0 opacity-85" />
-									<span>{t("chat:modelSelector.usage")}</span>
+								className={cn(SECTION_CLASS, "flex-col items-stretch gap-1")}>
+								<div className="px-2 text-[11px] font-medium leading-tight text-vscode-descriptionForeground">
+									{t("chat:modelSelector.usage")}
 								</div>
-								<div className="mt-1 rounded-lg border border-vscode-dropdown-border bg-vscode-editor-background/60 p-2.5 text-xs">
+								<div className="min-w-0 rounded-lg border border-vscode-dropdown-border bg-vscode-editor-background/60 p-2.5 text-xs">
 									<ProviderUsageDetails usage={providerUsage} />
 								</div>
 							</section>
 						)}
 						{hasReasoningOptions && (
-							<section className={cn(SECTION_CLASS, "border-t border-vscode-dropdown-border")}>
+							<section className={SECTION_CLASS}>
 								<div className={SECTION_LABEL_CLASS}>{t("chat:modelSelector.effortTitle")}</div>
 								<button
 									type="button"
@@ -236,7 +235,6 @@ export const ModelControl = ({
 									disabled={disabled}
 									onClick={() => setPage("reasoning")}
 									className={CONTROL_ROW_CLASS}>
-									<Brain className="size-4 shrink-0 text-vscode-descriptionForeground" />
 									<span className="min-w-0 flex-1 truncate text-left">
 										{getReasoningEffortLabel(t, currentReasoning)}
 									</span>
@@ -245,7 +243,7 @@ export const ModelControl = ({
 							</section>
 						)}
 						{showCodeIndex && (
-							<section className={cn(SECTION_CLASS, "border-t border-vscode-dropdown-border")}>
+							<section className={SECTION_CLASS}>
 								<div className={SECTION_LABEL_CLASS}>{t("settings:codeIndex.title")}</div>
 								<button
 									type="button"
@@ -253,9 +251,16 @@ export const ModelControl = ({
 									disabled={disabled}
 									onClick={() => setPage("codeIndex")}
 									className={CONTROL_ROW_CLASS}>
-									<Database className="size-4 shrink-0 text-vscode-descriptionForeground" />
+									<span className="relative inline-flex shrink-0 items-center justify-center">
+										<Database className="size-4 text-vscode-descriptionForeground" />
+										<span
+											className={cn(
+												"absolute -top-0.5 -right-0.5 size-1.5 rounded-full",
+												statusColorClass,
+											)}
+										/>
+									</span>
 									<span className="min-w-0 flex-1 truncate text-left">{statusLabel}</span>
-									<span className={cn("size-2 shrink-0 rounded-full", statusColorClass)} />
 									<ChevronRight className="size-3.5 shrink-0 opacity-70" />
 								</button>
 							</section>
