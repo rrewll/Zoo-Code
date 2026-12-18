@@ -36,6 +36,7 @@ interface BuildToolsOptions {
 	browserToolEnabled?: boolean
 	hasActiveSubagents?: boolean
 	hasBackgroundCommands?: boolean
+	hasTruncatedCommandOutput?: boolean
 	/**
 	 * If true, returns all tools without mode filtering, but also includes
 	 * the list of allowed tool names for use with allowedFunctionNames.
@@ -126,6 +127,7 @@ export async function buildNativeToolsArrayWithRestrictions(options: BuildToolsO
 		browserToolEnabled,
 		hasActiveSubagents: options.hasActiveSubagents,
 		hasBackgroundCommands: options.hasBackgroundCommands,
+		hasTruncatedCommandOutput: options.hasTruncatedCommandOutput,
 		disabledTools,
 		modelInfo,
 	}
