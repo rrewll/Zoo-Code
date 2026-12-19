@@ -2,7 +2,6 @@ import type OpenAI from "openai"
 
 import type { ProviderSettings, ModeConfig, ModelInfo } from "@roo-code/types"
 import { DEFAULT_BROWSER_SETTINGS, resolveMcpDynamicLoadSettings, type McpDynamicLoadSettings } from "@roo-code/types"
-import { customToolRegistry, formatNative } from "@roo-code/core"
 
 import type { ClineProvider } from "../webview/ClineProvider"
 import type { Task } from "./Task"
@@ -251,8 +250,8 @@ export async function buildNativeToolsArrayWithRestrictions(options: BuildToolsO
 	// If includeAllToolsWithRestrictions is true, return ALL tools but provide
 	// allowed names based on mode filtering
 	if (includeAllToolsWithRestrictions) {
-		// Combine ALL tools (unfiltered native + all MCP + custom)
-		const allTools = [...advertisedNativeTools, ...advertisedMcpTools, ...nativeCustomTools]
+		// Combine ALL advertised native tools (including deferred tool gating) and MCP tools.
+		const allTools = [...advertisedNativeTools, ...advertisedMcpTools]
 
 		// Extract names of tools that are allowed based on mode filtering.
 		// Resolve any alias names to canonical names to ensure consistency with allTools

@@ -73,15 +73,7 @@ import { sanitizeToolUseId } from "../../utils/tool-id"
  * Never returns the raw name unless it is a known static tool, so an
  * arbitrary model-supplied string can never become a `toolsUsed` property key.
  */
-export function toTelemetryToolName(
-	toolName: string,
-	isCustomTool: boolean,
-	experiments?: Record<string, boolean>,
-): ToolName {
-	if (isCustomTool) {
-		return "custom_tool"
-	}
-
+export function toTelemetryToolName(toolName: string): ToolName {
 	if (toolName === "mcp_load" || toolName === "load_tools") {
 		return toolName
 	}
@@ -531,7 +523,6 @@ async function tryPresentParallelBatch(
 			slotPushToolResult(formatResponse.toolError(errorString))
 		}
 
-		const isCustomTool = Boolean(stateExperiments?.customTools && customToolRegistry.has(slotBlock.name))
 		try {
 			validateToolUse(
 				slotBlock.name as ToolName,
@@ -546,11 +537,11 @@ async function tryPresentParallelBatch(
 			cline.consecutiveMistakeCount++
 			const errorContent = formatResponse.toolError(error.message)
 			slotPushToolResult(typeof errorContent === "string" ? errorContent : "(validation error)", true)
-			cline.recordToolError(toTelemetryToolName(slotBlock.name, isCustomTool, stateExperiments), error.message)
+			cline.recordToolError(toTelemetryToolName(slotBlock.name), error.message)
 			continue
 		}
 
-		cline.recordToolUsage(toTelemetryToolName(slotBlock.name, isCustomTool, stateExperiments))
+		cline.recordToolUsage(toTelemetryToolName(slotBlock.name))
 
 		const repetitionCheck = cline.toolRepetitionDetector.check(slotBlock)
 		if (repetitionCheck.action === "soft_block") {

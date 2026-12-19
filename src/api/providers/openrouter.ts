@@ -621,6 +621,7 @@ export class OpenRouterHandler extends BaseProvider implements SingleCompletionH
 				inputTokens: lastUsage.prompt_tokens || 0,
 				outputTokens: lastUsage.completion_tokens || 0,
 				cacheReadTokens: extractCacheReadTokens(lastUsage),
+				cacheWriteTokens: lastUsage.prompt_tokens_details?.cache_write_tokens,
 				reasoningTokens: lastUsage.completion_tokens_details?.reasoning_tokens,
 				// BYOK inference is billed separately. Other routes include it in cost.
 				totalCost:

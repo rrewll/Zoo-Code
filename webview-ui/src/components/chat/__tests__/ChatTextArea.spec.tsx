@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, type ComponentProps } from "react"
 import { providerIdentifiers } from "@roo-code/types"
 
 import { render, fireEvent, screen, act, within } from "@src/utils/test-utils"

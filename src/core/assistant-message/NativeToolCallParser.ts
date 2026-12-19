@@ -944,11 +944,7 @@ export class NativeToolCallParser {
 
 		// Validate tool name (after alias resolution).
 		const isInternalSubagentTool = resolvedName === ("subagent_board" as unknown as ToolName)
-		if (
-			!isInternalSubagentTool &&
-			!toolNames.includes(resolvedName as ToolName) &&
-			!customToolRegistry.has(resolvedName)
-		) {
+		if (!isInternalSubagentTool && !toolNames.includes(resolvedName as ToolName)) {
 			console.error(`Invalid tool name: ${toolCall.name} (resolved: ${resolvedName})`)
 			console.error(`Valid tool names:`, toolNames)
 			return null
@@ -964,11 +960,7 @@ export class NativeToolCallParser {
 
 			for (const [key, value] of Object.entries(args)) {
 				// Validate parameter name
-				if (
-					!isInternalSubagentTool &&
-					!toolParamNames.includes(key as ToolParamName) &&
-					!customToolRegistry.has(resolvedName)
-				) {
+				if (!isInternalSubagentTool && !toolParamNames.includes(key as ToolParamName)) {
 					console.warn(`Unknown parameter '${key}' for tool '${resolvedName}'`)
 					console.warn(`Valid param names:`, toolParamNames)
 					continue
@@ -1424,12 +1416,7 @@ export class NativeToolCallParser {
 							action: args.action,
 							note: args.note ?? null,
 						} as unknown as NativeArgsFor<TName>
-						break
 					}
-					if (customToolRegistry.has(resolvedName)) {
-						nativeArgs = args as NativeArgsFor<TName>
-					}
-
 					break
 			}
 

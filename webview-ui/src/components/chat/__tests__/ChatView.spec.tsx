@@ -75,7 +75,7 @@ vi.mock("../ChatRow", () => ({
 		isFollowUpAnswered?: boolean
 		onJumpToPreviousCheckpoint: () => void
 	}) {
-		mockVirtuosoState.checkpointCallbacks.set(message.ts, onJumpToPreviousCheckpoint)
+		mockVirtualizerState.checkpointCallbacks.set(message.ts, onJumpToPreviousCheckpoint)
 		const [instance] = React.useState(() => ++nextRowInstance)
 		if (message.type === "ask" && message.ask === "followup" && message.text) {
 			try {
@@ -140,18 +140,26 @@ vi.mock("../AutoApproveMenu", () => ({
 
 // Mock virtua to render items directly without virtualization
 // This allows tests to verify items rendered in the chat list
-vi.mock("virtua", () => ({
-	Virtualizer: function MockVirtualizer({
-		data = [],
-		children,
-		itemSize,
-		bufferSize,
-	}: {
-		data?: ClineMessage[]
-		children: (item: ClineMessage, index: number) => React.ReactElement
-		itemSize?: number
-		bufferSize?: number
-	}) {
+vi.mock("virtua", () => {
+	// eslint-disable-next-line @typescript-eslint/no-require-imports
+	const React = require("react")
+	const MockVirtualizer = React.forwardRef(function MockVirtualizer(
+		{
+			data = [],
+			children,
+			itemSize,
+			bufferSize,
+		}: {
+			data?: ClineMessage[]
+			children: (item: ClineMessage, index: number) => React.ReactElement
+			itemSize?: number
+			bufferSize?: number
+		},
+		ref: React.Ref<unknown>,
+	) {
+		React.useImperativeHandle(ref, () => ({
+			scrollToIndex: mockVirtualizerState.scrollToIndex,
+		}))
 		const elements = data.map((item, index) => children(item, index))
 		mockVirtualizerState.lastConfig = {
 			itemSize,
@@ -161,8 +169,9 @@ vi.mock("virtua", () => ({
 		mockVirtualizerState.lastData = data
 
 		return <>{elements}</>
-	},
-}))
+	})
+	return { Virtualizer: MockVirtualizer }
+})
 
 // Mock VersionIndicator - returns null by default to prevent rendering in tests
 vi.mock("../../common/VersionIndicator", () => ({
@@ -782,29 +791,28 @@ describe("ChatView - Virtualization Configuration", () => {
 	})
 
 	it("keeps the checkpoint callback stable and uses the current transcript", async () => {
-		mockVirtuosoState.checkpointCallbacks.clear()
+		mockVirtualizerState.checkpointCallbacks.clear()
 		renderChatView()
 		const task: ClineMessage = { type: "say", say: "task", ts: 1, text: "Task" }
 		const text: ClineMessage = { type: "say", say: "text", ts: 2, text: "Starting" }
 		mockPostMessage({ clineMessages: [task, text] })
 		await screen.findByTestId("chat-row")
-		const original = mockVirtuosoState.checkpointCallbacks.get(text.ts)
+		const original = mockVirtualizerState.checkpointCallbacks.get(text.ts)
 		expect(typeof original).toBe("function")
 
-		mockVirtuosoState.scrollToIndex.mockClear()
+		mockVirtualizerState.scrollToIndex.mockClear()
 		act(() => original?.())
-		expect(mockVirtuosoState.scrollToIndex).not.toHaveBeenCalled()
+		expect(mockVirtualizerState.scrollToIndex).not.toHaveBeenCalled()
 
 		const checkpoint: ClineMessage = { type: "say", say: "checkpoint_saved", ts: 3, text: "new-checkpoint" }
 		mockPostMessage({ clineMessages: [task, text, checkpoint] })
-		await waitFor(() => expect(mockVirtuosoState.lastData.some((row) => row.ts === checkpoint.ts)).toBe(true))
-		expect(mockVirtuosoState.checkpointCallbacks.get(text.ts)).toBe(original)
+		await waitFor(() => expect(mockVirtualizerState.lastData.some((row) => row.ts === checkpoint.ts)).toBe(true))
+		expect(mockVirtualizerState.checkpointCallbacks.get(text.ts)).toBe(original)
 		act(() => original?.())
-		expect(mockVirtuosoState.scrollToIndex).toHaveBeenLastCalledWith({
-			index: mockVirtuosoState.lastData.findIndex((row) => row.ts === checkpoint.ts),
-			align: "center",
-			behavior: "smooth",
-		})
+		expect(mockVirtualizerState.scrollToIndex).toHaveBeenLastCalledWith(
+			mockVirtualizerState.lastData.findIndex((row) => row.ts === checkpoint.ts),
+			{ align: "center", smooth: true },
+		)
 	})
 
 	it("preserves the row instance when a partial message completes", async () => {

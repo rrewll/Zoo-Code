@@ -2219,7 +2219,7 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 				placeholderText={placeholderText}
 				selectedImages={selectedImages}
 				setSelectedImages={setSelectedImages}
-				onSend={() => handleSendMessage(inputValue, selectedImages)}
+				onSend={sendCurrentInput}
 				onAcceptPrimaryAction={
 					canSubmitPrimaryPromptOnEnter
 						? () => handlePrimaryButtonClick(inputValue, selectedImages)
