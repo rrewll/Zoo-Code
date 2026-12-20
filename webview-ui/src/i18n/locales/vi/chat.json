@@ -624,13 +624,7 @@
 		"files": "Tệp",
 		"folder": "Thư mục",
 		"mentions": "Đề cập",
-		"slashCommands": "Lệnh Gạch Chéo",
-		"browser": "Trình duyệt",
-		"browserOn": "Bật",
-		"browserOff": "Tắt",
-		"sandbox": "Hộp cát",
-		"sandboxOn": "Bật",
-		"sandboxOff": "Tắt"
+		"slashCommands": "Lệnh Gạch Chéo"
 	},
 	"browser": {
 		"wantsTo": "Zoo muốn chạy một thao tác trình duyệt ({{action}})",

@@ -24,8 +24,6 @@ const extensionState = vi.hoisted(() => ({
 	pinnedModels: {} as Record<string, boolean>,
 	togglePinnedModel: vi.fn(),
 	cwd: "/test/workspace",
-	codebaseIndexConfig: undefined,
-	codebaseIndexModels: undefined,
 	apiConfiguration: {
 		apiModelId: "claude-sonnet-4-5",
 	} as ProviderSettings,
@@ -111,12 +109,11 @@ describe("ModelControl", () => {
 		expect(within(popover).getByText("chat:modelSelector.profile")).toBeInTheDocument()
 		expect(within(popover).getByText("settings:codeIndex.modelLabel")).toBeInTheDocument()
 		expect(within(popover).getByText("chat:modelSelector.effortTitle")).toBeInTheDocument()
-		expect(within(popover).getByText("settings:codeIndex.title")).toBeInTheDocument()
+		expect(within(popover).queryByText("settings:codeIndex.title")).not.toBeInTheDocument()
 
 		expect(within(popover).getByTestId("model-control-profile-row")).toHaveTextContent("Default")
 		expect(within(popover).getByTestId("model-control-model-row")).toHaveTextContent("Claude Sonnet 4.5")
 		expect(within(popover).getByTestId("model-control-reasoning-row")).toBeInTheDocument()
-		expect(within(popover).getByTestId("model-control-code-index-row")).toBeInTheDocument()
 		expect(within(popover).queryByTestId("model-selector-trigger")).not.toBeInTheDocument()
 		expect(within(popover).queryByTestId("dropdown-trigger")).not.toBeInTheDocument()
 		expect(within(popover).queryByTestId("model-control-usage")).not.toBeInTheDocument()
@@ -176,16 +173,6 @@ describe("ModelControl", () => {
 		expect(screen.getByTestId("reasoning-effort-option-high")).toBeInTheDocument()
 	})
 
-	test("opens the codebase indexing configuration in place", () => {
-		renderControl()
-		openControl()
-
-		fireEvent.click(screen.getByTestId("model-control-code-index-row"))
-
-		expect(screen.getByTestId("selector-page-back")).toBeInTheDocument()
-		expect(screen.getByText("settings:codeIndex.enableLabel")).toBeInTheDocument()
-	})
-
 	test("returns to the main page from every subpage with the back button", () => {
 		renderControl()
 		openControl()
@@ -194,7 +181,6 @@ describe("ModelControl", () => {
 			"model-control-profile-row",
 			"model-control-model-row",
 			"model-control-reasoning-row",
-			"model-control-code-index-row",
 		]) {
 			fireEvent.click(screen.getByTestId(rowTestId))
 			expect(screen.getByTestId("selector-page-back")).toBeInTheDocument()
@@ -211,13 +197,6 @@ describe("ModelControl", () => {
 
 		expect(mockPostMessage).toHaveBeenCalledWith({ type: "switchTab", tab: "settings" })
 		expect(screen.queryByTestId("model-control-popover")).not.toBeInTheDocument()
-	})
-
-	test("hides the codebase indexing row when code indexing is disabled", () => {
-		renderControl({ showCodeIndex: false })
-		openControl()
-
-		expect(screen.queryByTestId("model-control-code-index-row")).not.toBeInTheDocument()
 	})
 
 	test("renders only the model icon when compact", () => {

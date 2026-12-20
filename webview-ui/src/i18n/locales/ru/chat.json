@@ -227,13 +227,7 @@
 		"files": "Файлы",
 		"folder": "Папка",
 		"mentions": "Упоминания",
-		"slashCommands": "Слэш-команды",
-		"browser": "Браузер",
-		"browserOn": "Вкл",
-		"browserOff": "Выкл",
-		"sandbox": "Песочница",
-		"sandboxOn": "Вкл",
-		"sandboxOff": "Выкл"
+		"slashCommands": "Слэш-команды"
 	},
 	"browser": {
 		"wantsTo": "Zoo хочет выполнить действие в браузере ({{action}})",

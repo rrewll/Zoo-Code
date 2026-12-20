@@ -635,13 +635,7 @@
 		"files": "Archivos",
 		"folder": "Carpeta",
 		"mentions": "Menciones",
-		"slashCommands": "Comandos de Barra",
-		"browser": "Navegador",
-		"browserOn": "Activado",
-		"browserOff": "Desactivado",
-		"sandbox": "Sandbox",
-		"sandboxOn": "Activado",
-		"sandboxOff": "Desactivado"
+		"slashCommands": "Comandos de Barra"
 	},
 	"browser": {
 		"wantsTo": "Zoo quiere ejecutar una acción del navegador ({{action}})",

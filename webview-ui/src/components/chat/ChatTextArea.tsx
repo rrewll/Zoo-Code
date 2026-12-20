@@ -9,23 +9,17 @@ import {
 	Folder,
 	AtSign,
 	SquareSlash,
-	Globe,
 	VolumeX,
 	X,
 	ListEnd,
 	Square,
 	ArrowUp,
-	LogIn,
-	LogOut,
-	SquareArrowOutUpRight,
 	Sparkles,
 	Loader2,
-	Shield,
 } from "lucide-react"
 
-import { DEFAULT_TERMINAL_SANDBOX_ENABLED, type ExtensionMessage, type MentionSegment } from "@roo-code/types"
+import type { ExtensionMessage, MentionSegment } from "@roo-code/types"
 import { generatedSegments } from "@roo/mentionSegments"
-import { getZooCodeAuthUrl } from "@src/oauth/urls"
 
 import { mentionRegex, mentionRegexGlobal, commandRegexGlobal, unescapeSpaces } from "@roo/context-mentions"
 import { WebviewMessage } from "@roo/WebviewMessage"
@@ -125,8 +119,8 @@ function computeComposerToolbarLayout({
 	const modelReserve = Math.min(200, Math.max(90, Math.ceil(modelLabel.length * 6.3) + 32))
 	const horizontalPadding = composerWidth >= 480 ? 22 : 14
 	const gapWidth = composerWidth >= 480 ? 18 : 12
-	const extraActionButtons = (isEditMode ? 32 : 0) + (hasEnqueue ? 32 : 0)
-	const chromeWidth = horizontalPadding + 56 + gapWidth + extraActionButtons + 38
+	const extraActionWidth = (isEditMode ? 32 : 24) + (hasEnqueue ? 32 : 0)
+	const chromeWidth = horizontalPadding + 56 + gapWidth + extraActionWidth + 38
 	const fixedBaseWidth = chromeWidth + modelReserve
 
 	const ICON_SLOT = composerWidth >= 480 ? 32 : 30
@@ -246,17 +240,7 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 			clineMessages,
 			commands,
 			enterBehavior,
-			browserToolEnabled,
-			setBrowserToolEnabled,
-			terminalSandboxEnabled,
-			setTerminalSandboxEnabled,
-			zooCodeIsAuthenticated,
-			zooCodeBaseUrl,
-			uriScheme,
-			deviceName,
 		} = useExtensionState()
-
-		const zooCodeAuthUrl = getZooCodeAuthUrl(uriScheme, zooCodeBaseUrl, deviceName)
 
 		const [gitCommits, setGitCommits] = useState<any[]>([])
 		const [showDropdown, setShowDropdown] = useState(false)
@@ -1392,64 +1376,6 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 									)}
 									{t("chat:enhancePrompt")}
 								</button>
-								<button
-									type="button"
-									onClick={() => {
-										const nextEnabled = !(browserToolEnabled ?? true)
-										setBrowserToolEnabled(nextEnabled)
-										vscode.postMessage({
-											type: "updateSettings",
-											updatedSettings: { browserToolEnabled: nextEnabled },
-										})
-										setComposerMenuOpen(false)
-									}}
-									className={cn(COMPOSER_MENU_BUTTON, "justify-between")}>
-									<span className="flex items-center gap-2.5">
-										<Globe className={COMPOSER_MENU_ICON} />
-										{t("chat:composerMenu.browser")}
-									</span>
-									<span
-										className={cn(
-											"text-[11px] font-medium px-1.5 py-0.5 rounded",
-											(browserToolEnabled ?? true)
-												? "text-vscode-charts-green bg-vscode-charts-green/15"
-												: "text-vscode-descriptionForeground bg-vscode-badge-background/50",
-										)}>
-										{(browserToolEnabled ?? true)
-											? t("chat:composerMenu.browserOn")
-											: t("chat:composerMenu.browserOff")}
-									</span>
-								</button>
-								<button
-									type="button"
-									onClick={() => {
-										const nextEnabled = !(
-											terminalSandboxEnabled ?? DEFAULT_TERMINAL_SANDBOX_ENABLED
-										)
-										setTerminalSandboxEnabled?.(nextEnabled)
-										vscode.postMessage({
-											type: "updateSettings",
-											updatedSettings: { terminalSandboxEnabled: nextEnabled },
-										})
-										setComposerMenuOpen(false)
-									}}
-									className={cn(COMPOSER_MENU_BUTTON, "justify-between")}>
-									<span className="flex items-center gap-2.5">
-										<Shield className={COMPOSER_MENU_ICON} />
-										{t("chat:composerMenu.sandbox")}
-									</span>
-									<span
-										className={cn(
-											"text-[11px] font-medium px-1.5 py-0.5 rounded",
-											(terminalSandboxEnabled ?? DEFAULT_TERMINAL_SANDBOX_ENABLED)
-												? "text-vscode-charts-green bg-vscode-charts-green/15"
-												: "text-vscode-descriptionForeground bg-vscode-badge-background/50",
-										)}>
-										{(terminalSandboxEnabled ?? DEFAULT_TERMINAL_SANDBOX_ENABLED)
-											? t("chat:composerMenu.sandboxOn")
-											: t("chat:composerMenu.sandboxOff")}
-									</span>
-								</button>
 								{isTtsPlaying && (
 									<div className="mt-1 border-t border-zoo-composer-menu-border pt-1">
 										<button
@@ -1461,45 +1387,6 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 										</button>
 									</div>
 								)}
-								<div className="mt-1 border-t border-zoo-composer-menu-border pt-1">
-									{!isEditMode && (
-										<div className="flex items-center justify-between gap-2 px-2.5 py-1.5">
-											<span className="text-[13px] text-vscode-foreground">
-												{t("chat:indexingStatus.status")}
-											</span>
-											<IndexingStatusBadge />
-										</div>
-									)}
-									{!zooCodeIsAuthenticated ? (
-										<a
-											href={zooCodeAuthUrl}
-											onClick={() => setComposerMenuOpen(false)}
-											className={COMPOSER_MENU_BUTTON}>
-											<LogIn className={COMPOSER_MENU_ICON} />
-											{t("chat:zooCodeAuth.signIn")}
-										</a>
-									) : (
-										<>
-											<a
-												href={`${zooCodeBaseUrl || "https://www.zoocode.dev"}/dashboard`}
-												onClick={() => setComposerMenuOpen(false)}
-												className={COMPOSER_MENU_BUTTON}>
-												<SquareArrowOutUpRight className={COMPOSER_MENU_ICON} />
-												{t("chat:zooCodeAuth.goToDashboard")}
-											</a>
-											<button
-												type="button"
-												onClick={() => {
-													vscode.postMessage({ type: "zooCodeSignOut" })
-													setComposerMenuOpen(false)
-												}}
-												className={cn(COMPOSER_MENU_BUTTON, "text-vscode-errorForeground")}>
-												<LogOut className={COMPOSER_MENU_ICON} />
-												{t("chat:zooCodeAuth.signOut")}
-											</button>
-										</>
-									)}
-								</div>
 							</PopoverContent>
 						</Popover>
 						{hasOverflowControls && (
@@ -1564,9 +1451,9 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 								apiConfiguration={apiConfiguration}
 								disabled={selectApiConfigDisabled}
 								compact={toolbarLayout.compactModel}
-								showCodeIndex={!isEditMode}
 								triggerClassName={cn(COMPOSER_TRIGGER, "max-w-full min-w-0")}
 							/>
+							{!isEditMode && <IndexingStatusBadge className="shrink-0" />}
 						</div>
 						{isEditMode && (
 							<StandardTooltip content={t("chat:cancel.title")} className={chatTriggerTooltipClassName}>

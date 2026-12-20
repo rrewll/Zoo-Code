@@ -623,13 +623,7 @@
 		"files": "ファイル",
 		"folder": "フォルダー",
 		"mentions": "メンション",
-		"slashCommands": "スラッシュコマンド",
-		"browser": "ブラウザー",
-		"browserOn": "オン",
-		"browserOff": "オフ",
-		"sandbox": "サンドボックス",
-		"sandboxOn": "オン",
-		"sandboxOff": "オフ"
+		"slashCommands": "スラッシュコマンド"
 	},
 	"browser": {
 		"wantsTo": "Zoo はブラウザー操作（{{action}}）を実行しようとしています",

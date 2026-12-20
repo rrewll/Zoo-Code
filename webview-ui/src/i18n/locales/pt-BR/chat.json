@@ -635,13 +635,7 @@
 		"files": "Arquivos",
 		"folder": "Pasta",
 		"mentions": "Menções",
-		"slashCommands": "Comandos de Barra",
-		"browser": "Navegador",
-		"browserOn": "Ativado",
-		"browserOff": "Desativado",
-		"sandbox": "Sandbox",
-		"sandboxOn": "Ativado",
-		"sandboxOff": "Desativado"
+		"slashCommands": "Comandos de Barra"
 	},
 	"browser": {
 		"wantsTo": "Zoo quer executar uma ação no navegador ({{action}})",

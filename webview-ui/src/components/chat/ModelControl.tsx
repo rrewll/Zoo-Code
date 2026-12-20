@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, useState } from "react"
-import { ChevronRight, Database } from "lucide-react"
+import { ChevronRight } from "lucide-react"
 
 import { type ProviderSettings, type ProviderName, providerIdentifiers, isRetiredProvider } from "@roo-code/types"
 
@@ -14,7 +14,6 @@ import { useAppTranslation } from "@/i18n/TranslationContext"
 import { vscode } from "@/utils/vscode"
 
 import { ApiConfigSelectorContent } from "./ApiConfigSelector"
-import { CodeIndexPopover } from "./CodeIndexPopover"
 import { IconButton } from "./IconButton"
 import { ModelIcon, ModelSelectorContent, isUnsupportedModelProvider } from "./ModelSelector"
 import { ProviderUsageDetails } from "./ProviderUsageDetails"
@@ -26,7 +25,6 @@ import {
 	type ReasoningEffortOption,
 } from "./ReasoningEffortSelector"
 import { SelectorPageHeader } from "./SelectorPageHeader"
-import { useIndexingStatus } from "./hooks/useIndexingStatus"
 import { chatMenuBoundsClassName, chatMenuSurfaceClassName, chatTriggerTooltipClassName } from "./chatControlStyles"
 
 const CONTROL_ROW_CLASS =
@@ -34,28 +32,24 @@ const CONTROL_ROW_CLASS =
 const SECTION_CLASS = "flex items-center gap-2 border-t border-vscode-dropdown-border p-1.5 first:border-t-0"
 const SECTION_LABEL_CLASS = "w-28 shrink-0 px-2 text-[11px] font-medium leading-tight text-vscode-descriptionForeground"
 
-type ModelControlPage = "main" | "profile" | "model" | "reasoning" | "codeIndex"
+type ModelControlPage = "main" | "profile" | "model" | "reasoning"
 
 interface ModelControlProps {
 	apiConfiguration: ProviderSettings
 	disabled?: boolean
 	/** Render only the model icon on the trigger when the toolbar is ultra-narrow. */
 	compact?: boolean
-	/** Include the codebase indexing row in the popover. */
-	showCodeIndex?: boolean
 	triggerClassName?: string
 }
 
 /**
  * Single toolbar button for the model-specific controls. Its one popover
- * contains the active profile, model, provider usage, reasoning effort, and
- * codebase indexing status, and navigates to each subpage in place.
+ * contains the active profile, model, provider usage, and reasoning effort.
  */
 export const ModelControl = ({
 	apiConfiguration,
 	disabled = false,
 	compact = false,
-	showCodeIndex = true,
 	triggerClassName = "",
 }: ModelControlProps) => {
 	const { t } = useAppTranslation()
@@ -77,7 +71,6 @@ export const ModelControl = ({
 		enabled: open && Boolean(provider),
 	})
 	const { id: selectedModelId, info: selectedModelInfo } = useSelectedModel(apiConfiguration)
-	const { indexingStatus, statusLabel, statusColorClass } = useIndexingStatus({ enabled: showCodeIndex })
 
 	const currentConfigId = listApiConfigMeta?.find((config) => config.name === currentApiConfigName)?.id || ""
 	const displayName = currentApiConfigName || ""
@@ -138,9 +131,7 @@ export const ModelControl = ({
 			? "w-[min(26rem,calc(100vw-16px))]"
 			: page === "reasoning"
 				? "w-[min(14rem,calc(100vw-16px))]"
-				: page === "codeIndex"
-					? "w-[min(28rem,calc(100vw-16px))]"
-					: "w-[min(22rem,calc(100vw-16px))]"
+				: "w-[min(22rem,calc(100vw-16px))]"
 
 	return (
 		<Popover open={open} onOpenChange={handleOpenChange}>
@@ -242,29 +233,6 @@ export const ModelControl = ({
 								</button>
 							</section>
 						)}
-						{showCodeIndex && (
-							<section className={SECTION_CLASS}>
-								<div className={SECTION_LABEL_CLASS}>{t("settings:codeIndex.title")}</div>
-								<button
-									type="button"
-									data-testid="model-control-code-index-row"
-									disabled={disabled}
-									onClick={() => setPage("codeIndex")}
-									className={CONTROL_ROW_CLASS}>
-									<span className="relative inline-flex shrink-0 items-center justify-center">
-										<Database className="size-4 text-vscode-descriptionForeground" />
-										<span
-											className={cn(
-												"absolute -top-0.5 -right-0.5 size-1.5 rounded-full",
-												statusColorClass,
-											)}
-										/>
-									</span>
-									<span className="min-w-0 flex-1 truncate text-left">{statusLabel}</span>
-									<ChevronRight className="size-3.5 shrink-0 opacity-70" />
-								</button>
-							</section>
-						)}
 					</div>
 				)}
 				{page === "profile" && (
@@ -295,9 +263,6 @@ export const ModelControl = ({
 						onClose={handleBack}
 						onBack={handleBack}
 					/>
-				)}
-				{page === "codeIndex" && (
-					<CodeIndexPopover embedded indexingStatus={indexingStatus} onBack={handleBack} />
 				)}
 			</PopoverContent>
 		</Popover>

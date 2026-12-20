@@ -635,13 +635,7 @@
 		"files": "File",
 		"folder": "Cartella",
 		"mentions": "Menzioni",
-		"slashCommands": "Comandi Slash",
-		"browser": "Browser",
-		"browserOn": "Attivo",
-		"browserOff": "Disattivo",
-		"sandbox": "Sandbox",
-		"sandboxOn": "Attivo",
-		"sandboxOff": "Disattivo"
+		"slashCommands": "Comandi Slash"
 	},
 	"browser": {
 		"wantsTo": "Zoo vuole eseguire un'azione del browser ({{action}})",

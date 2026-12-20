@@ -635,13 +635,7 @@
 		"files": "Fichiers",
 		"folder": "Dossier",
 		"mentions": "Mentions",
-		"slashCommands": "Commandes Slash",
-		"browser": "Navigateur",
-		"browserOn": "Activé",
-		"browserOff": "Désactivé",
-		"sandbox": "Bac à sable",
-		"sandboxOn": "Activé",
-		"sandboxOff": "Désactivé"
+		"slashCommands": "Commandes Slash"
 	},
 	"browser": {
 		"wantsTo": "Zoo souhaite exécuter une action du navigateur ({{action}})",

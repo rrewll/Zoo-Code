@@ -635,13 +635,7 @@
 		"files": "Fitxers",
 		"folder": "Carpeta",
 		"mentions": "Mencions",
-		"slashCommands": "Comandes de barra",
-		"browser": "Navegador",
-		"browserOn": "Activat",
-		"browserOff": "Desactivat",
-		"sandbox": "Sorra",
-		"sandboxOn": "Activat",
-		"sandboxOff": "Desactivat"
+		"slashCommands": "Comandes de barra"
 	},
 	"browser": {
 		"wantsTo": "Zoo vol executar una acció del navegador ({{action}})",

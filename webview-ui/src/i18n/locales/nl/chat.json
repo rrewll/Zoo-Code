@@ -629,13 +629,7 @@
 		"files": "Bestanden",
 		"folder": "Map",
 		"mentions": "Vermeldingen",
-		"slashCommands": "Slash-opdrachten",
-		"browser": "Browser",
-		"browserOn": "Aan",
-		"browserOff": "Uit",
-		"sandbox": "Sandbox",
-		"sandboxOn": "Aan",
-		"sandboxOff": "Uit"
+		"slashCommands": "Slash-opdrachten"
 	},
 	"browser": {
 		"wantsTo": "Zoo wil een browseractie uitvoeren ({{action}})",

@@ -624,13 +624,7 @@
 		"files": "文件",
 		"folder": "文件夹",
 		"mentions": "提及",
-		"slashCommands": "斜杠命令",
-		"browser": "浏览器",
-		"browserOn": "开启",
-		"browserOff": "关闭",
-		"sandbox": "沙盒",
-		"sandboxOn": "开启",
-		"sandboxOff": "关闭"
+		"slashCommands": "斜杠命令"
 	},
 	"browser": {
 		"wantsTo": "Zoo 想要执行浏览器操作（{{action}}）",

@@ -63,9 +63,7 @@ describe("ChatTextArea", () => {
 		setMode: vi.fn(),
 	}
 
-	beforeEach(() => {
-		vi.clearAllMocks()
-		// Default mock implementation for useExtensionState
+	function mockExtensionState(zooCodeIsAuthenticated = false) {
 		;(useExtensionState as ReturnType<typeof vi.fn>).mockReturnValue({
 			filePaths: [],
 			openedTabs: [],
@@ -74,9 +72,13 @@ describe("ChatTextArea", () => {
 			},
 			taskHistory: [],
 			cwd: "/test/workspace",
-			browserToolEnabled: true,
-			setBrowserToolEnabled: vi.fn(),
+			zooCodeIsAuthenticated,
 		})
+	}
+
+	beforeEach(() => {
+		vi.clearAllMocks()
+		mockExtensionState()
 	})
 
 	it("keeps the textarea key handler stable while using the latest send callback", () => {
@@ -161,45 +163,30 @@ describe("ChatTextArea", () => {
 		expect(screen.queryByTestId("composer-placeholder-hint")).not.toBeInTheDocument()
 	})
 
-	it("shows Files, Folder, Mentions, Slash commands and Browser in the plus menu while speech is idle", () => {
-		const setBrowserToolEnabled = vi.fn()
-		;(useExtensionState as ReturnType<typeof vi.fn>).mockReturnValue({
-			filePaths: [],
-			openedTabs: [],
-			apiConfiguration: {
-				apiProvider: providerIdentifiers.anthropic,
-			},
-			taskHistory: [],
-			cwd: "/test/workspace",
-			browserToolEnabled: true,
-			setBrowserToolEnabled,
-		})
-
+	it("shows the plus menu without browser or sandbox shortcuts while speech is idle", () => {
 		render(<ChatTextArea {...defaultProps} inputValue="Draft" />)
 		fireEvent.click(screen.getByTestId("composer-overflow-trigger"))
 		const actions = within(screen.getByTestId("composer-actions-menu")).getAllByRole("button")
 
-		expect(actions).toHaveLength(8)
+		expect(actions).toHaveLength(5)
 		expect(actions[0]).toHaveAccessibleName("chat:composerMenu.files")
 		expect(actions[1]).toHaveAccessibleName("chat:composerMenu.folder")
 		expect(actions[2]).toHaveAccessibleName("chat:composerMenu.mentions")
 		expect(actions[3]).toHaveAccessibleName("chat:composerMenu.slashCommands")
 		expect(actions[4]).toHaveTextContent("chat:enhancePrompt")
-		expect(actions[5]).toHaveTextContent("chat:composerMenu.browser")
-		expect(actions[6]).toHaveTextContent("chat:composerMenu.sandbox")
-		expect(actions[7]).toHaveAccessibleName("chat:indexingStatus.ready")
-		expect(
-			within(screen.getByTestId("composer-actions-menu")).getByRole("link", {
-				name: "chat:zooCodeAuth.signIn",
-			}),
-		).toBeInTheDocument()
+	})
 
-		fireEvent.click(actions[5])
-		expect(setBrowserToolEnabled).toHaveBeenCalledWith(false)
-		expect(mockPostMessage).toHaveBeenCalledWith({
-			type: "updateSettings",
-			updatedSettings: { browserToolEnabled: false },
-		})
+	it("opens codebase indexing from the badge beside the model selector", () => {
+		render(<ChatTextArea {...defaultProps} />)
+		const badge = screen.getByRole("button", { name: "chat:indexingStatus.ready" })
+		expect(screen.getByTestId("model-control-trigger").nextElementSibling).toBe(badge)
+		fireEvent.click(badge)
+		expect(screen.getByText("settings:codeIndex.enableLabel")).toBeInTheDocument()
+	})
+
+	it("hides the indexing badge while editing a message", () => {
+		render(<ChatTextArea {...defaultProps} isEditMode />)
+		expect(screen.queryByRole("button", { name: "chat:indexingStatus.ready" })).not.toBeInTheDocument()
 	})
 
 	it("sends the typed text to enhancePrompt from the plus menu", () => {
@@ -246,29 +233,20 @@ describe("ChatTextArea", () => {
 		expect(trigger).toHaveAttribute("aria-busy", "false")
 	})
 
-	it("offers dashboard and sign out in the plus menu when authenticated", () => {
-		;(useExtensionState as ReturnType<typeof vi.fn>).mockReturnValue({
-			filePaths: [],
-			openedTabs: [],
-			apiConfiguration: { apiProvider: providerIdentifiers.anthropic },
-			taskHistory: [],
-			cwd: "/test/workspace",
-			browserToolEnabled: true,
-			setBrowserToolEnabled: vi.fn(),
-			zooCodeIsAuthenticated: true,
-			zooCodeBaseUrl: "https://app.example.test",
-			uriScheme: "vscode",
-			deviceName: "test-device",
-		})
+	it.each([false, true])(
+		"omits account actions from the plus menu when authenticated is %s",
+		(zooCodeIsAuthenticated) => {
+			mockExtensionState(zooCodeIsAuthenticated)
 
-		render(<ChatTextArea {...defaultProps} inputValue="Draft" />)
-		fireEvent.click(screen.getByTestId("composer-overflow-trigger"))
-		const menu = within(screen.getByTestId("composer-actions-menu"))
+			render(<ChatTextArea {...defaultProps} inputValue="Draft" />)
+			fireEvent.click(screen.getByTestId("composer-overflow-trigger"))
+			const menu = within(screen.getByTestId("composer-actions-menu"))
 
-		expect(menu.getByRole("link", { name: "chat:zooCodeAuth.goToDashboard" })).toBeInTheDocument()
-		fireEvent.click(menu.getByRole("button", { name: "chat:zooCodeAuth.signOut" }))
-		expect(mockPostMessage).toHaveBeenCalledWith({ type: "zooCodeSignOut" })
-	})
+			expect(menu.queryByRole("link", { name: "chat:zooCodeAuth.signIn" })).not.toBeInTheDocument()
+			expect(menu.queryByRole("link", { name: "chat:zooCodeAuth.goToDashboard" })).not.toBeInTheDocument()
+			expect(menu.queryByRole("button", { name: "chat:zooCodeAuth.signOut" })).not.toBeInTheDocument()
+		},
+	)
 
 	describe("enhanced prompt response", () => {
 		it("should update input value using native browser methods when receiving enhanced prompt", () => {

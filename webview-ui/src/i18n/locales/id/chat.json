@@ -629,13 +629,7 @@
 		"files": "File",
 		"folder": "Folder",
 		"mentions": "Sebutan",
-		"slashCommands": "Perintah Slash",
-		"browser": "Peramban",
-		"browserOn": "Aktif",
-		"browserOff": "Nonaktif",
-		"sandbox": "Sandbox",
-		"sandboxOn": "Aktif",
-		"sandboxOff": "Nonaktif"
+		"slashCommands": "Perintah Slash"
 	},
 	"browser": {
 		"wantsTo": "Zoo ingin menjalankan tindakan peramban ({{action}})",

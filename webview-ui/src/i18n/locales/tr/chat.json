@@ -630,13 +630,7 @@
 		"files": "Dosyalar",
 		"folder": "Klasör",
 		"mentions": "Bahsetmeler",
-		"slashCommands": "Eğik Çizgi Komutları",
-		"browser": "Tarayıcı",
-		"browserOn": "Açık",
-		"browserOff": "Kapalı",
-		"sandbox": "Kum Havuzu",
-		"sandboxOn": "Açık",
-		"sandboxOff": "Kapalı"
+		"slashCommands": "Eğik Çizgi Komutları"
 	},
 	"browser": {
 		"wantsTo": "Zoo bir tarayıcı eylemi çalıştırmak istiyor ({{action}})",

@@ -629,13 +629,7 @@
 		"files": "Dateien",
 		"folder": "Ordner",
 		"mentions": "Erwähnungen",
-		"slashCommands": "Slash-Befehle",
-		"browser": "Browser",
-		"browserOn": "An",
-		"browserOff": "Aus",
-		"sandbox": "Sandbox",
-		"sandboxOn": "An",
-		"sandboxOff": "Aus"
+		"slashCommands": "Slash-Befehle"
 	},
 	"browser": {
 		"wantsTo": "Zoo möchte eine Browser-Aktion ausführen ({{action}})",

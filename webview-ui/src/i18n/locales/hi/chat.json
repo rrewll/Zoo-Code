@@ -629,13 +629,7 @@
 		"files": "फ़ाइलें",
 		"folder": "फ़ोल्डर",
 		"mentions": "उल्लेख",
-		"slashCommands": "स्लैश कमांड",
-		"browser": "ब्राउज़र",
-		"browserOn": "चालू",
-		"browserOff": "बंद",
-		"sandbox": "सैंडबॉक्स",
-		"sandboxOn": "चालू",
-		"sandboxOff": "बंद"
+		"slashCommands": "स्लैश कमांड"
 	},
 	"browser": {
 		"wantsTo": "Zoo एक ब्राउज़र क्रिया चलाना चाहता है ({{action}})",

@@ -641,13 +641,7 @@
 		"files": "Pliki",
 		"folder": "Folder",
 		"mentions": "Wzmianki",
-		"slashCommands": "Polecenia Slash",
-		"browser": "Przeglądarka",
-		"browserOn": "Wł.",
-		"browserOff": "Wył.",
-		"sandbox": "Piaskownica",
-		"sandboxOn": "Wł.",
-		"sandboxOff": "Wył."
+		"slashCommands": "Polecenia Slash"
 	},
 	"browser": {
 		"wantsTo": "Zoo chce wykonać akcję przeglądarki ({{action}})",

@@ -252,13 +252,7 @@
 		"files": "Files",
 		"folder": "Folder",
 		"mentions": "Mentions",
-		"slashCommands": "Slash commands",
-		"browser": "Browser",
-		"browserOn": "On",
-		"browserOff": "Off",
-		"sandbox": "Sandbox",
-		"sandboxOn": "On",
-		"sandboxOff": "Off"
+		"slashCommands": "Slash commands"
 	},
 	"browser": {
 		"wantsTo": "Zoo wants to run a browser action ({{action}})",
