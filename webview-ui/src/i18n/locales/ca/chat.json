@@ -174,7 +174,7 @@
 	},
 	"lockApiConfigAcrossModes": "Bloqueja la configuració de l'API a tots els modes en aquest espai de treball",
 	"unlockApiConfigAcrossModes": "La configuració de l'API està bloquejada a tots els modes en aquest espai de treball (fes clic per desbloquejar)",
-	"enhancePrompt": "Millora la sol·licitud amb context addicional",
+	"enhancePrompt": "Millora la sol·licitud",
 	"addImages": "Afegeix imatges al missatge",
 	"pressToSend": "Prem {{keyCombination}} per enviar",
 	"stopTts": "Atura la síntesi de veu",

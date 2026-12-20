@@ -174,7 +174,7 @@
 	},
 	"lockApiConfigAcrossModes": "Blocca la configurazione API per tutte le modalità in questo workspace",
 	"unlockApiConfigAcrossModes": "La configurazione API è bloccata per tutte le modalità in questo workspace (clicca per sbloccare)",
-	"enhancePrompt": "Migliora prompt con contesto aggiuntivo",
+	"enhancePrompt": "Migliora prompt",
 	"addImages": "Aggiungi immagini al messaggio",
 	"pressToSend": "Premi {{keyCombination}} per inviare",
 	"stopTts": "Interrompi sintesi vocale",

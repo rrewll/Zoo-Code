@@ -172,7 +172,7 @@
 	},
 	"lockApiConfigAcrossModes": "このワークスペースのすべてのモードでAPI構成をロック",
 	"unlockApiConfigAcrossModes": "このワークスペースのすべてのモードでAPI構成がロックされています（クリックで解除）",
-	"enhancePrompt": "追加コンテキストでプロンプトを強化",
+	"enhancePrompt": "プロンプトを強化",
 	"addImages": "メッセージに画像を追加",
 	"pressToSend": "{{keyCombination}}を押して送信",
 	"stopTts": "テキスト読み上げを停止",

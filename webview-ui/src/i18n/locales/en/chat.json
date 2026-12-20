@@ -157,7 +157,7 @@
 	},
 	"lockApiConfigAcrossModes": "Lock API configuration across all modes in this workspace",
 	"unlockApiConfigAcrossModes": "API configuration is locked across all modes in this workspace (click to unlock)",
-	"enhancePrompt": "Enhance prompt with additional context",
+	"enhancePrompt": "Enhance prompt",
 	"modeSelector": {
 		"title": "Modes",
 		"marketplace": "Mode Marketplace",

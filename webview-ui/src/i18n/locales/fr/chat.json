@@ -174,7 +174,7 @@
 	},
 	"lockApiConfigAcrossModes": "Verrouiller la configuration API pour tous les modes dans cet espace de travail",
 	"unlockApiConfigAcrossModes": "La configuration API est verrouillée pour tous les modes dans cet espace de travail (cliquer pour déverrouiller)",
-	"enhancePrompt": "Améliorer la requête avec un contexte supplémentaire",
+	"enhancePrompt": "Améliorer la requête",
 	"addImages": "Ajouter des images au message",
 	"pressToSend": "Appuie sur {{keyCombination}} pour envoyer",
 	"stopTts": "Arrêter la synthèse vocale",

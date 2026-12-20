@@ -173,7 +173,7 @@
 	},
 	"lockApiConfigAcrossModes": "Bu çalışma alanındaki tüm modlarda API yapılandırmasını kilitle",
 	"unlockApiConfigAcrossModes": "Bu çalışma alanındaki tüm modlarda API yapılandırması kilitli (kilidi açmak için tıkla)",
-	"enhancePrompt": "Ek bağlamla istemi geliştir",
+	"enhancePrompt": "İstemi geliştir",
 	"addImages": "Mesaja resim ekle",
 	"pressToSend": "Göndermek için {{keyCombination}} tuşuna bas",
 	"stopTts": "Metin okumayı durdur",
