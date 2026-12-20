@@ -57,8 +57,9 @@ const COMPOSER_TRIGGER = "min-h-7 min-w-0 rounded-md border-0 bg-transparent px-
 const COMPOSER_ICON_BUTTON =
 	"inline-flex size-7 shrink-0 items-center justify-center rounded-md border-0 bg-transparent text-vscode-descriptionForeground hover:bg-vscode-toolbar-hoverBackground hover:text-vscode-foreground cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-vscode-focusBorder"
 const COMPOSER_MENU_BUTTON =
-	"flex min-h-8 w-full items-center gap-3 rounded-md border-0 bg-transparent px-2.5 py-1.5 text-left text-base text-vscode-foreground enabled:cursor-pointer enabled:hover:bg-vscode-toolbar-hoverBackground focus:outline-none focus-visible:ring-1 focus-visible:ring-vscode-focusBorder disabled:opacity-50"
-const COMPOSER_MENU_ICON = "size-4 shrink-0 text-vscode-descriptionForeground"
+	"flex min-h-8 w-full items-center gap-2 rounded-md border-0 bg-transparent px-2.5 py-1.5 text-left text-vscode-foreground enabled:cursor-pointer enabled:hover:bg-vscode-toolbar-hoverBackground focus:outline-none focus-visible:ring-1 focus-visible:ring-vscode-focusBorder disabled:opacity-50"
+const COMPOSER_MENU_ICON = "size-[14px] shrink-0 text-vscode-descriptionForeground"
+const COMPOSER_FILE_ICON = "size-4 shrink-0 text-vscode-descriptionForeground"
 
 // Data transfer types that signal a file-oriented drag rather than an in-webview
 // text selection drag. "Files" covers drags from the OS file manager; the
@@ -1343,14 +1344,14 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 										;(onSelectFiles ?? onSelectImages)()
 									}}
 									className={COMPOSER_MENU_BUTTON}>
-									<Paperclip className={COMPOSER_MENU_ICON} />
+									<Paperclip className={COMPOSER_FILE_ICON} />
 									{t("chat:composerMenu.files")}
 								</button>
 								<button
 									type="button"
 									onClick={() => openMentionMenu(ContextMenuOptionType.Folder)}
 									className={COMPOSER_MENU_BUTTON}>
-									<Folder className={COMPOSER_MENU_ICON} />
+									<Folder className={COMPOSER_FILE_ICON} />
 									{t("chat:composerMenu.folder")}
 								</button>
 								<button
@@ -1418,7 +1419,7 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 											value={mode}
 											title={t("chat:selectMode")}
 											onChange={handleModeChange}
-											triggerClassName={COMPOSER_MENU_BUTTON}
+											triggerClassName={cn(COMPOSER_MENU_BUTTON, "gap-3 text-base")}
 											modeShortcutText={modeShortcutText ?? ""}
 											customModes={customModes}
 											customModePrompts={customModePrompts}
