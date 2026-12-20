@@ -68,7 +68,6 @@ import ChatRow from "./ChatRow"
 import WarningRow from "./WarningRow"
 import { ChatTextArea } from "./ChatTextArea"
 import TaskHeader from "./TaskHeader"
-import RunSummary from "./RunSummary"
 import { Mention } from "./Mention"
 import ProfileViolationWarning from "./ProfileViolationWarning"
 import { CheckpointWarning } from "./CheckpointWarning"
@@ -1590,17 +1589,14 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 		setFirstVisibleFeedIndex(0)
 	}, [task?.ts])
 
-	const handlePromptNavigatorScroll = useCallback(
-		() => {
-			handleViewportScroll()
-			const virtualizer = virtualizerRef.current
-			// Test doubles for the virtualizer may not implement findItemIndex.
-			if (virtualizer && typeof virtualizer.findItemIndex === "function") {
-				setFirstVisibleFeedIndex(virtualizer.findItemIndex(virtualizer.scrollOffset))
-			}
-		},
-		[handleViewportScroll],
-	)
+	const handlePromptNavigatorScroll = useCallback(() => {
+		handleViewportScroll()
+		const virtualizer = virtualizerRef.current
+		// Test doubles for the virtualizer may not implement findItemIndex.
+		if (virtualizer && typeof virtualizer.findItemIndex === "function") {
+			setFirstVisibleFeedIndex(virtualizer.findItemIndex(virtualizer.scrollOffset))
+		}
+	}, [handleViewportScroll])
 
 	const currentPromptIndex = useMemo(
 		() => findCurrentPromptIndex(promptEntries, firstVisibleFeedIndex),
@@ -2348,20 +2344,6 @@ const ChatViewComponent: React.ForwardRefRenderFunction<ChatViewRef, ChatViewPro
 				isStreaming={isTaskRunning}
 				onStop={handleStopTask}
 				onEnqueueMessage={handleEnqueueCurrentMessage}
-				runSummary={
-					<RunSummary
-						messages={modifiedMessages}
-						apiMetrics={{
-							totalTokensIn: apiMetrics.totalTokensIn,
-							totalTokensOut: apiMetrics.totalTokensOut,
-							totalCost: apiMetrics.totalCost,
-							contextTokens: apiMetrics.contextTokens,
-						}}
-						isTaskRunning={isTaskRunning}
-						taskStartTs={taskTs}
-						todos={latestTodos}
-					/>
-				}
 			/>
 
 			{isProfileDisabled && (

@@ -190,8 +190,6 @@ interface ChatTextAreaProps {
 	isStreaming?: boolean
 	onStop?: () => void
 	onEnqueueMessage?: () => void
-	/** Run summary rendered inside the composer card, above the toolbar. */
-	runSummary?: React.ReactNode
 }
 
 export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
@@ -220,7 +218,6 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 			isStreaming = false,
 			onStop,
 			onEnqueueMessage,
-			runSummary,
 		},
 		ref,
 	) => {
@@ -1297,8 +1294,6 @@ export const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 							)}
 						</div>
 					</div>
-
-					{runSummary}
 
 					<div
 						data-testid="composer-toolbar"
